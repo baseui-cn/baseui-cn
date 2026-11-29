@@ -3,8 +3,6 @@
 import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "@/lib/utils"
-import "@/styles/modal.styles.css"
-
 type DrawerSide = "top" | "bottom" | "left" | "right"
 type DrawerSwipeDirection = NonNullable<DrawerPrimitive.Root.Props["swipeDirection"]>
 
@@ -62,7 +60,10 @@ function DrawerBackdrop({ className, ...props }: DrawerPrimitive.Backdrop.Props)
   return (
     <DrawerPrimitive.Backdrop
       data-slot="drawer-backdrop"
-      className={cn("modal-scrim-layout drawer-scrim-layout", className)}
+      className={cn(
+        "fixed inset-0 z-50 bg-black/32 transition-opacity duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none dark:bg-black/48 opacity-[calc(1_-_var(--drawer-swipe-progress,0))] data-swiping:transition-none",
+        className
+      )}
       {...props}
     />
   )
@@ -87,12 +88,15 @@ function DrawerContent({ className, children, side: sideProp, ...props }: Drawer
   return (
     <DrawerPortal>
       <DrawerBackdrop />
-      <DrawerPrimitive.Viewport data-slot="drawer-viewport" className="drawer-viewport-layout">
+      <DrawerPrimitive.Viewport
+        data-slot="drawer-viewport"
+        className="fixed inset-0 z-50 h-dvh max-h-full"
+      >
         <DrawerPrimitive.Popup
           data-slot="drawer-content"
           data-side={side}
           className={cn(
-            "modal-surface-layout drawer-popup-layout border border-border bg-popover text-popover-foreground",
+            "box-border min-h-0 min-w-0 rounded-[max(0px,calc(var(--radius)+6px))] text-sm/5 wrap-anywhere shadow-[0_12px_32px_rgb(0_0_0/0.12)] outline-none [--modal-gap-bottom:max(16px,env(safe-area-inset-bottom,0px))] [--modal-gap-left:max(16px,env(safe-area-inset-left,0px))] [--modal-gap-right:max(16px,env(safe-area-inset-right,0px))] [--modal-gap-top:max(16px,env(safe-area-inset-top,0px))] dark:shadow-[0_12px_32px_rgb(0_0_0/0.24)] absolute z-50 flex max-h-full flex-col overflow-y-auto overscroll-contain pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] [transform:translate(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px))] transition-transform duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-[side=right]:inset-[0_0_0_auto] data-[side=right]:h-full data-[side=right]:w-[min(24rem,calc(100%_-_16px))] data-[side=right]:rounded-r-none data-[side=right]:[--drawer-exit-x:100%] data-[side=left]:inset-[0_auto_0_0] data-[side=left]:h-full data-[side=left]:w-[min(24rem,calc(100%_-_16px))] data-[side=left]:rounded-l-none data-[side=left]:[--drawer-exit-x:-100%] data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[min(calc(100dvh_-_16px),calc(100%_-_16px))] data-[side=bottom]:rounded-b-none data-[side=bottom]:[--drawer-exit-y:100%] data-[side=bottom]:[transform:translateY(calc(var(--drawer-swipe-movement-y,0px)+var(--drawer-snap-point-offset,0px)))] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[min(calc(100dvh_-_16px),calc(100%_-_16px))] data-[side=top]:rounded-t-none data-[side=top]:[--drawer-exit-y:-100%] data-[side=top]:[transform:translateY(calc(var(--drawer-swipe-movement-y,0px)+var(--drawer-snap-point-offset,0px)))] data-starting-style:not-data-swiping:[transform:translate(var(--drawer-exit-x,0px),var(--drawer-exit-y,0px))] data-ending-style:not-data-swiping:[transform:translate(var(--drawer-exit-x,0px),var(--drawer-exit-y,0px))] data-ending-style:duration-[calc(160ms*var(--drawer-swipe-strength,1))] data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] data-swiping:transition-none motion-reduce:transition-none border border-border bg-popover text-popover-foreground",
             side === "right" && "border-r-0",
             side === "left" && "border-l-0",
             side === "bottom" && "border-b-0",
@@ -105,7 +109,7 @@ function DrawerContent({ className, children, side: sideProp, ...props }: Drawer
             <div
               aria-hidden="true"
               data-slot="drawer-handle"
-              className="drawer-handle-layout bg-muted"
+              className="mx-auto mt-3 mb-0 h-1 w-10 shrink-0 rounded-full bg-muted"
             />
           )}
           {children}
@@ -116,12 +120,20 @@ function DrawerContent({ className, children, side: sideProp, ...props }: Drawer
 }
 
 const DrawerHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div data-slot="drawer-header" className={cn("drawer-header-layout", className)} {...props} />
+  <div
+    data-slot="drawer-header"
+    className={cn("flex flex-[0_0_auto] flex-col gap-1.5 p-6", className)}
+    {...props}
+  />
 )
 DrawerHeader.displayName = "DrawerHeader"
 
 const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div data-slot="drawer-footer" className={cn("drawer-footer-layout", className)} {...props} />
+  <div
+    data-slot="drawer-footer"
+    className={cn("mt-auto flex flex-[0_0_auto] flex-col gap-3 p-6", className)}
+    {...props}
+  />
 )
 DrawerFooter.displayName = "DrawerFooter"
 
@@ -129,7 +141,7 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn("modal-title-layout", className)}
+      className={cn("text-lg/6 font-semibold", className)}
       {...props}
     />
   )
@@ -139,7 +151,7 @@ function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.
   return (
     <DrawerPrimitive.Description
       data-slot="drawer-description"
-      className={cn("modal-description-layout text-muted-foreground", className)}
+      className={cn("text-sm/5 text-muted-foreground", className)}
       {...props}
     />
   )

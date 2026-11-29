@@ -3,9 +3,6 @@
 import { Dialog as CommandDialogPrimitive } from "@base-ui/react/dialog"
 import { SearchIcon } from "lucide-react"
 import type * as React from "react"
-import "@/styles/selection.styles.css"
-import "@/styles/modal.styles.css"
-
 import { cn } from "@/lib/utils"
 import {
   Autocomplete,
@@ -39,7 +36,10 @@ export function CommandDialogBackdrop({
 }: CommandDialogPrimitive.Backdrop.Props): React.ReactElement {
   return (
     <CommandDialogPrimitive.Backdrop
-      className={cn("modal-scrim-layout", className)}
+      className={cn(
+        "fixed inset-0 z-50 bg-black/32 transition-opacity duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none dark:bg-black/48",
+        className
+      )}
       data-slot="command-dialog-backdrop"
       {...props}
     />
@@ -52,7 +52,10 @@ export function CommandDialogViewport({
 }: CommandDialogPrimitive.Viewport.Props): React.ReactElement {
   return (
     <CommandDialogPrimitive.Viewport
-      className={cn("command-viewport-layout", className)}
+      className={cn(
+        "fixed inset-0 z-50 flex h-dvh max-h-full flex-col items-center pt-[max(16px,4dvh,env(safe-area-inset-top,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pb-[max(16px,env(safe-area-inset-bottom,0px))] pl-[max(16px,env(safe-area-inset-left,0px))] sm:pt-[max(16px,10dvh,env(safe-area-inset-top,0px))]",
+        className
+      )}
       data-slot="command-dialog-viewport"
       {...props}
     />
@@ -73,7 +76,7 @@ export function CommandDialogPopup({
       <CommandDialogViewport>
         <CommandDialogPrimitive.Popup
           className={cn(
-            "modal-surface-layout modal-popup-layout command-popup-layout border border-border bg-popover text-popover-foreground **:data-[slot=scroll-area-viewport]:data-has-overflow-y:pe-1",
+            "box-border min-h-0 min-w-0 rounded-[max(0px,calc(var(--radius)+6px))] text-sm/5 wrap-anywhere shadow-[0_12px_32px_rgb(0_0_0/0.12)] outline-none [--modal-gap-bottom:max(16px,env(safe-area-inset-bottom,0px))] [--modal-gap-left:max(16px,env(safe-area-inset-left,0px))] [--modal-gap-right:max(16px,env(safe-area-inset-right,0px))] [--modal-gap-top:max(16px,env(safe-area-inset-top,0px))] dark:shadow-[0_12px_32px_rgb(0_0_0/0.24)] z-50 transition-[opacity,scale] duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:scale-98 data-starting-style:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none motion-reduce:data-starting-style:scale-none motion-reduce:data-ending-style:scale-none relative flex max-h-[min(26.25rem,100%)] w-full max-w-xl shrink flex-col overflow-hidden border border-border bg-popover text-popover-foreground **:data-[slot=scroll-area-viewport]:data-has-overflow-y:pe-1",
             className
           )}
           data-slot="command-dialog-popup"
@@ -108,7 +111,7 @@ export function CommandInput({
   ...props
 }: React.ComponentProps<typeof AutocompleteInput>): React.ReactElement {
   return (
-    <div className="command-input-layout">
+    <div className="box-border shrink-0 border-b border-border px-2 pt-2 pb-[calc(--spacing(2)-1px)] dark:border-b-[color-mix(in_oklab,var(--border)_60%,transparent)] has-[input:focus-visible]:border-b-ring forced-colors:has-[input:focus-visible]:border-b-[Highlight] [&_[data-slot=autocomplete-input-group]]:rounded-none! [&_[data-slot=autocomplete-input-group]]:border-0! [&_[data-slot=autocomplete-input-group]]:bg-transparent! [&_[data-slot=autocomplete-input-group]]:text-inherit! [&_[data-slot=autocomplete-input-group]]:shadow-none! [&_[data-slot=autocomplete-input-group]]:outline-none! [&_[data-slot=input-control]]:h-(--control-h)!">
       <AutocompleteInput
         autoFocus
         className={className}
@@ -126,11 +129,7 @@ export function CommandList({
   ...props
 }: React.ComponentProps<typeof AutocompleteList>): React.ReactElement {
   return (
-    <AutocompleteList
-      className={cn("command-list-layout", className)}
-      data-slot="command-list"
-      {...props}
-    />
+    <AutocompleteList className={cn("max-h-80", className)} data-slot="command-list" {...props} />
   )
 }
 
@@ -140,7 +139,7 @@ export function CommandEmpty({
 }: React.ComponentProps<typeof AutocompleteEmpty>): React.ReactElement {
   return (
     <AutocompleteEmpty
-      className={cn("command-empty-layout", className)}
+      className={cn("not-empty:py-6", className)}
       data-slot="command-empty"
       {...props}
     />
@@ -194,7 +193,10 @@ export function CommandShortcut({
 }: React.ComponentProps<"kbd">): React.ReactElement {
   return (
     <kbd
-      className={cn("selection-meta-layout", className)}
+      className={cn(
+        "ms-auto shrink-0 [font-family:inherit] text-xs/4.5 font-normal text-muted-foreground",
+        className
+      )}
       data-slot="command-shortcut"
       {...props}
     />

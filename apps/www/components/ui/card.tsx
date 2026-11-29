@@ -6,19 +6,20 @@ import { useRender } from "@base-ui/react/use-render"
 import { cn } from "@/lib/utils"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import "@/styles/surface.styles.css"
-
-const cardVariants = cva("card-layout", {
-  variants: {
-    variant: {
-      default: "",
-      outline: "card-outline-layout",
-      elevated: "card-elevated-layout",
-      ghost: "card-ghost-layout",
+const cardVariants = cva(
+  "relative box-border flex flex-col border border-transparent bg-card text-foreground rounded-[max(0px,calc(var(--radius)+4px))] [--card-header-pb:initial] [--card-panel-pt:initial] [--card-panel-pb:initial] [--card-footer-pt:initial] has-[>[data-slot=card-panel]]:[--card-header-pb:--spacing(4)] has-[>[data-slot=card-panel]]:[--card-footer-pt:--spacing(4)] has-[>[data-slot=card-header]:not(.border-b)]:[--card-panel-pt:0px] has-[>[data-slot=card-footer]:not(.border-t)]:[--card-panel-pb:0px]",
+  {
+    variants: {
+      variant: {
+        default: "",
+        outline: "border-border",
+        elevated: "border-border shadow-[0_1px_2px_rgb(17_24_39/0.04)] dark:shadow-none",
+        ghost: "bg-transparent",
+      },
     },
-  },
-  defaultVariants: { variant: "default" },
-})
+    defaultVariants: { variant: "default" },
+  }
+)
 
 export function Card({
   className,
@@ -48,7 +49,10 @@ export function CardFrame({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("card-frame-layout", className),
+    className: cn(
+      "relative box-border flex flex-col border border-border bg-muted text-foreground rounded-[max(0px,calc(var(--radius)+6px))] [--clip-bottom:-1rem] [--clip-top:-1rem] has-[>[data-slot=table-container]]:overflow-hidden *:data-[slot=table-container]:-m-px *:data-[slot=table-container]:w-[calc(100%+2px)] *:data-[slot=card]:-m-px *:data-[slot=card]:bg-clip-padding *:data-[slot=card]:shadow-none *:data-[slot=card]:[clip-path:inset(var(--clip-top)_1px_var(--clip-bottom)_1px_round_calc(max(0px,calc(var(--radius)+6px))-1px))] *:data-[slot=card]:not-first:rounded-t-[max(0px,calc(var(--radius)+4px))] *:data-[slot=card]:not-last:rounded-b-[max(0px,calc(var(--radius)+4px))] *:data-[slot=card]:first:[--clip-top:1px] *:data-[slot=card]:last:[--clip-bottom:1px]",
+      className
+    ),
     "data-slot": "card-frame",
   }
 
@@ -65,7 +69,10 @@ export function CardFrameHeader({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("card-frame-header-layout", className),
+    className: cn(
+      "relative grid auto-rows-min grid-rows-[auto_auto] items-start gap-x-4 px-5 py-4 has-data-[slot=card-frame-action]:grid-cols-[1fr_auto]",
+      className
+    ),
     "data-slot": "card-frame-header",
   }
 
@@ -82,7 +89,7 @@ export function CardFrameTitle({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("card-frame-title-layout self-center", className),
+    className: cn("self-center text-sm/5 font-semibold", className),
     "data-slot": "card-frame-title",
   }
 
@@ -99,7 +106,7 @@ export function CardFrameDescription({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("surface-description-layout self-center", className),
+    className: cn("self-center text-sm/5 text-muted-foreground", className),
     "data-slot": "card-frame-description",
   }
 
@@ -136,7 +143,7 @@ export function CardFrameFooter({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("card-frame-footer-layout", className),
+    className: cn("px-5 py-4", className),
     "data-slot": "card-frame-footer",
   }
 
@@ -153,7 +160,10 @@ export function CardHeader({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("card-header-layout", className),
+    className: cn(
+      "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-[var(--card-padding,--spacing(5))] pb-[var(--card-header-pb,var(--card-padding,--spacing(5)))] has-data-[slot=card-action]:grid-cols-[1fr_auto]",
+      className
+    ),
     "data-slot": "card-header",
   }
 
@@ -170,7 +180,7 @@ export function CardTitle({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("surface-title-layout", className),
+    className: cn("text-lg/6.5 font-semibold", className),
     "data-slot": "card-title",
   }
 
@@ -187,7 +197,7 @@ export function CardDescription({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("surface-description-layout", className),
+    className: cn("text-sm/5 text-muted-foreground", className),
     "data-slot": "card-description",
   }
 
@@ -224,7 +234,10 @@ export function CardPanel({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("card-panel-layout", className),
+    className: cn(
+      "flex-1 p-[var(--card-padding,--spacing(5))] pt-[var(--card-panel-pt,var(--card-padding,--spacing(5)))] pb-[var(--card-panel-pb,var(--card-padding,--spacing(5)))]",
+      className
+    ),
     "data-slot": "card-panel",
   }
 
@@ -241,7 +254,10 @@ export function CardFooter({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("card-footer-layout", className),
+    className: cn(
+      "flex items-center p-[var(--card-padding,--spacing(5))] pt-[var(--card-footer-pt,var(--card-padding,--spacing(5)))]",
+      className
+    ),
     "data-slot": "card-footer",
   }
 

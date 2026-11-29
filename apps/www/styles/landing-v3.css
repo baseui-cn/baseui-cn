@@ -768,18 +768,20 @@
   flex: 0 0 auto;
 }
 
-/* Theme swatches are square: width follows the height set for each screen and pointer. */
+/* Theme swatches are square: each column is at most --swatch-size wide and shrinks on very
+   narrow screens, so all eight always fit beside each other. */
 .project-setup-drawer .setup-swatches {
-  grid-template-columns: repeat(8, auto);
+  grid-template-columns: repeat(8, minmax(0, var(--swatch-size)));
   justify-content: start;
 }
 .project-setup-drawer .setup-swatch-row {
   --swatch-size: 34px;
 }
 .project-setup-drawer .theme-swatch-button[data-slot="button"] {
-  width: var(--swatch-size);
-  height: var(--swatch-size);
-  min-height: var(--swatch-size);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
   place-items: center;
   justify-content: center;
 }

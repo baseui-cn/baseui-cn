@@ -693,3 +693,60 @@
     min-height: 0;
   }
 }
+
+/* The picker's input surface keeps its own geometry over Input's size classes. */
+.tp-input_surface[data-slot="input-control"] {
+  height: calc(2.25rem + 2px);
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  line-height: 1.875rem;
+}
+.tp-input_surface[data-slot="input-control"][data-size="sm"] {
+  height: calc(2rem + 2px);
+}
+.tp-input_surface[data-slot="input-control"][data-size="lg"] {
+  height: calc(2.5rem + 2px);
+}
+@media (min-width: 40rem) {
+  .tp-input_surface[data-slot="input-control"] {
+    font-size: 0.98rem;
+  }
+  .tp-input_surface[data-slot="input-control"][data-size="lg"] {
+    height: calc(2.125rem + 2px);
+  }
+}
+
+/* Temporary: picker popover frame until the picker is moved to Tailwind classes. */
+[data-slot="popover-content"].tp-popover_content {
+  max-height: none;
+  border: 0;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 5%, transparent),
+    0 25px 50px -12px rgb(0 0 0 / 0.25);
+  font-size: var(--text-sm, 0.875rem);
+  line-height: calc(1.25 / 0.875);
+  scale: none;
+  transition: none;
+}
+
+/* Temporary: Time Picker owns its measured mobile geometry, typography and scrolling. */
+[data-slot="dialog-content"].tp-dialog_content {
+  gap: 0;
+  padding: 0;
+  border-radius: calc(var(--radius) + 4px);
+  font-size: inherit;
+  line-height: inherit;
+  scale: none;
+}
+.tp-dialog_content [data-slot="dialog-title"] {
+  font-size: var(--text-base, 1rem);
+  line-height: 1;
+  font-weight: 500;
+}
+.tp-dialog_content [data-slot="dialog-description"] {
+  font-size: var(--text-sm, 0.875rem);
+  line-height: calc(1.25 / 0.875);
+}

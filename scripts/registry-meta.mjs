@@ -1,4 +1,3 @@
-import { existsSync } from "fs"
 import { dirname, join } from "path"
 import { fileURLToPath } from "url"
 
@@ -284,7 +283,7 @@ export const componentMeta = {
     badge: COMPONENT_BADGE,
     baseUIPrimitive: "Autocomplete",
     deps: ["@base-ui/react", "lucide-react"],
-    registryDeps: ["utils", "scroll-area", "input"],
+    registryDeps: ["utils", "scroll-area", "input", "input-group"],
   }),
   slider: defineEntry("slider", {
     section: "Form",
@@ -745,74 +744,6 @@ export const componentMeta = {
   }),
 }
 
-const componentStyles = {
-  input: "text-control",
-  textarea: "text-control",
-  "input-group": "text-control",
-  badge: "badge",
-  alert: "feedback",
-  toast: "feedback",
-  progress: "feedback",
-  item: "data",
-  table: "data",
-  "data-grid": "data",
-  "empty-state": "blocks",
-  login: "blocks",
-  signup: "blocks",
-  avatar: "avatar",
-  card: "surface",
-  frame: "surface",
-  field: "form",
-  form: "form",
-  fieldset: "form",
-  checkbox: "choice-control",
-  "checkbox-group": "choice-control",
-  "radio-group": "choice-control",
-  switch: "choice-control",
-  "number-field": "number-field",
-  slider: "slider",
-  "otp-field": "otp-field",
-  select: "selection",
-  autocomplete: "selection",
-  combobox: "selection",
-  command: "selection",
-  popover: "overlay",
-  tooltip: "overlay",
-  "preview-card": "overlay",
-  "dropdown-menu": "overlay",
-  menubar: "overlay",
-  tabs: "navigation",
-  accordion: "navigation",
-  collapsible: "navigation",
-  "navigation-menu": "navigation",
-  breadcrumb: "navigation",
-  pagination: "navigation",
-}
-for (const [name, style] of Object.entries(componentStyles)) {
-  if (!existsSync(join(SCRIPT_DIR, "..", `apps/www/styles/${style}.styles.css`))) continue
-  componentMeta[name].files.push({
-    sourcePath: `apps/www/styles/${style}.styles.css`,
-    targetPath: `styles/${style}.styles.css`,
-    type: "style",
-  })
-}
-
-for (const [name, styles] of Object.entries({
-  dialog: ["modal"],
-  "alert-dialog": ["modal"],
-  drawer: ["modal"],
-  command: ["modal"],
-  "number-field": ["text-control"],
-})) {
-  for (const style of styles.filter((style) =>
-    existsSync(join(SCRIPT_DIR, "..", `apps/www/styles/${style}.styles.css`))
-  ))
-    componentMeta[name].files.push({
-      sourcePath: `apps/www/styles/${style}.styles.css`,
-      targetPath: `styles/${style}.styles.css`,
-      type: "style",
-    })
-}
 // Preserve the independently installable separator composition.
 componentMeta["toggle-group"].registryDeps.push("separator")
 componentMeta.fieldset.deps.push("class-variance-authority")

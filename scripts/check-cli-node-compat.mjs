@@ -46,7 +46,7 @@ async function fixture(name, initialized = true) {
     await fs.writeFile(path.join(dir, "bin", pm), '#!/bin/sh\nprintf called >> package-install-called\nexit 0\n', { mode: 0o755 })
   if (initialized) {
     await fs.writeFile(path.join(dir, "baseui-cn.json"), JSON.stringify({ componentsPath: "components/ui", utilsPath: "lib/utils", globalCss: "globals.css", tailwind: true, rsc: false }))
-    for (const file of ["globals.css", "styles/data.styles.css", "components/data-grid/data-grid.tsx", "components/ui/button.tsx", "types/data-grid-filter.ts"] ) {
+    for (const file of ["globals.css", "components/data-grid/data-grid.tsx", "components/ui/button.tsx", "types/data-grid-filter.ts"] ) {
       await fs.mkdir(path.dirname(path.join(dir, file)), { recursive: true })
       await fs.writeFile(path.join(dir, file), `/* Consumer-owned ${file}. */\n`)
     }

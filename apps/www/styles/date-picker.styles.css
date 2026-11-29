@@ -1229,3 +1229,41 @@
     min-height: 0;
   }
 }
+
+/* The picker's input surface keeps its own geometry over Input's size classes. */
+.rdp-input_surface[data-slot="input-control"] {
+  height: calc(2.25rem + 2px);
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  line-height: 1.875rem;
+}
+.rdp-input_surface[data-slot="input-control"][data-size="sm"] {
+  height: calc(2rem + 2px);
+}
+.rdp-input_surface[data-slot="input-control"][data-size="lg"] {
+  height: calc(2.5rem + 2px);
+}
+@media (min-width: 40rem) {
+  .rdp-input_surface[data-slot="input-control"] {
+    font-size: 0.98rem;
+  }
+  .rdp-input_surface[data-slot="input-control"][data-size="lg"] {
+    height: calc(2.125rem + 2px);
+  }
+}
+
+/* Temporary: picker popover frame until the picker is moved to Tailwind classes. */
+[data-slot="popover-content"].rdp-popover_content {
+  max-height: none;
+  border: 0;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 5%, transparent),
+    0 25px 50px -12px rgb(0 0 0 / 0.25);
+  font-size: var(--text-sm, 0.875rem);
+  line-height: calc(1.25 / 0.875);
+  scale: none;
+  transition: none;
+}

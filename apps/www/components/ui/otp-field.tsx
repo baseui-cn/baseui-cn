@@ -6,8 +6,6 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-import "@/styles/otp-field.styles.css"
-
 type OTPFieldSize = "sm" | "default" | "lg"
 
 export interface OTPFieldProps extends Omit<
@@ -38,33 +36,39 @@ export interface OTPFieldSeparatorProps extends Omit<
 
 const OTPFieldSizeContext = React.createContext<OTPFieldSize>("default")
 
-const otpFieldRootVariants = cva("otp-field-layout")
+const otpFieldRootVariants = cva("flex w-full min-w-0 items-center gap-2")
 
-const otpFieldInputVariants = cva("otp-input-layout", {
-  variants: {
-    size: {
-      sm: "otp-sm-layout",
-      default: "",
-      lg: "otp-lg-layout",
+const otpFieldInputVariants = cva(
+  "m-0 box-border h-11 w-10 shrink-0 rounded-lg border border-input bg-card p-0 text-center font-mono text-lg/none font-semibold text-foreground uppercase transition-[border-color,background-color] duration-100 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none placeholder:text-muted-foreground placeholder:opacity-100 data-[filled]:bg-muted read-only:bg-muted data-[readonly]:bg-muted data-[invalid]:border-destructive aria-invalid:border-destructive disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] [@media(hover:hover)]:[&:not(:disabled,[data-disabled],[data-readonly],[data-invalid],[aria-invalid=true]):hover]:border-[color-mix(in_oklab,var(--input)_75%,var(--foreground))]",
+  {
+    variants: {
+      size: {
+        sm: "h-10 w-9 text-base/none",
+        default: "",
+        lg: "h-12 w-11 text-xl/none",
+      },
     },
-  },
-  defaultVariants: {
-    size: "default",
-  },
-})
+    defaultVariants: {
+      size: "default",
+    },
+  }
+)
 
-const otpFieldSeparatorVariants = cva("otp-separator-layout", {
-  variants: {
-    size: {
-      sm: "otp-separator-sm-layout",
-      default: "",
-      lg: "otp-separator-lg-layout",
+const otpFieldSeparatorVariants = cva(
+  "flex w-4 shrink-0 items-center justify-center text-sm text-muted-foreground",
+  {
+    variants: {
+      size: {
+        sm: "w-3 text-xs",
+        default: "",
+        lg: "w-5 text-base",
+      },
     },
-  },
-  defaultVariants: {
-    size: "default",
-  },
-})
+    defaultVariants: {
+      size: "default",
+    },
+  }
+)
 
 export function OTPField({
   className,

@@ -5,8 +5,7 @@ import { ChevronsUpDownIcon, XIcon } from "lucide-react"
 import type React from "react"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
-import "@/styles/selection.styles.css"
-
+import { InputGroup } from "@/components/ui/input-group"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
 export const Autocomplete: typeof AutocompletePrimitive.Root = AutocompletePrimitive.Root
@@ -33,13 +32,14 @@ export function AutocompleteInput({
 
   return (
     <AutocompletePrimitive.InputGroup
-      className="input-group-layout autocomplete-control-layout border border-input bg-background text-foreground"
+      className="has-[[data-slot=autocomplete-start-addon]]:[&_input]:ps-1.5 has-[[data-slot=autocomplete-clear]]:*:data-[slot=autocomplete-trigger]:hidden pointer-coarse:has-[[data-slot=autocomplete-clear],[data-slot=autocomplete-trigger]]:min-h-13"
+      render={<InputGroup />}
       data-slot="autocomplete-input-group"
     >
       {startAddon && (
         <div
           aria-hidden="true"
-          className="selection-start-layout"
+          className="pointer-events-none flex shrink-0 items-center justify-center ps-[11px] text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           data-slot="autocomplete-start-addon"
         >
           {startAddon}
@@ -91,14 +91,14 @@ export function AutocompletePopup({
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        className="selection-positioner-layout"
+        className="isolate z-50"
         data-slot="autocomplete-positioner"
         side={side}
         sideOffset={sideOffset}
       >
         <AutocompletePrimitive.Popup
           className={cn(
-            "selection-popup-layout border border-border bg-popover text-popover-foreground",
+            "relative box-border flex w-(--anchor-width) max-w-(--available-width) min-w-[min(--spacing(36),var(--available-width))] max-h-[min(var(--available-height),--spacing(92))] flex-col overflow-hidden rounded-[max(0px,calc(var(--radius)+4px))] shadow-[0_4px_12px_rgb(17_24_39/0.08),0_1px_3px_rgb(17_24_39/0.06)] dark:shadow-[0_6px_18px_rgb(0_0_0/0.2)] origin-(--transform-origin) transition-[opacity,scale] duration-160 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:scale-98 data-starting-style:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-100 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none motion-reduce:scale-none motion-reduce:data-starting-style:scale-none motion-reduce:data-ending-style:scale-none border border-border bg-popover text-popover-foreground",
             className
           )}
           data-slot="autocomplete-popup"
@@ -121,7 +121,7 @@ export function AutocompleteItem({
   return (
     <AutocompletePrimitive.Item
       className={cn(
-        "selection-item-layout group/option text-popover-foreground data-[highlighted]:bg-muted data-[disabled]:text-muted-foreground",
+        "box-border flex min-h-8 w-full min-w-0 cursor-default items-center gap-2 rounded-[max(0px,calc(var(--radius)-2px))] px-2 py-1.5 text-sm/5 font-normal wrap-anywhere outline-none select-none [&_:where(svg:not([class*='size-']))]:pointer-events-none [&_:where(svg:not([class*='size-']))]:size-4 [&_:where(svg:not([class*='size-']))]:shrink-0 data-disabled:pointer-events-none pointer-coarse:min-h-11 forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] group/option text-popover-foreground data-[highlighted]:bg-muted data-[disabled]:text-muted-foreground",
         className
       )}
       data-slot="autocomplete-item"
@@ -138,7 +138,10 @@ export function AutocompleteSeparator({
 }: AutocompletePrimitive.Separator.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.Separator
-      className={cn("selection-separator-layout", className)}
+      className={cn(
+        "pointer-events-none m-1 h-px bg-border dark:bg-[color-mix(in_oklab,var(--border)_60%,transparent)]",
+        className
+      )}
       data-slot="autocomplete-separator"
       {...props}
     />
@@ -151,7 +154,7 @@ export function AutocompleteGroup({
 }: AutocompletePrimitive.Group.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.Group
-      className={cn("selection-group-layout", className)}
+      className={cn("[&+&]:mt-1", className)}
       data-slot="autocomplete-group"
       {...props}
     />
@@ -164,7 +167,7 @@ export function AutocompleteGroupLabel({
 }: AutocompletePrimitive.GroupLabel.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.GroupLabel
-      className={cn("selection-label-layout", className)}
+      className={cn("p-2 text-xs/4.5 font-medium text-muted-foreground", className)}
       data-slot="autocomplete-group-label"
       {...props}
     />
@@ -177,7 +180,10 @@ export function AutocompleteEmpty({
 }: AutocompletePrimitive.Empty.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.Empty
-      className={cn("selection-empty-layout", className)}
+      className={cn(
+        "p-3 text-center text-sm/5 wrap-anywhere text-muted-foreground empty:m-0 empty:p-0",
+        className
+      )}
       data-slot="autocomplete-empty"
       {...props}
     />
@@ -202,9 +208,12 @@ export function AutocompleteList({
   ...props
 }: AutocompletePrimitive.List.Props): React.ReactElement {
   return (
-    <ScrollArea className="selection-scroll-layout h-auto" scrollbarGutter>
+    <ScrollArea
+      className="flex min-h-0 w-full max-h-[inherit] flex-1 flex-col overflow-hidden *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:max-h-[inherit] *:data-[slot=scroll-area-viewport]:flex-1 h-auto"
+      scrollbarGutter
+    >
       <AutocompletePrimitive.List
-        className={cn("selection-list-layout", className)}
+        className={cn("box-border min-h-0 scroll-py-1 p-1 outline-none", className)}
         data-slot="autocomplete-list"
         {...props}
       />
@@ -220,7 +229,10 @@ export function AutocompleteClear({
     <AutocompletePrimitive.Clear
       aria-label="Clear input"
       tabIndex={0}
-      className={cn("selection-action-layout", className)}
+      className={cn(
+        "box-border inline-flex size-7 flex-[0_0_auto] cursor-pointer items-center justify-center rounded-[max(0px,calc(var(--radius)-2px))] border-0 bg-transparent p-0 text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] [&:is(:disabled,[data-disabled],[aria-disabled=true])]:cursor-default [&:is(:disabled,[data-disabled],[aria-disabled=true])]:text-muted-foreground [@media(hover:hover)]:[&:not(:disabled,[data-disabled],[aria-disabled=true]):hover]:bg-muted [@media(hover:hover)]:[&:not(:disabled,[data-disabled],[aria-disabled=true]):hover]:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11 [[data-slot=autocomplete-input-group]>&]:me-[3px]",
+        className
+      )}
       data-slot="autocomplete-clear"
       {...props}
     >
@@ -235,7 +247,10 @@ export function AutocompleteStatus({
 }: AutocompletePrimitive.Status.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.Status
-      className={cn("selection-status-layout", className)}
+      className={cn(
+        "shrink-0 p-3 text-xs/4.5 wrap-anywhere text-muted-foreground empty:m-0 empty:p-0",
+        className
+      )}
       data-slot="autocomplete-status"
       {...props}
     />
@@ -255,7 +270,10 @@ export function AutocompleteTrigger({
 }: AutocompletePrimitive.Trigger.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.Trigger
-      className={cn("selection-action-layout", className)}
+      className={cn(
+        "box-border inline-flex size-7 flex-[0_0_auto] cursor-pointer items-center justify-center rounded-[max(0px,calc(var(--radius)-2px))] border-0 bg-transparent p-0 text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] [&:is(:disabled,[data-disabled],[aria-disabled=true])]:cursor-default [&:is(:disabled,[data-disabled],[aria-disabled=true])]:text-muted-foreground [@media(hover:hover)]:[&:not(:disabled,[data-disabled],[aria-disabled=true]):hover]:bg-muted [@media(hover:hover)]:[&:not(:disabled,[data-disabled],[aria-disabled=true]):hover]:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11 [[data-slot=autocomplete-input-group]>&]:me-[3px]",
+        className
+      )}
       data-slot="autocomplete-trigger"
       {...props}
     >

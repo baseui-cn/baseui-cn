@@ -2,7 +2,6 @@
 
 import { cn } from "@/lib/utils"
 
-import "@/styles/choice-control.styles.css"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
@@ -10,7 +9,7 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
     <RadioGroupPrimitive
       data-slot="radio-group"
-      className={cn("radio-group-layout", className)}
+      className={cn("flex w-full min-w-0 flex-col items-start gap-2", className)}
       {...props}
     />
   )
@@ -21,7 +20,8 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "group/radio-group-item peer radio-layout",
+        "group/radio-group-item peer rounded-full",
+        "relative box-border inline-flex size-4 shrink-0 cursor-pointer items-center justify-center p-0 transition-[background-color,border-color] duration-100 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none data-[readonly]:cursor-default data-[disabled]:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[checked]:bg-[Highlight] forced-colors:data-[checked]:text-[HighlightText] forced-colors:data-[checked]:forced-color-adjust-none forced-colors:data-[indeterminate]:bg-[Highlight] forced-colors:data-[indeterminate]:text-[HighlightText] forced-colors:data-[indeterminate]:forced-color-adjust-none",
         "[@media(hover:hover)]:not-data-[disabled]:not-data-[checked]:not-data-[readonly]:hover:bg-muted border border-input",
         "bg-background text-foreground focus-visible:outline-ring aria-invalid:data-[checked]:border-destructive",
         "aria-invalid:data-[indeterminate]:border-destructive data-[disabled]:aria-invalid:border-border",
@@ -37,9 +37,9 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     >
       <RadioPrimitive.Indicator
         data-slot="radio-group-indicator"
-        className="radio-indicator-layout"
+        className="pointer-events-none flex size-full items-center justify-center"
       >
-        <span className="radio-mark-layout" />
+        <span className="block size-3 rounded-full bg-current" />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   )
