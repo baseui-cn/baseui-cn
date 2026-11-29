@@ -767,3 +767,38 @@
 .project-setup-drawer .setup-command-footer .setup-output-actions > span {
   flex: 0 0 auto;
 }
+
+/* Theme swatches are square: width follows the height set for each screen and pointer. */
+.project-setup-drawer .setup-swatches {
+  grid-template-columns: repeat(8, auto);
+  justify-content: start;
+}
+.project-setup-drawer .setup-swatch-row {
+  --swatch-size: 34px;
+}
+.project-setup-drawer .theme-swatch-button[data-slot="button"] {
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  min-height: var(--swatch-size);
+  place-items: center;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  .project-setup-drawer .setup-swatch-row {
+    --swatch-size: 40px;
+  }
+}
+@media (pointer: coarse) and (min-width: 768px) {
+  .project-setup-drawer .setup-swatch-row {
+    --swatch-size: 44px;
+  }
+}
+/* Random and custom color controls stay small circles, even where touch targets grow. */
+.project-setup-drawer .setup-swatch-row .custom-color-random,
+.project-setup-drawer .setup-swatch-row .custom-color-input {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+}
