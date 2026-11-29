@@ -44,3 +44,6 @@ packages/registry/registry/*.bak
 packages/cli/registry/*.bak
 apps/www/.source
 apps/www/repo-structure.txt
+
+# Packed CLI tarballs
+*.tgz

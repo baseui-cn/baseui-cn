@@ -27,9 +27,9 @@ import { ToastProvider, useToast } from "@/components/ui/toast"
 
 function DrawerPreview() {
   return (
-    <Drawer swipeDirection="right">
+    <Drawer side="right">
       <DrawerTrigger render={<Button variant="outline">Open Drawer</Button>} />
-      <DrawerContent side="right">
+      <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Settings</DrawerTitle>
           <DrawerDescription>Manage your preferences below.</DrawerDescription>
@@ -77,9 +77,9 @@ function DrawerPreview() {
 
 function DrawerRightPreview() {
   return (
-    <Drawer swipeDirection="right">
+    <Drawer side="right">
       <DrawerTrigger render={<Button variant="outline">Open right</Button>} />
-      <DrawerContent side="right">
+      <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Right drawer</DrawerTitle>
         </DrawerHeader>
@@ -100,9 +100,9 @@ function DrawerRightPreview() {
 
 function DrawerLeftPreview() {
   return (
-    <Drawer swipeDirection="left">
+    <Drawer side="left">
       <DrawerTrigger render={<Button variant="outline">Open left</Button>} />
-      <DrawerContent side="left">
+      <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Left drawer</DrawerTitle>
         </DrawerHeader>
@@ -125,9 +125,9 @@ function DrawerLeftPreview() {
 
 function DrawerBottomSheetPreview() {
   return (
-    <Drawer swipeDirection="down">
+    <Drawer side="bottom">
       <DrawerTrigger render={<Button variant="outline">Open bottom sheet</Button>} />
-      <DrawerContent side="bottom">
+      <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Bottom sheet</DrawerTitle>
           <DrawerDescription>Slides up from the bottom.</DrawerDescription>
@@ -146,9 +146,9 @@ function DrawerWithFormPreview() {
 
 function DrawerNestedSelectPreview() {
   return (
-    <Drawer swipeDirection="right">
+    <Drawer side="right">
       <DrawerTrigger render={<Button variant="outline">Drawer + Select</Button>} />
-      <DrawerContent side="right">
+      <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Settings</DrawerTitle>
         </DrawerHeader>
@@ -195,9 +195,9 @@ function DrawerWithToastInner() {
   }
 
   return (
-    <Drawer swipeDirection="right">
+    <Drawer side="right">
       <DrawerTrigger render={<Button variant="outline">Open drawer</Button>} />
-      <DrawerContent side="right">
+      <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Edit profile</DrawerTitle>
           <DrawerDescription>

@@ -211,8 +211,8 @@ function ActionsCell({
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button className="size-7" size="icon" variant="ghost">
-            <MoreHorizontalIcon />
+          <Button className="size-7" size="icon" variant="ghost" aria-label="Row actions">
+            <MoreHorizontalIcon aria-hidden="true" />
           </Button>
         }
       />
@@ -416,7 +416,7 @@ export function PatternEdit2() {
       },
       {
         id: "actions",
-        header: "",
+        header: () => <span className="sr-only">Actions</span>,
         cell: ({ row, table }) => <ActionsCell row={row} table={table} />,
         size: 60,
         enableSorting: false,

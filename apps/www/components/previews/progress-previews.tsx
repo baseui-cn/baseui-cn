@@ -55,9 +55,9 @@ function ProgressPreview() {
 function ProgressBasicPreview() {
   return (
     <div className="w-full max-w-xs space-y-3">
-      <Progress value={25} />
-      <Progress value={60} />
-      <Progress value={90} />
+      <Progress value={25} aria-label="Upload progress" />
+      <Progress value={60} aria-label="Sync progress" />
+      <Progress value={90} aria-label="Backup progress" />
     </div>
   )
 }
@@ -65,7 +65,7 @@ function ProgressBasicPreview() {
 function ProgressIndeterminatePreview() {
   return (
     <div className="w-full max-w-xs">
-      <Progress value={null} />
+      <Progress value={null} aria-label="Loading" />
       <p className="mt-2 text-xs text-muted-foreground">Indeterminate — pass null or omit value</p>
     </div>
   )

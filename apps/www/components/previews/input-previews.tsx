@@ -71,7 +71,7 @@ function InputDisabledPreview() {
   return (
     <div className="flex flex-col gap-2 w-full max-w-xs">
       <Input placeholder="Disabled input" disabled />
-      <Input defaultValue="Disabled with value" disabled />
+      <Input defaultValue="Disabled with value" aria-label="Disabled input with value" disabled />
     </div>
   )
 }

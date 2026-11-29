@@ -20,7 +20,7 @@ function SwitchPreview() {
 }
 
 function SwitchBasicPreview() {
-  return <Switch />
+  return <Switch aria-label="Airplane mode" />
 }
 
 function SwitchWithLabelAndDescriptionPreview() {

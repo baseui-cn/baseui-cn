@@ -140,6 +140,7 @@ function ComboboxWithTriggerPreview() {
       <div ref={anchor} className="w-full">
         <Combobox items={technologies}>
           <ComboboxTrigger
+            aria-label="Select a technology"
             render={
               <Button
                 variant="outline"
@@ -293,7 +294,7 @@ function ComboboxMultiSelectOverflowPreview() {
                       Show less
                     </span>
                   )}
-                  <ComboboxChipsInput placeholder="" />
+                  <ComboboxChipsInput placeholder="" aria-label="Add a technology" />
                 </ComboboxChips>
               )
             }}

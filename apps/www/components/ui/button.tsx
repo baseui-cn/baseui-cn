@@ -14,7 +14,7 @@ export const buttonVariants = cva(
   [
     "button-layout border border-transparent focus-visible:outline-ring disabled:border-border disabled:bg-muted",
     "disabled:text-muted-foreground data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:text-muted-foreground",
-    "aria-disabled:border-border aria-disabled:bg-muted aria-disabled:text-muted-foreground data-[loading]:text-transparent",
+    "aria-disabled:pointer-events-none aria-disabled:border-border aria-disabled:bg-muted aria-disabled:text-muted-foreground data-[loading]:text-transparent",
   ],
   {
     defaultVariants: { size: "default", variant: "default" },
@@ -67,9 +67,13 @@ export function Button({
   children,
   loading = false,
   disabled: disabledProp,
+  onClick,
   ...props
 }: ButtonProps): React.ReactElement {
-  const isDisabled: boolean = Boolean(loading || disabledProp)
+  // A loading button stays focusable (aria-disabled), so keyboard and screen reader
+  // users keep their place while the action runs. Only `disabled` removes it from tab order.
+  const isDisabled: boolean = Boolean(disabledProp)
+  const isInert: boolean = Boolean(loading || disabledProp)
   const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>["type"] = render
     ? undefined
     : "button"
@@ -87,8 +91,16 @@ export function Button({
       </>
     ),
     className: cn(buttonVariants({ className, size, variant })),
-    "aria-disabled": loading || undefined,
+    "aria-busy": loading || undefined,
+    "aria-disabled": (loading && !isDisabled) || undefined,
     "data-loading": loading ? "" : undefined,
+    onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+      if (isInert) {
+        event.preventDefault()
+        return
+      }
+      onClick?.(event)
+    },
     "data-slot": "button",
     disabled: isDisabled,
     type: typeValue,

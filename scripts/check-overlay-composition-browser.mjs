@@ -1,0 +1,90 @@
+// Verifies the core baseui-cn promise in a real browser: overlays composed inside
+// each other keep working. Run against `next build && next start`:
+//   OVERLAY_ORIGIN=http://127.0.0.1:3142 node scripts/check-overlay-composition-browser.mjs
+// PLAYWRIGHT_MODULE and CHROME_PATH can reuse an existing browser install.
+import assert from "node:assert/strict"
+import { pathToFileURL } from "node:url"
+
+const modulePath = process.env.PLAYWRIGHT_MODULE
+const playwright = await import(
+  modulePath?.startsWith("/") ? pathToFileURL(modulePath).href : (modulePath ?? "playwright")
+)
+const chromium = playwright.chromium ?? playwright.default.chromium
+const origin = process.env.OVERLAY_ORIGIN ?? "http://127.0.0.1:3142"
+assert.ok(["localhost", "127.0.0.1"].includes(new URL(origin).hostname), "Local QA only")
+
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+})
+
+const failures = []
+async function check(name, fn) {
+  try {
+    await fn()
+    console.log("PASS", name)
+  } catch (error) {
+    failures.push(name)
+    console.error("FAIL", name)
+    console.error(error)
+  }
+}
+
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  const pageErrors = []
+  page.on("pageerror", (error) => pageErrors.push(error.message))
+  await page.goto(`${origin}/docs/components/drawer`, { waitUntil: "networkidle" })
+
+  await check("Select inside Drawer opens, selects and keeps the Drawer open", async () => {
+    await page.getByRole("button", { name: "Drawer + Select", exact: true }).first().click()
+    const drawer = page.getByRole("dialog", { name: "Settings" })
+    await drawer.waitFor()
+    await drawer.getByRole("combobox").click()
+    await page.getByRole("option", { name: "Dark" }).click()
+    await page.getByRole("listbox").waitFor({ state: "detached" })
+    assert.match(await drawer.getByRole("combobox").innerText(), /dark/i)
+    assert.ok(await drawer.isVisible(), "Drawer closed after choosing an option")
+    await page.keyboard.press("Escape")
+    await drawer.waitFor({ state: "detached" })
+  })
+
+  await check("Closing a toast inside a Drawer keeps the Drawer open", async () => {
+    await page.getByRole("button", { name: "Open drawer", exact: true }).first().click()
+    const drawer = page.getByRole("dialog", { name: "Edit profile" })
+    await drawer.waitFor()
+    await drawer.getByRole("button", { name: "Save changes" }).click()
+    const toast = page.getByText("Profile updated")
+    await toast.waitFor()
+    const toastRoot = page.locator('[role="dialog"][aria-modal="false"]', { has: toast }).first()
+    // Base UI hides the close button from assistive tech until the stack is expanded.
+    await toastRoot.hover()
+    await toastRoot.getByRole("button", { name: "Close" }).click()
+    await toast.waitFor({ state: "detached" })
+    assert.ok(await drawer.isVisible(), "Drawer closed when the toast was dismissed")
+    await page.keyboard.press("Escape")
+    await drawer.waitFor({ state: "detached" })
+  })
+
+  await check("Drawer side and swipe direction match", async () => {
+    await page.getByRole("button", { name: "Open left", exact: true }).first().click()
+    const popup = page.locator('[data-slot="drawer-content"]')
+    await popup.waitFor()
+    assert.equal(await popup.getAttribute("data-side"), "left")
+    assert.equal(await popup.getAttribute("data-swipe-direction"), "left")
+    await page.keyboard.press("Escape")
+    await popup.waitFor({ state: "detached" })
+  })
+
+  await check("No uncaught page errors", async () => {
+    assert.deepEqual(pageErrors, [])
+  })
+} finally {
+  await browser.close()
+}
+
+if (failures.length) {
+  console.error(`\n${failures.length} overlay composition check(s) failed`)
+  process.exit(1)
+}
+console.log("\nOverlay composition: all checks passed")
