@@ -6,8 +6,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { StarIcon } from "lucide-react"
 
-import "@/styles/data.styles.css"
-
 const ratingVariants = cva("flex items-center", {
   variants: {
     size: {
@@ -143,7 +141,10 @@ function Rating({
               : undefined
           }
           onKeyDown={editable ? (event) => handleStarKeyDown(event, i) : undefined}
-          className={cn("rating-star-layout relative", editable && "cursor-pointer")}
+          className={cn(
+            "relative block shrink-0 rounded-[2px] border-0 bg-transparent p-0 [&_svg]:pointer-events-none [button&:focus-visible]:z-1 [button&:focus-visible]:shadow-none [button&:focus-visible]:outline-2 [button&:focus-visible]:outline-offset-2 [button&:focus-visible]:outline-ring forced-colors:[button&:focus-visible]:outline-[Highlight] pointer-coarse:[button&:not([data-slot=data-grid-table]_*)]:grid pointer-coarse:[button&:not([data-slot=data-grid-table]_*)]:min-h-11 pointer-coarse:[button&:not([data-slot=data-grid-table]_*)]:min-w-11 pointer-coarse:[button&:not([data-slot=data-grid-table]_*)]:place-items-center",
+            editable && "cursor-pointer"
+          )}
           onClick={editable ? () => handleStarClick(i) : undefined}
           onMouseEnter={editable ? () => handleStarMouseEnter(i) : undefined}
           onMouseLeave={editable ? handleStarMouseLeave : undefined}
@@ -161,7 +162,10 @@ function Rating({
             >
               <StarIcon
                 data-slot="rating-star-filled"
-                className={cn(starVariants({ size }), "fill-warning text-warning")}
+                className={cn(
+                  starVariants({ size }),
+                  "fill-warning text-warning forced-colors:fill-[Highlight] forced-colors:text-[Highlight]"
+                )}
               />
             </div>
           </span>

@@ -7,8 +7,6 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 import { cva } from "class-variance-authority"
-import "@/styles/modal.styles.css"
-
 // sizes
 export const sizes = {
   xs: "sm:max-w-xs",
@@ -25,12 +23,14 @@ export const sizes = {
 }
 
 const dialogContentVariants = cva(
-  "modal-surface-layout modal-popup-layout dialog-popup-layout border border-border bg-popover text-popover-foreground",
+  "box-border min-h-0 min-w-0 rounded-[max(0px,calc(var(--radius)+6px))] text-sm/5 wrap-anywhere shadow-[0_12px_32px_rgb(0_0_0/0.12)] outline-none [--modal-gap-bottom:max(16px,env(safe-area-inset-bottom,0px))] [--modal-gap-left:max(16px,env(safe-area-inset-left,0px))] [--modal-gap-right:max(16px,env(safe-area-inset-right,0px))] [--modal-gap-top:max(16px,env(safe-area-inset-top,0px))] dark:shadow-[0_12px_32px_rgb(0_0_0/0.24)] z-50 transition-[opacity,scale] duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:scale-98 data-starting-style:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none motion-reduce:data-starting-style:scale-none motion-reduce:data-ending-style:scale-none flex flex-col gap-6 overflow-y-auto overscroll-contain data-[padding=default]:p-6 data-[padding=default]:[--dialog-inset:0px] has-[>[data-slot=dialog-body]]:overflow-hidden border border-border bg-popover text-popover-foreground",
   {
     variants: {
       variant: {
-        default: "modal-centered-layout max-w-lg",
-        fullscreen: "dialog-fullscreen-layout",
+        default:
+          "fixed top-1/2 left-1/2 -translate-1/2 w-[calc(100%_-_var(--modal-gap-left)_-_var(--modal-gap-right))] max-h-[min(calc(100dvh_-_var(--modal-gap-top)_-_var(--modal-gap-bottom)),calc(100%_-_var(--modal-gap-top)_-_var(--modal-gap-bottom)))] max-w-lg",
+        fullscreen:
+          "fixed inset-[var(--modal-gap-top)_var(--modal-gap-right)_var(--modal-gap-bottom)_var(--modal-gap-left)]",
       },
     },
     defaultVariants: {
@@ -59,7 +59,10 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
-      className={cn("modal-scrim-layout", className)}
+      className={cn(
+        "fixed inset-0 z-50 bg-black/32 transition-opacity duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none dark:bg-black/48",
+        className
+      )}
       {...props}
     />
   )
@@ -96,7 +99,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={<Button variant="ghost" className="modal-close-layout" size="icon-sm" />}
+            render={<Button variant="ghost" className="absolute top-2 right-2" size="icon-sm" />}
           >
             <XIcon />
             <span className="sr-only">Close</span>
@@ -109,7 +112,14 @@ function DialogContent({
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="dialog-header" className={cn("dialog-header-layout", className)} {...props} />
+    <div
+      data-slot="dialog-header"
+      className={cn(
+        "flex flex-[0_0_auto] flex-col gap-1.5 px-[var(--dialog-inset,--spacing(6))] pt-[var(--dialog-inset,--spacing(6))] [&:has(~[data-slot=dialog-close])]:pe-[calc(var(--dialog-inset,--spacing(6))+--spacing(9))]",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -124,7 +134,10 @@ function DialogFooter({
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("modal-actions-layout dialog-footer-layout", className)}
+      className={cn(
+        "flex flex-[0_0_auto] flex-col-reverse gap-3 sm:flex-row sm:justify-end px-[var(--dialog-inset,--spacing(6))] pb-[var(--dialog-inset,--spacing(6))]",
+        className
+      )}
       {...props}
     >
       {children}
@@ -139,14 +152,23 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("modal-title-layout", className)}
+      className={cn("text-lg/6 font-semibold", className)}
       {...props}
     />
   )
 }
 
 function DialogBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div data-slot="dialog-body" className={cn("dialog-body-layout", className)} {...props} />
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn(
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain px-[var(--dialog-inset,--spacing(6))]",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 function DialogDescription({ className, ...props }: DialogPrimitive.Description.Props) {
@@ -154,7 +176,7 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn(
-        "modal-description-layout text-muted-foreground *:[a]:hover:text-foreground *:[a]:underline *:[a]:underline-offset-3",
+        "text-sm/5 text-muted-foreground *:[a]:hover:text-foreground *:[a]:underline *:[a]:underline-offset-3",
         className
       )}
       {...props}

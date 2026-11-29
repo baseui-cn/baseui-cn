@@ -77,7 +77,7 @@ async function measure(dialog) {
       control: rect(input.parentElement),
       footer: rect(footer),
       actions,
-      close: rect(e.querySelector(".modal-close-layout")),
+      close: rect(e.querySelector("[data-slot=dialog-close]")),
       inputToActions: actions.y - input.getBoundingClientRect().bottom,
       footerToBottom: e.getBoundingClientRect().bottom - actions.bottom,
       tokens: {

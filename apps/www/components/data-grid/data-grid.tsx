@@ -12,7 +12,6 @@ import { ChevronDownIcon, CircleHelpIcon, Settings2Icon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-import "@/styles/data.styles.css"
 import type { DataGridColumn, DataGridTable } from "@/components/data-grid/table-features"
 import { Button } from "@/components/ui/button"
 import {

@@ -15,9 +15,9 @@ function OTPFieldDemoPreview() {
     <Field className="max-w-sm">
       <FieldLabel>Verification code</FieldLabel>
       <FieldDescription>Enter the 6-digit code we sent to your device.</FieldDescription>
-      <div className="otp-container-layout overflow-x-auto">
+      <div className="@container w-full min-w-0 overflow-x-auto p-1">
         <OTPField
-          className="otp-responsive-layout"
+          className="mx-auto w-fit @max-[23rem]:grid @max-[23rem]:grid-cols-[repeat(3,max-content)] @max-[23rem]:has-[>div]:grid-cols-[max-content] @max-[23rem]:[&>[data-slot=otp-field-separator]]:justify-self-center"
           length={6}
           value={value}
           onValueChange={setValue}
@@ -63,8 +63,12 @@ function OTPFieldFormPreview() {
         <FieldDescription>
           This works inside the Base UI Form wrapper and submits as a single value.
         </FieldDescription>
-        <div className="otp-container-layout overflow-x-auto">
-          <OTPField className="otp-responsive-layout" length={6} name="verificationCode">
+        <div className="@container w-full min-w-0 overflow-x-auto p-1">
+          <OTPField
+            className="mx-auto w-fit @max-[23rem]:grid @max-[23rem]:grid-cols-[repeat(3,max-content)] @max-[23rem]:has-[>div]:grid-cols-[max-content] @max-[23rem]:[&>[data-slot=otp-field-separator]]:justify-self-center"
+            length={6}
+            name="verificationCode"
+          >
             {Array.from({ length: 6 }, (_, index) => (
               <OTPFieldInput
                 key={index}
@@ -94,9 +98,9 @@ function OTPFieldAlphanumericPreview() {
     <Field className="max-w-sm">
       <FieldLabel>Recovery code</FieldLabel>
       <FieldDescription>Use letters and numbers for backup codes such as A7C9XZ.</FieldDescription>
-      <div className="otp-container-layout overflow-x-auto">
+      <div className="@container w-full min-w-0 overflow-x-auto p-1">
         <OTPField
-          className="otp-responsive-layout"
+          className="mx-auto w-fit @max-[23rem]:grid @max-[23rem]:grid-cols-[repeat(3,max-content)] @max-[23rem]:has-[>div]:grid-cols-[max-content] @max-[23rem]:[&>[data-slot=otp-field-separator]]:justify-self-center"
           length={6}
           validationType="alphanumeric"
           value={value}
@@ -122,8 +126,12 @@ function OTPFieldMaskedPreview() {
     <Field className="max-w-sm">
       <FieldLabel>Access code</FieldLabel>
       <FieldDescription>Use mask to obscure the code on shared screens.</FieldDescription>
-      <div className="otp-container-layout overflow-x-auto">
-        <OTPField className="otp-responsive-layout" length={6} mask>
+      <div className="@container w-full min-w-0 overflow-x-auto p-1">
+        <OTPField
+          className="mx-auto w-fit @max-[23rem]:grid @max-[23rem]:grid-cols-[repeat(3,max-content)] @max-[23rem]:has-[>div]:grid-cols-[max-content] @max-[23rem]:[&>[data-slot=otp-field-separator]]:justify-self-center"
+          length={6}
+          mask
+        >
           {Array.from({ length: 6 }, (_, index) => (
             <OTPFieldInput
               key={index}
@@ -143,8 +151,11 @@ function OTPFieldGroupedPreview() {
       <FieldDescription>
         Group the slots visually when you want a 3-3 layout such as 123-456.
       </FieldDescription>
-      <div className="otp-container-layout overflow-x-auto">
-        <OTPField className="otp-responsive-layout" length={6}>
+      <div className="@container w-full min-w-0 overflow-x-auto p-1">
+        <OTPField
+          className="mx-auto w-fit @max-[23rem]:grid @max-[23rem]:grid-cols-[repeat(3,max-content)] @max-[23rem]:has-[>div]:grid-cols-[max-content] @max-[23rem]:[&>[data-slot=otp-field-separator]]:justify-self-center"
+          length={6}
+        >
           <div className="flex gap-2">
             {Array.from({ length: 3 }, (_, index) => (
               <OTPFieldInput
@@ -172,7 +183,7 @@ function OTPFieldConnectedPreview() {
       <FieldDescription>
         Some verification flows use a single connected control with shared borders.
       </FieldDescription>
-      <div className="otp-container-layout overflow-x-auto">
+      <div className="@container w-full min-w-0 overflow-x-auto p-1">
         <OTPField length={6} className="gap-0">
           {Array.from({ length: 6 }, (_, index) => (
             <OTPFieldInput
@@ -210,9 +221,9 @@ function OTPFieldResetPreview() {
         Clear the entered code and immediately return focus to the first slot.
       </FieldDescription>
       <div className="space-y-3">
-        <div ref={containerRef} className="otp-container-layout overflow-x-auto">
+        <div ref={containerRef} className="@container w-full min-w-0 overflow-x-auto p-1">
           <OTPField
-            className="otp-responsive-layout"
+            className="mx-auto w-fit @max-[23rem]:grid @max-[23rem]:grid-cols-[repeat(3,max-content)] @max-[23rem]:has-[>div]:grid-cols-[max-content] @max-[23rem]:[&>[data-slot=otp-field-separator]]:justify-self-center"
             length={6}
             value={value}
             onValueChange={setValue}
@@ -271,12 +282,12 @@ function OTPFieldAutoSubmitPreview() {
           <FieldDescription>
             When all 6 slots are filled, the form submits automatically and shows success feedback.
           </FieldDescription>
-          <div className="otp-container-layout overflow-x-auto">
+          <div className="@container w-full min-w-0 overflow-x-auto p-1">
             <OTPField
               length={6}
               name="verificationCode"
               autoSubmit
-              className="otp-responsive-layout"
+              className="mx-auto w-fit @max-[23rem]:grid @max-[23rem]:grid-cols-[repeat(3,max-content)] @max-[23rem]:has-[>div]:grid-cols-[max-content] @max-[23rem]:[&>[data-slot=otp-field-separator]]:justify-self-center"
             >
               {Array.from({ length: 6 }, (_, index) => (
                 <OTPFieldInput

@@ -4,26 +4,28 @@ import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
 import type React from "react"
 import { cn } from "@/lib/utils"
 
-import "@/styles/form.styles.css"
 import { cva, type VariantProps } from "class-variance-authority"
 
-const fieldsetLegendVariants = cva("fieldset-legend-layout", {
-  variants: {
-    variant: {
-      border: "fieldset-legend-border-layout",
-      default: "",
+const fieldsetLegendVariants = cva(
+  "flex w-full items-center gap-2 py-1.5 text-base/6 font-semibold text-foreground [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground",
+  {
+    variants: {
+      variant: {
+        border: "border-b border-border",
+        default: "",
+      },
+      size: {
+        sm: "py-1 text-sm/5",
+        md: "",
+        lg: "py-2.5 text-lg/6.5",
+      },
     },
-    size: {
-      sm: "fieldset-legend-sm-layout",
-      md: "",
-      lg: "fieldset-legend-lg-layout",
+    defaultVariants: {
+      variant: "default",
+      size: "md",
     },
-  },
-  defaultVariants: {
-    variant: "default",
-    size: "md",
-  },
-})
+  }
+)
 
 export function Fieldset({
   className,
@@ -31,7 +33,7 @@ export function Fieldset({
 }: FieldsetPrimitive.Root.Props): React.ReactElement {
   return (
     <FieldsetPrimitive.Root
-      className={cn("fieldset-layout", className)}
+      className={cn("m-0 flex w-full min-w-0 flex-col gap-4 border-0 p-0", className)}
       data-slot="fieldset"
       {...props}
     />

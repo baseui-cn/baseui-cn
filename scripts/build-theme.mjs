@@ -62,9 +62,42 @@ const foundation = `/* baseui-cn foundation */
   .dark { color-scheme: dark; }
 }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
+@keyframes feedback-progress { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
 @utility loading-spinner { animation: loading-spin 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .loading-spinner { animation: none; }
+}
+
+/* Labels next to a checkbox, radio or switch are part of its click target. */
+@layer components {
+  :where(
+    label:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+    [data-slot="field-item"]:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+    *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > :is(div, span) > label,
+    *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > label
+  ) {
+    min-height: 1.5rem;
+  }
+  @media (pointer: coarse) {
+    :where(
+      label:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+      [data-slot="field-item"]:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+      *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > :is(div, span) > label,
+      *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > label
+    ) {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+  }
+}
+:where(
+  label:has(:is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])[data-disabled]),
+  :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])[data-disabled] ~ label,
+  :is([data-slot="checkbox-group"], [data-slot="radio-group"])[data-disabled] label,
+  [data-slot="number-field"][data-disabled] label
+) {
+  color: var(--muted-foreground);
+  cursor: not-allowed;
 }
 `
 const rootVars = {
@@ -85,10 +118,9 @@ const consumerCSS = [
   block(".dark", darkVars),
   foundation,
 ].join("\n\n")
-// Docs retain their 14px unit bridge; radii follow the same public variable as
+// Docs use the consumer 16px root; radii follow the same public variable as
 // consumers. Circular controls and deliberate picker geometry stay family-owned.
 const docsRoot = { ...rootVars }
-docsRoot["--component-unit"] = "calc(1rem / 14)"
 docsRoot["--control-radius"] = "var(--radius)"
 const previewCSS = [
   ...Object.entries(presets.colors).flatMap(([id, preset]) => [

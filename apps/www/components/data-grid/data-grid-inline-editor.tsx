@@ -207,7 +207,7 @@ export function DataGridInlineEditor<TValue>({
 
   if (editorType === "select") {
     return (
-      <div ref={editorRef} className="data-grid-inline-editor-layout">
+      <div ref={editorRef} className="data-grid-inline-editor-layout relative flex h-full min-h-0 w-full min-w-0 items-center [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:shadow-none [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-2 [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:-outline-offset-2 [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-ring forced-colors:[&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-[Highlight]">
         <Select
           value={`value:${draft}`}
           disabled={disabled}
@@ -223,7 +223,7 @@ export function DataGridInlineEditor<TValue>({
             aria-invalid={!!displayError}
             aria-describedby={displayError ? errorId : undefined}
             size="sm"
-            className={cn("data-grid-inline-control-layout h-full w-full rounded-none border-0 px-2 text-sm shadow-none", className)}
+            className={cn("data-grid-inline-control-layout focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] has-[input:focus-visible]:shadow-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring forced-colors:has-[input:focus-visible]:outline-[Highlight] h-full w-full rounded-none border-0 px-2 text-sm shadow-none", className)}
             onKeyDown={handleKeyDown}
           >
             <SelectValue placeholder={placeholder}>
@@ -247,7 +247,7 @@ export function DataGridInlineEditor<TValue>({
     return (
       <div
         ref={editorRef}
-        className="data-grid-inline-editor-layout"
+        className="data-grid-inline-editor-layout relative flex h-full min-h-0 w-full min-w-0 items-center [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:shadow-none [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-2 [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:-outline-offset-2 [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-ring forced-colors:[&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-[Highlight]"
         onBlurCapture={handlePopupBlur}
         onKeyDown={handleKeyDown}
       >
@@ -276,7 +276,7 @@ export function DataGridInlineEditor<TValue>({
               aria-label={labelledBy ? undefined : `${draft ? "Change" : "Choose"} ${label}${draft ? `: ${draft}` : ""}`}
               aria-labelledby={labelledBy} aria-invalid={Boolean(displayError)}
               aria-describedby={displayError ? errorId : undefined}
-              className={cn("data-grid-inline-date-trigger-layout data-grid-inline-control-layout h-full w-full justify-start rounded-none border-0 px-2 text-sm shadow-none", className)}>
+              className={cn("data-grid-inline-date-trigger-layout data-grid-inline-control-layout focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] has-[input:focus-visible]:shadow-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring forced-colors:has-[input:focus-visible]:outline-[Highlight] h-full w-full justify-start rounded-none border-0 px-2 text-sm shadow-none", className)}>
               <CalendarIcon className="size-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{draft || placeholder || "Select date"}</span>
             </Button>
@@ -303,7 +303,7 @@ export function DataGridInlineEditor<TValue>({
   }
 
   return (
-    <div ref={editorRef} className="data-grid-inline-editor-layout">
+    <div ref={editorRef} className="data-grid-inline-editor-layout relative flex h-full min-h-0 w-full min-w-0 items-center [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:shadow-none [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-2 [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:-outline-offset-2 [&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-ring forced-colors:[&_.data-grid-inline-date-trigger-layout:is(:focus-visible,[data-popup-open])]:outline-[Highlight]">
       <Input
         aria-label={labelledBy ? undefined : label}
         aria-labelledby={labelledBy}
@@ -315,7 +315,7 @@ export function DataGridInlineEditor<TValue>({
         placeholder={placeholder}
         step={editorType === "number" ? "any" : undefined}
         className={cn(
-          "data-grid-inline-control-layout box-border h-full w-full min-w-0 border-0 bg-transparent px-2 text-sm text-foreground shadow-none",
+          "data-grid-inline-control-layout focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] has-[input:focus-visible]:shadow-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring forced-colors:has-[input:focus-visible]:outline-[Highlight] box-border h-full w-full min-w-0 border-0 bg-transparent px-2 text-sm text-foreground shadow-none",
           className
         )}
         onChange={(event) => changeDraft(event.target.value)}

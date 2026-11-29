@@ -103,7 +103,7 @@ function DataGridColumnFilter<TData extends RowData, TValue>({
                       column?.setFilterValue(filterValues.length ? filterValues : undefined)
                     }}
                     className={cn(
-                      "data-grid-filter-option-layout relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm select-none"
+                      "data-grid-filter-option-layout min-h-8 pointer-coarse:min-h-11 text-foreground [@media(hover:hover)]:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm select-none"
                     )}
                   >
                     <div
@@ -133,7 +133,7 @@ function DataGridColumnFilter<TData extends RowData, TValue>({
                 <button
                   type="button"
                   onClick={() => column?.setFilterValue(undefined)}
-                  className="data-grid-filter-option-layout relative flex w-full cursor-default items-center justify-center rounded-sm px-2 py-1.5 text-sm select-none"
+                  className="data-grid-filter-option-layout min-h-8 pointer-coarse:min-h-11 text-foreground [@media(hover:hover)]:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] relative flex w-full cursor-default items-center justify-center rounded-sm px-2 py-1.5 text-sm select-none"
                 >
                   Clear filters
                 </button>

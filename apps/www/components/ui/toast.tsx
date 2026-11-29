@@ -5,8 +5,6 @@ import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cn } from "@/lib/utils"
 import { X, CheckCircle2, XCircle, AlertTriangle, Info, Loader2 } from "lucide-react"
 
-import "@/styles/feedback.styles.css"
-
 type ToastPosition =
   | "top-left"
   | "top-center"
@@ -54,7 +52,7 @@ function ToastViewport({
   return (
     <ToastPrimitive.Viewport
       className={cn(
-        "toast-viewport-layout fixed z-100 flex flex-col outline-none",
+        "fixed w-[min(--spacing(96),calc(100vw-32px))] max-w-[calc(100vw-32px)] z-100 flex flex-col outline-none",
         viewportPositionStyles[position],
         className
       )}
@@ -72,7 +70,7 @@ const sharedRootClasses = [
   "[--height:var(--toast-frontmost-height,var(--toast-height))]",
   "absolute left-auto z-[calc(1000-var(--toast-index))] mr-0 w-full",
   "h-[var(--height)]",
-  "toast-root-layout border border-border bg-popover text-popover-foreground select-none bg-clip-padding",
+  "rounded-lg p-4 shadow-[0_6px_18px_rgb(0_0_0/0.12)] dark:shadow-[0_6px_18px_rgb(0_0_0/0.2)] pointer-coarse:pe-7 border border-border bg-popover text-popover-foreground select-none bg-clip-padding",
   "[transition:transform_220ms_ease-out,opacity_160ms_ease-out,height_160ms_ease-out] motion-reduce:transition-none",
   "data-[ending-style]:opacity-0",
   "data-[limited]:opacity-0",
@@ -149,7 +147,12 @@ function ToastContent({
 }
 
 function ToastTitle({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Title>) {
-  return <ToastPrimitive.Title className={cn("toast-title-layout", className)} {...props} />
+  return (
+    <ToastPrimitive.Title
+      className={cn("text-sm/5 font-semibold wrap-anywhere", className)}
+      {...props}
+    />
+  )
 }
 
 function ToastDescription({
@@ -157,12 +160,23 @@ function ToastDescription({
   ...props
 }: React.ComponentProps<typeof ToastPrimitive.Description>) {
   return (
-    <ToastPrimitive.Description className={cn("toast-description-layout", className)} {...props} />
+    <ToastPrimitive.Description
+      className={cn("text-sm/5 wrap-anywhere text-muted-foreground", className)}
+      {...props}
+    />
   )
 }
 
 function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Action>) {
-  return <ToastPrimitive.Action className={cn("toast-action-layout", className)} {...props} />
+  return (
+    <ToastPrimitive.Action
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-[max(0px,calc(var(--radius)-4px))] outline-none transition-[background-color,color] duration-100 motion-reduce:transition-none focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] disabled:cursor-not-allowed disabled:text-muted-foreground [@media(hover:hover)]:enabled:hover:bg-muted [@media(hover:hover)]:enabled:hover:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11 min-h-8 border border-input bg-transparent px-3 py-1 text-sm/5 font-medium text-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 function ToastClose({
@@ -172,7 +186,10 @@ function ToastClose({
 }: React.ComponentProps<typeof ToastPrimitive.Close>) {
   return (
     <ToastPrimitive.Close
-      className={cn("toast-close-layout", className)}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-[max(0px,calc(var(--radius)-4px))] outline-none transition-[background-color,color] duration-100 motion-reduce:transition-none focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] disabled:cursor-not-allowed disabled:text-muted-foreground [@media(hover:hover)]:enabled:hover:bg-muted [@media(hover:hover)]:enabled:hover:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11 absolute end-2 top-2 size-7 text-muted-foreground",
+        className
+      )}
       aria-label="Close"
       {...props}
     >

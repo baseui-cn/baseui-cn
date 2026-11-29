@@ -4,15 +4,13 @@ import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import type React from "react"
 import { cn } from "@/lib/utils"
 
-import "@/styles/navigation.styles.css"
-
 export type TabsVariant = "default" | "underline" | "line"
 
 export function Tabs({ className, ...props }: TabsPrimitive.Root.Props): React.ReactElement {
   return (
     <TabsPrimitive.Root
       className={cn(
-        "tabs-layout flex flex-col gap-2 data-[orientation=vertical]:flex-row",
+        "min-w-0 max-w-full flex flex-col gap-2 data-[orientation=vertical]:flex-row",
         className
       )}
       data-slot="tabs"
@@ -34,7 +32,7 @@ export function TabsList({
   return (
     <TabsPrimitive.List
       className={cn(
-        "tabs-list-layout relative z-0 flex w-fit items-center justify-center gap-x-0.5 text-muted-foreground",
+        "min-w-0 max-w-full shrink-0 relative z-0 flex w-fit items-center justify-center gap-x-0.5 text-muted-foreground",
         "data-[orientation=vertical]:flex-col",
         resolvedVariant === "default"
           ? "rounded-md p-0.5"
@@ -47,7 +45,7 @@ export function TabsList({
       {children}
       <TabsPrimitive.Indicator
         className={cn(
-          "tabs-indicator-layout absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom)",
+          "transition-[width,translate] duration-160 motion-reduce:transition-none absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom)",
           resolvedVariant === "underline"
             ? "z-10 bg-accent-foreground data-[orientation=horizontal]:h-0.5 data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:-translate-x-px data-[orientation=horizontal]:translate-y-px"
             : "-z-1 rounded-sm bg-muted"
@@ -62,7 +60,7 @@ export function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props): React
   return (
     <TabsPrimitive.Tab
       className={cn(
-        "tabs-tab-layout relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap text-muted-foreground data-disabled:text-muted-foreground data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:text-foreground [@media(hover:hover)]:not-data-disabled:hover:text-foreground",
+        "box-border rounded-lg text-sm/5 font-medium transition-[color,background-color] duration-100 motion-reduce:transition-none min-h-9 gap-1.5 border-0 px-3 py-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 data-[disabled]:cursor-not-allowed data-[disabled]:text-muted-foreground focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:min-h-11 pointer-coarse:min-w-11 forced-colors:data-[active]:outline-1 forced-colors:data-[active]:-outline-offset-1 forced-colors:data-[active]:outline-[CanvasText] relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap text-muted-foreground data-disabled:text-muted-foreground data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:text-foreground [@media(hover:hover)]:not-data-disabled:hover:text-foreground",
         className
       )}
       data-slot="tabs-tab"
@@ -74,7 +72,10 @@ export function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props): React
 export function TabsPanel({ className, ...props }: TabsPrimitive.Panel.Props): React.ReactElement {
   return (
     <TabsPrimitive.Panel
-      className={cn("tabs-panel-layout flex-1", className)}
+      className={cn(
+        "min-w-0 outline-none focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] flex-1",
+        className
+      )}
       data-slot="tabs-content"
       {...props}
     />

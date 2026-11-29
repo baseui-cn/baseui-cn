@@ -5,15 +5,16 @@ import type React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
-import "@/styles/avatar.styles.css"
-
 export type AvatarSize = "xs" | "sm" | "md" | "lg"
 
+const avatarBaseClasses =
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted align-middle leading-none font-medium text-foreground select-none"
+
 const avatarSizeClasses: Record<AvatarSize, string> = {
-  xs: "avatar-xs-layout",
-  sm: "avatar-sm-layout",
-  md: "",
-  lg: "avatar-lg-layout",
+  xs: "size-6 text-[0.6875rem]",
+  sm: "size-8 text-xs",
+  md: "size-10 text-sm",
+  lg: "size-12 text-base",
 }
 
 export function Avatar({
@@ -31,9 +32,9 @@ export function Avatar({
   badgePosition?: "top-right" | "top-left" | "bottom-right" | "bottom-left"
 }): React.ReactElement {
   return (
-    <div className="avatar-wrap-layout">
+    <div className="relative inline-flex [&:has([data-size=xs],[data-size=sm])_[data-slot=avatar-badge]]:size-1.5">
       <AvatarPrimitive.Root
-        className={cn("avatar-layout", avatarSizeClasses[size], className)}
+        className={cn(avatarBaseClasses, avatarSizeClasses[size], className)}
         data-size={size}
         data-slot="avatar"
         {...props}
@@ -74,7 +75,7 @@ export function AvatarFallback({
   )
 }
 
-const avatarBadgeVariants = cva("avatar-marker-layout", {
+const avatarBadgeVariants = cva("absolute size-2 rounded-full outline-2 outline-card", {
   variants: {
     variant: {
       online: "bg-success", // available
@@ -119,7 +120,14 @@ export function AvatarGroup({
   ...props
 }: React.ComponentProps<"div">): React.ReactElement {
   return (
-    <div className={cn("avatar-group-layout", className)} data-slot="avatar-group" {...props} />
+    <div
+      className={cn(
+        "flex items-center *:not-first:-ms-2 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-2 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-card",
+        className
+      )}
+      data-slot="avatar-group"
+      {...props}
+    />
   )
 }
 
@@ -131,8 +139,8 @@ export function AvatarGroupCount({
   return (
     <span
       className={cn(
-        "avatar-count-layout",
-        "cursor-default hover:z-10 leading-none",
+        avatarBaseClasses,
+        "cursor-default hover:z-10",
         avatarSizeClasses[size],
         className
       )}

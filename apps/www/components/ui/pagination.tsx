@@ -6,7 +6,6 @@ import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-re
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 
-import "@/styles/navigation.styles.css"
 import { type Button, buttonVariants } from "@/components/ui/button"
 
 export function Pagination({
@@ -29,10 +28,7 @@ export function PaginationContent({
 }: React.ComponentProps<"ul">): React.ReactElement {
   return (
     <ul
-      className={cn(
-        "pagination-content-layout flex flex-row flex-wrap items-center justify-center",
-        className
-      )}
+      className={cn("gap-1 flex flex-row flex-wrap items-center justify-center", className)}
       data-slot="pagination-content"
       {...props}
     />
@@ -60,7 +56,7 @@ export function PaginationLink({
     className: render
       ? className
       : cn(
-          "pagination-link-layout",
+          "data-[active=true]:font-semibold [@media(hover:hover)]:[&:not([aria-disabled=true]):hover]:bg-muted forced-colors:data-[active=true]:outline-1 forced-colors:data-[active=true]:-outline-offset-1 forced-colors:data-[active=true]:outline-[CanvasText]",
           buttonVariants({
             size,
             variant: isActive ? "outline" : "ghost",

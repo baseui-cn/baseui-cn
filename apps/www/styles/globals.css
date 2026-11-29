@@ -47,13 +47,8 @@
 }
 
 :root {
-  font-size: 14px;
-  --text-lg: 1.2rem;
-  --text-base: 1.1rem;
-  --text-sm: 0.98rem;
-  --text-xs: 0.86rem;
-  --spacing: 0.25rem; /* 3.5px - quarter of base font size */
-
+  /* The docs site uses the same 16px root and Tailwind scale as a consumer app,
+     so components render here exactly as they do once installed. */
   /* Docs-specific */
   --sidebar-width: 240px;
   --header-height: 56px;
