@@ -4,13 +4,20 @@ import { Form as FormPrimitive } from "@base-ui/react/form"
 import type React from "react"
 import { cn } from "@/lib/utils"
 
-import "@/styles/form.styles.css"
-
 export function Form<TValues extends object = object>({
   className,
   ...props
 }: FormPrimitive.Props<TValues>): React.ReactElement {
-  return <FormPrimitive className={cn("form-layout", className)} data-slot="form" {...props} />
+  return (
+    <FormPrimitive
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-4 [&>[data-slot=fieldset]+[data-slot=fieldset]]:mt-2",
+        className
+      )}
+      data-slot="form"
+      {...props}
+    />
+  )
 }
 
 export { FormPrimitive }

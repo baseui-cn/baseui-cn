@@ -650,3 +650,46 @@
     transition: none;
   }
 }
+
+/* Buttons inside the picker keep the picker's own type and icon scale. Unlayered so
+   it wins over Button's utility classes. */
+:is(.tp-shell, .tp-input) [data-slot="button"] {
+  gap: 0.5rem;
+  font-size: 0.98rem;
+}
+:is(.tp-shell, .tp-input) [data-slot="button"][data-size="sm"] {
+  gap: 0.375rem;
+}
+:is(.tp-shell, .tp-input) [data-slot="button"] svg:not([class*="size-"]),
+:is(.tp-shell, .tp-input) [data-slot="button"] [data-slot="button-loading-indicator"] {
+  width: 1rem;
+  height: 1rem;
+}
+:is(.tp-shell, .tp-input) [data-slot="button"][data-size="icon-sm"] {
+  width: 2rem;
+  height: 2rem;
+}
+:is(.tp-shell, .tp-input) [data-slot="button"][data-size="icon-xs"] {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+@media (min-width: 40rem) {
+  :is(.tp-shell, .tp-input) [data-slot="button"][data-size="icon-sm"] {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  :is(.tp-shell, .tp-input) [data-slot="button"][data-size="icon-xs"] {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  :is(.tp-shell, .tp-input) [data-slot="button"][data-size="icon-xs"] svg:not([class*="size-"]) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+@media (pointer: coarse) {
+  :is(.tp-shell, .tp-input) [data-slot="button"] {
+    min-width: 0;
+    min-height: 0;
+  }
+}

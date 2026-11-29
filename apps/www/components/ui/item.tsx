@@ -7,8 +7,6 @@ import { useRender } from "@base-ui/react/use-render"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import "@/styles/data.styles.css"
-
 // Items inside an ItemGroup become list items, so the group's role="list" is valid.
 const ItemGroupContext = React.createContext(false)
 
@@ -40,7 +38,7 @@ function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Sepa
 }
 
 const itemVariants = cva(
-  "item-layout group/item flex w-full flex-wrap items-center border text-sm transition-colors duration-100 motion-reduce:transition-none",
+  "group/item flex rounded-lg text-sm/5 focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] [@media(hover:hover)]:[:is(a,button)&:hover]:bg-muted w-full flex-wrap items-center border text-sm transition-colors duration-100 motion-reduce:transition-none",
   {
     variants: {
       variant: {

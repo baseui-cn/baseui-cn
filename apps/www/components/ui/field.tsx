@@ -4,11 +4,13 @@ import { Field as FieldPrimitive } from "@base-ui/react/field"
 import type React from "react"
 import { cn } from "@/lib/utils"
 
-import "@/styles/form.styles.css"
-
 export function Field({ className, ...props }: FieldPrimitive.Root.Props): React.ReactElement {
   return (
-    <FieldPrimitive.Root className={cn("field-layout", className)} data-slot="field" {...props} />
+    <FieldPrimitive.Root
+      className={cn("flex w-full min-w-0 flex-col items-start gap-1.5", className)}
+      data-slot="field"
+      {...props}
+    />
   )
 }
 
@@ -18,7 +20,10 @@ export function FieldLabel({
 }: FieldPrimitive.Label.Props): React.ReactElement {
   return (
     <FieldPrimitive.Label
-      className={cn("field-label-layout", className)}
+      className={cn(
+        "inline-flex items-center gap-1.5 text-sm/5 font-medium wrap-anywhere text-foreground data-[disabled]:text-muted-foreground [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground [&_[data-slot=field-required]]:text-destructive",
+        className
+      )}
       data-slot="field-label"
       {...props}
     />
@@ -28,7 +33,7 @@ export function FieldLabel({
 export function FieldItem({ className, ...props }: FieldPrimitive.Item.Props): React.ReactElement {
   return (
     <FieldPrimitive.Item
-      className={cn("field-item-layout", className)}
+      className={cn("flex min-w-0 items-center gap-2", className)}
       data-slot="field-item"
       {...props}
     />
@@ -41,7 +46,10 @@ export function FieldDescription({
 }: FieldPrimitive.Description.Props): React.ReactElement {
   return (
     <FieldPrimitive.Description
-      className={cn("field-description-layout", className)}
+      className={cn(
+        "m-0 text-xs/4.5 wrap-anywhere text-muted-foreground [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground",
+        className
+      )}
       data-slot="field-description"
       {...props}
     />
@@ -54,7 +62,10 @@ export function FieldError({
 }: FieldPrimitive.Error.Props): React.ReactElement {
   return (
     <FieldPrimitive.Error
-      className={cn("field-error-layout", className)}
+      className={cn(
+        "m-0 text-xs/4.5 wrap-anywhere text-destructive [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground",
+        className
+      )}
       data-slot="field-error"
       {...props}
     />

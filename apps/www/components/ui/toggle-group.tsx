@@ -25,8 +25,13 @@ export function ToggleGroup({
   return (
     <ToggleGroupPrimitive
       className={cn(
-        "toggle-group-layout",
-        orientation === "vertical" && "toggle-group-vertical-layout",
+        "flex w-fit max-w-full gap-0.5 *:focus-visible:z-1",
+        orientation === "vertical" && "flex-col",
+        variant === "outline" && "gap-0",
+        variant === "outline" &&
+          (orientation === "vertical"
+            ? "*:data-[slot=toggle]:not-first:rounded-t-none *:data-[slot=toggle]:not-first:border-t-0 *:data-[slot=toggle]:not-last:rounded-b-none"
+            : "*:data-[slot=toggle]:not-first:rounded-s-none *:data-[slot=toggle]:not-first:border-s-0 *:data-[slot=toggle]:not-last:rounded-e-none"),
         className
       )}
       data-size={size}
@@ -75,13 +80,7 @@ export function ToggleGroupSeparator({
 }: {
   className?: string
 } & React.ComponentProps<typeof Separator>): React.ReactElement {
-  return (
-    <Separator
-      className={cn("toggle-separator-layout bg-input", className)}
-      orientation={orientation}
-      {...props}
-    />
-  )
+  return <Separator className={cn("bg-input", className)} orientation={orientation} {...props} />
 }
 
 export { ToggleGroupPrimitive }

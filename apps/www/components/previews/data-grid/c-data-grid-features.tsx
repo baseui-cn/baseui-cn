@@ -100,7 +100,7 @@ function createInlineRenderer(editorType: DataGridInlineEditorKind) {
         <Button
           variant="ghost"
           type="button"
-          className="text-foreground data-grid-edit-trigger-layout h-auto w-full justify-start px-2 py-1 text-left font-normal"
+          className="text-foreground data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] h-auto w-full justify-start px-2 py-1 text-left font-normal"
           onClick={() => table.options.meta?.editing?.startCellEdit(row, columnId)}
           disabled={isPending}
         >

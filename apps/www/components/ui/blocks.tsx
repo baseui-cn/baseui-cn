@@ -2,8 +2,6 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-import "@/styles/blocks.styles.css"
-
 export interface EmptyStateProps {
   icon?: React.ReactNode
   title: string
@@ -42,7 +40,7 @@ function EmptyState({ icon, title, description, action, className, size = "md" }
       data-slot="empty-state"
       data-size={size}
       className={cn(
-        "empty-state-layout flex flex-col items-center justify-center text-center",
+        "flex min-w-0 wrap-anywhere flex-col items-center justify-center text-center",
         s.wrap,
         className
       )}
@@ -50,7 +48,7 @@ function EmptyState({ icon, title, description, action, className, size = "md" }
       {icon && (
         <div
           className={cn(
-            "empty-state-media-layout flex items-center justify-center bg-muted text-muted-foreground",
+            "flex rounded-lg items-center justify-center bg-muted text-muted-foreground",
             s.icon
           )}
         >
@@ -58,14 +56,8 @@ function EmptyState({ icon, title, description, action, className, size = "md" }
         </div>
       )}
       <div className="flex max-w-sm min-w-0 flex-col gap-1">
-        <h3 className={cn("empty-state-title-layout font-semibold text-foreground", s.title)}>
-          {title}
-        </h3>
-        {description && (
-          <p className={cn("empty-state-description-layout text-muted-foreground", s.desc)}>
-            {description}
-          </p>
-        )}
+        <h3 className={cn("font-semibold text-foreground", s.title)}>{title}</h3>
+        {description && <p className={cn("text-muted-foreground", s.desc)}>{description}</p>}
       </div>
       {action && <div className="mt-1">{action}</div>}
     </div>

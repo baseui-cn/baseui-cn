@@ -1,3 +1,4 @@
+import { existsSync } from "fs"
 import { dirname, join } from "path"
 import { fileURLToPath } from "url"
 
@@ -584,11 +585,6 @@ export const componentMeta = {
         targetPath: "components/data-grid/data-grid-inline-layout.tsx",
       },
       {
-        sourcePath: "apps/www/styles/data-grid-editing.styles.css",
-        targetPath: "styles/data-grid-editing.styles.css",
-        type: "style",
-      },
-      {
         sourcePath: "apps/www/components/data-grid/data-grid-pagination.tsx",
         targetPath: "components/data-grid/data-grid-pagination.tsx",
       },
@@ -750,7 +746,6 @@ export const componentMeta = {
 }
 
 const componentStyles = {
-  button: "button",
   input: "text-control",
   textarea: "text-control",
   "input-group": "text-control",
@@ -777,7 +772,6 @@ const componentStyles = {
   "number-field": "number-field",
   slider: "slider",
   "otp-field": "otp-field",
-  toggle: "toggle",
   select: "selection",
   autocomplete: "selection",
   combobox: "selection",
@@ -795,6 +789,7 @@ const componentStyles = {
   pagination: "navigation",
 }
 for (const [name, style] of Object.entries(componentStyles)) {
+  if (!existsSync(join(SCRIPT_DIR, "..", `apps/www/styles/${style}.styles.css`))) continue
   componentMeta[name].files.push({
     sourcePath: `apps/www/styles/${style}.styles.css`,
     targetPath: `styles/${style}.styles.css`,
@@ -808,9 +803,10 @@ for (const [name, styles] of Object.entries({
   drawer: ["modal"],
   command: ["modal"],
   "number-field": ["text-control"],
-  toggle: ["button"],
 })) {
-  for (const style of styles)
+  for (const style of styles.filter((style) =>
+    existsSync(join(SCRIPT_DIR, "..", `apps/www/styles/${style}.styles.css`))
+  ))
     componentMeta[name].files.push({
       sourcePath: `apps/www/styles/${style}.styles.css`,
       targetPath: `styles/${style}.styles.css`,
