@@ -1,4 +1,4 @@
-/* Website presentation only. Component anatomy and the 14px root remain owned by V2. */
+/* Website presentation only. Component anatomy stays in the components. */
 .site-header {
   position: sticky;
   top: 0;

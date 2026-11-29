@@ -28,7 +28,6 @@
   --accent: #ecf9fc;
   --accent-foreground: #0b6680;
   --ring: #1a97b8;
-  --component-unit: calc(1rem / 14);
   --control-radius: var(--radius);
 }
 

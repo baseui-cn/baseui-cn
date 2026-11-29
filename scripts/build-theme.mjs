@@ -85,10 +85,9 @@ const consumerCSS = [
   block(".dark", darkVars),
   foundation,
 ].join("\n\n")
-// Docs retain their 14px unit bridge; radii follow the same public variable as
+// Docs use the consumer 16px root; radii follow the same public variable as
 // consumers. Circular controls and deliberate picker geometry stay family-owned.
 const docsRoot = { ...rootVars }
-docsRoot["--component-unit"] = "calc(1rem / 14)"
 docsRoot["--control-radius"] = "var(--radius)"
 const previewCSS = [
   ...Object.entries(presets.colors).flatMap(([id, preset]) => [
