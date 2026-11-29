@@ -35,7 +35,7 @@ export function createProgram(
     .option("--customize", "Choose component, utility, RSC and stylesheet settings")
     .option(
       "--color <preset>",
-      "Set theme color: iris, blue, violet, emerald, orange, rose or neutral"
+      "Set theme color: cyan, iris, blue, violet, emerald, orange, rose, neutral, or a hex such as 0e7490"
     )
     .option(
       "--body-font <preset>",
@@ -56,7 +56,7 @@ export function createProgram(
     .option("--framework <framework>", "next, tanstack-start, react-router or vite")
     .option("--package-manager <manager>", "npm, pnpm, yarn (2+) or bun")
     .option("--monorepo", "Create a workspace with the application in apps/web")
-    .option("--color <preset>", "Theme color (default iris)")
+    .option("--color <preset>", "Theme color preset or hex such as 0e7490 (default cyan)")
     .option(
       "--body-font <preset>",
       "Body font: system, inter, geist, manrope or roboto (default system)"

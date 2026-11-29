@@ -21,6 +21,11 @@ await build({
   logLevel: "silent",
 })
 const { ensureThemeCSS } = createRequire(import.meta.url)(bundle)
+const generatedTheme = JSON.parse(
+  await fs.readFile(path.join(root, "apps/www/lib/__generated__/theme.json"), "utf8")
+)
+const defaultRing =
+  generatedTheme.presets.colors[generatedTheme.presets.defaultColor].light["--ring"]
 const cases = {
   fresh: null,
   whitespace:
@@ -91,9 +96,9 @@ for (const [name, before] of Object.entries(cases)) {
       1,
       "preserve mapping despite whitespace"
     )
-    assert.match(first, /--ring: #6673e8/, "quoted example is not a declaration")
+    assert.match(first, new RegExp(`--ring: ${defaultRing}`), "quoted example is not a declaration")
   }
-  if (name === "commented") assert.match(first, /--ring: #6673e8/)
+  if (name === "commented") assert.match(first, new RegExp(`--ring: ${defaultRing}`))
   console.log(`PASS ${name}: additive merge + byte-idempotence`)
 }
 assert.equal(
@@ -195,7 +200,7 @@ assert.equal(
   false
 )
 console.log(
-  "PASS 28 color/radius combinations, generic variables, default Iris/Rounded, invalid options, default theme preservation and explicit palette ownership, repeated explicit init and customized CSS boundaries"
+  "PASS 28 color/radius combinations, generic variables, default Cyan/Rounded, invalid options, default theme preservation and explicit palette ownership, repeated explicit init and customized CSS boundaries"
 )
 
 const luminance = (hex) => {
@@ -225,6 +230,24 @@ for (const [id, preset] of Object.entries(presets.colors))
       `${id}/${mode} focus ring contrast`
     )
   }
+{
+  // A custom hex color installs derived primary, accent and ring values for both modes.
+  const customCss = path.join(dir, "custom-hex.css")
+  await fs.writeFile(customCss, '@import "tailwindcss";\n')
+  await ensureThemeCSS({ globalCss: customCss, tailwind: true }, { silent: true, color: "e11d48" })
+  const written = await fs.readFile(customCss, "utf8")
+  assert.equal(
+    (written.match(/--primary: #[0-9a-f]{6};/g) ?? []).length,
+    2,
+    "custom hex: light + dark"
+  )
+  assert.ok(!written.includes(`--ring: ${defaultRing}`), "custom hex replaces the default ring")
+  await assert.rejects(
+    ensureThemeCSS({ globalCss: customCss, tailwind: true }, { silent: true, color: "#e11d4" }),
+    /Invalid color/
+  )
+  console.log("PASS custom hex color derives a full light/dark identity; malformed hex is rejected")
+}
 await assert.rejects(
   ensureThemeCSS({ globalCss: path.join(dir, "skip.css"), tailwind: false }, { color: "iris" }),
   /Theme flags require/

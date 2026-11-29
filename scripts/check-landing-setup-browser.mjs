@@ -240,7 +240,7 @@ try {
       }
     }
     check(`${theme}: all five frameworks and four package managers`)
-    for (const color of ["Iris", "Blue", "Violet", "Emerald", "Orange", "Rose", "Neutral"]) {
+    for (const color of ["Cyan", "Iris", "Blue", "Violet", "Emerald", "Orange", "Rose", "Neutral"]) {
       await drawer.getByRole("radio", { name: color, exact: true }).click()
       assert.equal(
         await drawer.getByRole("radio", { name: color, exact: true }).getAttribute("aria-checked"),

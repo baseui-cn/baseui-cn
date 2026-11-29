@@ -51,6 +51,13 @@ await fs.copyFile(
   path.join(repo, "apps/www/lib/__generated__/theme.json"),
   path.join(compiled, "__generated__/theme.json")
 )
+await fs.writeFile(
+  path.join(compiled, "__generated__/custom-color.js"),
+  ts.transpileModule(
+    await fs.readFile(path.join(repo, "apps/www/lib/__generated__/custom-color.ts"), "utf8"),
+    { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true } }
+  ).outputText
+)
 for (const name of ["typography-presets"]) {
   await fs.writeFile(
     path.join(compiled, name + ".js"),
@@ -608,7 +615,9 @@ await check(
     run(["init", "-y", "--css", "globals.css"])
     const file = path.join(root, "globals.css")
     const initial = await fs.readFile(file, "utf8")
-    assert.ok(initial.includes("--primary: " + presets.colors.iris.light["--primary"]))
+    assert.ok(
+      initial.includes("--primary: " + presets.colors[presets.defaultColor].light["--primary"])
+    )
     assert.ok(initial.includes("--radius: " + presets.radii.lg.value))
     await fs.appendFile(
       file,

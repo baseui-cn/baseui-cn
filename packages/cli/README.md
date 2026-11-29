@@ -52,14 +52,14 @@ Workspace patterns support literal paths, `*`, `**`, and exclusions in package.j
 
 ## Theme color and radius
 
-Iris and Rounded (`lg`, `0.75rem`) are the defaults for fresh setup. New interactive setup asks for both. All presets write ordinary generic CSS variables; no proprietary public variables are added.
+Cyan and Rounded (`lg`, `0.75rem`) are the defaults for fresh setup. New interactive setup asks for both. All presets write ordinary generic CSS variables; no proprietary public variables are added.
 
 ```bash
 npx baseui-cn@latest create my-app --framework next --color emerald --radius xl
 npx baseui-cn@latest init --color blue --radius md
 ```
 
-Colors: `iris`, `blue`, `violet`, `emerald`, `orange`, `rose`, `neutral`. Radius: `sm` (Sharp), `md` (Medium), `lg` (Rounded), `xl` (Extra).
+Colors: `cyan`, `iris`, `blue`, `violet`, `emerald`, `orange`, `rose`, `neutral`, or any 6-digit hex such as `e11d48` (write it without `#`). Radius: `sm` (Sharp), `md` (Medium), `lg` (Rounded), `xl` (Extra).
 
 An existing theme is preserved unless you pass a theme flag or explicitly choose a new value interactively. Repeated noninteractive init without flags preserves custom CSS. `--color` only changes primary/accent/ring identity pairs; `--radius` only changes radius. Graphite surfaces and semantic status colors are preserved. Interactive reinitialization offers Keep existing values first.
 
@@ -191,12 +191,12 @@ pnpm dlx baseui-cn@1.5.0 create my-app --framework next --package-manager pnpm -
 pnpm dlx baseui-cn@1.5.0 init --color emerald --radius xl --body-font geist --heading-font montserrat
 ```
 
-- `--color`: iris, blue, violet, emerald, orange, rose, neutral. Explicit selection owns the complete light/dark palette, including border, input and ring. There is no independent border flag.
+- `--color`: cyan, iris, blue, violet, emerald, orange, rose, neutral, or a 6-digit hex such as `e11d48`; a hex color derives accessible light and dark primary, accent and ring values. Explicit selection owns the complete light/dark palette, including border, input and ring. There is no independent border flag.
 - `--radius`: sm (Sharp), md (Medium), lg (Rounded), xl (Extra), including derived control radii.
 - `--body-font`: system, inter, geist, manrope, roboto.
 - `--heading-font`: system, inter, geist, manrope, montserrat, poppins, space-grotesk.
 
-New apps default to Iris, Rounded and system typography. Existing `init` preserves typography
+New apps default to Cyan, Rounded and system typography. Existing `init` preserves typography
 when flags are omitted; interactive setup defaults each font to “Keep existing typography”.
 Unknown/custom setups are preserved. Each font can be changed independently.
 

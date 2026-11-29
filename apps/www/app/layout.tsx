@@ -3,6 +3,7 @@ import { Inter } from "next/font/google"
 import "@/styles/globals.css"
 import { Analytics } from "@vercel/analytics/react"
 import { ThemeProvider } from "@/components/theme"
+import { SiteColorProvider, siteColorBootScript } from "@/components/shared/site-color"
 import { ToastProvider } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { siteConfig } from "@/lib/site-config"
@@ -70,11 +71,16 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: siteColorBootScript }} />
+      </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider>
-          <ToastProvider>
-            <TooltipProvider>{children}</TooltipProvider>
-          </ToastProvider>
+          <SiteColorProvider>
+            <ToastProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+            </ToastProvider>
+          </SiteColorProvider>
         </ThemeProvider>
         {isProduction && <Analytics />}
       </body>

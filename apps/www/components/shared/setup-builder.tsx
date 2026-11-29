@@ -30,11 +30,15 @@ import {
   type HeadingFont,
 } from "@/lib/typography-presets"
 import { CopyButton } from "./copy-button"
+import { CustomColorControls } from "@/components/shared/custom-color-controls"
 import { useHomeTheme } from "./home-theme-provider"
 import {
   themePresets,
   themeVariables,
   type ColorPreset,
+  type ColorChoice,
+  colorIdentity,
+  colorLabel,
   type RadiusPreset,
 } from "@/lib/theme-presets"
 import {
@@ -131,7 +135,11 @@ function StartingThemePreview() {
   const actualMode = mode ?? (resolvedTheme === "dark" ? "dark" : "light")
   const fonts = typographyVariables(selection.bodyFont, selection.headingFont)
   const values = { ...themeVariables(selection.color, selection.radius, actualMode), ...fonts }
-  const color = themePresets.colors[selection.color]
+  const color = {
+    label: colorLabel(selection.color),
+    light: colorIdentity(selection.color, "light"),
+    dark: colorIdentity(selection.color, "dark"),
+  }
   const fontImports = [
     ...new Set([
       ...typography.fonts[selection.bodyFont].imports,
@@ -312,11 +320,11 @@ export function SetupBuilder() {
   React.useEffect(() => setOrigin(window.location.origin), [])
   const shareUrl = `${origin}/?${shareParams}`
   const colorIds = Object.keys(themePresets.colors) as ColorPreset[]
-  const selectColor = (id: ColorPreset) => {
+  const selectColor = (id: ColorChoice) => {
     preview.setColor(id)
     set("color", id)
   }
-  const onColorKeyDown = radioKeyHandler(colorIds, preview.color, selectColor)
+  const onColorKeyDown = radioKeyHandler<ColorChoice>(colorIds, preview.color, selectColor)
   const availableFrameworks = frameworkOptions.filter(
     (f) => input.projectMode === "existing" || f.value !== "react"
   )
@@ -435,7 +443,12 @@ export function SetupBuilder() {
                           aria-label={preset.label}
                           title={preset.label}
                           aria-checked={checked}
-                          tabIndex={checked ? 0 : -1}
+                          tabIndex={
+                            checked ||
+                            (id === colorIds[0] && !colorIds.includes(preview.color as ColorPreset))
+                              ? 0
+                              : -1
+                          }
                           onClick={() => selectColor(id)}
                         >
                           <span
@@ -450,8 +463,13 @@ export function SetupBuilder() {
                       )
                     })}
                   </div>
+                  <CustomColorControls
+                    color={preview.color}
+                    onChange={selectColor}
+                    idPrefix="setup"
+                  />
                   <span className="setup-swatch-name" aria-hidden="true">
-                    {themePresets.colors[preview.color].label}
+                    {colorLabel(preview.color)}
                   </span>
                 </div>
               </fieldset>

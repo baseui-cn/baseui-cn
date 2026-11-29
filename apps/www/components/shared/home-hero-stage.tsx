@@ -10,7 +10,8 @@ import { Kbd } from "@/components/ui/kbd"
 import { Progress } from "@/components/ui/progress"
 import { Switch } from "@/components/ui/switch"
 import { useHomeTheme } from "@/components/shared/home-theme-provider"
-import { themePresets, themeVariables, type ColorPreset } from "@/lib/theme-presets"
+import { CustomColorControls } from "@/components/shared/custom-color-controls"
+import { colorLabel, themePresets, themeVariables, type ColorPreset } from "@/lib/theme-presets"
 
 const tasks = [
   { id: "tokens", label: "Connect the design tokens", done: true },
@@ -33,7 +34,7 @@ function useDocumentMode(): "light" | "dark" {
   )
 }
 
-/** Colour swatches that restyle the hero stage and pre-select the Create project theme. */
+/** Color swatches that restyle the hero stage and pre-select the Create project theme. */
 export function HeroThemePicker() {
   const { color, setColor } = useHomeTheme()
   const mode = useDocumentMode()
@@ -69,7 +70,7 @@ export function HeroThemePicker() {
               aria-checked={checked}
               aria-label={preset.label}
               title={preset.label}
-              tabIndex={checked ? 0 : -1}
+              tabIndex={checked || (index === 0 && !keys.includes(color as ColorPreset)) ? 0 : -1}
               className="lp-swatch"
               style={{ "--swatch": preset[mode]["--primary"] } as React.CSSProperties}
               onClick={() => setColor(key)}
@@ -78,8 +79,9 @@ export function HeroThemePicker() {
           )
         })}
       </div>
+      <CustomColorControls color={color} onChange={setColor} idPrefix="lp" />
       <span className="lp-picker-value" aria-live="polite">
-        {themePresets.colors[color].label}
+        {colorLabel(color)}
       </span>
     </div>
   )
@@ -172,7 +174,7 @@ export function HeroStage() {
         </span>
         <div>
           <strong>Theme applied</strong>
-          <span>{themePresets.colors[color].label} on every component.</span>
+          <span>{colorLabel(color)} on every component.</span>
         </div>
       </div>
     </div>
