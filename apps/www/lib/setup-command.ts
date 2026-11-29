@@ -121,3 +121,69 @@ export function changeProjectMode(
     headingFont: undefined,
   }
 }
+
+/** Everything the Create project dialog lets people choose, in shareable form. */
+export interface SetupShareState {
+  input: SetupInput
+  color: ColorPreset
+  radius: RadiusPreset
+  bodyFont: BodyFont
+  headingFont: HeadingFont
+}
+
+export const SETUP_OPEN_PARAM = "create"
+
+/** Encodes a setup as URL search params; defaults are left out to keep links short. */
+export function setupToSearchParams(state: SetupShareState): URLSearchParams {
+  const params = new URLSearchParams()
+  params.set(SETUP_OPEN_PARAM, "")
+  const { input } = state
+  if (input.framework !== "next") params.set("framework", input.framework)
+  if (input.projectMode !== "new") params.set("project", input.projectMode)
+  if (input.structure !== "single") params.set("structure", input.structure)
+  if (input.packageManager !== "npm") params.set("pm", input.packageManager)
+  if (input.projectMode === "new" && input.projectName !== "my-app")
+    params.set("name", input.projectName)
+  if (state.color !== defaultColor) params.set("color", state.color)
+  if (state.radius !== defaultRadius) params.set("radius", state.radius)
+  if (state.bodyFont !== typography.defaultBodyFont) params.set("body", state.bodyFont)
+  if (state.headingFont !== typography.defaultHeadingFont) params.set("heading", state.headingFont)
+  return params
+}
+
+/** Reads a shared setup, ignoring any value that is not a supported option. */
+export function setupFromSearchParams(params: URLSearchParams): {
+  input: Partial<SetupInput>
+  color?: ColorPreset
+  radius?: RadiusPreset
+  bodyFont?: BodyFont
+  headingFont?: HeadingFont
+} {
+  const pick = <T extends string>(key: string, allowed: readonly T[]): T | undefined => {
+    const value = params.get(key)
+    return value !== null && (allowed as readonly string[]).includes(value)
+      ? (value as T)
+      : undefined
+  }
+  const name = params.get("name")
+  const input: Partial<SetupInput> = {
+    framework: pick(
+      "framework",
+      setupFrameworks.map((f) => f.value)
+    ),
+    projectMode: pick("project", ["new", "existing"] as const),
+    structure: pick("structure", ["single", "monorepo"] as const),
+    packageManager: pick("pm", setupManagers),
+    projectName: name && /^[a-z0-9][a-z0-9-]{0,99}$/.test(name) ? name : undefined,
+  }
+  if (input.framework === "react" && input.projectMode !== "existing") input.framework = undefined
+  return {
+    input: Object.fromEntries(
+      Object.entries(input).filter(([, v]) => v !== undefined)
+    ) as Partial<SetupInput>,
+    color: pick("color", Object.keys(themePresets.colors) as ColorPreset[]),
+    radius: pick("radius", Object.keys(themePresets.radii) as RadiusPreset[]),
+    bodyFont: pick("body", typography.bodyFonts as readonly BodyFont[]),
+    headingFont: pick("heading", typography.headingFonts as readonly HeadingFont[]),
+  }
+}

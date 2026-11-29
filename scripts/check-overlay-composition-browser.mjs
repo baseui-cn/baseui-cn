@@ -76,6 +76,36 @@ try {
     await popup.waitFor({ state: "detached" })
   })
 
+  await check("A shared setup link opens Create project with its choices", async () => {
+    await page.goto(`${origin}/?create&color=rose&radius=sm&pm=pnpm&name=demo-app`, {
+      waitUntil: "networkidle",
+    })
+    const drawer = page.getByRole("dialog", { name: "Create new project" })
+    await drawer.waitFor()
+    const command = await drawer.getByRole("region", { name: "Setup command" }).innerText()
+    assert.match(command, /^pnpm dlx baseui-cn@latest create demo-app /)
+    assert.match(command, /--color rose --radius sm/)
+    const rose = drawer.getByRole("radio", { name: "Rose" })
+    assert.equal(await rose.getAttribute("aria-checked"), "true")
+  })
+
+  await check(
+    "Setup choices are radio groups driven by arrow keys, and the URL follows",
+    async () => {
+      const drawer = page.getByRole("dialog", { name: "Create new project" })
+      const managers = drawer.getByRole("radiogroup", { name: "Package manager" })
+      await managers.getByRole("radio", { name: "pnpm" }).focus()
+      await page.keyboard.press("ArrowRight")
+      const yarn = managers.getByRole("radio", { name: "yarn" })
+      await page.waitForFunction(() => document.activeElement?.textContent === "yarn")
+      assert.equal(await yarn.getAttribute("aria-checked"), "true")
+      assert.match(page.url(), /pm=yarn/)
+      await page.keyboard.press("Escape")
+      await drawer.waitFor({ state: "detached" })
+      assert.equal(new URL(page.url()).search, "", "Closing the dialog clears the setup query")
+    }
+  )
+
   await check("No uncaught page errors", async () => {
     assert.deepEqual(pageErrors, [])
   })

@@ -181,10 +181,59 @@ export default function HomePage() {
             <HomeShowcase />
           </div>
         </section>
+        <section className="home-section home-foundation-section">
+          <div className="home-container">
+            <div className="home-foundation-heading">
+              <span className="home-eyebrow">02 / WHY BASE UI</span>
+              <h2>
+                The details you notice.
+                <br />
+                The foundations you trust.
+              </h2>
+              <p className="home-description">
+                Built on Base UI, the unstyled React component library from the creators of Material
+                UI and Radix. A shared behavior layer for interfaces that hold together.
+              </p>
+            </div>
+            <div className="home-foundations">
+              {[
+                {
+                  icon: KeyboardIcon,
+                  title: "Keyboard & focus",
+                  text: "Keyboard navigation, focus management and accessible semantics built into the primitives.",
+                },
+                {
+                  icon: LayersIcon,
+                  title: "Layers that cooperate",
+                  text: "One portal and dismiss system: a Select inside a Drawer or a Toast over a Dialog just works, and browser tests check it on every change.",
+                },
+                {
+                  icon: CodeIcon,
+                  title: "Room to compose",
+                  text: "Unstyled primitives underneath. Your markup, styling and component composition on top.",
+                },
+              ].map((item) => (
+                <div key={item.title}>
+                  <item.icon size={20} aria-hidden="true" />
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+            <a
+              href="https://base-ui.com/react/overview/about"
+              className="home-text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Meet Base UI <ArrowUpRightIcon size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
         <section className="home-section">
           <div className="home-container home-install">
             <div>
-              <span className="home-eyebrow">02 / FROM ZERO TO COMPONENT</span>
+              <span className="home-eyebrow">03 / FROM ZERO TO COMPONENT</span>
               <h2>
                 Less setup.
                 <br />
@@ -204,7 +253,7 @@ export default function HomePage() {
         <section className="home-section home-source-section">
           <div className="home-container home-install">
             <div>
-              <span className="home-eyebrow">03 / OWN EVERY LINE</span>
+              <span className="home-eyebrow">04 / OWN EVERY LINE</span>
               <h2>The source is the point.</h2>
               <p className="home-description">
                 The CLI brings components into your project. Change the markup, adjust the styles,
@@ -280,7 +329,7 @@ export default function HomePage() {
           <div className="home-container">
             <div className="home-grid-heading">
               <div>
-                <span className="home-eyebrow">04 / YOUR DESIGN LANGUAGE</span>
+                <span className="home-eyebrow">05 / YOUR DESIGN LANGUAGE</span>
                 <h2>A theme that speaks your language.</h2>
                 <p className="home-description">
                   26 familiar CSS variables. Light and dark, considered together.
@@ -299,7 +348,7 @@ export default function HomePage() {
           <div className="home-container">
             <div className="home-grid-heading">
               <div>
-                <span className="home-eyebrow">05 / THE COMPONENT LIBRARY</span>
+                <span className="home-eyebrow">06 / THE COMPONENT LIBRARY</span>
                 <h2>
                   Good foundations.
                   <br />
@@ -347,56 +396,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section className="home-section home-foundation-section">
-          <div className="home-container">
-            <div className="home-foundation-heading">
-              <span className="home-eyebrow">06 / WHY BASE UI</span>
-              <h2>
-                The details you notice.
-                <br />
-                The foundations you trust.
-              </h2>
-              <p className="home-description">
-                Built on Base UI, the unstyled React component library from the creators of Material
-                UI and Radix. A shared behavior layer for interfaces that hold together.
-              </p>
-            </div>
-            <div className="home-foundations">
-              {[
-                {
-                  icon: KeyboardIcon,
-                  title: "Keyboard & focus",
-                  text: "Keyboard navigation, focus management and accessible semantics built into the primitives.",
-                },
-                {
-                  icon: LayersIcon,
-                  title: "Layers that cooperate",
-                  text: "Positioning, portals and dismiss behavior designed to work across menus, dialogs and popovers.",
-                },
-                {
-                  icon: CodeIcon,
-                  title: "Room to compose",
-                  text: "Unstyled primitives underneath. Your markup, styling and component composition on top.",
-                },
-              ].map((item) => (
-                <div key={item.title}>
-                  <item.icon size={20} aria-hidden="true" />
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              ))}
-            </div>
-            <a
-              href="https://base-ui.com/react/overview/about"
-              className="home-text-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Meet Base UI <ArrowUpRightIcon size={14} aria-hidden="true" />
-            </a>
-          </div>
-        </section>
-        <section className="home-section home-blocks-section">
+        <section id="blocks" className="home-section home-blocks-section">
           <div className="home-container">
             <div className="home-grid-heading">
               <div>
@@ -452,8 +452,8 @@ export default function HomePage() {
             <Link href="/docs/llms">
               <div>
                 <span className="home-eyebrow">IN YOUR EDITOR</span>
-                <h3>Documentation for your workflow.</h3>
-                <p>Examples, API references and Markdown exports.</p>
+                <h3>Built for AI coding agents.</h3>
+                <p>llms.txt, Markdown docs and rules that keep agents on Base UI.</p>
               </div>
               <ArrowUpRightIcon size={18} aria-hidden="true" />
             </Link>

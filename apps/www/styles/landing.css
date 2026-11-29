@@ -219,7 +219,8 @@
   line-height: 16px;
   box-shadow: none;
 }
-.setup-choices [aria-pressed="true"] {
+.setup-choices [aria-pressed="true"],
+.setup-choices [aria-checked="true"] {
   background: var(--accent);
   color: var(--accent-foreground);
   border-color: color-mix(in srgb, var(--accent-foreground) 22%, var(--border));
@@ -1420,7 +1421,8 @@
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px #ffffff22;
 }
-.theme-swatch-button[aria-pressed="true"] {
+.theme-swatch-button[aria-pressed="true"],
+.theme-swatch-button[aria-checked="true"] {
   border-color: var(--ring);
   background: var(--accent);
 }
@@ -2402,4 +2404,132 @@
 .setup-theme-preview .setup-preview-controls input,
 .setup-theme-preview .setup-preview-controls button {
   font-family: var(--font-body);
+}
+
+/* Create project v2: visible colour name, command in the sticky footer, larger preview. */
+.setup-swatch-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.setup-swatch-name {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.setup-command-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+.setup-footer-command {
+  padding: 10px max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+}
+.setup-footer-command .setup-output-label {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font:
+    10px/18px ui-monospace,
+    monospace;
+  color: var(--muted-foreground);
+}
+.setup-footer-command .setup-output-label > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.setup-footer-command pre {
+  max-height: 88px;
+  overflow-y: auto;
+  padding-block: 4px 6px;
+  font:
+    11px/20px ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.setup-footer-command .setup-error {
+  min-height: 0;
+  padding-top: 4px;
+}
+.project-setup-drawer .setup-command-footer .setup-output-actions {
+  border-top: 0;
+}
+/* The command lives in the sticky footer; the scroll area keeps only the follow-up step. */
+.setup-inline-command {
+  display: none;
+}
+.project-setup-drawer .setup-scroll .setup-output:not(:has(.setup-follow-up)) {
+  display: none;
+}
+/* Short screens (landscape phones, open keyboards): keep the footer compact instead. */
+@media (max-height: 640px) {
+  .setup-footer-command {
+    display: none;
+  }
+  .setup-inline-command {
+    display: block;
+  }
+  .project-setup-drawer .setup-scroll .setup-output:not(:has(.setup-follow-up)) {
+    display: block;
+  }
+}
+.project-setup-drawer .setup-output-label .code-copy-button,
+.setup-footer-command .setup-output-label .code-copy-button {
+  min-height: 28px;
+  height: 28px;
+  padding-inline: 8px;
+  font-size: 11px;
+}
+.setup-preview-pane {
+  margin-top: 16px;
+}
+.setup-preview-sample {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.setup-preview-sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.setup-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--foreground);
+}
+@media (min-width: 1100px) {
+  .project-setup-drawer[data-side="right"] {
+    width: min(980px, calc(100vw - 48px));
+  }
+  .project-setup-drawer .setup-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: 32px;
+    align-items: start;
+  }
+  .project-setup-drawer .setup-body > * {
+    grid-column: 1;
+  }
+  .project-setup-drawer .setup-body > .setup-preview-pane {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 0;
+    margin-top: 0;
+  }
+  .project-setup-drawer .setup-body > .setup-group + .setup-preview-pane + .setup-group {
+    margin-top: 24px;
+  }
 }

@@ -6,6 +6,8 @@ import { TerminalIcon, ArrowRightIcon, CheckIcon, XIcon, MoonIcon, SunIcon } fro
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Switch } from "@/components/ui/switch"
 import {
   DrawerTrigger,
   DrawerContent,
@@ -37,6 +39,8 @@ import {
 } from "@/lib/theme-presets"
 import {
   setupCommand,
+  setupFromSearchParams,
+  setupToSearchParams,
   changeProjectMode,
   setupFrameworks,
   setupManagers,
@@ -49,6 +53,26 @@ const frameworkOptions = setupFrameworks.map((framework) =>
   framework.value === "react" ? { ...framework, label: "Existing React" } : framework
 )
 
+// Single-choice rows are radio groups: one Tab stop, arrow keys move and select.
+function radioKeyHandler<T extends string>(
+  values: readonly T[],
+  value: T,
+  onChange: (v: T) => void
+) {
+  return (event: React.KeyboardEvent<HTMLElement>) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
+    if (!step) return
+    event.preventDefault()
+    const index = values.indexOf(value)
+    const next = values.at((index + step) % values.length) as T
+    onChange(next)
+    const group = event.currentTarget
+    requestAnimationFrame(() =>
+      group.querySelector<HTMLElement>(`[data-value="${CSS.escape(next)}"]`)?.focus()
+    )
+  }
+}
+
 function Choices<T extends string>({
   label,
   value,
@@ -60,16 +84,30 @@ function Choices<T extends string>({
   choices: readonly { value: T; label: string }[]
   onChange: (value: T) => void
 }) {
+  const labelId = React.useId()
+  const onKeyDown = radioKeyHandler(
+    choices.map((choice) => choice.value),
+    value,
+    onChange
+  )
   return (
     <fieldset className="setup-field">
-      <legend>{label}</legend>
-      <div className="setup-choices">
+      <legend id={labelId}>{label}</legend>
+      <div
+        className="setup-choices"
+        role="radiogroup"
+        aria-labelledby={labelId}
+        onKeyDown={onKeyDown}
+      >
         {choices.map((choice) => (
           <Button
             key={choice.value}
             variant="ghost"
             type="button"
-            aria-pressed={value === choice.value}
+            role="radio"
+            data-value={choice.value}
+            aria-checked={value === choice.value}
+            tabIndex={value === choice.value ? 0 : -1}
             onClick={() => onChange(choice.value)}
           >
             {choice.label}
@@ -145,11 +183,58 @@ function StartingThemePreview() {
         <Input aria-label="Try your starting theme input" placeholder="Try a focus state…" />
         <CopyButton key={css} text={css} showLabel label="Copy theme CSS" variant="default" />
       </div>
+      <div className="setup-preview-sample" aria-hidden="true" inert>
+        <div className="setup-preview-sample-row">
+          <Button size="sm">Publish</Button>
+          <Button size="sm" variant="outline">
+            Preview
+          </Button>
+          <Badge>New</Badge>
+          <Badge variant="outline">Draft</Badge>
+        </div>
+        <div className="setup-preview-sample-row">
+          <span className="setup-preview-toggle">
+            <Switch defaultChecked /> Notifications
+          </span>
+          <span className="setup-preview-toggle">
+            <Checkbox defaultChecked /> Weekly digest
+          </span>
+        </div>
+      </div>
       <div className="setup-preview-note">
         <Badge variant="outline">Editable source</Badge>
         <span>Your theme, in ordinary CSS.</span>
       </div>
     </div>
+  )
+}
+function GeneratedCommand({
+  command,
+  shareUrl,
+  idSuffix = "",
+}: {
+  command: ReturnType<typeof setupCommand>
+  shareUrl: string
+  idSuffix?: string
+}) {
+  return (
+    <>
+      <div className="setup-output-label">
+        <span>
+          <TerminalIcon size={14} aria-hidden="true" /> Generated command
+        </span>
+        <CopyButton key={shareUrl} text={shareUrl} showLabel label="Copy link" variant="ghost" />
+      </div>
+      {command.error ? (
+        <p id={`setup-error${idSuffix}`} role="status" className="setup-error">
+          {command.error}
+        </p>
+      ) : (
+        <pre data-base-ui-swipe-ignore tabIndex={0} role="region" aria-label="Setup command">
+          <code>{command.primary}</code>
+        </pre>
+      )}
+    </>
   )
 }
 export function SetupBuilder() {
@@ -181,6 +266,57 @@ export function SetupBuilder() {
   })
   const set = <K extends keyof SetupInput>(key: K, value: SetupInput[K]) =>
     setInput((previous) => ({ ...previous, [key]: value }))
+  // Shared links: apply a setup from the URL once, then keep the URL in sync while open.
+  const appliedFromUrl = React.useRef(false)
+  React.useEffect(() => {
+    if (appliedFromUrl.current || !preview.setupOpen) return
+    appliedFromUrl.current = true
+    const shared = setupFromSearchParams(new URLSearchParams(window.location.search))
+    setInput((previous) => {
+      const next = { ...previous, ...shared.input }
+      return shared.input.projectMode && shared.input.projectMode !== previous.projectMode
+        ? { ...changeProjectMode(previous, shared.input.projectMode), ...shared.input }
+        : next
+    })
+    if (shared.color) preview.setColor(shared.color)
+    if (shared.radius) preview.setRadius(shared.radius)
+    if (shared.bodyFont) preview.setBodyFont(shared.bodyFont)
+    if (shared.headingFont) preview.setHeadingFont(shared.headingFont)
+    if (shared.input.projectMode === "existing") {
+      setInput((previous) => ({
+        ...previous,
+        color: shared.color ?? previous.color,
+        radius: shared.radius ?? previous.radius,
+        bodyFont: shared.bodyFont ?? previous.bodyFont,
+        headingFont: shared.headingFont ?? previous.headingFont,
+      }))
+    }
+  }, [preview])
+  const shareParams = setupToSearchParams({
+    input,
+    color: preview.color,
+    radius: preview.radius,
+    bodyFont: preview.bodyFont,
+    headingFont: preview.headingFont,
+  })
+    .toString()
+    .replace("create=", "create")
+  React.useEffect(() => {
+    if (!preview.setupOpen || !appliedFromUrl.current) return
+    const next = `${window.location.pathname}?${shareParams}${window.location.hash}`
+    if (next !== window.location.pathname + window.location.search + window.location.hash) {
+      window.history.replaceState(null, "", next)
+    }
+  }, [preview.setupOpen, shareParams])
+  const [origin, setOrigin] = React.useState("")
+  React.useEffect(() => setOrigin(window.location.origin), [])
+  const shareUrl = `${origin}/?${shareParams}`
+  const colorIds = Object.keys(themePresets.colors) as ColorPreset[]
+  const selectColor = (id: ColorPreset) => {
+    preview.setColor(id)
+    set("color", id)
+  }
+  const onColorKeyDown = radioKeyHandler(colorIds, preview.color, selectColor)
   const availableFrameworks = frameworkOptions.filter(
     (f) => input.projectMode === "existing" || f.value !== "react"
   )
@@ -277,32 +413,46 @@ export function SetupBuilder() {
             <section className="setup-group" aria-labelledby="setup-appearance">
               <h3 id="setup-appearance">Appearance</h3>
               <fieldset className="setup-field setup-color-field">
-                <legend>Theme color</legend>
-                <div className="setup-swatches">
-                  {Object.entries(themePresets.colors).map(([id, preset]) => (
-                    <Button
-                      key={id}
-                      type="button"
-                      variant="ghost"
-                      className="theme-swatch-button"
-                      aria-label={`${preset.label} theme`}
-                      title={preset.label}
-                      aria-pressed={preview.color === id}
-                      onClick={() => {
-                        preview.setColor(id as ColorPreset)
-                        set("color", id as ColorPreset)
-                      }}
-                    >
-                      <span
-                        style={{
-                          backgroundColor: preset.light["--primary"],
-                          color: preset.light["--primary-foreground"],
-                        }}
-                      >
-                        {preview.color === id && <CheckIcon size={12} aria-hidden="true" />}
-                      </span>
-                    </Button>
-                  ))}
+                <legend id="setup-color-label">Theme color</legend>
+                <div className="setup-swatch-row">
+                  <div
+                    className="setup-swatches"
+                    role="radiogroup"
+                    aria-labelledby="setup-color-label"
+                    onKeyDown={onColorKeyDown}
+                  >
+                    {colorIds.map((id) => {
+                      const preset = themePresets.colors[id]
+                      const checked = preview.color === id
+                      return (
+                        <Button
+                          key={id}
+                          type="button"
+                          variant="ghost"
+                          role="radio"
+                          data-value={id}
+                          className="theme-swatch-button"
+                          aria-label={preset.label}
+                          title={preset.label}
+                          aria-checked={checked}
+                          tabIndex={checked ? 0 : -1}
+                          onClick={() => selectColor(id)}
+                        >
+                          <span
+                            style={{
+                              backgroundColor: preset.light["--primary"],
+                              color: preset.light["--primary-foreground"],
+                            }}
+                          >
+                            {checked && <CheckIcon size={12} aria-hidden="true" />}
+                          </span>
+                        </Button>
+                      )
+                    })}
+                  </div>
+                  <span className="setup-swatch-name" aria-hidden="true">
+                    {themePresets.colors[preview.color].label}
+                  </span>
                 </div>
               </fieldset>
               <Choices
@@ -362,7 +512,6 @@ export function SetupBuilder() {
                   </div>
                 )
               })}
-              <StartingThemePreview />
               {input.projectMode === "existing" && (
                 <p className="setup-theme-safety">
                   {input.color || input.radius || input.bodyFont || input.headingFont ? (
@@ -389,6 +538,9 @@ export function SetupBuilder() {
                 </p>
               )}
             </section>
+            <div className="setup-preview-pane">
+              <StartingThemePreview />
+            </div>
             {(input.projectMode === "new" || input.structure === "monorepo") && (
               <section className="setup-group" aria-labelledby="setup-project-details">
                 <h3 id="setup-project-details">
@@ -432,21 +584,9 @@ export function SetupBuilder() {
             </p>
           </div>
           <div className="setup-output">
-            <div className="setup-output-label">
-              <span>
-                <TerminalIcon size={14} aria-hidden="true" /> Generated command
-              </span>
-              <span>{input.packageManager}</span>
+            <div className="setup-inline-command">
+              <GeneratedCommand command={command} shareUrl={shareUrl} />
             </div>
-            {command.error ? (
-              <p id="setup-error" role="status" className="setup-error">
-                {command.error}
-              </p>
-            ) : (
-              <pre data-base-ui-swipe-ignore tabIndex={0} role="region" aria-label="Setup command">
-                <code>{command.primary}</code>
-              </pre>
-            )}
             {!command.error && command.followUp && (
               <details className="setup-follow-up">
                 <summary data-base-ui-swipe-ignore>
@@ -460,17 +600,22 @@ export function SetupBuilder() {
             )}
           </div>
         </div>
-        <div className="setup-output-actions">
-          {!command.error && (
-            <CopyButton
-              key={command.primary}
-              text={command.primary}
-              showLabel
-              label="Copy command"
-              variant="default"
-            />
-          )}
-          <DrawerClose render={<Button variant="outline" />}>Done</DrawerClose>
+        <div className="setup-command-footer">
+          <div className="setup-footer-command">
+            <GeneratedCommand command={command} shareUrl={shareUrl} idSuffix="-footer" />
+          </div>
+          <div className="setup-output-actions">
+            {!command.error && (
+              <CopyButton
+                key={command.primary}
+                text={command.primary}
+                showLabel
+                label="Copy command"
+                variant="default"
+              />
+            )}
+            <DrawerClose render={<Button variant="outline" />}>Done</DrawerClose>
+          </div>
         </div>
       </div>
     </DrawerContent>

@@ -45,8 +45,8 @@ try {
       const drawer = page.locator(".project-setup-drawer")
       const command = () =>
         drawer.getByRole("region", { name: "Setup command", exact: true }).innerText()
-      await drawer.getByRole("button", { name: "pnpm", exact: true }).click()
-      await drawer.getByRole("button", { name: "Monorepo", exact: true }).click()
+      await drawer.getByRole("radio", { name: "pnpm", exact: true }).click()
+      await drawer.getByRole("radio", { name: "Monorepo", exact: true }).click()
       await drawer.locator("#setup-project").fill("my-app-online")
       await drawer.getByRole("combobox", { name: "Framework", exact: true }).click()
       await page.getByRole("listbox").waitFor()
@@ -123,7 +123,7 @@ try {
       }
       const preview = drawer.locator(".setup-theme-preview")
       for (const [color, preset] of Object.entries(theme.presets.colors)) {
-        await drawer.getByRole("button", { name: preset.label + " theme", exact: true }).click()
+        await drawer.getByRole("radio", { name: preset.label, exact: true }).click()
         for (const token of ["--primary", "--border", "--input", "--ring"])
           assert.equal(
             await preview.evaluate(
@@ -135,7 +135,7 @@ try {
         assert.ok((await command()).includes("--color " + color))
       }
       for (const [radius, preset] of Object.entries(theme.presets.radii)) {
-        await drawer.getByRole("button", { name: preset.label, exact: true }).click()
+        await drawer.getByRole("radio", { name: preset.label, exact: true }).click()
         assert.equal(
           await preview.evaluate((e) => getComputedStyle(e).getPropertyValue("--radius").trim()),
           preset.value
@@ -150,8 +150,8 @@ try {
         await drawer.getByRole("combobox", { name: label, exact: true }).click()
         await page.getByRole("option", { name: option, exact: true }).click()
       }
-      await drawer.getByRole("button", { name: "Iris theme", exact: true }).click()
-      await drawer.getByRole("button", { name: "Rounded", exact: true }).click()
+      await drawer.getByRole("radio", { name: "Iris", exact: true }).click()
+      await drawer.getByRole("radio", { name: "Rounded", exact: true }).click()
       const expected =
         "pnpm dlx baseui-cn@latest create my-app-online --framework next --package-manager pnpm --monorepo --color iris --radius lg --body-font inter --heading-font space-grotesk"
       assert.equal(await command(), expected)
@@ -168,7 +168,7 @@ try {
         assert.equal(copiedCss.split(`@import "${entry}";`).length - 1, 1)
       assert.ok(copiedCss.includes("h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }"))
       assert.ok(copiedCss.includes("--font-body:"))
-      await drawer.getByRole("button", { name: "Existing project", exact: true }).click()
+      await drawer.getByRole("radio", { name: "Existing project", exact: true }).click()
       assert.equal(await command(), "pnpm dlx baseui-cn@latest init")
       assert.equal(
         await drawer
@@ -187,7 +187,7 @@ try {
         await drawer.locator(".setup-caption").innerText(),
         /Run this from the existing workspace root\./
       )
-      await drawer.getByRole("button", { name: "New project", exact: true }).click()
+      await drawer.getByRole("radio", { name: "New project", exact: true }).click()
       assert.equal(await drawer.locator("#setup-workspace").count(), 0)
       assert.doesNotMatch(await command(), /init|--workspace/)
       await drawer.getByRole("button", { name: "Done", exact: true }).click()

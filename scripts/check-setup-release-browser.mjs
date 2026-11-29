@@ -48,13 +48,13 @@ try {
         enabled ? 1 : 0
       )
       await drawer.getByRole("heading", { name: "Create new project", exact: true }).waitFor()
-      await drawer.getByRole("button", { name: "pnpm", exact: true }).click()
+      await drawer.getByRole("radio", { name: "pnpm", exact: true }).click()
       await drawer.locator("#setup-project").fill("my-app-online")
       assert.match(
         await capture("new"),
         /create my-app-online --framework next --package-manager pnpm --color iris --radius lg/
       )
-      await drawer.getByRole("button", { name: "Monorepo", exact: true }).click()
+      await drawer.getByRole("radio", { name: "Monorepo", exact: true }).click()
       assert.match(await capture("new-monorepo"), /create my-app-online.*--monorepo/)
       assert.doesNotMatch(await command(), /--workspace/)
       await drawer.getByRole("combobox", { name: "Framework", exact: true }).click()
@@ -65,7 +65,7 @@ try {
       )
       await page.keyboard.press("Escape")
       await page.getByRole("listbox").waitFor({ state: "hidden" })
-      await drawer.getByRole("button", { name: "Existing project", exact: true }).click()
+      await drawer.getByRole("radio", { name: "Existing project", exact: true }).click()
       await drawer
         .getByRole("heading", { name: "Initialize existing project", exact: true })
         .waitFor()
@@ -77,12 +77,12 @@ try {
         await capture("existing-monorepo"),
         "pnpm dlx baseui-cn@latest init --workspace apps/web"
       )
-      await drawer.getByRole("button", { name: "Single app", exact: true }).click()
+      await drawer.getByRole("radio", { name: "Single app", exact: true }).click()
       assert.equal(
         await capture("existing-single-hidden-workspace"),
         "pnpm dlx baseui-cn@latest init"
       )
-      await drawer.getByRole("button", { name: "New project", exact: true }).click()
+      await drawer.getByRole("radio", { name: "New project", exact: true }).click()
       await drawer.getByRole("heading", { name: "Create new project", exact: true }).waitFor()
       assert.equal(await drawer.locator("#setup-project").inputValue(), "my-app")
       assert.equal(await drawer.locator("#setup-workspace").count(), 0)
