@@ -28,9 +28,7 @@ export function SiteHeader() {
       href: "/docs/components/button",
       active: pathname.startsWith("/docs/components") && !isBlock,
     },
-    ...(firstBlock
-      ? [{ label: "Blocks", href: `/docs/components/${firstBlock.name}`, active: isBlock }]
-      : []),
+    ...(firstBlock ? [{ label: "Blocks", href: "/#blocks", active: isBlock }] : []),
   ]
 
   return (

@@ -77,9 +77,26 @@
     "--radius-xl": "calc(var(--radius) + 4px)"
   },
   "presets": {
-    "defaultColor": "iris",
+    "defaultColor": "cyan",
     "defaultRadius": "lg",
     "colors": {
+      "cyan": {
+        "label": "Cyan",
+        "light": {
+          "--primary": "#0b6a85",
+          "--primary-foreground": "#ffffff",
+          "--accent": "#ecf9fc",
+          "--accent-foreground": "#0b6680",
+          "--ring": "#1a97b8"
+        },
+        "dark": {
+          "--primary": "#6ed6ee",
+          "--primary-foreground": "#0c1f24",
+          "--accent": "#1f2d31",
+          "--accent-foreground": "#8fe1f4",
+          "--ring": "#5fb3c8"
+        }
+      },
       "iris": {
         "label": "Iris",
         "light": {

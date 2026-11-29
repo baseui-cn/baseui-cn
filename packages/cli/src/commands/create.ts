@@ -8,7 +8,6 @@ import { themePresets } from "../utils/theme.generated"
 import {
   themeQuestions,
   validateThemeOptions,
-  type ColorPreset,
   type RadiusPreset,
   type ThemeOptions,
 } from "../utils/theme-options"
@@ -42,7 +41,8 @@ export interface CreatePlan {
   framework: CreateFramework
   packageManager: PackageManager
   monorepo: boolean
-  color: ColorPreset
+  /** A preset name or a 6-digit hex color. */
+  color: string
   radius: RadiusPreset
   bodyFont: keyof typeof typography.fonts
   headingFont: keyof typeof typography.fonts
@@ -211,7 +211,7 @@ export async function resolveCreatePlan(
     packageManager:
       (options.packageManager as PackageManager) ?? answers.packageManager ?? detectedPm,
     monorepo: options.monorepo ?? answers.monorepo ?? false,
-    color: color as ColorPreset,
+    color,
     radius: radius as RadiusPreset,
     bodyFont,
     headingFont,

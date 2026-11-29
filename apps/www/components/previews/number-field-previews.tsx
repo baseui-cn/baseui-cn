@@ -32,7 +32,7 @@ function NumberFieldBasicPreview() {
       <NumberField defaultValue={0}>
         <NumberFieldGroup>
           <NumberFieldDecrement />
-          <NumberFieldInput />
+          <NumberFieldInput aria-label="Quantity" />
           <NumberFieldIncrement />
         </NumberFieldGroup>
       </NumberField>
@@ -119,11 +119,7 @@ function NumberFieldDisabledPreview() {
 function NumberFieldFormatPreview() {
   return (
     <div className="w-full max-w-48">
-      <NumberField
-        defaultValue={1250}
-        step={100}
-        format={{ style: "currency", currency: "USD" }}
-      >
+      <NumberField defaultValue={1250} step={100} format={{ style: "currency", currency: "USD" }}>
         <NumberFieldScrubArea label="Price" />
         <NumberFieldGroup>
           <NumberFieldDecrement />

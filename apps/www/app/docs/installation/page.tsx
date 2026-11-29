@@ -59,8 +59,8 @@ pnpm dlx baseui-cn@latest create my-app --framework next --package-manager pnpm`
       <section id="setup-theme" className="flex flex-col gap-4">
         <h2>Choose a theme</h2>
         <p className="text-sm text-muted-foreground">
-          Fresh setup defaults to Iris, Rounded and system typography. Create and init accept
-          --color, --radius, --body-font and --heading-font. Existing appearance is preserved unless
+          Fresh setup defaults to Cyan, Rounded and system typography. Create and init accept
+          --color (a preset or any 6-digit hex such as e11d48), --radius, --body-font and --heading-font. Existing appearance is preserved unless
           you explicitly pass those flags or choose new values interactively. Color applies the
           complete light/dark palette, including border, input and ring; radius controls the derived
           radii.

@@ -5,7 +5,8 @@ import { MoonIcon, SunIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { themePresets, themeVariables, defaultColor, defaultRadius } from "@/lib/theme-presets"
+import { colorLabel, themePresets, themeVariables, defaultRadius } from "@/lib/theme-presets"
+import { useHomeTheme } from "@/components/shared/home-theme-provider"
 
 const variables = [
   "background",
@@ -19,7 +20,8 @@ const variables = [
 ]
 export function HomeThemePreview() {
   const [dark, setDark] = React.useState(false)
-  const selection = { color: defaultColor, radius: defaultRadius }
+  const { color } = useHomeTheme()
+  const selection = { color, radius: defaultRadius }
   const values = themeVariables(selection.color, selection.radius, dark ? "dark" : "light")
   return (
     <div className="theme-exhibit">
@@ -71,8 +73,8 @@ export function HomeThemePreview() {
           Your point of view.
         </h3>
         <p>
-          {themePresets.colors[selection.color].label} ·{" "}
-          {themePresets.radii[selection.radius].label}. Your starting point, in ordinary CSS.
+          {colorLabel(selection.color)} · {themePresets.radii[selection.radius].label}. Your
+          starting point, in ordinary CSS.
         </p>
         <label htmlFor="theme-preview-input" className="sr-only">
           Try the themed input

@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, types, tests and registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@d9184bf108216479bc5a137cc391f4d7b14c870b # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build registry, previews, docs markdown and llms.txt
+        run: pnpm run build:all
+      - name: Generated files are committed
+        run: git diff --exit-code -- apps/www/public apps/www/lib/__generated__ packages llms.txt README.md
+      - run: pnpm run typecheck
+      - run: pnpm --filter @baseui-cn/www lint
+      - name: Component unit and accessibility tests
+        run: pnpm test
+      - run: pnpm run registry:check
+      - run: pnpm run theme:check
+      - run: pnpm run theme:fixtures
+      - run: pnpm run llms:check
+      - run: pnpm --filter ./packages/cli build
+      - run: pnpm run cli:fixtures
+
+  browser:
+    name: Site build and overlay browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@d9184bf108216479bc5a137cc391f4d7b14c870b # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:all
+      - name: Build the docs site
+        run: pnpm --filter @baseui-cn/www build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Install Chromium and WebKit
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - name: Start the site
+        run: |
+          pnpm --filter @baseui-cn/www start -p 3142 &
+          npx --yes wait-on@8.0.3 --timeout 60000 http://127.0.0.1:3142/docs/components/drawer
+      - name: Overlay composition (Select in Drawer, Toast over Drawer, Drawer sides)
+        run: pnpm run overlays:browser
+        env:
+          OVERLAY_ORIGIN: http://127.0.0.1:3142
+      - name: Overlay composition and Create project layout in WebKit (Safari)
+        run: pnpm run overlays:browser
+        env:
+          OVERLAY_ORIGIN: http://127.0.0.1:3142
+          OVERLAY_BROWSER: webkit

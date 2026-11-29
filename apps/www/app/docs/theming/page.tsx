@@ -32,8 +32,9 @@ export default function ThemingPage() {
       <section id="theme-presets" className="flex flex-col gap-4">
         <h2>Choose your starting theme</h2>
         <p className="text-sm text-muted-foreground">
-          Iris is the default color identity, with Rounded (0.75rem) geometry. Choose a preset when
-          creating an app or explicitly update an existing theme. Color changes primary, accent and
+          Cyan is the default color identity, with Rounded (0.75rem) geometry. Choose a preset, or
+          pass any 6-digit hex color (for example <code>--color e11d48</code>) and baseui-cn derives
+          accessible light and dark primary, accent and ring values from it. Color changes primary, accent and
           focus variables; Graphite surfaces and semantic success, warning, info and destructive
           colors remain independent.
         </p>
@@ -52,7 +53,10 @@ export default function ThemingPage() {
           .
         </p>
         <CodeBlock
-          code={`npx baseui-cn@latest create my-app --framework next --color iris --radius lg
+          code={`npx baseui-cn@latest create my-app --framework next --color cyan --radius lg
+
+# Any hex color works too (no "#", so your shell keeps it)
+npx baseui-cn@latest create my-app --framework next --color e11d48
 
 # Explicitly replace color and radius in an existing app
 npx baseui-cn@latest init --color emerald --radius xl
@@ -160,15 +164,15 @@ npx baseui-cn@latest init -y`}
           </p>
         </div>
         <CodeBlock
-          code={`/* Example: start with Iris, then customize locally */
+          code={`/* Example: start with Cyan, then customize locally */
 :root {
-${Object.entries(theme.presets.colors.iris.light)
+${Object.entries(theme.presets.colors.cyan.light)
   .map(([key, value]) => `  ${key}: ${value};`)
   .join("\n")}
   --radius: ${theme.presets.radii.lg.value};
 }
 .dark {
-${Object.entries(theme.presets.colors.iris.dark)
+${Object.entries(theme.presets.colors.cyan.dark)
   .map(([key, value]) => `  ${key}: ${value};`)
   .join("\n")}
 }
