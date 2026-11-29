@@ -251,9 +251,12 @@
   overflow-x: auto;
   padding: 4px;
 }
-.preview-specimen > * {
-  flex-shrink: 0;
-  max-width: 100%;
+/* Layered so a preview's own max-w-* utilities still apply. */
+@layer base {
+  .preview-specimen > * {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
 }
 .preview-code-panel {
   min-width: 0;
@@ -321,7 +324,13 @@
   width: 100%;
   justify-content: flex-start;
   overflow-x: auto;
+  /* Without this, overflow-x: auto makes the list scroll vertically too. */
+  overflow-y: hidden;
   padding-inline: 8px;
+}
+/* The underline normally sits 1px below the list; keep it inside so the list doesn't clip it. */
+.package-manager-tabs > [role="tablist"] > [data-slot="tab-indicator"] {
+  --tw-translate-y: 0px;
 }
 .package-manager-tabs > [role="tabpanel"] {
   margin: 0;
