@@ -61,8 +61,8 @@ jobs:
         run: pnpm --filter @baseui-cn/www build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install Chromium and WebKit
+        run: pnpm exec playwright install --with-deps chromium webkit
       - name: Start the site
         run: |
           pnpm --filter @baseui-cn/www start -p 3142 &
@@ -71,3 +71,8 @@ jobs:
         run: pnpm run overlays:browser
         env:
           OVERLAY_ORIGIN: http://127.0.0.1:3142
+      - name: Overlay composition and Create project layout in WebKit (Safari)
+        run: pnpm run overlays:browser
+        env:
+          OVERLAY_ORIGIN: http://127.0.0.1:3142
+          OVERLAY_BROWSER: webkit

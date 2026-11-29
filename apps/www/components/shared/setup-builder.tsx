@@ -95,8 +95,12 @@ function Choices<T extends string>({
     onChange
   )
   return (
-    <fieldset className="setup-field">
-      <legend id={labelId}>{label}</legend>
+    // A div, not a fieldset: Safari does not treat a fieldset's legend as a grid item,
+    // which collapsed these rows into the label column.
+    <div className="setup-field">
+      <span id={labelId} className="setup-field-label">
+        {label}
+      </span>
       <div
         className="setup-choices"
         role="radiogroup"
@@ -118,7 +122,7 @@ function Choices<T extends string>({
           </Button>
         ))}
       </div>
-    </fieldset>
+    </div>
   )
 }
 export function CreateProjectTrigger() {
@@ -420,8 +424,10 @@ export function SetupBuilder() {
             </section>
             <section className="setup-group" aria-labelledby="setup-appearance">
               <h3 id="setup-appearance">Appearance</h3>
-              <fieldset className="setup-field setup-color-field">
-                <legend id="setup-color-label">Theme color</legend>
+              <div className="setup-field setup-color-field">
+                <span id="setup-color-label" className="setup-field-label">
+                  Theme color
+                </span>
                 <div className="setup-swatch-row">
                   <div
                     className="setup-swatches"
@@ -472,7 +478,7 @@ export function SetupBuilder() {
                     {colorLabel(preview.color)}
                   </span>
                 </div>
-              </fieldset>
+              </div>
               <Choices
                 label="Radius"
                 value={preview.radius}
@@ -632,7 +638,6 @@ export function SetupBuilder() {
                 variant="default"
               />
             )}
-            <DrawerClose render={<Button variant="outline" />}>Done</DrawerClose>
           </div>
         </div>
       </div>

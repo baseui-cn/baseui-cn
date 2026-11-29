@@ -9,14 +9,19 @@ const modulePath = process.env.PLAYWRIGHT_MODULE
 const playwright = await import(
   modulePath?.startsWith("/") ? pathToFileURL(modulePath).href : (modulePath ?? "playwright")
 )
-const chromium = playwright.chromium ?? playwright.default.chromium
+// OVERLAY_BROWSER=webkit runs the same checks in Safari's engine.
+const browserName = process.env.OVERLAY_BROWSER ?? "chromium"
+const browserType = playwright[browserName] ?? playwright.default[browserName]
 const origin = process.env.OVERLAY_ORIGIN ?? "http://127.0.0.1:3142"
 assert.ok(["localhost", "127.0.0.1"].includes(new URL(origin).hostname), "Local QA only")
 
-const browser = await chromium.launch({
+const browser = await browserType.launch({
   headless: true,
-  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+  ...(process.env.CHROME_PATH && browserName === "chromium"
+    ? { executablePath: process.env.CHROME_PATH }
+    : {}),
 })
+console.log(`Browser: ${browserName}`)
 
 const failures = []
 async function check(name, fn) {
@@ -105,6 +110,38 @@ try {
       assert.equal(new URL(page.url()).search, "", "Closing the dialog clears the setup query")
     }
   )
+
+  await check("Create project fields lay out and respond to clicks", async () => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`${origin}/?create`, { waitUntil: "networkidle" })
+    const drawer = page.getByRole("dialog", { name: "Create new project" })
+    await drawer.waitFor()
+    for (const name of ["Project", "Structure", "Package manager", "Theme color"]) {
+      const group = drawer.getByRole("radiogroup", { name, exact: true })
+      const box = await group.boundingBox()
+      assert.ok(box && box.width > 200, `${name} options have room (width ${box?.width})`)
+    }
+    const swatch = await drawer.getByRole("radio", { name: "Rose", exact: true }).boundingBox()
+    assert.ok(swatch && swatch.width >= 20, `Swatches are visible (width ${swatch?.width})`)
+    const managers = drawer.getByRole("radiogroup", { name: "Package manager" })
+    await managers.getByRole("radio", { name: "bun" }).click()
+    assert.equal(
+      await managers.getByRole("radio", { name: "bun" }).getAttribute("aria-checked"),
+      "true"
+    )
+    await drawer.getByRole("radio", { name: "Rose", exact: true }).click()
+    assert.match(
+      await drawer.getByRole("region", { name: "Setup command" }).first().innerText(),
+      /^bunx .* --color rose /
+    )
+    const copy = await drawer
+      .getByRole("button", { name: "Copy command", exact: true })
+      .boundingBox()
+    const panel = await drawer.boundingBox()
+    assert.ok(copy && panel && copy.width < panel.width / 2, "Copy command is compact")
+    await drawer.getByRole("button", { name: "Close project setup", exact: true }).click()
+    await drawer.waitFor({ state: "detached" })
+  })
 
   await check("No uncaught page errors", async () => {
     assert.deepEqual(pageErrors, [])

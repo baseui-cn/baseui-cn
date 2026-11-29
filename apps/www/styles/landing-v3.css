@@ -752,3 +752,18 @@
   flex-wrap: wrap;
   row-gap: 8px;
 }
+
+/* Create project dialog: field labels are spans (see Choices), and Copy command is compact. */
+.setup-field-label {
+  display: block;
+}
+.project-setup-drawer .setup-command-footer .setup-output-actions {
+  justify-content: flex-end;
+}
+.project-setup-drawer .setup-command-footer .setup-output-actions .code-copy-button {
+  width: auto;
+  padding-inline: 18px;
+}
+.project-setup-drawer .setup-command-footer .setup-output-actions > span {
+  flex: 0 0 auto;
+}

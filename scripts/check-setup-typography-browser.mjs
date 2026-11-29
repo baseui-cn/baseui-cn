@@ -190,7 +190,7 @@ try {
       await drawer.getByRole("radio", { name: "New project", exact: true }).click()
       assert.equal(await drawer.locator("#setup-workspace").count(), 0)
       assert.doesNotMatch(await command(), /init|--workspace/)
-      await drawer.getByRole("button", { name: "Done", exact: true }).click()
+      await drawer.getByRole("button", { name: "Close project setup", exact: true }).click()
       await drawer.waitFor({ state: "hidden" })
       await trigger.click()
       assert.doesNotMatch(await command(), /init|--workspace/)

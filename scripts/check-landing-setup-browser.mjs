@@ -240,7 +240,16 @@ try {
       }
     }
     check(`${theme}: all five frameworks and four package managers`)
-    for (const color of ["Cyan", "Iris", "Blue", "Violet", "Emerald", "Orange", "Rose", "Neutral"]) {
+    for (const color of [
+      "Cyan",
+      "Iris",
+      "Blue",
+      "Violet",
+      "Emerald",
+      "Orange",
+      "Rose",
+      "Neutral",
+    ]) {
       await drawer.getByRole("radio", { name: color, exact: true }).click()
       assert.equal(
         await drawer.getByRole("radio", { name: color, exact: true }).getAttribute("aria-checked"),
@@ -330,7 +339,7 @@ try {
       await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
       true
     )
-    await drawer.getByRole("button", { name: "Done", exact: true }).click()
+    await drawer.getByRole("button", { name: "Close project setup", exact: true }).click()
     await drawer.waitFor({ state: "hidden" })
     assert.equal(await trigger.evaluate((e) => e === document.activeElement), true)
     // Closing and reopening preserves the local draft.
@@ -343,7 +352,9 @@ try {
     await page.mouse.wheel(0, -400)
     await page.waitForTimeout(100)
     assert.notEqual(await page.evaluate(() => scrollY), y, "Body scrolling restored")
-    check(`${theme}: Done, final CTA focus return, draft preservation and body scrolling restored`)
+    check(
+      `${theme}: close button, final CTA focus return, draft preservation and body scrolling restored`
+    )
     await context.close()
   }
   assert.deepEqual(errors, [])

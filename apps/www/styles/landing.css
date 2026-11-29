@@ -54,7 +54,7 @@
 }
 .setup-framework > label,
 .setup-name > label,
-.setup-field legend {
+.setup-field .setup-field-label {
   color: var(--muted-foreground);
   font-size: 11px;
   line-height: 18px;
@@ -75,7 +75,7 @@
   min-width: 0;
   align-items: center;
 }
-.setup-field legend {
+.setup-field .setup-field-label {
   float: left;
   width: 100px;
   padding-block: 12px;
@@ -188,7 +188,7 @@
 .quick-install .setup-field {
   display: block;
 }
-.quick-install .setup-field legend {
+.quick-install .setup-field .setup-field-label {
   float: none;
   width: auto;
   padding: 0 0 10px;
@@ -393,7 +393,7 @@
   .setup-framework {
     grid-template-columns: 82px minmax(0, 1fr);
   }
-  .setup-field legend {
+  .setup-field .setup-field-label {
     width: 82px;
   }
   .setup-choices button[data-slot="button"] {
@@ -417,7 +417,7 @@
   .setup-framework {
     grid-template-columns: 120px minmax(0, 1fr);
   }
-  .setup-field legend {
+  .setup-field .setup-field-label {
     width: 120px;
   }
   .setup-choices button[data-slot="button"] {
@@ -443,7 +443,7 @@
   .setup-field {
     display: block;
   }
-  .setup-field legend {
+  .setup-field .setup-field-label {
     float: none;
     padding: 0 0 7px;
     width: auto;
@@ -594,7 +594,7 @@
   border-color: var(--ring);
   background: var(--accent);
 }
-.setup-color-field legend {
+.setup-color-field .setup-field-label {
   padding-block: 8px;
 }
 .setup-theme-safety {
@@ -617,7 +617,7 @@
     height: 40px;
     min-height: 40px;
   }
-  .setup-color-field legend {
+  .setup-color-field .setup-field-label {
     padding-block: 0 7px;
   }
   .setup-theme-safety button {
@@ -712,7 +712,7 @@
   gap: 10px;
   align-items: center;
 }
-.project-setup-drawer .setup-field legend {
+.project-setup-drawer .setup-field .setup-field-label {
   float: left;
   width: 96px;
   padding-block: 10px;
@@ -1205,7 +1205,7 @@
   .project-setup-drawer .setup-name {
     display: block;
   }
-  .project-setup-drawer .setup-field legend {
+  .project-setup-drawer .setup-field .setup-field-label {
     float: none;
     width: auto;
     padding: 0 0 7px;
