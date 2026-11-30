@@ -16,7 +16,37 @@ import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
-import "@/styles/time-picker.styles.css"
+// Control corners sit 2px inside the panel radius.
+const controlRadius = "rounded-[max(0px,calc(var(--radius,0.5rem)_-_2px))]"
+
+const focusRing =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+
+// Shell width follows the surface, mode, seconds and orientation.
+function shellWidthClassName(
+  surface: "popover" | "dialog" | "static",
+  mode: TimePickerMode,
+  seconds: boolean,
+  landscape: boolean
+) {
+  if (surface === "popover") {
+    if (mode === "list" && landscape)
+      return seconds ? "[--tp-shell-w:35rem]" : "[--tp-shell-w:30rem]"
+    if (landscape) return "[--tp-shell-w:31rem]"
+    if (mode === "list") return seconds ? "[--tp-shell-w:23rem]" : "[--tp-shell-w:18rem]"
+  }
+  if (surface === "static" && mode === "list")
+    return seconds ? "[--tp-shell-w:23rem]" : "[--tp-shell-w:18rem]"
+  if (landscape && surface !== "popover") return "[--tp-shell-w:40rem]"
+  return "[--tp-shell-w:20rem] data-[size=sm]:[--tp-shell-w:18rem] data-[size=lg]:[--tp-shell-w:22rem]"
+}
+
+// The overlay owns the frame: no padding, and a ring instead of a border.
+const overlayFrameClassName =
+  "max-h-none gap-0 rounded-[calc(var(--radius)+4px)] border-0 p-0 text-sm/[calc(1.25/0.875)] shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_5%,transparent),0_25px_50px_-12px_rgb(0_0_0/0.25)] transition-none scale-none data-starting-style:scale-none data-ending-style:scale-none dark:shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_5%,transparent),0_25px_50px_-12px_rgb(0_0_0/0.25)]"
+
+// Small footer and header buttons keep the picker's own type scale and touch size.
+const pickerButtonClassName = "text-[0.98rem]/4.5 pointer-coarse:min-h-0 pointer-coarse:min-w-0"
 
 export type TimeValue = string
 export type TimeFormat = "12h" | "24h"
@@ -845,17 +875,32 @@ function TimePickerProvider({
 }
 
 function TimePickerPeriodToggle() {
-  const { parts, format, disabled, setPeriod } = useTimePickerContext()
+  const { parts, format, disabled, setPeriod, orientation } = useTimePickerContext()
   if (format !== "12h") return null
+  const landscape = orientation === "landscape"
   const period = parts.hour >= 12 ? "PM" : "AM"
 
   return (
-    <div className="tp-period" aria-label="Select AM or PM">
+    <div
+      className={cn(
+        "tp-period grid flex-none overflow-hidden border border-border",
+        controlRadius,
+        landscape ? "grid-cols-2" : "grid-cols-1"
+      )}
+      aria-label="Select AM or PM"
+    >
       {(["AM", "PM"] as const).map((option) => (
         <button
           key={option}
           type="button"
-          className="tp-period_button"
+          className={cn(
+            "tp-period_button h-7 min-w-11 cursor-pointer border-0 px-2.5 text-xs font-semibold disabled:cursor-not-allowed",
+            focusRing,
+            landscape ? "[&+&]:border-s [&+&]:border-border" : "[&+&]:border-t [&+&]:border-border",
+            period === option
+              ? "bg-primary text-primary-foreground"
+              : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
           data-selected={period === option || undefined}
           aria-pressed={period === option}
           disabled={disabled}
@@ -869,14 +914,28 @@ function TimePickerPeriodToggle() {
 }
 
 function TimePickerDisplay() {
-  const { parts, format, showSeconds, activeView, disabled, setActiveView, moveView, classNames } =
-    useTimePickerContext()
+  const {
+    parts,
+    format,
+    showSeconds,
+    activeView,
+    disabled,
+    setActiveView,
+    moveView,
+    classNames,
+    orientation,
+  } = useTimePickerContext()
   const hour = format === "12h" ? parts.hour % 12 || 12 : parts.hour
+  const landscape = orientation === "landscape"
 
   const segment = (view: TimePickerView, value: number) => (
     <button
       type="button"
-      className="tp-display_segment"
+      className={cn(
+        "tp-display_segment h-11 min-w-10 cursor-pointer border-0 bg-transparent px-1 text-inherit hover:bg-muted hover:text-foreground disabled:cursor-not-allowed data-[active=true]:bg-muted data-[active=true]:text-foreground",
+        controlRadius,
+        focusRing
+      )}
       data-active={activeView === view || undefined}
       aria-pressed={activeView === view}
       disabled={disabled}
@@ -887,9 +946,26 @@ function TimePickerDisplay() {
   )
 
   return (
-    <div className={cn("tp-display", classNames?.header, classNames?.display)}>
-      <div className="tp-display_row">
-        <div className="tp-display_time" aria-label="Selected time">
+    <div
+      className={cn(
+        "tp-display flex flex-col items-stretch justify-center gap-2.5 p-4 max-[32rem]:px-3.5",
+        landscape
+          ? "min-h-0 flex-1 bg-transparent"
+          : "min-h-(--tp-display-h) border-b border-border bg-muted",
+        classNames?.header,
+        classNames?.display
+      )}
+    >
+      <div
+        className={cn(
+          "tp-display_row flex items-center gap-3",
+          landscape ? "flex-col" : "justify-between"
+        )}
+      >
+        <div
+          className="tp-display_time flex min-w-0 items-center text-[2rem] leading-none text-muted-foreground tabular-nums max-[32rem]:text-[1.75rem]"
+          aria-label="Selected time"
+        >
           {segment("hours", hour)}
           <span aria-hidden="true">:</span>
           {segment("minutes", parts.minute)}
@@ -902,24 +978,34 @@ function TimePickerDisplay() {
         </div>
         <TimePickerPeriodToggle />
       </div>
-      <div className={cn("tp-view_controls", classNames?.viewControls)}>
+      <div
+        className={cn(
+          "tp-view_controls flex items-center justify-center gap-1",
+          classNames?.viewControls
+        )}
+      >
         <Button
           type="button"
           variant="ghost"
           size="icon-sm"
+          className="size-8 sm:size-7 pointer-coarse:min-h-0 pointer-coarse:min-w-0"
           aria-label="Select previous time unit"
           disabled={disabled}
           onClick={() => moveView(-1)}
         >
           <ChevronLeftIcon aria-hidden="true" />
         </Button>
-        <span className="tp-view_label" aria-live="polite">
+        <span
+          className="tp-view_label min-w-18 text-center text-[0.6875rem] font-semibold text-muted-foreground uppercase"
+          aria-live="polite"
+        >
           {activeView}
         </span>
         <Button
           type="button"
           variant="ghost"
           size="icon-sm"
+          className="size-8 sm:size-7 pointer-coarse:min-h-0 pointer-coarse:min-w-0"
           aria-label="Select next time unit"
           disabled={disabled}
           onClick={() => moveView(1)}
@@ -1113,7 +1199,11 @@ function TimePickerClockFace() {
 
   return (
     <div
-      className={cn("tp-clock", classNames?.clock)}
+      className={cn(
+        "tp-clock relative aspect-square w-(--tp-clock) max-w-full touch-none overscroll-contain rounded-full bg-muted outline-none select-none [-webkit-touch-callout:none]",
+        "after:absolute after:top-1/2 after:left-1/2 after:z-1 after:size-1.5 after:-translate-1/2 after:rounded-full after:bg-primary after:content-['']",
+        classNames?.clock
+      )}
       role="listbox"
       aria-label={`Select ${activeView}`}
       onPointerDown={handlePointerDown}
@@ -1123,7 +1213,7 @@ function TimePickerClockFace() {
       onLostPointerCapture={handleLostPointerCapture}
     >
       <span
-        className="tp-clock_hand"
+        className="tp-clock_hand pointer-events-none absolute bottom-1/2 left-1/2 z-0 h-(--tp-hand-length) w-px origin-bottom -translate-x-1/2 rotate-(--tp-hand-angle) bg-primary transition-[height,translate,rotate] duration-160 ease-[ease] motion-reduce:transition-none after:absolute after:top-0 after:left-1/2 after:size-2.5 after:-translate-1/2 after:rounded-full after:border-2 after:border-popover after:bg-primary after:content-['']"
         style={
           {
             "--tp-hand-angle": `${handAngle}deg`,
@@ -1148,7 +1238,12 @@ function TimePickerClockFace() {
             aria-selected={selected}
             disabled={disabled || optionDisabled(option, activeView)}
             tabIndex={selected || (!options.includes(selectedUnit) && index === 0) ? 0 : -1}
-            className={cn("tp-clock_option", classNames?.clockOption)}
+            className={cn(
+              "tp-clock_option absolute top-(--tp-option-y) left-(--tp-option-x) z-2 inline-grid size-(--tp-option) -translate-1/2 cursor-pointer touch-none place-items-center rounded-full border-0 p-0 text-[0.8125rem] tabular-nums [-webkit-tap-highlight-color:transparent] disabled:cursor-not-allowed disabled:opacity-40",
+              focusRing,
+              optionStateClassName(selected),
+              classNames?.clockOption
+            )}
             data-selected={selected || undefined}
             data-unit={option}
             style={
@@ -1175,6 +1270,12 @@ function TimePickerClockFace() {
   )
 }
 
+function optionStateClassName(selected: boolean) {
+  return selected
+    ? "bg-primary font-semibold text-primary-foreground"
+    : "bg-transparent text-popover-foreground enabled:hover:bg-muted enabled:hover:text-foreground"
+}
+
 function TimePickerListColumn({
   label,
   view,
@@ -1191,9 +1292,20 @@ function TimePickerListColumn({
   const entryOption = enabledOptions.includes(selected) ? selected : enabledOptions[0]
 
   return (
-    <div className={cn("tp-list_column", classNames?.listColumn)}>
-      <div className="tp-list_label">{label}</div>
-      <div className="tp-list_options" role="listbox" aria-label={`Select ${label.toLowerCase()}`}>
+    <div
+      className={cn(
+        "tp-list_column grid min-w-0 grid-rows-[auto_1fr] overflow-hidden [&+&]:border-s [&+&]:border-border",
+        classNames?.listColumn
+      )}
+    >
+      <div className="tp-list_label border-b border-border px-2 py-2.5 text-center text-[0.6875rem] font-semibold text-muted-foreground uppercase">
+        {label}
+      </div>
+      <div
+        className="tp-list_options flex flex-col gap-0.5 overflow-y-auto overscroll-contain p-1.5 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+        role="listbox"
+        aria-label={`Select ${label.toLowerCase()}`}
+      >
         {options.map((option) => {
           const isSelected = selected === option
           return (
@@ -1204,7 +1316,13 @@ function TimePickerListColumn({
               aria-selected={isSelected}
               disabled={!enabledOptions.includes(option)}
               tabIndex={option === entryOption ? 0 : -1}
-              className={cn("tp-list_option", classNames?.listOption)}
+              className={cn(
+                "tp-list_option min-h-8 flex-none cursor-pointer border-0 px-2 py-1 text-[0.8125rem] tabular-nums disabled:cursor-not-allowed disabled:opacity-40",
+                controlRadius,
+                focusRing,
+                optionStateClassName(isSelected),
+                classNames?.listOption
+              )}
               data-selected={isSelected || undefined}
               onKeyDown={handleOptionKeyDown}
               onClick={() => selectUnit(option, view)}
@@ -1223,7 +1341,13 @@ function TimePickerListSelector() {
     useTimePickerContext()
   const hour = format === "12h" ? parts.hour % 12 || 12 : parts.hour
   return (
-    <div className={cn("tp-list", classNames?.list)}>
+    <div
+      className={cn(
+        "tp-list grid h-(--tp-clock) w-full auto-cols-[minmax(0,1fr)] grid-flow-col overflow-hidden border border-border",
+        controlRadius,
+        classNames?.list
+      )}
+    >
       <TimePickerListColumn
         label="Hour"
         view="hours"
@@ -1270,11 +1394,23 @@ function TimePickerActions() {
   if (!hasSecondary && !hasPrimary) return null
 
   return (
-    <div className={cn("tp-footer", classNames?.footer)}>
+    <div
+      className={cn(
+        "tp-footer flex min-h-13 flex-wrap items-center justify-between gap-3 border-t border-border p-2.5",
+        classNames?.footer
+      )}
+    >
       {hasSecondary ? (
-        <div className="tp-footer_secondary">
+        <div className="tp-footer_secondary flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1">
           {actions.showNow ? (
-            <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={selectNow}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className={pickerButtonClassName}
+              disabled={disabled}
+              onClick={selectNow}
+            >
               Now
             </Button>
           ) : null}
@@ -1283,6 +1419,7 @@ function TimePickerActions() {
               type="button"
               variant="ghost"
               size="sm"
+              className={pickerButtonClassName}
               disabled={disabled || !draftValue}
               onClick={clear}
             >
@@ -1294,6 +1431,7 @@ function TimePickerActions() {
               type="button"
               variant="ghost"
               size="sm"
+              className={pickerButtonClassName}
               disabled={disabled || draftValue === committedValue}
               onClick={reset}
             >
@@ -1301,12 +1439,19 @@ function TimePickerActions() {
             </Button>
           ) : null}
           {actions.showPrecisionControls ? (
-            <div className="tp-minute_controls" role="group" aria-label="Adjust minute precisely">
+            <div
+              className="tp-minute_controls flex items-center gap-0.5"
+              role="group"
+              aria-label="Adjust minute precisely"
+            >
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="tp-minute_control"
+                className={cn(
+                  "tp-minute_control min-w-10.5 px-2 tabular-nums",
+                  pickerButtonClassName
+                )}
                 aria-label="Subtract one minute"
                 disabled={disabled || !canAdjustMinute(-1)}
                 onClick={() => adjustMinute(-1)}
@@ -1317,7 +1462,10 @@ function TimePickerActions() {
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="tp-minute_control"
+                className={cn(
+                  "tp-minute_control min-w-10.5 px-2 tabular-nums",
+                  pickerButtonClassName
+                )}
                 aria-label="Add one minute"
                 disabled={disabled || !canAdjustMinute(1)}
                 onClick={() => adjustMinute(1)}
@@ -1328,14 +1476,26 @@ function TimePickerActions() {
           ) : null}
         </div>
       ) : null}
-      <div className="tp-footer_primary">
+      <div className="tp-footer_primary ms-auto flex flex-none items-center gap-1">
         {actions.showCancel ? (
-          <Button type="button" variant="ghost" size="sm" onClick={cancel}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className={pickerButtonClassName}
+            onClick={cancel}
+          >
             Cancel
           </Button>
         ) : null}
         {actions.showOk ? (
-          <Button type="button" size="sm" disabled={disabled || !canCommit} onClick={commit}>
+          <Button
+            type="button"
+            size="sm"
+            className={pickerButtonClassName}
+            disabled={disabled || !canCommit}
+            onClick={commit}
+          >
             OK
           </Button>
         ) : null}
@@ -1354,9 +1514,21 @@ function TimePickerSurface({
   const { pickerMode, variant, orientation, showSeconds, disabled, size, classNames } =
     useTimePickerContext()
   const surface = variant === "desktop" ? "popover" : variant === "mobile" ? "dialog" : "static"
+  const landscape = orientation === "landscape"
   return (
     <div
-      className={cn("tp-shell", classNames?.root, className)}
+      className={cn(
+        "tp-shell w-(--tp-shell-w) max-w-full overflow-hidden rounded-(--radius,0.5rem) border border-border bg-popover text-popover-foreground shadow-sm data-[disabled=true]:opacity-64",
+        "[--tp-clock:17rem] [--tp-display-h:5.25rem] [--tp-option:2.25rem] max-[32rem]:data-[size=md]:[--tp-clock:min(16.5rem,calc(100vw_-_4rem))]",
+        "data-[size=sm]:[--tp-clock:15rem] data-[size=sm]:[--tp-display-h:4.5rem] data-[size=sm]:[--tp-option:2rem]",
+        "data-[size=lg]:[--tp-clock:18rem] data-[size=lg]:[--tp-display-h:5.75rem] data-[size=lg]:[--tp-option:2.5rem]",
+        shellWidthClassName(surface, pickerMode, showSeconds, landscape),
+        landscape && "max-[42rem]:[--tp-shell-w:100%]",
+        surface !== "static" && "flex-none rounded-[inherit] border-0 shadow-none",
+        surface === "dialog" && "w-full",
+        classNames?.root,
+        className
+      )}
       data-surface={surface}
       data-size={size}
       data-variant={variant}
@@ -1365,12 +1537,31 @@ function TimePickerSurface({
       data-seconds={showSeconds || undefined}
       data-disabled={disabled || undefined}
     >
-      <div className="tp-picker_layout">
-        <div className="tp-picker_lead">
+      <div
+        className={cn(
+          "tp-picker_layout grid min-w-0",
+          landscape &&
+            (surface === "popover"
+              ? "grid-cols-[minmax(10.5rem,0.75fr)_minmax(18.5rem,1.25fr)] items-stretch"
+              : "grid-cols-[minmax(13rem,0.78fr)_minmax(19rem,1.22fr)] items-stretch max-[42rem]:grid-cols-[minmax(10.5rem,0.75fr)_minmax(16rem,1.25fr)] max-[32rem]:grid-cols-1")
+        )}
+      >
+        <div
+          className={cn(
+            "tp-picker_lead min-w-0",
+            landscape &&
+              "flex flex-col border-e border-border bg-muted max-[32rem]:border-e-0 max-[32rem]:border-b"
+          )}
+        >
           {header}
           <TimePickerDisplay />
         </div>
-        <div className="tp-picker_body">
+        <div
+          className={cn(
+            "tp-picker_body grid min-h-(--tp-clock) place-items-center p-3",
+            landscape && "max-[42rem]:p-2"
+          )}
+        >
           {pickerMode === "clock" ? <TimePickerClockFace /> : <TimePickerListSelector />}
         </div>
       </div>
@@ -1442,7 +1633,7 @@ function TimePickerInputTrigger({
     <button
       id={controlId}
       type="button"
-      className="tp-input_trigger"
+      className="tp-input_trigger tp-input-trigger absolute inset-0 z-1 w-full min-w-0 cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 outline-none group-data-[disabled=true]/tp-input:cursor-not-allowed"
       aria-label={
         formattedValue
           ? `Change ${label || "time"}: ${formattedValue}`
@@ -1452,11 +1643,25 @@ function TimePickerInputTrigger({
   )
 
   return (
-    <div className="tp-input_control" data-size={size} data-disabled={disabled || undefined}>
-      <Clock3Icon className="tp-input_icon" aria-hidden="true" />
+    <div
+      className="tp-input_control group/tp-input relative flex w-full min-w-0"
+      data-size={size}
+      data-disabled={disabled || undefined}
+    >
+      <Clock3Icon
+        className="tp-input_icon pointer-events-none absolute start-3 top-1/2 z-2 size-4 -translate-y-1/2 text-muted-foreground group-data-[disabled=true]/tp-input:opacity-64"
+        aria-hidden="true"
+      />
       <Input
         aria-hidden="true"
-        className={cn("tp-input_surface", triggerClassName)}
+        className={cn(
+          "tp-input_surface h-[calc(2.25rem+2px)] w-full rounded-(--radius) text-[1.1rem]/[1.875rem] data-[size=lg]:h-[calc(2.5rem+2px)] data-[size=sm]:h-[calc(2rem+2px)] data-[size=sm]:text-[1.1rem]/[1.875rem] sm:text-[0.98rem] sm:data-[size=sm]:text-[0.98rem] sm:data-[size=lg]:h-[calc(2.125rem+2px)] [&_[data-slot=input]]:cursor-pointer [&_[data-slot=input]]:overflow-hidden [&_[data-slot=input]]:ps-9 [&_[data-slot=input]]:text-ellipsis [&_[data-slot=input]]:whitespace-nowrap",
+          clearable && formattedValue
+            ? "[&_[data-slot=input]]:pe-10"
+            : "[&_[data-slot=input]]:pe-3",
+          "group-has-[.tp-input-trigger:focus-visible]/tp-input:border-ring group-has-[.tp-input-trigger:focus-visible]/tp-input:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_24%,transparent)]",
+          triggerClassName
+        )}
         disabled={disabled}
         placeholder={placeholder}
         readOnly
@@ -1474,7 +1679,11 @@ function TimePickerInputTrigger({
           type="button"
           variant="ghost"
           size="icon-sm"
-          className="tp-input_clear"
+          className={cn(
+            "tp-input_clear absolute end-1 top-1/2 z-3 size-7 min-h-7 min-w-7 -translate-y-1/2 gap-2 pointer-coarse:min-h-7 pointer-coarse:min-w-7 [&_svg:not([class*='size-'])]:size-4",
+            size === "sm" && "size-6 min-h-6 min-w-6 pointer-coarse:min-h-6 pointer-coarse:min-w-6",
+            controlRadius
+          )}
           disabled={disabled}
           aria-label="Clear time"
           onClick={clearCommitted}
@@ -1497,9 +1706,9 @@ function TimeInputContainer({
   className?: string
   children: React.ReactNode
 }) {
-  if (!label) return <div className={cn("tp-input", className)}>{children}</div>
+  if (!label) return <div className={cn("tp-input w-full max-w-96", className)}>{children}</div>
   return (
-    <Field className={cn("tp-input", className)}>
+    <Field className={cn("tp-input w-full max-w-96", className)}>
       <FieldLabel htmlFor={controlId}>{label}</FieldLabel>
       {children}
     </Field>
@@ -1561,7 +1770,11 @@ function TimePickerPopoverRoot({
         align="start"
         sideOffset={8}
         initialFocus={(openType) => openType === "keyboard"}
-        className={cn("tp-popover_content", popoverClassName)}
+        className={cn(
+          "tp-popover_content w-fit min-w-0 max-w-[calc(100vw-1rem)] overflow-hidden",
+          overlayFrameClassName,
+          popoverClassName
+        )}
       >
         <TimePickerSurface className={pickerClassName} />
       </PopoverContent>
@@ -1634,17 +1847,26 @@ function TimePickerDialogContent({
   dialogClassName?: string
 }) {
   const { orientation } = useTimePickerContext()
+  const landscape = orientation === "landscape"
   const heading = (
-    <div className="tp-dialog_heading">
-      <DialogTitle>{title}</DialogTitle>
-      <DialogDescription>{description}</DialogDescription>
+    <div className={cn("tp-dialog_heading grid gap-1.5 px-4", landscape ? "pt-5" : "pt-4")}>
+      <DialogTitle className="text-base/none font-medium">{title}</DialogTitle>
+      <DialogDescription className="text-sm/[calc(1.25/0.875)]">{description}</DialogDescription>
     </div>
   )
   return (
     <DialogContent
       size={orientation === "landscape" ? "lg" : "xs"}
       showCloseButton={false}
-      className={cn("tp-dialog_content", dialogClassName)}
+      className={cn(
+        "tp-dialog_content [--tp-gap-b:max(0.75rem,env(safe-area-inset-bottom,0px))] [--tp-gap-l:max(0.75rem,env(safe-area-inset-left,0px))] [--tp-gap-r:max(0.75rem,env(safe-area-inset-right,0px))] [--tp-gap-t:max(0.75rem,env(safe-area-inset-top,0px))]",
+        "gap-0 rounded-[calc(var(--radius)+4px)] p-0 scale-none data-starting-style:scale-none data-ending-style:scale-none",
+        "max-h-[calc(100dvh_-_var(--tp-gap-t)_-_var(--tp-gap-b))] overflow-y-auto overscroll-contain bg-popover text-[length:inherit] leading-[inherit] text-popover-foreground",
+        landscape
+          ? "w-[min(42rem,calc(100vw_-_var(--tp-gap-l)_-_var(--tp-gap-r)))] max-w-168 sm:max-w-168"
+          : "w-[min(22rem,calc(100vw_-_var(--tp-gap-l)_-_var(--tp-gap-r)))] max-w-88 sm:max-w-88",
+        dialogClassName
+      )}
       data-orientation={orientation}
     >
       <TimePickerSurface className={pickerClassName} header={heading} />

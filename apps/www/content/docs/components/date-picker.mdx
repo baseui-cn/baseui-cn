@@ -12,7 +12,7 @@ links:
 
 <InstallTabs slug="date-picker" addCmd="baseui-cn@latest add date-picker" />
 
-The registry item installs the component, its token-based stylesheet, and the required DayPicker and date-fns dependencies.
+The registry item installs the component and the required DayPicker and date-fns dependencies.
 
 ## Usage
 
@@ -147,7 +147,7 @@ The module exports `getDateFormat`, `formatDateValue`, `formatDateRangeValue`, `
 
 ## Styling
 
-`date-picker.styles.css` maps DayPicker variables to the standard baseui-cn tokens, including `--background`, `--popover`, `--primary`, `--accent`, `--border`, and `--ring`. Override DayPicker internals with `classNames`, the outer calendar with `className`, or the input surfaces with `triggerClassName`, `popoverClassName`, and `calendarClassName`.
+The date picker is styled with Tailwind classes and the standard baseui-cn tokens, including `--popover`, `--primary`, `--secondary`, `--muted`, `--border`, `--ring` and `--radius`. There is no stylesheet to install. Override DayPicker internals with `classNames` (merged with the defaults), the outer calendar with `className`, or the input surfaces with `triggerClassName`, `popoverClassName` and `calendarClassName`. Month and view transitions use keyframes from the baseui-cn theme, which `baseui-cn add date-picker` adds to your global CSS if they are missing.
 
 ## API
 

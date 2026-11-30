@@ -19,6 +19,7 @@ import {
   themeDark as REQUIRED_DARK_VARS,
   themeStrategy,
   themeFoundation,
+  themePickerKeyframes,
   themePresets,
 } from "./theme.generated"
 
@@ -292,6 +293,13 @@ export async function ensureThemeCSS(
     // never mistaken for the consumer's unlayered dark palette.
     if (!css.includes("/* baseui-cn foundation */")) {
       css += "\n\n" + themeFoundation
+      changed = true
+    }
+
+    // Foundations written before the date picker moved to Tailwind lack its
+    // month transition keyframes; DayPicker waits for those animations to end.
+    if (!css.includes("@keyframes rdp-slide-in-left")) {
+      css += "\n\n" + themePickerKeyframes
       changed = true
     }
 

@@ -12,7 +12,7 @@ links:
 
 <InstallTabs slug="time-picker" addCmd="baseui-cn@latest add time-picker" />
 
-The registry item installs the component, its token-based stylesheet, and the Base UI primitives used by the popover and dialog variants.
+The registry item installs the component and the Base UI primitives used by the popover and dialog variants.
 
 ## Usage
 
@@ -150,7 +150,7 @@ When `showSeconds` is true, `short`, `medium`, and `iso` include seconds as well
 
 ## Styling
 
-`time-picker.styles.css` maps component aliases to the standard `--popover`, `--foreground`, `--muted`, `--accent`, `--primary`, `--border`, `--ring`, and `--radius` tokens. Inline pickers own one frame; popover and dialog variants reuse their overlay frame without adding a second border.
+The time picker is styled with Tailwind classes and the standard `--popover`, `--foreground`, `--muted`, `--primary`, `--border`, `--ring` and `--radius` tokens. There is no stylesheet to install. Inline pickers own one frame; popover and dialog variants reuse their overlay frame without adding a second border. Use `classNames` for picker internals and `pickerClassName`, `triggerClassName`, `popoverClassName` or `dialogClassName` for the surfaces.
 
 ## API
 
