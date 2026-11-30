@@ -6,7 +6,7 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react"
 import { Input } from "@/components/ui/input"
 import { formatDataGridDate, parseDataGridDate } from "./data-grid-filter-client"
 import { cn } from "@/lib/utils"
-import { DatePicker } from "@/components/ui/date-picker"
+import { DatePicker, datePickerPopoverClassName } from "@/components/ui/date-picker"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { CalendarIcon } from "lucide-react"
@@ -282,7 +282,7 @@ export function DataGridInlineEditor<TValue>({
             </Button>
           } />
           <PopoverContent align="start" sideOffset={4} initialFocus={(openType) => openType === "keyboard"}
-            className="rdp-popover_content">
+            className={datePickerPopoverClassName}>
             <DatePicker size="sm" disabled={disabled} value={parseDataGridDate(draft)}
               onValueChange={(nextValue) => {
                 if (datePopupSession.current.terminal) return

@@ -9,8 +9,7 @@ import { execFileSync } from "node:child_process"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), "baseui-cli-fixtures-"))
-// Components ship as Tailwind classes; only the date and time pickers still own a stylesheet.
-const pickerStylesheets = new Set(["date-picker.styles.css", "time-picker.styles.css"])
+// Components ship as Tailwind classes, so installs add no stylesheet.
 const assertNoStylesheets = async (dir, name) => {
   let files = []
   try {
@@ -18,8 +17,7 @@ const assertNoStylesheets = async (dir, name) => {
   } catch (error) {
     if (error.code !== "ENOENT") throw error
   }
-  for (const file of files)
-    assert.ok(pickerStylesheets.has(file), `${name}: unexpected stylesheet styles/${file}`)
+  assert.deepEqual(files, [], `${name}: unexpected stylesheets ${files.join(", ")}`)
 }
 for (const order of [
   ["input", "textarea", "input-group", "card", "frame"],
@@ -661,19 +659,20 @@ for (const mode of ["overwrite", "update", "interactive-replace"]) {
 }
 
 {
-  // The pickers still own a stylesheet: a missing one is restored, customized source survives.
-  const { dir, run } = await recoveryFixture("stylesheet")
+  // Older foundations lack the date picker's month keyframes; add restores them once.
+  const { dir, run } = await recoveryFixture("picker-keyframes")
+  const css = path.join(dir, "globals.css")
+  const keyframes = /\/\* Date picker month and view transitions\. \*\/\n(?:@keyframes rdp-[^\n]*\n)+/
+  const initial = await fs.readFile(css, "utf8")
+  assert.match(initial, keyframes, "init writes the picker keyframes")
+  await fs.writeFile(css, initial.replace(keyframes, ""))
   run(["add", "date-picker", "-y"])
-  const style = path.join(dir, "styles/date-picker.styles.css")
-  const original = await fs.readFile(style, "utf8")
-  const source = path.join(dir, "components/ui/date-picker.tsx")
-  await fs.appendFile(source, "\n// Consumer-owned recovery source.\n")
-  const customSource = await fs.readFile(source, "utf8")
-  await fs.rm(style)
-  run(["add", "date-picker", "-y"])
-  assert.equal(await fs.readFile(style, "utf8"), original)
-  assert.equal(await fs.readFile(source, "utf8"), customSource)
-  console.log("PASS release stylesheet: missing picker stylesheet restored, source preserved")
+  const restored = await fs.readFile(css, "utf8")
+  assert.equal(restored.match(/@keyframes rdp-slide-in-left/g)?.length, 1)
+  run(["add", "date-picker", "-y", "--overwrite"])
+  assert.equal(await fs.readFile(css, "utf8"), restored, "keyframes are added once")
+  await assertNoStylesheets(dir, "picker keyframes")
+  console.log("PASS release picker keyframes: restored once, no stylesheet installed")
 }
 
 {

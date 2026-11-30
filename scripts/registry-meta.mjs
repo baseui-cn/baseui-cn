@@ -326,11 +326,6 @@ export const componentMeta = {
         sourcePath: "date-picker.tsx",
         targetPath: "components/ui/date-picker.tsx",
       },
-      {
-        sourcePath: "apps/www/styles/date-picker.styles.css",
-        targetPath: "styles/date-picker.styles.css",
-        type: "style",
-      },
     ],
     installedPath: "components/ui/date-picker.tsx",
     exportName: "DatePicker",
@@ -348,11 +343,6 @@ export const componentMeta = {
       {
         sourcePath: "time-picker.tsx",
         targetPath: "components/ui/time-picker.tsx",
-      },
-      {
-        sourcePath: "apps/www/styles/time-picker.styles.css",
-        targetPath: "styles/time-picker.styles.css",
-        type: "style",
       },
     ],
     installedPath: "components/ui/time-picker.tsx",

@@ -534,6 +534,15 @@ body[data-home-radius="xl"] {
 }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
 @keyframes feedback-progress { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+/* Date picker month and view transitions. */
+@keyframes rdp-view-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rdp-view-scale { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
+@keyframes rdp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rdp-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rdp-slide-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes rdp-slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes rdp-slide-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes rdp-slide-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
 @utility loading-spinner { animation: loading-spin 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .loading-spinner { animation: none; }
