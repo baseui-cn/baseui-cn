@@ -6,8 +6,8 @@ import type { Config } from "./config"
 import { applyTypography } from "./typography"
 import {
   validateThemeOptions,
+  resolveColorIdentity,
   type ThemeOptions,
-  type ColorPreset,
   type RadiusPreset,
 } from "./theme-options"
 
@@ -205,7 +205,7 @@ export async function ensureThemeCSS(
     return false
   }
 
-  const color = themePresets.colors[(options.color ?? themePresets.defaultColor) as ColorPreset]
+  const color = resolveColorIdentity(options.color)
   const radius =
     themePresets.radii[(options.radius ?? themePresets.defaultRadius) as RadiusPreset].value
   const rootVars = { ...REQUIRED_ROOT_VARS, ...color.light, "--radius": radius }

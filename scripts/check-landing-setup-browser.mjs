@@ -222,11 +222,11 @@ try {
       ["react", "Existing React"],
     ]) {
       if (framework === "react")
-        await drawer.getByRole("button", { name: "Existing project", exact: true }).click()
+        await drawer.getByRole("radio", { name: "Existing project", exact: true }).click()
       await drawer.getByRole("combobox", { name: "Framework", exact: true }).click()
       await page.getByRole("option", { name: label, exact: true }).click()
       for (const pm of ["npm", "pnpm", "yarn", "bun"]) {
-        await drawer.getByRole("button", { name: pm, exact: true }).click()
+        await drawer.getByRole("radio", { name: pm, exact: true }).click()
         const command = await drawer
           .getByRole("region", { name: "Setup command", exact: true })
           .innerText()
@@ -240,21 +240,26 @@ try {
       }
     }
     check(`${theme}: all five frameworks and four package managers`)
-    for (const color of ["Iris", "Blue", "Violet", "Emerald", "Orange", "Rose", "Neutral"]) {
-      await drawer.getByRole("button", { name: `${color} theme`, exact: true }).click()
+    for (const color of [
+      "Cyan",
+      "Iris",
+      "Blue",
+      "Violet",
+      "Emerald",
+      "Orange",
+      "Rose",
+      "Neutral",
+    ]) {
+      await drawer.getByRole("radio", { name: color, exact: true }).click()
       assert.equal(
-        await drawer
-          .getByRole("button", { name: `${color} theme`, exact: true })
-          .getAttribute("aria-pressed"),
+        await drawer.getByRole("radio", { name: color, exact: true }).getAttribute("aria-checked"),
         "true"
       )
     }
     for (const radius of ["Sharp", "Medium", "Rounded", "Extra"]) {
-      await drawer.getByRole("button", { name: radius, exact: true }).click()
+      await drawer.getByRole("radio", { name: radius, exact: true }).click()
       assert.equal(
-        await drawer
-          .getByRole("button", { name: radius, exact: true })
-          .getAttribute("aria-pressed"),
+        await drawer.getByRole("radio", { name: radius, exact: true }).getAttribute("aria-checked"),
         "true"
       )
     }
@@ -265,7 +270,7 @@ try {
       /:root \{[\s\S]*\.dark \{/
     )
     check(`${theme}: seven colors, four radii, preview mode and exact CSS copy`)
-    await drawer.getByRole("button", { name: "Monorepo", exact: true }).click()
+    await drawer.getByRole("radio", { name: "Monorepo", exact: true }).click()
     await drawer.locator("#setup-workspace").fill("apps/" + "long-workspace-".repeat(35))
     const summary = drawer.locator(".setup-follow-up summary")
     await summary.click()
@@ -313,7 +318,7 @@ try {
     )
     await drawer.getByRole("combobox", { name: "Framework", exact: true }).click()
     await page.getByRole("option", { name: "Next.js", exact: true }).click()
-    await drawer.getByRole("button", { name: "New project", exact: true }).click()
+    await drawer.getByRole("radio", { name: "New project", exact: true }).click()
     await drawer.locator("#setup-project").fill("a".repeat(100))
     for (const [width, height] of [
       [320, 740],
@@ -327,14 +332,14 @@ try {
     assert.equal(await drawer.getByRole("button", { name: "Copy command", exact: true }).count(), 0)
     assert.equal(await drawer.locator("#setup-project").getAttribute("aria-invalid"), "true")
     await contained(page)
-    await drawer.getByRole("button", { name: "Existing project", exact: true }).click()
+    await drawer.getByRole("radio", { name: "Existing project", exact: true }).click()
     check(`${theme}: maximum valid project name and invalid-name copy suppression`)
     assert.equal(await page.evaluate(() => matchMedia("(pointer: coarse)").matches), true)
     assert.equal(
       await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
       true
     )
-    await drawer.getByRole("button", { name: "Done", exact: true }).click()
+    await drawer.getByRole("button", { name: "Close project setup", exact: true }).click()
     await drawer.waitFor({ state: "hidden" })
     assert.equal(await trigger.evaluate((e) => e === document.activeElement), true)
     // Closing and reopening preserves the local draft.
@@ -347,7 +352,9 @@ try {
     await page.mouse.wheel(0, -400)
     await page.waitForTimeout(100)
     assert.notEqual(await page.evaluate(() => scrollY), y, "Body scrolling restored")
-    check(`${theme}: Done, final CTA focus return, draft preservation and body scrolling restored`)
+    check(
+      `${theme}: close button, final CTA focus return, draft preservation and body scrolling restored`
+    )
     await context.close()
   }
   assert.deepEqual(errors, [])

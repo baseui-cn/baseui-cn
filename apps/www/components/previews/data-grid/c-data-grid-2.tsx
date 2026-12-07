@@ -211,8 +211,8 @@ function ActionsCell({
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button className="size-7" size="icon" variant="ghost">
-            <MoreHorizontalIcon />
+          <Button className="size-7" size="icon" variant="ghost" aria-label="Row actions">
+            <MoreHorizontalIcon aria-hidden="true" />
           </Button>
         }
       />
@@ -414,7 +414,7 @@ export function PatternEdit1() {
       },
       {
         id: "actions",
-        header: "",
+        header: () => <span className="sr-only">Actions</span>,
         cell: ({ row, table }) => (
           <ActionsCell row={row} table={table} onRestoreRow={handleRestoreRow} />
         ),

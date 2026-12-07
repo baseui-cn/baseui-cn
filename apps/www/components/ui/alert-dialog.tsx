@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import "@/styles/modal.styles.css"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
@@ -22,7 +21,10 @@ function AlertDialogOverlay({ className, ...props }: AlertDialogPrimitive.Backdr
   return (
     <AlertDialogPrimitive.Backdrop
       data-slot="alert-dialog-overlay"
-      className={cn("modal-scrim-layout", className)}
+      className={cn(
+        "fixed inset-0 z-50 bg-black/32 transition-opacity duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none dark:bg-black/48",
+        className
+      )}
       {...props}
     />
   )
@@ -42,7 +44,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content modal-surface-layout modal-popup-layout modal-centered-layout alert-dialog-popup-layout border border-border bg-popover text-popover-foreground",
+          "group/alert-dialog-content box-border min-h-0 min-w-0 rounded-[max(0px,calc(var(--radius)+6px))] text-sm/5 wrap-anywhere shadow-[0_12px_32px_rgb(0_0_0/0.12)] outline-none [--modal-gap-bottom:max(16px,env(safe-area-inset-bottom,0px))] [--modal-gap-left:max(16px,env(safe-area-inset-left,0px))] [--modal-gap-right:max(16px,env(safe-area-inset-right,0px))] [--modal-gap-top:max(16px,env(safe-area-inset-top,0px))] dark:shadow-[0_12px_32px_rgb(0_0_0/0.24)] z-50 transition-[opacity,scale] duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:scale-98 data-starting-style:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none motion-reduce:data-starting-style:scale-none motion-reduce:data-ending-style:scale-none fixed top-1/2 left-1/2 -translate-1/2 w-[calc(100%_-_var(--modal-gap-left)_-_var(--modal-gap-right))] max-h-[min(calc(100dvh_-_var(--modal-gap-top)_-_var(--modal-gap-bottom)),calc(100%_-_var(--modal-gap-top)_-_var(--modal-gap-bottom)))] flex max-w-md flex-col gap-6 overflow-y-auto overscroll-contain p-6 data-[size=sm]:max-w-xs border border-border bg-popover text-popover-foreground",
           className
         )}
         {...props}
@@ -55,7 +57,7 @@ function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">)
   return (
     <div
       data-slot="alert-dialog-header"
-      className={cn("alert-dialog-header-layout", className)}
+      className={cn("flex flex-col items-start gap-2", className)}
       {...props}
     />
   )
@@ -65,7 +67,10 @@ function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">)
   return (
     <div
       data-slot="alert-dialog-footer"
-      className={cn("modal-actions-layout", className)}
+      className={cn(
+        "flex flex-[0_0_auto] flex-col-reverse gap-3 sm:flex-row sm:justify-end",
+        className
+      )}
       {...props}
     />
   )
@@ -91,7 +96,7 @@ function AlertDialogTitle({
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn("modal-title-layout", className)}
+      className={cn("text-lg/6 font-semibold", className)}
       {...props}
     />
   )
@@ -105,7 +110,7 @@ function AlertDialogDescription({
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
       className={cn(
-        "modal-description-layout text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm/5 text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className
       )}
       {...props}

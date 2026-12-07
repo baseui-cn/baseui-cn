@@ -2,7 +2,6 @@
 
 import { type RefObject, useLayoutEffect } from "react"
 import { Tooltip, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"
-import "@/styles/data-grid-editing.styles.css"
 
 // One observer for the mounted window; geometry updates never rerender cells.
 let geometryObserver: ResizeObserver | undefined

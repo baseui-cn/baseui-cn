@@ -413,7 +413,7 @@ function DataGridTableBase({ children, rowCount }: { children: ReactNode; rowCou
       aria-rowcount={rowCount}
       data-slot="data-grid-table"
       className={cn(
-        "text-foreground text-sm caption-bottom text-left align-middle font-normal rtl:text-right",
+        "text-foreground text-sm caption-bottom text-left align-middle font-normal rtl:text-right [&_td:has([data-slot=data-grid-editable-cell])]:relative [&_:is(thead,tbody,tfoot,tr,th,td)]:border-border",
         props.tableLayout?.columnsResizable ? "min-w-0" : "w-full min-w-full",
         props.tableLayout?.width === "auto" ? "table-auto" : "table-fixed",
         !props.tableLayout?.columnsResizable && "",
@@ -936,7 +936,7 @@ function DataGridTableBodyRow<TData extends RowData>({
       data-row-pinned-boundary={pinnedBoundary}
       onClick={() => props.onRowClick && props.onRowClick(row.original)}
       className={cn(
-        "data-grid-row-layout data-[state=selected]:bg-muted",
+        "data-grid-row-layout [@media(hover:hover)]:not-data-[state=selected]:hover:bg-muted forced-colors:data-[state=selected]:bg-[Highlight] forced-colors:data-[state=selected]:text-[HighlightText] data-[state=selected]:bg-muted",
         props.onRowClick && "cursor-pointer",
         !props.tableLayout?.stripped &&
           props.tableLayout?.rowBorder &&

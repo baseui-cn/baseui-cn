@@ -283,7 +283,7 @@ export const componentMeta = {
     badge: COMPONENT_BADGE,
     baseUIPrimitive: "Autocomplete",
     deps: ["@base-ui/react", "lucide-react"],
-    registryDeps: ["utils", "scroll-area", "input"],
+    registryDeps: ["utils", "scroll-area", "input", "input-group"],
   }),
   slider: defineEntry("slider", {
     section: "Form",
@@ -584,11 +584,6 @@ export const componentMeta = {
         targetPath: "components/data-grid/data-grid-inline-layout.tsx",
       },
       {
-        sourcePath: "apps/www/styles/data-grid-editing.styles.css",
-        targetPath: "styles/data-grid-editing.styles.css",
-        type: "style",
-      },
-      {
         sourcePath: "apps/www/components/data-grid/data-grid-pagination.tsx",
         targetPath: "components/data-grid/data-grid-pagination.tsx",
       },
@@ -749,74 +744,6 @@ export const componentMeta = {
   }),
 }
 
-const componentStyles = {
-  button: "button",
-  input: "text-control",
-  textarea: "text-control",
-  "input-group": "text-control",
-  badge: "badge",
-  alert: "feedback",
-  toast: "feedback",
-  progress: "feedback",
-  item: "data",
-  table: "data",
-  "data-grid": "data",
-  "empty-state": "blocks",
-  login: "blocks",
-  signup: "blocks",
-  avatar: "avatar",
-  card: "surface",
-  frame: "surface",
-  field: "form",
-  form: "form",
-  fieldset: "form",
-  checkbox: "choice-control",
-  "checkbox-group": "choice-control",
-  "radio-group": "choice-control",
-  switch: "choice-control",
-  "number-field": "number-field",
-  slider: "slider",
-  "otp-field": "otp-field",
-  toggle: "toggle",
-  select: "selection",
-  autocomplete: "selection",
-  combobox: "selection",
-  command: "selection",
-  popover: "overlay",
-  tooltip: "overlay",
-  "preview-card": "overlay",
-  "dropdown-menu": "overlay",
-  menubar: "overlay",
-  tabs: "navigation",
-  accordion: "navigation",
-  collapsible: "navigation",
-  "navigation-menu": "navigation",
-  breadcrumb: "navigation",
-  pagination: "navigation",
-}
-for (const [name, style] of Object.entries(componentStyles)) {
-  componentMeta[name].files.push({
-    sourcePath: `apps/www/styles/${style}.styles.css`,
-    targetPath: `styles/${style}.styles.css`,
-    type: "style",
-  })
-}
-
-for (const [name, styles] of Object.entries({
-  dialog: ["modal"],
-  "alert-dialog": ["modal"],
-  drawer: ["modal"],
-  command: ["modal"],
-  "number-field": ["text-control"],
-  toggle: ["button"],
-})) {
-  for (const style of styles)
-    componentMeta[name].files.push({
-      sourcePath: `apps/www/styles/${style}.styles.css`,
-      targetPath: `styles/${style}.styles.css`,
-      type: "style",
-    })
-}
 // Preserve the independently installable separator composition.
 componentMeta["toggle-group"].registryDeps.push("separator")
 componentMeta.fieldset.deps.push("class-variance-authority")

@@ -23,12 +23,11 @@
   --warning-foreground: #ffffff;
   --info: #2457b2;
   --info-foreground: #ffffff;
-  --primary: #5b55c9;
+  --primary: #0b6a85;
   --primary-foreground: #ffffff;
-  --accent: #eff0ff;
-  --accent-foreground: #514bb5;
-  --ring: #6673e8;
-  --component-unit: calc(1rem / 14);
+  --accent: #ecf9fc;
+  --accent-foreground: #0b6680;
+  --ring: #1a97b8;
   --control-radius: var(--radius);
 }
 
@@ -53,11 +52,67 @@
   --warning-foreground: #281d0c;
   --info: #a4c4ff;
   --info-foreground: #13213b;
-  --primary: #a8aeff;
-  --primary-foreground: #18181a;
-  --accent: #25252e;
-  --accent-foreground: #b5b9ff;
-  --ring: #9699d6;
+  --primary: #6ed6ee;
+  --primary-foreground: #0c1f24;
+  --accent: #1f2d31;
+  --accent-foreground: #8fe1f4;
+  --ring: #5fb3c8;
+}
+
+body[data-home-color="cyan"] {
+  --background: #f8f9fb;
+  --foreground: #20242c;
+  --card: #ffffff;
+  --card-foreground: #20242c;
+  --popover: #ffffff;
+  --popover-foreground: #20242c;
+  --secondary: #e8ecf4;
+  --secondary-foreground: #20242c;
+  --muted: #f4f4f5;
+  --muted-foreground: #5e6674;
+  --border: #dedee3;
+  --input: #7d8797;
+  --destructive: #b02a3b;
+  --destructive-foreground: #ffffff;
+  --success: #22673f;
+  --success-foreground: #ffffff;
+  --warning: #875300;
+  --warning-foreground: #ffffff;
+  --info: #2457b2;
+  --info-foreground: #ffffff;
+  --primary: #0b6a85;
+  --primary-foreground: #ffffff;
+  --accent: #ecf9fc;
+  --accent-foreground: #0b6680;
+  --ring: #1a97b8;
+}
+
+.dark body[data-home-color="cyan"] {
+  --background: #101011;
+  --foreground: #eeeeef;
+  --card: #171718;
+  --card-foreground: #eeeeef;
+  --popover: #1c1c1f;
+  --popover-foreground: #eeeeef;
+  --secondary: #303034;
+  --secondary-foreground: #eeeeef;
+  --muted: #29292d;
+  --muted-foreground: #aaaab3;
+  --border: #3d3d43;
+  --input: #6c6c75;
+  --destructive: #ff9da8;
+  --destructive-foreground: #271217;
+  --success: #92ddb0;
+  --success-foreground: #12251a;
+  --warning: #f4c876;
+  --warning-foreground: #281d0c;
+  --info: #a4c4ff;
+  --info-foreground: #13213b;
+  --primary: #6ed6ee;
+  --primary-foreground: #0c1f24;
+  --accent: #1f2d31;
+  --accent-foreground: #8fe1f4;
+  --ring: #5fb3c8;
 }
 
 body[data-home-color="iris"] {
@@ -478,7 +533,40 @@ body[data-home-radius="xl"] {
   .dark { color-scheme: dark; }
 }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
+@keyframes feedback-progress { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
 @utility loading-spinner { animation: loading-spin 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .loading-spinner { animation: none; }
+}
+
+/* Labels next to a checkbox, radio or switch are part of its click target. */
+@layer components {
+  :where(
+    label:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+    [data-slot="field-item"]:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+    *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > :is(div, span) > label,
+    *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > label
+  ) {
+    min-height: 1.5rem;
+  }
+  @media (pointer: coarse) {
+    :where(
+      label:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+      [data-slot="field-item"]:has([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"]),
+      *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > :is(div, span) > label,
+      *:has(> :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])) > label
+    ) {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+  }
+}
+:where(
+  label:has(:is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])[data-disabled]),
+  :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])[data-disabled] ~ label,
+  :is([data-slot="checkbox-group"], [data-slot="radio-group"])[data-disabled] label,
+  [data-slot="number-field"][data-disabled] label
+) {
+  color: var(--muted-foreground);
+  cursor: not-allowed;
 }

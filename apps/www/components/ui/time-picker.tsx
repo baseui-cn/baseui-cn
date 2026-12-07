@@ -1189,11 +1189,37 @@ function TimePickerListColumn({
   const { format, disabled, selectUnit, optionDisabled, classNames } = useTimePickerContext()
   const enabledOptions = options.filter((option) => !disabled && !optionDisabled(option, view))
   const entryOption = enabledOptions.includes(selected) ? selected : enabledOptions[0]
+  const listRef = React.useRef<HTMLDivElement>(null)
+  const hasCenteredRef = React.useRef(false)
+
+  // Keep the selected option in view: center it on open, then only nudge it into
+  // view when it changes. Scrolls the column itself, never the page.
+  React.useLayoutEffect(() => {
+    const list = listRef.current
+    const option = list?.querySelector<HTMLElement>('[data-selected="true"]')
+    if (!list || !option) return
+    const top = option.offsetTop - list.offsetTop
+    const bottom = top + option.offsetHeight
+    if (!hasCenteredRef.current) {
+      hasCenteredRef.current = true
+      list.scrollTop = top - (list.clientHeight - option.offsetHeight) / 2
+      return
+    }
+    if (top < list.scrollTop) list.scrollTop = top
+    else if (bottom > list.scrollTop + list.clientHeight) {
+      list.scrollTop = bottom - list.clientHeight
+    }
+  }, [selected])
 
   return (
     <div className={cn("tp-list_column", classNames?.listColumn)}>
       <div className="tp-list_label">{label}</div>
-      <div className="tp-list_options" role="listbox" aria-label={`Select ${label.toLowerCase()}`}>
+      <div
+        ref={listRef}
+        className="tp-list_options"
+        role="listbox"
+        aria-label={`Select ${label.toLowerCase()}`}
+      >
         {options.map((option) => {
           const isSelected = selected === option
           return (
@@ -1559,7 +1585,12 @@ function TimePickerPopoverRoot({
       <PopoverContent
         side="bottom"
         align="start"
-        sideOffset={8}
+        sideOffset={6}
+        positionerProps={{
+          // Stay anchored below (or above) the input. Never fall back to the
+          // perpendicular axis, which pushed the popover beside the input.
+          collisionAvoidance: { side: "flip", align: "shift", fallbackAxisSide: "none" },
+        }}
         initialFocus={(openType) => openType === "keyboard"}
         className={cn("tp-popover_content", popoverClassName)}
       >

@@ -199,7 +199,7 @@ function renderSelectField<TData extends EditableRow>({
         aria-describedby={error ? errorId : undefined}
         className={cn(
           "w-full px-4",
-          isInline && "data-grid-inline-control-layout rounded-none border-0 bg-transparent shadow-none"
+          isInline && "data-grid-inline-control-layout focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] has-[input:focus-visible]:shadow-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring forced-colors:has-[input:focus-visible]:outline-[Highlight] rounded-none border-0 bg-transparent shadow-none"
         )}
         autoFocus={triggerAutoFocus}
         onKeyDown={onTriggerKeyDown}
@@ -262,7 +262,7 @@ function DataGridInlineSelectEditor<TData extends EditableRow>(
       <button
         type="button"
         className={cn(
-          "data-grid-edit-trigger-layout text-foreground flex min-h-9 w-full items-center rounded-md px-2 py-1 text-left transition-colors",
+          "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex min-h-9 w-full items-center rounded-md px-2 py-1 text-left transition-colors",
           !value && "text-muted-foreground"
         )}
         onClick={() => table.options.meta?.editing?.startCellEdit(row, columnId)}
@@ -379,7 +379,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
         <button
           type="button"
           className={cn(
-            "data-grid-edit-trigger-layout text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
+            "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
             !value && "text-muted-foreground"
           )}
           onClick={() => table.options.meta?.editing?.startCellEdit(row, columnId)}
@@ -403,7 +403,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
         onKeyDown={handleTextKeyDown}
         placeholder={editor.placeholder ?? "Enter a value"}
         disabled={isPending}
-        className="data-grid-inline-control-layout rounded-none"
+        className="data-grid-inline-control-layout focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] has-[input:focus-visible]:shadow-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring forced-colors:has-[input:focus-visible]:outline-[Highlight] rounded-none"
       />
     )
   }
@@ -411,7 +411,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
   if (editor.kind === "date") {
     if (!isEditing) return (
       <button type="button" disabled={isPending}
-        className={cn("data-grid-edit-trigger-layout data-grid-date-edit-trigger-layout text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors", !value && "text-muted-foreground")}
+        className={cn("data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] data-grid-date-edit-trigger-layout text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors", !value && "text-muted-foreground")}
         onClick={(event) => {
           const root = event.currentTarget.closest<HTMLElement>('[data-slot="data-grid-editable-cell"]')
           const detail = event.detail
@@ -444,7 +444,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
         <button
           type="button"
           className={cn(
-            "data-grid-edit-trigger-layout text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
+            "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
             value == null && "text-muted-foreground"
           )}
           onClick={() => table.options.meta?.editing?.startCellEdit(row, columnId)}
@@ -466,7 +466,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
         className="rounded-none"
       >
         <NumberFieldGroup
-          className="data-grid-inline-control-layout rounded-none border-0 bg-transparent shadow-none"
+          className="data-grid-inline-control-layout focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] has-[input:focus-visible]:shadow-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring forced-colors:has-[input:focus-visible]:outline-[Highlight] rounded-none border-0 bg-transparent shadow-none"
           aria-invalid={Boolean(error)}
         >
           <NumberFieldDecrement />
@@ -602,7 +602,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
     <button
       type="button"
       className={cn(
-        "data-grid-edit-trigger-layout text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
+        "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
         !value && "text-muted-foreground"
       )}
       onClick={() => table.options.meta?.editing?.startCellEdit(row, columnId)}
@@ -932,8 +932,8 @@ export function DataGridEditableCell<TData extends EditableRow, TValue = unknown
           event.preventDefault()
           if (!isPending) editing.cancelCellEdit(rowId, columnId)
         }
-      }} className={cn("data-grid-editable-cell-layout", className)}>
-      <div data-slot="data-grid-inline-editor-content">
+      }} className={cn("data-grid-editable-cell-layout box-border data-[inline-editor-active]:!static data-[inline-editor-active]:h-(--data-grid-editor-content-height) [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:absolute [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:inset-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:z-2 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:flex [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:items-center [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:overflow-clip [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:min-h-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:min-w-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]>*]:max-h-full [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]>*]:!min-h-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]>*]:min-w-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:outline-2 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:-outline-offset-2 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:outline-ring forced-colors:[&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:outline-[Highlight] [&_.data-grid-date-edit-trigger-layout:focus-visible]:shadow-none [&_.data-grid-date-edit-trigger-layout:focus-visible]:outline-2 [&_.data-grid-date-edit-trigger-layout:focus-visible]:-outline-offset-2 [&_.data-grid-date-edit-trigger-layout:focus-visible]:outline-ring forced-colors:[&_.data-grid-date-edit-trigger-layout:focus-visible]:outline-[Highlight]", className)}>
+      <div data-slot="data-grid-inline-editor-content" className="[&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:box-border [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:h-full [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:max-h-full [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:!min-h-0 [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:my-0 [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:py-0 [&_[data-slot=number-field-group]]:flex [&_[data-slot=number-field-group]]:flex-row">
         <DataGridInlineCellEditor
           table={table} row={row} rowId={rowId} columnId={columnId} editor={editor} value={value}
           setValue={(nextValue) => editing.updateCellDraft(rowId, columnId, nextValue)}

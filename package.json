@@ -12,7 +12,7 @@
     "docs:markdown": "node scripts/build-doc-markdown.mjs",
     "previews:build": "node scripts/build-preview-sources.mjs",
     "previews:watch": "node scripts/watch-preview-sources.mjs",
-    "build:all": "node scripts/build-registry.mjs && node scripts/build-preview-sources.mjs && node scripts/build-doc-markdown.mjs",
+    "build:all": "node scripts/build-registry.mjs && node scripts/build-preview-sources.mjs && node scripts/build-doc-markdown.mjs && node scripts/build-llms.mjs",
     "theme:build": "node scripts/build-theme.mjs",
     "theme:check": "node scripts/build-theme.mjs --check",
     "theme:fixtures": "node scripts/check-theme-fixtures.mjs",
@@ -21,12 +21,18 @@
     "cli:onboarding": "node scripts/check-cli-onboarding.mjs",
     "cli:setup-contract": "node scripts/check-setup-contract.mjs",
     "grid:regressions": "node scripts/check-data-grid.mjs && node scripts/check-data-grid-regressions.mjs && node scripts/check-data-grid-api-types.mjs",
-    "grid:regressions:browser": "node scripts/check-data-grid-regressions-browser.mjs && node scripts/check-data-grid-geometry-browser.mjs && node scripts/check-data-grid-date-browser.mjs && node scripts/check-data-grid-demos-browser.mjs"
+    "grid:regressions:browser": "node scripts/check-data-grid-regressions-browser.mjs && node scripts/check-data-grid-geometry-browser.mjs && node scripts/check-data-grid-date-browser.mjs && node scripts/check-data-grid-demos-browser.mjs",
+    "llms:build": "node scripts/build-llms.mjs",
+    "llms:check": "node scripts/build-llms.mjs --check",
+    "test": "pnpm --filter @baseui-cn/www test",
+    "typecheck": "pnpm --filter @baseui-cn/www typecheck && pnpm --filter ./packages/cli exec tsc --noEmit",
+    "overlays:browser": "node scripts/check-overlay-composition-browser.mjs"
   },
   "devDependencies": {
-    "turbo": "latest",
-    "typescript": "^5.4.5",
-    "prettier": "^3.3.3"
+    "playwright": "1.63.0",
+    "prettier": "^3.3.3",
+    "turbo": "2.8.20",
+    "typescript": "^5.4.5"
   },
   "workspaces": [
     "packages/*",

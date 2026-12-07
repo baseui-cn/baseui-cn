@@ -37,18 +37,13 @@ npm install @base-ui/react
 
 <ComponentSource name="drawer" title="components/ui/drawer.tsx" />
 
-<Step>
-  Copy `styles/modal.styles.css` from the registry entry alongside the component, then update the
-  import paths to match your project setup.
-</Step>
-
 </Steps>
 
 </TabsContent>
 
 </CodeTabs>
 
-The `side` prop controls placement. Set the matching `swipeDirection` on `Drawer`: `right`, `left`, `down` for bottom, or `up` for top. The popup owns scrolling; long content and footer actions remain reachable inside it. The wrapper includes Base UI’s gesture viewport.
+Set `side` on `Drawer` to choose the edge: `right` (default), `left`, `bottom` or `top`. The swipe-to-dismiss direction follows automatically, so you never set `swipeDirection` by hand. Passing `side` to `DrawerContent` still works and is picked up by `Drawer`. The popup owns scrolling; long content and footer actions remain reachable inside it. The wrapper includes Base UI’s gesture viewport.
 
 ## Usage
 
@@ -66,9 +61,9 @@ import {
 ```
 
 ```tsx
-<Drawer swipeDirection="right">
+<Drawer side="right">
   <DrawerTrigger>Open Drawer</DrawerTrigger>
-  <DrawerContent side="right">
+  <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Settings</DrawerTitle>
       <DrawerDescription>Manage your preferences.</DrawerDescription>
@@ -123,8 +118,17 @@ Perform an action inside the drawer and show a toast. Because Base UI uses a sha
 
 ## API
 
+### Drawer
+
+Accepts every Base UI `Drawer.Root` prop, plus:
+
+| Prop             | Type                                     | Default            | Description                                                                 |
+| ---------------- | ---------------------------------------- | ------------------ | --------------------------------------------------------------------------- |
+| `side`           | `"top" \| "bottom" \| "left" \| "right"` | `"right"`          | Edge the drawer slides in from. Also sets the swipe-to-dismiss direction.   |
+| `swipeDirection` | `"up" \| "down" \| "left" \| "right"`    | Derived from `side` | Only needed to override the derived direction.                              |
+
 ### DrawerContent
 
 | Prop   | Type                                     | Default   | Description                                    |
 | ------ | ---------------------------------------- | --------- | ---------------------------------------------- |
-| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | Edge of the viewport the drawer slides in from |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | Inherited | Overrides the side set on `Drawer` |

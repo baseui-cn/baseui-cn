@@ -1,8 +1,6 @@
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 
-import "@/styles/data.styles.css"
-
 export type TableProps = React.ComponentProps<"table"> & {
   /**
    * When true, render only the `<table>` (no inner overflow wrapper).
@@ -16,7 +14,10 @@ export function Table({
   disableScrollContainer,
   ...props
 }: TableProps): React.ReactElement {
-  const tableClass = cn("table-layout w-full caption-bottom text-sm", className)
+  const tableClass = cn(
+    "w-full caption-bottom text-sm text-foreground [&_:is(thead,tbody,tfoot,tr,th,td)]:border-border",
+    className
+  )
   if (disableScrollContainer) {
     return <table className={tableClass} data-slot="table" {...props} />
   }
@@ -76,7 +77,7 @@ export function TableRow({ className, ...props }: React.ComponentProps<"tr">): R
   return (
     <tr
       className={cn(
-        "table-row-layout border-b border-border transition-colors duration-100 motion-reduce:transition-none data-[state=selected]:bg-muted",
+        "border-b [@media(hover:hover)]:not-data-[state=selected]:hover:bg-muted forced-colors:data-[state=selected]:bg-[Highlight] forced-colors:data-[state=selected]:text-[HighlightText] border-border transition-colors duration-100 motion-reduce:transition-none data-[state=selected]:bg-muted",
         className
       )}
       data-slot="table-row"

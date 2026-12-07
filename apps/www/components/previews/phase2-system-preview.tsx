@@ -157,7 +157,7 @@ export function Phase2SystemPreview() {
           </Field>
           <Field name="verification">
             <FieldLabel>Verification code</FieldLabel>
-            <OTPField length={6} className="otp-wrap-layout">
+            <OTPField length={6} className="grid w-fit grid-cols-[repeat(3,max-content)]">
               {Array.from({ length: 6 }, (_, index) => (
                 <OTPFieldInput key={index} aria-label={`Code character ${index + 1}`} />
               ))}

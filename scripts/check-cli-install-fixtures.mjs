@@ -9,6 +9,18 @@ import { execFileSync } from "node:child_process"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), "baseui-cli-fixtures-"))
+// Components ship as Tailwind classes; only the date and time pickers still own a stylesheet.
+const pickerStylesheets = new Set(["date-picker.styles.css", "time-picker.styles.css"])
+const assertNoStylesheets = async (dir, name) => {
+  let files = []
+  try {
+    files = await fs.readdir(path.join(dir, "styles"))
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error
+  }
+  for (const file of files)
+    assert.ok(pickerStylesheets.has(file), `${name}: unexpected stylesheet styles/${file}`)
+}
 for (const order of [
   ["input", "textarea", "input-group", "card", "frame"],
   ["frame", "card", "textarea", "input"],
@@ -47,18 +59,7 @@ for (const order of [
     )
     for (const [file, content] of customizedStyles)
       assert.equal(await fs.readFile(file, "utf8"), content, "shared consumer style must be reused")
-    const style = path.join(
-      dir,
-      "styles",
-      ["card", "frame"].includes(name) ? "surface.styles.css" : "text-control.styles.css"
-    )
-    if (!customizedStyles.has(style)) {
-      const content =
-        (await fs.readFile(style, "utf8")) +
-        "\n/* Consumer anatomy customization. */\n.consumer-custom { color: rebeccapurple; }\n"
-      await fs.writeFile(style, content)
-      customizedStyles.set(style, content)
-    }
+    await assertNoStylesheets(dir, name)
   }
   const firstSource = path.join(dir, "components/ui", order[0] + ".tsx")
   const customSource =
@@ -71,7 +72,7 @@ for (const order of [
   for (const [file, content] of customizedStyles)
     assert.equal(await fs.readFile(file, "utf8"), content)
   console.log(
-    `PASS sequential ${order.join(" -> ")}; shared style/source preservation; repeated init/add`
+    `PASS sequential ${order.join(" -> ")}; no stylesheets, source preservation; repeated init/add`
   )
 }
 console.log(`CLI fixtures retained: ${fixtureRoot} (dependency installation stubbed)`)
@@ -121,8 +122,7 @@ for (const scenario of ["phase1", "custom", "partial"]) {
   const theme = await fs.readFile(themeFile, "utf8")
   const existingFiles = [
     "components/ui/input.tsx",
-    "styles/text-control.styles.css",
-    "styles/button.styles.css",
+    "components/ui/button.tsx",
   ]
   const preserved = new Map()
   for (const file of existingFiles) {
@@ -144,6 +144,7 @@ for (const scenario of ["phase1", "custom", "partial"]) {
   )
   for (const [target, content] of preserved)
     assert.equal(await fs.readFile(target, "utf8"), content)
+  await assertNoStylesheets(dir, "phase 2")
   for (const name of phaseTwo) {
     const source = await fs.readFile(path.join(dir, "components/ui", name + ".tsx"), "utf8")
     for (const [, style] of source.matchAll(/import "@\/styles\/([^"]+)"/g))
@@ -152,7 +153,7 @@ for (const scenario of ["phase1", "custom", "partial"]) {
       assert.ok((await fs.stat(path.join(dir, "components/ui", dep + ".tsx"))).isFile())
   }
   console.log(
-    `PASS Phase 2 ${scenario}: twelve incremental installs, partial/shared styles, custom values, repeated add/init, local import closure`
+    `PASS Phase 2 ${scenario}: twelve incremental installs, no stylesheets, custom values, repeated add/init, local import closure`
   )
 }
 
@@ -203,11 +204,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
     }
     await closure("components/ui/" + name + ".tsx")
     for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
-    const style = path.join(dir, "styles/selection.styles.css")
-    if (!preserved.has(style)) {
-      await fs.appendFile(style, "\n/* Consumer selection customization. */\n")
-      preserved.set(style, await fs.readFile(style, "utf8"))
-    }
+    await assertNoStylesheets(dir, name)
   }
   const source = path.join(dir, "components/ui/" + order[0] + ".tsx")
   await fs.appendFile(source, "\n// Consumer selection source.\n")
@@ -217,7 +214,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
   for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
   assert.equal(await fs.readFile(path.join(dir, "globals.css"), "utf8"), theme)
   console.log(
-    `PASS Phase 3 ${scenario}: recursive install closure, sequential/shared styles, preserved custom theme/source, repeated add/init`
+    `PASS Phase 3 ${scenario}: recursive install closure, no stylesheets, preserved custom theme/source, repeated add/init`
   )
 }
 
@@ -268,11 +265,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
     }
     await closure("components/ui/" + name + ".tsx")
     for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
-    const style = path.join(dir, "styles/overlay.styles.css")
-    if (!preserved.has(style)) {
-      await fs.appendFile(style, "\n/* Consumer overlay customization. */\n")
-      preserved.set(style, await fs.readFile(style, "utf8"))
-    }
+    await assertNoStylesheets(dir, name)
   }
   const source = path.join(dir, "components/ui/" + order[0] + ".tsx")
   await fs.appendFile(source, "\n// Consumer overlay source.\n")
@@ -282,7 +275,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
   for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
   assert.equal(await fs.readFile(path.join(dir, "globals.css"), "utf8"), theme)
   console.log(
-    `PASS Phase 4 ${scenario}: recursive install closure, sequential/shared styles, preserved custom theme/source, repeated add/init`
+    `PASS Phase 4 ${scenario}: recursive install closure, no stylesheets, preserved custom theme/source, repeated add/init`
   )
 }
 
@@ -337,11 +330,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse", ...phaseFive])
     }
     await closure("components/ui/" + name + ".tsx")
     for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
-    const style = path.join(dir, "styles/modal.styles.css")
-    if (!preserved.has(style)) {
-      await fs.appendFile(style, "\n/* Consumer modal customization. */\n")
-      preserved.set(style, await fs.readFile(style, "utf8"))
-    }
+    await assertNoStylesheets(dir, name)
   }
   const source = path.join(dir, "components/ui/" + order[0] + ".tsx")
   await fs.appendFile(source, "\n// Consumer modal source.\n")
@@ -351,7 +340,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse", ...phaseFive])
   for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
   assert.equal(await fs.readFile(path.join(dir, "globals.css"), "utf8"), theme)
   console.log(
-    `PASS Phase 5 ${scenario}: recursive install closure, sequential/shared styles, preserved custom theme/source, repeated add/init`
+    `PASS Phase 5 ${scenario}: recursive install closure, no stylesheets, preserved custom theme/source, repeated add/init`
   )
 }
 
@@ -414,14 +403,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse", ...phaseSix]) 
     }
     await closure("components/ui/" + name + ".tsx")
     for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
-    const style = path.join(
-      dir,
-      name === "menubar" ? "styles/overlay.styles.css" : "styles/navigation.styles.css"
-    )
-    if (!preserved.has(style)) {
-      await fs.appendFile(style, "\n/* Consumer navigation customization. */\n")
-      preserved.set(style, await fs.readFile(style, "utf8"))
-    }
+    await assertNoStylesheets(dir, name)
   }
   const source = path.join(dir, "components/ui/" + order[0] + ".tsx")
   await fs.appendFile(source, "\n// Consumer navigation source.\n")
@@ -431,7 +413,7 @@ for (const scenario of ["phase2", "custom", "partial", "reverse", ...phaseSix]) 
   for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
   assert.equal(await fs.readFile(path.join(dir, "globals.css"), "utf8"), theme)
   console.log(
-    `PASS Phase 6 ${scenario}: recursive install closure, sequential/shared styles, preserved custom theme/source, repeated add/init`
+    `PASS Phase 6 ${scenario}: recursive install closure, no stylesheets, preserved custom theme/source, repeated add/init`
   )
 }
 
@@ -524,18 +506,7 @@ for (const scenario of [
     run(["add", name, "-y"])
     await closure(phaseSevenSource(name))
     for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
-    for (const style of ["navigation", "feedback", "data", "blocks"]) {
-      const file = path.join(dir, `styles/${style}.styles.css`)
-      try {
-        await fs.access(file)
-        if (!preserved.has(file)) {
-          await fs.appendFile(file, "\n/* Consumer Phase 7 customization. */\n")
-          preserved.set(file, await fs.readFile(file, "utf8"))
-        }
-      } catch (error) {
-        if (error.code !== "ENOENT") throw error
-      }
-    }
+    await assertNoStylesheets(dir, name)
   }
   const source = path.join(dir, phaseSevenSource(order[0]))
   await fs.appendFile(source, "\n// Consumer Phase 7 source.\n")
@@ -546,7 +517,7 @@ for (const scenario of [
   for (const [file, content] of preserved) assert.equal(await fs.readFile(file, "utf8"), content)
   assert.equal(await fs.readFile(path.join(dir, "globals.css"), "utf8"), theme)
   console.log(
-    `PASS Phase 7 ${scenario}: recursive source/style closure, shared CSS/source/theme preservation, repeated add/init`
+    `PASS Phase 7 ${scenario}: recursive source closure, no stylesheets, source/theme preservation, repeated add/init`
   )
 }
 
@@ -612,7 +583,6 @@ const recoveryFixture = async (name) => {
 for (const scenario of [
   "complete",
   "sibling",
-  "stylesheet",
   "dependency",
   "interrupted",
   "interactive-reuse",
@@ -636,7 +606,6 @@ for (const scenario of [
   }
   const missing = {
     sibling: "components/data-grid/data-grid-table.tsx",
-    stylesheet: "styles/data.styles.css",
     dependency: "components/ui/button.tsx",
     "interactive-reuse": "components/data-grid/data-grid-table.tsx",
   }[scenario]
@@ -692,10 +661,28 @@ for (const mode of ["overwrite", "update", "interactive-replace"]) {
 }
 
 {
+  // The pickers still own a stylesheet: a missing one is restored, customized source survives.
+  const { dir, run } = await recoveryFixture("stylesheet")
+  run(["add", "date-picker", "-y"])
+  const style = path.join(dir, "styles/date-picker.styles.css")
+  const original = await fs.readFile(style, "utf8")
+  const source = path.join(dir, "components/ui/date-picker.tsx")
+  await fs.appendFile(source, "\n// Consumer-owned recovery source.\n")
+  const customSource = await fs.readFile(source, "utf8")
+  await fs.rm(style)
+  run(["add", "date-picker", "-y"])
+  assert.equal(await fs.readFile(style, "utf8"), original)
+  assert.equal(await fs.readFile(source, "utf8"), customSource)
+  console.log("PASS release stylesheet: missing picker stylesheet restored, source preserved")
+}
+
+{
   const { dir, run } = await recoveryFixture("write-error")
+  await fs.rm(path.join(dir, "components/ui"), { recursive: true, force: true })
+  await fs.mkdir(path.join(dir, "components"), { recursive: true })
   await fs.writeFile(
-    path.join(dir, "styles"),
-    "An existing file blocks the required stylesheet directory."
+    path.join(dir, "components/ui"),
+    "An existing file blocks the required component directory."
   )
   assert.throws(
     () => run(["add", "button", "-y"]),

@@ -16,7 +16,7 @@ import {
 function SelectPreview() {
   return (
     <Select>
-      <SelectTrigger className="w-64">
+      <SelectTrigger className="w-64" aria-label="Select a framework">
         <SelectValue placeholder="Select a framework..." />
       </SelectTrigger>
       <SelectContent>
@@ -35,7 +35,7 @@ function SelectPreview() {
 function SelectBasicPreview() {
   return (
     <Select>
-      <SelectTrigger className="w-48">
+      <SelectTrigger className="w-48" aria-label="Pick one">
         <SelectValue placeholder="Pick one..." />
       </SelectTrigger>
       <SelectContent>
@@ -50,7 +50,7 @@ function SelectBasicPreview() {
 function SelectWithGroupsPreview() {
   return (
     <Select>
-      <SelectTrigger className="w-56">
+      <SelectTrigger className="w-56" aria-label="Select framework">
         <SelectValue placeholder="Select framework..." />
       </SelectTrigger>
       <SelectContent>
@@ -71,7 +71,7 @@ function SelectWithGroupsPreview() {
 function SelectDisabledPreview() {
   return (
     <Select disabled>
-      <SelectTrigger className="w-48">
+      <SelectTrigger className="w-48" aria-label="Disabled select">
         <SelectValue placeholder="Disabled select" />
       </SelectTrigger>
       <SelectContent>
@@ -86,7 +86,7 @@ function SelectControlledPreview() {
   return (
     <div className="flex flex-col gap-2">
       <Select value={val} onValueChange={(v) => v && setVal(v)}>
-        <SelectTrigger className="w-48">
+        <SelectTrigger className="w-48" aria-label="Select an option">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -104,7 +104,7 @@ function SelectSizesPreview() {
   return (
     <div className="flex flex-col gap-2">
       <Select>
-        <SelectTrigger size="sm" className="w-48">
+        <SelectTrigger size="sm" className="w-48" aria-label="Small">
           <SelectValue placeholder="Small" />
         </SelectTrigger>
         <SelectContent>
@@ -114,7 +114,7 @@ function SelectSizesPreview() {
         </SelectContent>
       </Select>
       <Select>
-        <SelectTrigger className="w-48">
+        <SelectTrigger className="w-48" aria-label="Default">
           <SelectValue placeholder="Default" />
         </SelectTrigger>
         <SelectContent>
@@ -124,7 +124,7 @@ function SelectSizesPreview() {
         </SelectContent>
       </Select>
       <Select>
-        <SelectTrigger size="lg" className="w-48">
+        <SelectTrigger size="lg" className="w-48" aria-label="Large">
           <SelectValue placeholder="Large" />
         </SelectTrigger>
         <SelectContent>

@@ -23,8 +23,6 @@ import { Input } from "@/components/ui/input"
 import { useToast } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 
-import "@/styles/blocks.styles.css"
-
 export type AuthBlockVariant = "default" | "bordered" | "elevated" | "minimal"
 export type AuthBlockSize = "sm" | "md" | "lg"
 export type AuthBlockAnimation = "none" | "fade" | "slide-up" | "scale"
@@ -206,7 +204,7 @@ function useEntryAnimation(animation: AuthBlockAnimation) {
   }, [animation])
 
   return cn(
-    "auth-entry-layout transition-[opacity,transform] duration-220 ease-out motion-reduce:transition-none",
+    "transition-[opacity,transform] duration-220 ease-out motion-reduce:transition-none",
     animation === "fade" && (entered ? "opacity-100" : "opacity-0"),
     animation === "slide-up" && (entered ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"),
     animation === "scale" && (entered ? "scale-100 opacity-100" : "scale-[0.98] opacity-0")
@@ -361,7 +359,14 @@ function AuthCardShell({
   const motionClassName = useEntryAnimation(animation)
 
   return (
-    <div className={cn("auth-block-layout w-full", config.width, motionClassName, className)}>
+    <div
+      className={cn(
+        "w-full [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-ring forced-colors:[&_a:focus-visible]:outline-[Highlight]",
+        config.width,
+        motionClassName,
+        className
+      )}
+    >
       <Card variant={authCardVariants[variant]} size={config.card} className="w-full">
         <CardHeader className="gap-2">
           <div className="flex size-10 items-center justify-center rounded-[var(--radius)] bg-muted text-muted-foreground">
@@ -566,7 +571,7 @@ export function LoginBlock({
               </a>
             ) : null}
           </div>
-          <div className="auth-password-layout relative w-full">
+          <div className="relative w-full">
             <Input
               name="password"
               type={showPassword ? "text" : "password"}
@@ -574,7 +579,7 @@ export function LoginBlock({
               placeholder="Enter your password"
               autoComplete="current-password"
               disabled={loading}
-              className="auth-password-input-layout"
+              className="[&_[data-slot=input]]:pe-12"
               onChange={() => {
                 setFormError(undefined)
                 setErrors((current) => ({ ...current, password: undefined }))
@@ -584,7 +589,7 @@ export function LoginBlock({
               type="button"
               variant="ghost"
               size={config.iconButton}
-              className="auth-password-toggle-layout absolute top-1/2 right-1 -translate-y-1/2"
+              className="absolute top-1/2 right-1 -translate-y-1/2"
               onClick={() => setShowPassword((current) => !current)}
               disabled={loading}
               aria-label={showPassword ? "Hide password" : "Show password"}
@@ -759,7 +764,7 @@ export function SignupBlock({
           validate={(value, formValues) => validateSignupField("password", value, formValues)}
         >
           <FieldLabel>Password</FieldLabel>
-          <div className="auth-password-layout relative w-full">
+          <div className="relative w-full">
             <Input
               name="password"
               type={showPassword ? "text" : "password"}
@@ -767,7 +772,7 @@ export function SignupBlock({
               placeholder="Create a strong password"
               autoComplete="new-password"
               disabled={loading}
-              className="auth-password-input-layout"
+              className="[&_[data-slot=input]]:pe-12"
               onChange={(event) => {
                 const value = event.currentTarget.value
                 setFormError(undefined)
@@ -780,7 +785,7 @@ export function SignupBlock({
               type="button"
               variant="ghost"
               size={config.iconButton}
-              className="auth-password-toggle-layout absolute top-1/2 right-1 -translate-y-1/2"
+              className="absolute top-1/2 right-1 -translate-y-1/2"
               onClick={() => setShowPassword((current) => !current)}
               disabled={loading}
               aria-label={showPassword ? "Hide password" : "Show password"}
@@ -804,7 +809,7 @@ export function SignupBlock({
           }
         >
           <FieldLabel>Confirm password</FieldLabel>
-          <div className="auth-password-layout relative w-full">
+          <div className="relative w-full">
             <Input
               name="confirmPassword"
               type={showConfirmPassword ? "text" : "password"}
@@ -812,7 +817,7 @@ export function SignupBlock({
               placeholder="Repeat your password"
               autoComplete="new-password"
               disabled={loading}
-              className="auth-password-input-layout"
+              className="[&_[data-slot=input]]:pe-12"
               onChange={(event) => {
                 const value = event.currentTarget.value
                 setFormError(undefined)
@@ -824,7 +829,7 @@ export function SignupBlock({
               type="button"
               variant="ghost"
               size={config.iconButton}
-              className="auth-password-toggle-layout absolute top-1/2 right-1 -translate-y-1/2"
+              className="absolute top-1/2 right-1 -translate-y-1/2"
               onClick={() => setShowConfirmPassword((current) => !current)}
               disabled={loading}
               aria-label={

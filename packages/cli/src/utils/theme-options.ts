@@ -2,6 +2,7 @@ import prompts from "prompts"
 import { typography } from "./typography.generated"
 import { promptOptions } from "./project"
 import { themePresets } from "./theme.generated"
+import { deriveColorIdentity, normalizeHexColor } from "./custom-color.generated"
 
 export type ColorPreset = keyof typeof themePresets.colors
 export type RadiusPreset = keyof typeof themePresets.radii
@@ -18,14 +19,26 @@ export function validateThemeOptions(options: ThemeOptions) {
     if (options[key] !== undefined && !allowed.includes(options[key]!))
       throw new Error(`Invalid ${key}: ${options[key]}. Choose ${allowed.join(", ")}.`)
   }
-  if (options.color !== undefined && !Object.hasOwn(themePresets.colors, options.color))
+  if (
+    options.color !== undefined &&
+    !Object.hasOwn(themePresets.colors, options.color) &&
+    !normalizeHexColor(options.color)
+  )
     throw new Error(
-      `Invalid color: ${options.color}. Choose ${Object.keys(themePresets.colors).join(", ")}.`
+      `Invalid color: ${options.color}. Choose ${Object.keys(themePresets.colors).join(", ")}, or a 6-digit hex such as 0e7490.`
     )
   if (options.radius !== undefined && !Object.hasOwn(themePresets.radii, options.radius))
     throw new Error(
       `Invalid radius: ${options.radius}. Choose ${Object.keys(themePresets.radii).join(", ")}.`
     )
+}
+/** The light and dark color identity for a preset name or a custom hex color. */
+export function resolveColorIdentity(color: string = themePresets.defaultColor) {
+  if (Object.hasOwn(themePresets.colors, color)) {
+    const preset = themePresets.colors[color as ColorPreset]
+    return { light: preset.light, dark: preset.dark }
+  }
+  return deriveColorIdentity(color)
 }
 export function themeQuestions(
   options: ThemeOptions,

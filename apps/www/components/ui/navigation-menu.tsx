@@ -2,7 +2,6 @@
 
 import { cn } from "@/lib/utils"
 
-import "@/styles/navigation.styles.css"
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 import { cva } from "class-variance-authority"
 import { ChevronDownIcon } from "lucide-react"
@@ -36,7 +35,7 @@ function NavigationMenuList({
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
       className={cn(
-        "navigation-menu-list-layout group flex flex-1 flex-wrap list-none items-center justify-center",
+        "gap-1 group flex flex-1 flex-wrap list-none items-center justify-center",
         className
       )}
       {...props}
@@ -58,7 +57,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "navigation-menu-trigger-layout group/navigation-menu-trigger inline-flex w-max items-center justify-center bg-transparent text-foreground disabled:text-muted-foreground data-disabled:text-muted-foreground [@media(hover:hover)]:not-data-disabled:hover:bg-muted disabled:pointer-events-none data-disabled:pointer-events-none data-popup-open:bg-muted data-open:bg-muted"
+  "box-border rounded-lg text-sm/5 font-medium transition-[color,background-color] duration-100 motion-reduce:transition-none min-h-9 gap-1.5 border-0 px-3 py-2 disabled:cursor-not-allowed data-[disabled]:cursor-not-allowed data-[disabled]:text-muted-foreground focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:min-h-11 pointer-coarse:min-w-11 group/navigation-menu-trigger inline-flex w-max items-center justify-center bg-transparent text-foreground disabled:text-muted-foreground data-disabled:text-muted-foreground [@media(hover:hover)]:not-data-disabled:hover:bg-muted disabled:pointer-events-none data-disabled:pointer-events-none data-popup-open:bg-muted data-open:bg-muted"
 )
 
 function NavigationMenuTrigger({
@@ -74,7 +73,7 @@ function NavigationMenuTrigger({
     >
       {children}{" "}
       <ChevronDownIcon
-        className="navigation-menu-chevron-layout ms-1 size-3 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
+        className="transition-transform duration-160 motion-reduce:transition-none ms-1 size-3 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.Trigger>
@@ -86,7 +85,7 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        "navigation-menu-content-layout data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-1 data-ending-style:opacity-0 data-starting-style:opacity-0",
+        "box-border max-w-(--available-width) transition-[opacity,translate] duration-160 motion-reduce:transition-none *:max-w-full data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-1 data-ending-style:opacity-0 data-starting-style:opacity-0",
         className
       )}
       {...props}
@@ -110,12 +109,12 @@ function NavigationMenuPositioner({
         align={align}
         alignOffset={alignOffset}
         className={cn(
-          "navigation-menu-positioner-layout isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
+          "transition-[top,left,right,bottom] duration-160 motion-reduce:transition-none isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
           className
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="navigation-menu-popup-layout relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) border border-border bg-popover text-popover-foreground data-ending-style:opacity-0 data-starting-style:opacity-0">
+        <NavigationMenuPrimitive.Popup className="box-border max-h-(--available-height) max-w-(--available-width) overflow-x-hidden overflow-y-auto overscroll-contain rounded-[max(0px,calc(var(--radius)+4px))] shadow-[0_4px_12px_rgb(17_24_39/0.08),0_1px_3px_rgb(17_24_39/0.06)] outline-none transition-[opacity,width,height] duration-160 data-[ending-style]:duration-100 motion-reduce:transition-none dark:shadow-[0_6px_18px_rgb(0_0_0/0.2)] relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) border border-border bg-popover text-popover-foreground data-ending-style:opacity-0 data-starting-style:opacity-0">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
@@ -128,7 +127,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "navigation-menu-link-layout flex items-center gap-2 text-foreground [@media(hover:hover)]:hover:bg-muted data-active:bg-muted",
+        "box-border min-h-8 rounded-[max(0px,calc(var(--radius)-2px))] px-2 py-1.5 text-sm/5 font-normal wrap-anywhere transition-[color,background-color] duration-100 motion-reduce:transition-none data-[active]:font-medium [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:shrink-0 focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:min-h-11 pointer-coarse:min-w-11 forced-colors:data-[active]:outline-1 forced-colors:data-[active]:-outline-offset-1 forced-colors:data-[active]:outline-[CanvasText] flex items-center gap-2 text-foreground [@media(hover:hover)]:hover:bg-muted data-active:bg-muted",
         className
       )}
       {...props}
