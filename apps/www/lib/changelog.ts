@@ -23,6 +23,27 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-7-0-tailwind-pickers",
+    date: "December 10, 2026",
+    isoDate: "2026-12-10",
+    title: "baseui-cn 1.7.0 — Tailwind date and time pickers",
+    badge: "Release",
+    summary:
+      "The date and time pickers move to Tailwind classes, so no component installs a stylesheet any more.",
+    notes: [
+      "Date Picker and Time Picker carry their styling as Tailwind classes in the component file. baseui-cn add no longer writes date-picker or time-picker stylesheets.",
+      "Calendar month and view transition keyframes ship with the theme foundation. baseui-cn add appends them to global CSS written by older versions.",
+      "With reduced motion the calendar no longer animates, which also stops the previous month from staying on top of the new one.",
+      "The Time Picker popover stays above or below its input and uses a compact layout.",
+      "Dialog, Alert Dialog, Drawer and Command backdrops are easier to see in dark mode.",
+      "Base UI remains 1.9.0.",
+    ],
+    links: [
+      { href: "/docs/components/date-picker", label: "View Date Picker docs" },
+      { href: "https://www.npmjs.com/package/baseui-cn/v/1.7.0", label: "View 1.7.0 on npm" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-6-0-tailwind-only-custom-colors",
     date: "November 30, 2026",
     isoDate: "2026-11-30",
