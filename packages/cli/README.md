@@ -159,7 +159,7 @@ The 1.5.0 Data Grid v9 upgrade retains the released 1.4.2 create/theme/typograph
 1. Synchronize package, CLI banner and site release metadata, then generate all registry distributions with `pnpm build:all`.
 2. Validate and review the release code and packed consumer. Merge/deploy only with separate release authorization; verify every hosted registry JSON against the approved bytes.
 3. Run `prepare-cli.yml` on the exact approved source commit. Review its immutable tarball, manifest, artifact ID, run ID and independent SHA-256 values.
-4. After separate approval, create an annotated version tag (for example, `cli-v1.6.0`) that directly targets that exact commit and contains the reviewed JSON approval. Nested/lightweight tags fail closed.
+4. After separate approval, create an annotated version tag (for example, `cli-v1.7.0`) that directly targets that exact commit and contains the reviewed JSON approval. Nested/lightweight tags fail closed.
 5. `publish-cli.yml` accepts release-tag pushes only. It verifies and publishes the exact prepared tarball, without rebuilding or repacking. The preserved workflow supports trusted publishing and retains its transitional token fallback. Preparation does not authorize changing either authentication configuration or publication.
 6. Verify public npm version, latest tag and tarball SHA-256, then run a remote-first consumer. Verify hosted component source/styles and the remote-first consumer against the approved artifact; keep the already released typography controls enabled.
 
@@ -169,16 +169,16 @@ See [release automation hardening](../../docs/releases/npm-publish-automation-ha
 
 ```bash
 # Create a new application (new directory)
-pnpm dlx baseui-cn@1.6.0 create my-app --framework next --package-manager pnpm
+pnpm dlx baseui-cn@1.7.0 create my-app --framework next --package-manager pnpm
 
 # Create a new monorepo (new root, application in apps/web)
-pnpm dlx baseui-cn@1.6.0 create my-app --framework next --package-manager pnpm --monorepo
+pnpm dlx baseui-cn@1.7.0 create my-app --framework next --package-manager pnpm --monorepo
 
 # Initialize an existing application, from inside the application
-pnpm dlx baseui-cn@1.6.0 init
+pnpm dlx baseui-cn@1.7.0 init
 
 # Initialize an existing member; run from the existing workspace root
-pnpm dlx baseui-cn@1.6.0 init --workspace apps/web
+pnpm dlx baseui-cn@1.7.0 init --workspace apps/web
 ```
 
 `--workspace` always targets an existing workspace member. It never takes a new project name.
@@ -187,8 +187,8 @@ Create supports `next`, `tanstack-start`, `react-router`, `vite` and npm, pnpm, 
 ## Appearance and typography
 
 ```bash
-pnpm dlx baseui-cn@1.6.0 create my-app --framework next --package-manager pnpm --color iris --radius lg --body-font inter --heading-font space-grotesk
-pnpm dlx baseui-cn@1.6.0 init --color emerald --radius xl --body-font geist --heading-font montserrat
+pnpm dlx baseui-cn@1.7.0 create my-app --framework next --package-manager pnpm --color iris --radius lg --body-font inter --heading-font space-grotesk
+pnpm dlx baseui-cn@1.7.0 init --color emerald --radius xl --body-font geist --heading-font montserrat
 ```
 
 - `--color`: cyan, iris, blue, violet, emerald, orange, rose, neutral, or a 6-digit hex such as `e11d48`; a hex color derives accessible light and dark primary, accent and ring values. Explicit selection owns the complete light/dark palette, including border, input and ring. There is no independent border flag.
