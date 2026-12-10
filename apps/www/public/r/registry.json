@@ -1,0 +1,2845 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "baseui-cn",
+  "homepage": "https://baseui-cn.com",
+  "items": [
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn() helper that merges Tailwind classes.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/baseui-cn/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "foundation",
+      "type": "registry:item",
+      "title": "Foundation",
+      "description": "Status colors, keyframes and label hit areas that baseui-cn components use. Adds what is missing and keeps your existing theme.",
+      "cssVars": {
+        "theme": {
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)"
+        },
+        "light": {
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff"
+        },
+        "dark": {
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b"
+        }
+      },
+      "css": {
+        "@layer base": {
+          ":root": {
+            "color-scheme": "light"
+          },
+          ".dark": {
+            "color-scheme": "dark"
+          }
+        },
+        "@keyframes loading-spin": {
+          "to": {
+            "transform": "rotate(360deg)"
+          }
+        },
+        "@keyframes feedback-progress": {
+          "from": {
+            "transform": "translateX(-100%)"
+          },
+          "to": {
+            "transform": "translateX(350%)"
+          }
+        },
+        "@keyframes rdp-view-fade": {
+          "from": {
+            "opacity": "0"
+          },
+          "to": {
+            "opacity": "1"
+          }
+        },
+        "@keyframes rdp-view-scale": {
+          "from": {
+            "opacity": "0",
+            "transform": "scale(0.985)"
+          },
+          "to": {
+            "opacity": "1",
+            "transform": "scale(1)"
+          }
+        },
+        "@keyframes rdp-fade-in": {
+          "from": {
+            "opacity": "0"
+          },
+          "to": {
+            "opacity": "1"
+          }
+        },
+        "@keyframes rdp-fade-out": {
+          "from": {
+            "opacity": "1"
+          },
+          "to": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes rdp-slide-in-left": {
+          "from": {
+            "transform": "translateX(-100%)"
+          },
+          "to": {
+            "transform": "translateX(0)"
+          }
+        },
+        "@keyframes rdp-slide-in-right": {
+          "from": {
+            "transform": "translateX(100%)"
+          },
+          "to": {
+            "transform": "translateX(0)"
+          }
+        },
+        "@keyframes rdp-slide-out-left": {
+          "from": {
+            "transform": "translateX(0)"
+          },
+          "to": {
+            "transform": "translateX(-100%)"
+          }
+        },
+        "@keyframes rdp-slide-out-right": {
+          "from": {
+            "transform": "translateX(0)"
+          },
+          "to": {
+            "transform": "translateX(100%)"
+          }
+        },
+        "@utility loading-spinner": {
+          "animation": "loading-spin 1s linear infinite"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".loading-spinner": {
+            "animation": "none"
+          }
+        },
+        "@layer components": {
+          ":where( label:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), [data-slot=\"field-item\"]:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > :is(div, span) > label, *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > label )": {
+            "min-height": "1.5rem"
+          },
+          "@media (pointer: coarse)": {
+            ":where( label:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), [data-slot=\"field-item\"]:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > :is(div, span) > label, *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > label )": {
+              "min-height": "2.75rem",
+              "min-width": "2.75rem"
+            }
+          }
+        },
+        ":where( label:has(:is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])[data-disabled]), :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])[data-disabled] ~ label, :is([data-slot=\"checkbox-group\"], [data-slot=\"radio-group\"])[data-disabled] label, [data-slot=\"number-field\"][data-disabled] label )": {
+          "color": "var(--muted-foreground)",
+          "cursor": "not-allowed"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "baseui-cn theme",
+      "description": "The default baseui-cn theme (Cyan). Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#0b6a85",
+          "primary-foreground": "#ffffff",
+          "accent": "#ecf9fc",
+          "accent-foreground": "#0b6680",
+          "ring": "#1a97b8"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#6ed6ee",
+          "primary-foreground": "#0c1f24",
+          "accent": "#1f2d31",
+          "accent-foreground": "#8fe1f4",
+          "ring": "#5fb3c8"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-cyan",
+      "type": "registry:theme",
+      "title": "Cyan theme",
+      "description": "The baseui-cn Cyan color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#0b6a85",
+          "primary-foreground": "#ffffff",
+          "accent": "#ecf9fc",
+          "accent-foreground": "#0b6680",
+          "ring": "#1a97b8"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#6ed6ee",
+          "primary-foreground": "#0c1f24",
+          "accent": "#1f2d31",
+          "accent-foreground": "#8fe1f4",
+          "ring": "#5fb3c8"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-iris",
+      "type": "registry:theme",
+      "title": "Iris theme",
+      "description": "The baseui-cn Iris color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#5b55c9",
+          "primary-foreground": "#ffffff",
+          "accent": "#eff0ff",
+          "accent-foreground": "#514bb5",
+          "ring": "#6673e8"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#a8aeff",
+          "primary-foreground": "#18181a",
+          "accent": "#25252e",
+          "accent-foreground": "#b5b9ff",
+          "ring": "#9699d6"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-blue",
+      "type": "registry:theme",
+      "title": "Blue theme",
+      "description": "The baseui-cn Blue color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#1d4ed8",
+          "primary-foreground": "#ffffff",
+          "accent": "#edf4ff",
+          "accent-foreground": "#1d4ed8",
+          "ring": "#3b6cde"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#93b4ff",
+          "primary-foreground": "#121827",
+          "accent": "#1c2536",
+          "accent-foreground": "#a9c5ff",
+          "ring": "#8ba9df"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-violet",
+      "type": "registry:theme",
+      "title": "Violet theme",
+      "description": "The baseui-cn Violet color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#7c3aed",
+          "primary-foreground": "#ffffff",
+          "accent": "#f5f0ff",
+          "accent-foreground": "#6d28d9",
+          "ring": "#8b5cf6"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#c4a8ff",
+          "primary-foreground": "#1e142b",
+          "accent": "#2b2238",
+          "accent-foreground": "#d4bfff",
+          "ring": "#a48bc9"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-emerald",
+      "type": "registry:theme",
+      "title": "Emerald theme",
+      "description": "The baseui-cn Emerald color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#066348",
+          "primary-foreground": "#ffffff",
+          "accent": "#ecfdf5",
+          "accent-foreground": "#066348",
+          "ring": "#149671"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#6fdbb5",
+          "primary-foreground": "#10251d",
+          "accent": "#193129",
+          "accent-foreground": "#8be5c3",
+          "ring": "#6abc9f"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-orange",
+      "type": "registry:theme",
+      "title": "Orange theme",
+      "description": "The baseui-cn Orange color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#9a450b",
+          "primary-foreground": "#ffffff",
+          "accent": "#fff5e8",
+          "accent-foreground": "#9a450b",
+          "ring": "#ce6c26"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#f5b47a",
+          "primary-foreground": "#2b1c11",
+          "accent": "#35271e",
+          "accent-foreground": "#fdc99e",
+          "ring": "#d39b6b"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-rose",
+      "type": "registry:theme",
+      "title": "Rose theme",
+      "description": "The baseui-cn Rose color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#be2957",
+          "primary-foreground": "#ffffff",
+          "accent": "#fff0f4",
+          "accent-foreground": "#a51d4a",
+          "ring": "#ce4b75"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#f4a1bb",
+          "primary-foreground": "#2a131c",
+          "accent": "#34212a",
+          "accent-foreground": "#ffb2ca",
+          "ring": "#d588a2"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "theme-neutral",
+      "type": "registry:theme",
+      "title": "Neutral theme",
+      "description": "The baseui-cn Neutral color theme. Replaces the project's color and radius variables.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "background": "#f8f9fb",
+          "foreground": "#20242c",
+          "card": "#ffffff",
+          "card-foreground": "#20242c",
+          "popover": "#ffffff",
+          "popover-foreground": "#20242c",
+          "secondary": "#e8ecf4",
+          "secondary-foreground": "#20242c",
+          "muted": "#f4f4f5",
+          "muted-foreground": "#5e6674",
+          "border": "#dedee3",
+          "input": "#7d8797",
+          "destructive": "#b02a3b",
+          "destructive-foreground": "#ffffff",
+          "success": "#22673f",
+          "success-foreground": "#ffffff",
+          "warning": "#875300",
+          "warning-foreground": "#ffffff",
+          "info": "#2457b2",
+          "info-foreground": "#ffffff",
+          "primary": "#25272c",
+          "primary-foreground": "#ffffff",
+          "accent": "#f0f0f2",
+          "accent-foreground": "#45454c",
+          "ring": "#747480"
+        },
+        "dark": {
+          "background": "#101011",
+          "foreground": "#eeeeef",
+          "card": "#171718",
+          "card-foreground": "#eeeeef",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#eeeeef",
+          "secondary": "#303034",
+          "secondary-foreground": "#eeeeef",
+          "muted": "#29292d",
+          "muted-foreground": "#aaaab3",
+          "border": "#3d3d43",
+          "input": "#6c6c75",
+          "destructive": "#ff9da8",
+          "destructive-foreground": "#271217",
+          "success": "#92ddb0",
+          "success-foreground": "#12251a",
+          "warning": "#f4c876",
+          "warning-foreground": "#281d0c",
+          "info": "#a4c4ff",
+          "info-foreground": "#13213b",
+          "primary": "#e7e7ea",
+          "primary-foreground": "#18181a",
+          "accent": "#29292d",
+          "accent-foreground": "#d1d1d6",
+          "ring": "#a1a1aa"
+        }
+      },
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A clickable element that triggers an action.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/spinner.json"
+      ],
+      "categories": [
+        "display",
+        "form",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/button",
+        "baseUIPrimitive": "Button"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small status descriptor for UI elements.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/badge"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A semantic feedback container for errors, warnings, and status messaging.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/alert"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "An image element with a fallback for representing the user.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/avatar",
+        "baseUIPrimitive": "Avatar"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A container for grouping related content and actions.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "layout"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/card"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A flexible list item component with media, content, actions, and variants.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/separator.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "layout",
+        "list"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/item"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Visually or semantically separates content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/separator",
+        "baseUIPrimitive": "Separator"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Augments native scroll functionality for custom, cross-browser styling.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "layout"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/scroll-area",
+        "baseUIPrimitive": "ScrollArea"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Loading placeholder with pulse animation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/skeleton"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "An animated loading spinner indicator.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/spinner"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Displays an indicator showing the completion progress of a task.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/progress",
+        "baseUIPrimitive": "Progress"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A two-state button that can be toggled on or off.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/toggle",
+        "baseUIPrimitive": "Toggle"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of two-state buttons grouped together.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/toggle.json",
+        "https://baseui-cn.com/r/separator.json"
+      ],
+      "categories": [
+        "display",
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/toggle-group",
+        "baseUIPrimitive": "ToggleGroup"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text input field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/input",
+        "baseUIPrimitive": "Input"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text input field.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/textarea"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Accessible form label with required indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/label"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A form field component that provides labeling, description, and validation for form controls.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "layout"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/field",
+        "baseUIPrimitive": "Field"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A Base UI form wrapper for submission handling, validation wiring, and consistent layout.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "layout",
+        "validation"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/form",
+        "baseUIPrimitive": "Form"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "A semantic form section wrapper with a legend for grouped inputs.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "layout",
+        "semantic"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/fieldset",
+        "baseUIPrimitive": "Fieldset"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/fieldset.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A control that allows the user to toggle between checked and unchecked states.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/checkbox",
+        "baseUIPrimitive": "Checkbox"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "A semantic group for managing multiple related checkboxes with shared state.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "interactive",
+        "group"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/checkbox-group",
+        "baseUIPrimitive": "CheckboxGroup"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A control that allows the user to toggle between checked and not checked.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/switch",
+        "baseUIPrimitive": "Switch"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A set of checkable buttons where no more than one can be checked at a time.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/radio-group",
+        "baseUIPrimitive": "RadioGroup + Radio"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Displays a list of options for the user to pick from, triggered by a button.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/select",
+        "baseUIPrimitive": "Select"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "An input combined with a listbox for selecting from a list of options.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/input-group.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/combobox",
+        "baseUIPrimitive": "Combobox"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "An input with a list of filtered options that appear as the user types.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/scroll-area.json",
+        "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/input-group.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/autocomplete",
+        "baseUIPrimitive": "Autocomplete"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "An input where the user selects a value from within a given range.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/slider",
+        "baseUIPrimitive": "Slider"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A numeric input with increment and decrement buttons.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/label.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/number-field",
+        "baseUIPrimitive": "NumberField"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "Otp Field",
+      "description": "A one-time password input composed of individual character slots.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/otp-field",
+        "baseUIPrimitive": "OTPField"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Single-date and date-range calendars with popover inputs, presets, and formatting.",
+      "dependencies": [
+        "@base-ui/react",
+        "@daypicker/react",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/field.json",
+        "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/popover.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "calendar",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/date-picker",
+        "baseUIPrimitive": "Popover"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Static, popover, and dialog time pickers with clock and list modes, steps, and formatting.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/field.json",
+        "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/popover.json",
+        "https://baseui-cn.com/r/dialog.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "time",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/time-picker",
+        "baseUIPrimitive": "Popover, Dialog"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "A composite input component with addons, icons, and buttons.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/textarea.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "composite"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/input-group"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window overlaid on either the primary window or another dialog window.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/dialog",
+        "baseUIPrimitive": "Dialog"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/alert-dialog",
+        "baseUIPrimitive": "AlertDialog"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "interactive",
+        "mobile"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/drawer",
+        "baseUIPrimitive": "Drawer"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Displays rich content in a portal, triggered by a button.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/popover",
+        "baseUIPrimitive": "Popover"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A popup that displays information related to an element when focused or hovered.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/tooltip",
+        "baseUIPrimitive": "Tooltip"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "A card that appears on hover to preview linked content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/preview-card",
+        "baseUIPrimitive": "PreviewCard"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Displays a menu to the user, such as a set of actions or functions, triggered by a button.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "interactive",
+        "navigation"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/dropdown-menu",
+        "baseUIPrimitive": "Menu"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A succinct message that is displayed temporarily.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/toast",
+        "baseUIPrimitive": "Toast"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A command palette component for searching and executing actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/autocomplete.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "navigation"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/command"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "An interactive component which expands or collapses a panel.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "layout",
+        "disclosure",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/collapsible",
+        "baseUIPrimitive": "Collapsible"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "layout",
+        "disclosure",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/accordion",
+        "baseUIPrimitive": "Accordion"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "frame",
+      "type": "registry:ui",
+      "title": "Frame",
+      "description": "A layered panel shell for grouping sections, headers, and supporting content.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "layout",
+        "layout",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/frame"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A set of layered sections of content known as tab panels that are displayed one at a time.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "layout",
+        "navigation",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/tabs",
+        "baseUIPrimitive": "Tabs"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Semantic table primitives for displaying data.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "navigation-and-data",
+        "data",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/table"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "Data Grid",
+      "description": "A composable TanStack data grid family with editing, virtualization, drag-and-drop, and Base UI-friendly controls.",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tanstack/react-table@^9.2.8",
+        "@tanstack/react-virtual",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/badge.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/card.json",
+        "https://baseui-cn.com/r/checkbox.json",
+        "https://baseui-cn.com/r/dialog.json",
+        "https://baseui-cn.com/r/date-picker.json",
+        "https://baseui-cn.com/r/dropdown-menu.json",
+        "https://baseui-cn.com/r/field.json",
+        "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/label.json",
+        "https://baseui-cn.com/r/number-field.json",
+        "https://baseui-cn.com/r/popover.json",
+        "https://baseui-cn.com/r/radio-group.json",
+        "https://baseui-cn.com/r/scroll-area.json",
+        "https://baseui-cn.com/r/select.json",
+        "https://baseui-cn.com/r/separator.json",
+        "https://baseui-cn.com/r/skeleton.json",
+        "https://baseui-cn.com/r/spinner.json",
+        "https://baseui-cn.com/r/switch.json",
+        "https://baseui-cn.com/r/textarea.json",
+        "https://baseui-cn.com/r/tooltip.json"
+      ],
+      "categories": [
+        "navigation-and-data",
+        "data",
+        "table",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/data-grid"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-utils.ts",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-utils.ts"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-mutations.ts",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-mutations.ts"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/table-features.ts",
+          "type": "registry:component",
+          "target": "@components/data-grid/table-features.ts"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-column-filter.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-column-filter.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-filter-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-filter-menu.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-filter-client.ts",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-filter-client.ts"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-filter-server.ts",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-filter-server.ts"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-column-header.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-column-header.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-column-visibility.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-column-visibility.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-editing.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-editing.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-inline-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-inline-editor.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-inline-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-inline-layout.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-pagination.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-scroll-area.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-scroll-area.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-table.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-table.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-table-dnd.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-table-dnd.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-table-dnd-rows.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-table-dnd-rows.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-table-dnd-combined.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-table-dnd-combined.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/components/data-grid/data-grid-table-virtual.tsx",
+          "type": "registry:component",
+          "target": "@components/data-grid/data-grid-table-virtual.tsx"
+        },
+        {
+          "path": "registry/baseui-cn/hooks/use-editable-data-grid.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/baseui-cn/hooks/use-data-grid-feature-data.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/baseui-cn/types/data-grid-data-source.ts",
+          "type": "registry:file",
+          "target": "types/data-grid-data-source.ts"
+        },
+        {
+          "path": "registry/baseui-cn/types/data-grid-filter.ts",
+          "type": "registry:file",
+          "target": "types/data-grid-filter.ts"
+        },
+        {
+          "path": "registry/baseui-cn/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Displays the path to the current resource using a hierarchy of links.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "navigation-and-data",
+        "navigation",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/breadcrumb"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page navigation with first, last, next, and previous buttons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json"
+      ],
+      "categories": [
+        "navigation-and-data",
+        "navigation",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/pagination"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A visually persistent menu common in desktop applications providing quick access to commands.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "navigation-and-data",
+        "navigation",
+        "interactive",
+        "overlay"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/menubar",
+        "baseUIPrimitive": "Menubar"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A collection of navigation links with sub-menus that appear on hover.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "navigation-and-data",
+        "navigation",
+        "interactive",
+        "overlay"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/navigation-menu",
+        "baseUIPrimitive": "NavigationMenu"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "empty-state",
+      "type": "registry:block",
+      "title": "Empty State",
+      "description": "Empty state with icon, title, description, and action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "blocks",
+        "block",
+        "feedback"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/empty-state"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/blocks.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "login",
+      "type": "registry:block",
+      "title": "Login",
+      "description": "Card-based login form built with Base UI Form, alerts, and toast success states.",
+      "dependencies": [
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/alert.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/card.json",
+        "https://baseui-cn.com/r/checkbox.json",
+        "https://baseui-cn.com/r/field.json",
+        "https://baseui-cn.com/r/form.json",
+        "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/toast.json"
+      ],
+      "categories": [
+        "blocks",
+        "block",
+        "form",
+        "auth"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/login"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/auth.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/baseui-cn/components/shared/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/shared/icons.tsx"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "signup",
+      "type": "registry:block",
+      "title": "Sign Up",
+      "description": "Card-based signup form built with Base UI Form, password rules, alerts, and success toasts.",
+      "dependencies": [
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/alert.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/card.json",
+        "https://baseui-cn.com/r/checkbox.json",
+        "https://baseui-cn.com/r/field.json",
+        "https://baseui-cn.com/r/form.json",
+        "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/toast.json"
+      ],
+      "categories": [
+        "blocks",
+        "block",
+        "form",
+        "auth"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/signup"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/auth.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/baseui-cn/components/shared/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/shared/icons.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Page navigation with first, last, next, and previous buttons.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json",
+    "https://baseui-cn.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/pagination.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { mergeProps } from \"@base-ui/react/merge-props\"\nimport { useRender } from \"@base-ui/react/use-render\"\nimport { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from \"lucide-react\"\nimport type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nimport { type Button, buttonVariants } from \"@/components/ui/button\"\n\nexport function Pagination({\n  className,\n  ...props\n}: React.ComponentProps<\"nav\">): React.ReactElement {\n  return (\n    <nav\n      aria-label=\"pagination\"\n      className={cn(\"mx-auto flex w-full justify-center\", className)}\n      data-slot=\"pagination\"\n      {...props}\n    />\n  )\n}\n\nexport function PaginationContent({\n  className,\n  ...props\n}: React.ComponentProps<\"ul\">): React.ReactElement {\n  return (\n    <ul\n      className={cn(\"gap-1 flex flex-row flex-wrap items-center justify-center\", className)}\n      data-slot=\"pagination-content\"\n      {...props}\n    />\n  )\n}\n\nexport function PaginationItem({ ...props }: React.ComponentProps<\"li\">): React.ReactElement {\n  return <li data-slot=\"pagination-item\" {...props} />\n}\n\nexport type PaginationLinkProps = {\n  isActive?: boolean\n  size?: React.ComponentProps<typeof Button>[\"size\"]\n} & useRender.ComponentProps<\"a\">\n\nexport function PaginationLink({\n  className,\n  isActive,\n  size = \"icon\",\n  render,\n  ...props\n}: PaginationLinkProps): React.ReactElement {\n  const defaultProps = {\n    \"aria-current\": isActive ? (\"page\" as const) : undefined,\n    className: render\n      ? className\n      : cn(\n          \"data-[active=true]:font-semibold [@media(hover:hover)]:[&:not([aria-disabled=true]):hover]:bg-muted forced-colors:data-[active=true]:outline-1 forced-colors:data-[active=true]:-outline-offset-1 forced-colors:data-[active=true]:outline-[CanvasText]\",\n          buttonVariants({\n            size,\n            variant: isActive ? \"outline\" : \"ghost\",\n          }),\n          className\n        ),\n    \"data-active\": isActive,\n    \"data-slot\": \"pagination-link\",\n  }\n\n  return useRender({\n    defaultTagName: \"a\",\n    props: mergeProps<\"a\">(defaultProps, props),\n    render,\n  })\n}\n\nexport function PaginationPrevious({\n  className,\n  ...props\n}: React.ComponentProps<typeof PaginationLink>): React.ReactElement {\n  return (\n    <PaginationLink\n      aria-label=\"Go to previous page\"\n      className={cn(\"max-sm:aspect-square max-sm:p-0\", className)}\n      size=\"default\"\n      {...props}\n    >\n      <ChevronLeftIcon className=\"sm:-ms-1\" />\n      <span className=\"max-sm:hidden\">Previous</span>\n    </PaginationLink>\n  )\n}\n\nexport function PaginationNext({\n  className,\n  ...props\n}: React.ComponentProps<typeof PaginationLink>): React.ReactElement {\n  return (\n    <PaginationLink\n      aria-label=\"Go to next page\"\n      className={cn(\"max-sm:aspect-square max-sm:p-0\", className)}\n      size=\"default\"\n      {...props}\n    >\n      <span className=\"max-sm:hidden\">Next</span>\n      <ChevronRightIcon className=\"sm:-me-1\" />\n    </PaginationLink>\n  )\n}\n\nexport function PaginationEllipsis({\n  className,\n  ...props\n}: React.ComponentProps<\"span\">): React.ReactElement {\n  return (\n    <span\n      aria-hidden\n      className={cn(\"flex min-w-7 justify-center\", className)}\n      data-slot=\"pagination-ellipsis\"\n      {...props}\n    >\n      <MoreHorizontalIcon className=\"size-5 sm:size-4\" />\n      <span className=\"sr-only\">More pages</span>\n    </span>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "navigation-and-data",
+    "navigation",
+    "interactive"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/pagination"
+  }
+}

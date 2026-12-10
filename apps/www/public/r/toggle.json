@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "A two-state button that can be toggled on or off.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/toggle.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { Toggle as TogglePrimitive } from \"@base-ui/react/toggle\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport const toggleVariants = cva(\n  [\n    \"relative box-border inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent font-medium whitespace-nowrap text-foreground select-none\",\n    \"transition-[background-color,border-color,color] duration-100 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none\",\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n    \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11 pointer-coarse:min-w-11\",\n    \"disabled:cursor-not-allowed data-[disabled]:cursor-not-allowed aria-disabled:cursor-not-allowed\",\n    \"forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[pressed]:bg-[Highlight] forced-colors:data-[pressed]:text-[HighlightText] forced-colors:data-[pressed]:forced-color-adjust-none\",\n    \"data-[pressed]:bg-accent\",\n    \"data-[pressed]:text-accent-foreground data-[pressed]:shadow-[inset_0_-2px_0_currentColor]\",\n    \"data-[pressed]:focus-visible:shadow-[inset_0_-2px_0_currentColor] disabled:border-border disabled:bg-muted\",\n    \"disabled:text-muted-foreground data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:text-muted-foreground\",\n    \"data-[pressed]:data-[disabled]:border-border data-[pressed]:data-[disabled]:bg-muted data-[pressed]:data-[disabled]:text-muted-foreground\",\n    \"aria-invalid:border-destructive data-[invalid]:border-destructive focus-visible:outline-ring\",\n  ],\n  {\n    defaultVariants: {\n      size: \"default\",\n      variant: \"default\",\n    },\n    variants: {\n      size: {\n        default: \"h-9 min-w-9 gap-1.5 px-[calc(--spacing(3)-1px)] text-sm/5\",\n        lg: \"h-10 min-w-10 gap-2 px-[calc(--spacing(3.5)-1px)] text-sm/5 [&_svg:not([class*='size-'])]:size-5\",\n        sm: \"h-8 min-w-8 gap-1.5 px-[calc(--spacing(2.5)-1px)] text-[0.8125rem]/4.5\",\n      },\n      variant: {\n        default: \"bg-transparent [@media(hover:hover)]:enabled:not-data-[pressed]:hover:bg-muted\",\n        outline:\n          \"border-input bg-background [@media(hover:hover)]:enabled:not-data-[pressed]:hover:bg-muted\",\n      },\n    },\n  }\n)\n\nexport function Toggle({\n  className,\n  variant,\n  size,\n  ...props\n}: TogglePrimitive.Props & VariantProps<typeof toggleVariants>): React.ReactElement {\n  return (\n    <TogglePrimitive\n      className={cn(toggleVariants({ className, size, variant }))}\n      data-slot=\"toggle\"\n      {...props}\n    />\n  )\n}\n\nexport { TogglePrimitive }\n"
+    }
+  ],
+  "categories": [
+    "display",
+    "form",
+    "primitive",
+    "interactive"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/toggle",
+    "baseUIPrimitive": "Toggle"
+  }
+}

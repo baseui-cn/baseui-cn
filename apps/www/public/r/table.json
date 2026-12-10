@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "Semantic table primitives for displaying data.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/table.tsx",
+      "type": "registry:ui",
+      "content": "import type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type TableProps = React.ComponentProps<\"table\"> & {\n  /**\n   * When true, render only the `<table>` (no inner overflow wrapper).\n   * Use when the parent already provides scrolling so sticky headers work and you avoid nested scrollbars.\n   */\n  disableScrollContainer?: boolean\n}\n\nexport function Table({\n  className,\n  disableScrollContainer,\n  ...props\n}: TableProps): React.ReactElement {\n  const tableClass = cn(\n    \"w-full caption-bottom text-sm text-foreground [&_:is(thead,tbody,tfoot,tr,th,td)]:border-border\",\n    className\n  )\n  if (disableScrollContainer) {\n    return <table className={tableClass} data-slot=\"table\" {...props} />\n  }\n  return (\n    <div className=\"relative w-full overflow-x-auto\" data-slot=\"table-container\">\n      <table className={tableClass} data-slot=\"table\" {...props} />\n    </div>\n  )\n}\n\nexport function TableHeader({\n  className,\n  ...props\n}: React.ComponentProps<\"thead\">): React.ReactElement {\n  return (\n    <thead\n      className={cn(\n        \"[&_tr]:border-b in-data-[slot=frame]:**:[th]:h-9 in-data-[slot=frame]:*:[tr]:border-none in-data-[slot=frame]:*:[tr]:hover:bg-transparent\",\n        className\n      )}\n      data-slot=\"table-header\"\n      {...props}\n    />\n  )\n}\n\nexport function TableBody({\n  className,\n  ...props\n}: React.ComponentProps<\"tbody\">): React.ReactElement {\n  return (\n    <tbody\n      className={cn(\"[&_tr:last-child]:border-0\", className)}\n      data-slot=\"table-body\"\n      {...props}\n    />\n  )\n}\n\nexport function TableFooter({\n  className,\n  ...props\n}: React.ComponentProps<\"tfoot\">): React.ReactElement {\n  return (\n    <tfoot\n      className={cn(\n        \"border-t border-border bg-muted font-medium [&>tr]:last:border-b-0\",\n        className\n      )}\n      data-slot=\"table-footer\"\n      {...props}\n    />\n  )\n}\n\nexport function TableRow({ className, ...props }: React.ComponentProps<\"tr\">): React.ReactElement {\n  return (\n    <tr\n      className={cn(\n        \"border-b [@media(hover:hover)]:not-data-[state=selected]:hover:bg-muted forced-colors:data-[state=selected]:bg-[Highlight] forced-colors:data-[state=selected]:text-[HighlightText] border-border transition-colors duration-100 motion-reduce:transition-none data-[state=selected]:bg-muted\",\n        className\n      )}\n      data-slot=\"table-row\"\n      {...props}\n    />\n  )\n}\n\nexport function TableHead({ className, ...props }: React.ComponentProps<\"th\">): React.ReactElement {\n  return (\n    <th\n      className={cn(\n        \"h-10 whitespace-nowrap px-2.5 text-left align-middle font-medium text-muted-foreground leading-none has-[[role=checkbox]]:w-px has-[[role=checkbox]]:pe-0\",\n        className\n      )}\n      data-slot=\"table-head\"\n      {...props}\n    />\n  )\n}\n\nexport function TableCell({ className, ...props }: React.ComponentProps<\"td\">): React.ReactElement {\n  return (\n    <td\n      className={cn(\n        \"whitespace-nowrap p-2.5 align-middle leading-none in-data-[slot=frame]:first:p-[calc(--spacing(2.5)-1px)] in-data-[slot=frame]:last:p-[calc(--spacing(2.5)-1px)] has-[[role=checkbox]]:pe-0\",\n        className\n      )}\n      data-slot=\"table-cell\"\n      {...props}\n    />\n  )\n}\n\nexport function TableCaption({\n  className,\n  ...props\n}: React.ComponentProps<\"caption\">): React.ReactElement {\n  return (\n    <caption\n      className={cn(\"in-data-[slot=frame]:my-4 mt-4 text-muted-foreground text-sm\", className)}\n      data-slot=\"table-caption\"\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "navigation-and-data",
+    "data",
+    "display"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/table"
+  }
+}

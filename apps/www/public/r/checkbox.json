@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "A control that allows the user to toggle between checked and unchecked states.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Checkbox({\n  className,\n  ...props\n}: CheckboxPrimitive.Root.Props): React.ReactElement {\n  return (\n    <CheckboxPrimitive.Root\n      className={cn(\n        \"relative box-border inline-flex size-4 shrink-0 cursor-pointer items-center justify-center p-0 transition-[background-color,border-color] duration-100 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none data-[readonly]:cursor-default data-[disabled]:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[checked]:bg-[Highlight] forced-colors:data-[checked]:text-[HighlightText] forced-colors:data-[checked]:forced-color-adjust-none forced-colors:data-[indeterminate]:bg-[Highlight] forced-colors:data-[indeterminate]:text-[HighlightText] forced-colors:data-[indeterminate]:forced-color-adjust-none rounded-[4px]\",\n        \"[@media(hover:hover)]:not-data-[disabled]:not-data-[checked]:not-data-[readonly]:hover:bg-muted border\",\n        \"border-input bg-background text-foreground focus-visible:outline-ring aria-invalid:data-[checked]:border-destructive\",\n        \"aria-invalid:data-[indeterminate]:border-destructive data-[disabled]:aria-invalid:border-border\",\n        \"data-[disabled]:aria-invalid:data-[checked]:border-border data-[disabled]:aria-invalid:data-[indeterminate]:border-border\",\n        \"data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:text-muted-foreground aria-invalid:border-destructive\",\n        \"data-[invalid]:border-destructive data-[checked]:border-accent-foreground data-[checked]:bg-accent\",\n        \"data-[checked]:text-accent-foreground data-[indeterminate]:border-accent-foreground data-[indeterminate]:bg-accent\",\n        \"data-[indeterminate]:text-accent-foreground data-[checked]:data-[disabled]:border-border\",\n        \"data-[checked]:data-[disabled]:bg-muted data-[checked]:data-[disabled]:text-muted-foreground\",\n        \"data-[indeterminate]:data-[disabled]:border-border data-[indeterminate]:data-[disabled]:bg-muted\",\n        \"data-[indeterminate]:data-[disabled]:text-muted-foreground data-[invalid]:data-[checked]:border-destructive\",\n        \"data-[invalid]:data-[disabled]:border-border\",\n\n        className\n      )}\n      data-slot=\"checkbox\"\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        className=\"pointer-events-none flex size-full items-center justify-center data-[unchecked]:not-data-[indeterminate]:hidden\"\n        data-slot=\"checkbox-indicator\"\n        render={(props: React.ComponentProps<\"span\">, state: CheckboxPrimitive.Indicator.State) => (\n          <span {...props}>\n            {state.indeterminate ? (\n              <svg\n                aria-hidden=\"true\"\n                className=\"block size-3\"\n                fill=\"none\"\n                height=\"24\"\n                stroke=\"currentColor\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n                strokeWidth=\"3\"\n                viewBox=\"0 0 24 24\"\n                width=\"24\"\n                xmlns=\"http://www.w3.org/2000/svg\"\n              >\n                <path d=\"M5.252 12h13.496\" />\n              </svg>\n            ) : (\n              <svg\n                aria-hidden=\"true\"\n                className=\"block size-3\"\n                fill=\"none\"\n                height=\"24\"\n                stroke=\"currentColor\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n                strokeWidth=\"3\"\n                viewBox=\"0 0 24 24\"\n                width=\"24\"\n                xmlns=\"http://www.w3.org/2000/svg\"\n              >\n                <path d=\"M5.252 12.7 10.2 18.63 18.748 5.37\" />\n              </svg>\n            )}\n          </span>\n        )}\n      />\n    </CheckboxPrimitive.Root>\n  )\n}\n\nexport { CheckboxPrimitive }\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "interactive"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/checkbox",
+    "baseUIPrimitive": "Checkbox"
+  }
+}

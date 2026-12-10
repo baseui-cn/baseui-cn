@@ -16,16 +16,16 @@ async function runBuild() {
   }
 
   activeBuild = new Promise((resolve, reject) => {
-    const child = spawn("node", ["scripts/build-registry.mjs"], {
-      cwd: REPO_ROOT,
-      stdio: "inherit",
-    })
+    const child = spawn(
+      "node scripts/build-registry.mjs && node scripts/build-shadcn-registry.mjs",
+      { cwd: REPO_ROOT, stdio: "inherit", shell: true }
+    )
 
     child.on("exit", (code) => {
       if (code === 0) {
         resolve()
       } else {
-        reject(new Error(`build-registry exited with code ${code}`))
+        reject(new Error(`Registry build exited with code ${code}`))
       }
     })
 

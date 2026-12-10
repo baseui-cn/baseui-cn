@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "frame",
+  "type": "registry:ui",
+  "title": "Frame",
+  "description": "A layered panel shell for grouping sections, headers, and supporting content.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/frame.tsx",
+      "type": "registry:ui",
+      "content": "import type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Frame({ className, ...props }: React.ComponentProps<\"div\">): React.ReactElement {\n  return (\n    <div\n      className={cn(\n        \"relative box-border flex flex-col bg-muted p-1 text-foreground rounded-[max(0px,calc(var(--radius)+6px))] [&>[data-slot=frame-panel]+[data-slot=frame-panel]]:mt-1\",\n\n        className\n      )}\n      data-slot=\"frame\"\n      {...props}\n    />\n  )\n}\n\nexport function FramePanel({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">): React.ReactElement {\n  return (\n    <div\n      className={cn(\n        \"relative box-border rounded-[max(0px,calc(var(--radius)+2px))] border border-border bg-card p-4 text-foreground shadow-[0_1px_2px_rgb(17_24_39/0.04)] dark:shadow-none\",\n        className\n      )}\n      data-slot=\"frame-panel\"\n      {...props}\n    />\n  )\n}\n\nexport function FrameHeader({\n  className,\n  ...props\n}: React.ComponentProps<\"header\">): React.ReactElement {\n  return (\n    <header\n      className={cn(\"flex flex-col px-5 py-4\", className)}\n      data-slot=\"frame-panel-header\"\n      {...props}\n    />\n  )\n}\n\nexport function FrameTitle({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">): React.ReactElement {\n  return (\n    <div\n      className={cn(\"text-sm/5 font-semibold\", className)}\n      data-slot=\"frame-panel-title\"\n      {...props}\n    />\n  )\n}\n\nexport function FrameDescription({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">): React.ReactElement {\n  return (\n    <div\n      className={cn(\"text-sm/5 text-muted-foreground\", className)}\n      data-slot=\"frame-panel-description\"\n      {...props}\n    />\n  )\n}\n\nexport function FrameFooter({\n  className,\n  ...props\n}: React.ComponentProps<\"footer\">): React.ReactElement {\n  return <footer className={cn(\"px-5 py-4\", className)} data-slot=\"frame-panel-footer\" {...props} />\n}\n"
+    }
+  ],
+  "categories": [
+    "layout",
+    "layout",
+    "display"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/frame"
+  }
+}

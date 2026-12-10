@@ -1,0 +1,152 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "foundation",
+  "type": "registry:item",
+  "title": "Foundation",
+  "description": "Status colors, keyframes and label hit areas that baseui-cn components use. Adds what is missing and keeps your existing theme.",
+  "cssVars": {
+    "theme": {
+      "color-destructive-foreground": "var(--destructive-foreground)",
+      "color-success": "var(--success)",
+      "color-success-foreground": "var(--success-foreground)",
+      "color-warning": "var(--warning)",
+      "color-warning-foreground": "var(--warning-foreground)",
+      "color-info": "var(--info)",
+      "color-info-foreground": "var(--info-foreground)"
+    },
+    "light": {
+      "destructive-foreground": "#ffffff",
+      "success": "#22673f",
+      "success-foreground": "#ffffff",
+      "warning": "#875300",
+      "warning-foreground": "#ffffff",
+      "info": "#2457b2",
+      "info-foreground": "#ffffff"
+    },
+    "dark": {
+      "destructive-foreground": "#271217",
+      "success": "#92ddb0",
+      "success-foreground": "#12251a",
+      "warning": "#f4c876",
+      "warning-foreground": "#281d0c",
+      "info": "#a4c4ff",
+      "info-foreground": "#13213b"
+    }
+  },
+  "css": {
+    "@layer base": {
+      ":root": {
+        "color-scheme": "light"
+      },
+      ".dark": {
+        "color-scheme": "dark"
+      }
+    },
+    "@keyframes loading-spin": {
+      "to": {
+        "transform": "rotate(360deg)"
+      }
+    },
+    "@keyframes feedback-progress": {
+      "from": {
+        "transform": "translateX(-100%)"
+      },
+      "to": {
+        "transform": "translateX(350%)"
+      }
+    },
+    "@keyframes rdp-view-fade": {
+      "from": {
+        "opacity": "0"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes rdp-view-scale": {
+      "from": {
+        "opacity": "0",
+        "transform": "scale(0.985)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      }
+    },
+    "@keyframes rdp-fade-in": {
+      "from": {
+        "opacity": "0"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes rdp-fade-out": {
+      "from": {
+        "opacity": "1"
+      },
+      "to": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes rdp-slide-in-left": {
+      "from": {
+        "transform": "translateX(-100%)"
+      },
+      "to": {
+        "transform": "translateX(0)"
+      }
+    },
+    "@keyframes rdp-slide-in-right": {
+      "from": {
+        "transform": "translateX(100%)"
+      },
+      "to": {
+        "transform": "translateX(0)"
+      }
+    },
+    "@keyframes rdp-slide-out-left": {
+      "from": {
+        "transform": "translateX(0)"
+      },
+      "to": {
+        "transform": "translateX(-100%)"
+      }
+    },
+    "@keyframes rdp-slide-out-right": {
+      "from": {
+        "transform": "translateX(0)"
+      },
+      "to": {
+        "transform": "translateX(100%)"
+      }
+    },
+    "@utility loading-spinner": {
+      "animation": "loading-spin 1s linear infinite"
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      ".loading-spinner": {
+        "animation": "none"
+      }
+    },
+    "@layer components": {
+      ":where( label:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), [data-slot=\"field-item\"]:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > :is(div, span) > label, *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > label )": {
+        "min-height": "1.5rem"
+      },
+      "@media (pointer: coarse)": {
+        ":where( label:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), [data-slot=\"field-item\"]:has([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"]), *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > :is(div, span) > label, *:has(> :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])) > label )": {
+          "min-height": "2.75rem",
+          "min-width": "2.75rem"
+        }
+      }
+    },
+    ":where( label:has(:is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])[data-disabled]), :is([data-slot=\"checkbox\"], [data-slot=\"radio-group-item\"], [data-slot=\"switch\"])[data-disabled] ~ label, :is([data-slot=\"checkbox-group\"], [data-slot=\"radio-group\"])[data-disabled] label, [data-slot=\"number-field\"][data-disabled] label )": {
+      "color": "var(--muted-foreground)",
+      "cursor": "not-allowed"
+    }
+  },
+  "categories": [
+    "theme"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "Radio Group",
+  "description": "A set of checkable buttons where no more than one can be checked at a time.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/radio-group.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\"\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\"\n\nfunction RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {\n  return (\n    <RadioGroupPrimitive\n      data-slot=\"radio-group\"\n      className={cn(\"flex w-full min-w-0 flex-col items-start gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio-group-item\"\n      className={cn(\n        \"group/radio-group-item peer rounded-full\",\n        \"relative box-border inline-flex size-4 shrink-0 cursor-pointer items-center justify-center p-0 transition-[background-color,border-color] duration-100 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none data-[readonly]:cursor-default data-[disabled]:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[checked]:bg-[Highlight] forced-colors:data-[checked]:text-[HighlightText] forced-colors:data-[checked]:forced-color-adjust-none forced-colors:data-[indeterminate]:bg-[Highlight] forced-colors:data-[indeterminate]:text-[HighlightText] forced-colors:data-[indeterminate]:forced-color-adjust-none\",\n        \"[@media(hover:hover)]:not-data-[disabled]:not-data-[checked]:not-data-[readonly]:hover:bg-muted border border-input\",\n        \"bg-background text-foreground focus-visible:outline-ring aria-invalid:data-[checked]:border-destructive\",\n        \"aria-invalid:data-[indeterminate]:border-destructive data-[disabled]:aria-invalid:border-border\",\n        \"data-[disabled]:aria-invalid:data-[checked]:border-border data-[disabled]:aria-invalid:data-[indeterminate]:border-border\",\n        \"data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:text-muted-foreground aria-invalid:border-destructive\",\n        \"data-[invalid]:border-destructive data-[checked]:border-accent-foreground data-[checked]:text-accent-foreground\",\n        \"data-[checked]:data-[disabled]:border-border data-[checked]:data-[disabled]:text-muted-foreground\",\n        \"data-[checked]:data-[invalid]:border-destructive data-[disabled]:data-[invalid]:border-border\",\n\n        className\n      )}\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        data-slot=\"radio-group-indicator\"\n        className=\"pointer-events-none flex size-full items-center justify-center\"\n      >\n        <span className=\"block size-3 rounded-full bg-current\" />\n      </RadioPrimitive.Indicator>\n    </RadioPrimitive.Root>\n  )\n}\n\nexport { RadioGroup, RadioGroupItem }\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "interactive"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/radio-group",
+    "baseUIPrimitive": "RadioGroup + Radio"
+  }
+}

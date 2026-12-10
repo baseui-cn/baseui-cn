@@ -60,10 +60,10 @@ pnpm dlx baseui-cn@latest create my-app --framework next --package-manager pnpm`
         <h2>Choose a theme</h2>
         <p className="text-sm text-muted-foreground">
           Fresh setup defaults to Cyan, Rounded and system typography. Create and init accept
-          --color (a preset or any 6-digit hex such as e11d48), --radius, --body-font and --heading-font. Existing appearance is preserved unless
-          you explicitly pass those flags or choose new values interactively. Color applies the
-          complete light/dark palette, including border, input and ring; radius controls the derived
-          radii.
+          --color (a preset or any 6-digit hex such as e11d48), --radius, --body-font and
+          --heading-font. Existing appearance is preserved unless you explicitly pass those flags or
+          choose new values interactively. Color applies the complete light/dark palette, including
+          border, input and ring; radius controls the derived radii.
         </p>
         <CodeBlock
           code={`pnpm dlx baseui-cn@latest create my-app --framework next --package-manager pnpm --color iris --radius lg --body-font inter --heading-font space-grotesk
@@ -247,6 +247,46 @@ export default function Page() {
   "rsc": true
 }`}
         />
+      </div>
+
+      {/* shadcn CLI */}
+      <div id="shadcn" className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-base font-semibold">Use the shadcn CLI</h2>
+          <p className="text-sm text-muted-foreground mt-1">
+            Every component, block and theme is also published as a shadcn registry at{" "}
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+              https://baseui-cn.com/r
+            </code>
+            . Add the namespace to your{" "}
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+              components.json
+            </code>
+            :
+          </p>
+        </div>
+        <CodeBlock
+          filename="components.json"
+          code={`{
+  "registries": {
+    "@baseui-cn": "https://baseui-cn.com/r/{name}.json"
+  }
+}`}
+        />
+        <PackageManagerTabs command="shadcn@latest add @baseui-cn/drawer" />
+        <p className="text-sm text-muted-foreground">
+          Components keep your existing colors. They only add the status colors (
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">success</code>,{" "}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">warning</code>,{" "}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">info</code>) and
+          keyframes they need. To switch to a baseui-cn palette, add{" "}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">@baseui-cn/theme</code>{" "}
+          or a color such as{" "}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+            @baseui-cn/theme-iris
+          </code>
+          . The shadcn MCP server can browse, search and install the same items.
+        </p>
       </div>
 
       {/* Manual install */}

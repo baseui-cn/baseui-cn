@@ -180,3 +180,13 @@ for (const [file, content] of Object.entries(outputs)) {
 console.log(
   `Theme v${theme.schemaVersion}: ${Object.keys(outputs).length} outputs ${process.argv.includes("--check") ? "verified" : "generated"}`
 )
+
+// Read by scripts/build-shadcn-registry.mjs to publish the theme as shadcn registry items.
+export const themeParts = {
+  mappings: theme.mappings,
+  presets,
+  defaultRadius,
+  rootVars,
+  darkVars,
+  foundation,
+}
