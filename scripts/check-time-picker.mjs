@@ -132,6 +132,6 @@ test("24h clock retains its existing selection and geometry contract", () => {
     })
   )
   assert.match(html, /data-mode="clock"/)
-  assert.equal((html.match(/class="tp-clock_option"/g) ?? []).length, 24)
+  assert.equal((html.match(/class="tp-clock_option[ "]/g) ?? []).length, 24)
   assert.match(html, /aria-selected="true"[^>]*tabindex="0"[^>]*>09<\/button>/)
 })

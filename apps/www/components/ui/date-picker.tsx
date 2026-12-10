@@ -2,6 +2,8 @@
 
 import * as React from "react"
 import {
+  Day as DefaultDay,
+  DayButton as DefaultDayButton,
   DayPicker,
   type ClassNames,
   type CustomComponents,
@@ -36,7 +38,185 @@ import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
-import "@/styles/date-picker.styles.css"
+// Control corners sit 2px inside the panel radius.
+const controlRadius = "rounded-[max(0px,calc(var(--radius,0.5rem)_-_2px))]"
+
+// One geometry model keeps the day, month and year views the same size. Derived values
+// are declared beside the base values so the size variants recompute them.
+const shellGeometry = [
+  "[--rdp-pad:0.75rem] [--rdp-cell-pad:2px] [--rdp-btn:2rem] [--rdp-day-fs:0.8125rem] [--rdp-caption-fs:0.875rem]",
+  "[--rdp-grid-btn-h:2.375rem] [--rdp-grid-btn-fs:0.875rem] [--rdp-grid-row-gap:0.5rem] [--rdp-grid-col-gap:0.375rem]",
+  "[--rdp-header-gap:0.75rem] [--rdp-nav-h:2.5rem] [--rdp-nav-btn:1.75rem] [--rdp-months-gap:1rem] [--rdp-body-extra:1.75rem]",
+  "data-[size=sm]:[--rdp-pad:0.5rem] data-[size=sm]:[--rdp-btn:1.75rem] data-[size=sm]:[--rdp-day-fs:0.75rem] data-[size=sm]:[--rdp-caption-fs:0.8125rem] data-[size=sm]:[--rdp-grid-btn-h:2rem] data-[size=sm]:[--rdp-grid-btn-fs:0.75rem] data-[size=sm]:[--rdp-grid-row-gap:0.375rem] data-[size=sm]:[--rdp-grid-col-gap:0.25rem] data-[size=sm]:[--rdp-header-gap:0.625rem] data-[size=sm]:[--rdp-nav-h:2.25rem] data-[size=sm]:[--rdp-nav-btn:1.5rem] data-[size=sm]:[--rdp-body-extra:1.5rem]",
+  "data-[size=lg]:[--rdp-pad:1rem] data-[size=lg]:[--rdp-btn:2.5rem] data-[size=lg]:[--rdp-day-fs:0.9375rem] data-[size=lg]:[--rdp-caption-fs:1rem] data-[size=lg]:[--rdp-grid-btn-h:2.75rem] data-[size=lg]:[--rdp-grid-btn-fs:0.9375rem] data-[size=lg]:[--rdp-grid-row-gap:0.625rem] data-[size=lg]:[--rdp-grid-col-gap:0.5rem] data-[size=lg]:[--rdp-header-gap:0.875rem] data-[size=lg]:[--rdp-nav-h:2.75rem] data-[size=lg]:[--rdp-nav-btn:2rem] data-[size=lg]:[--rdp-body-extra:2rem]",
+  "[--rdp-day:calc(var(--rdp-btn)_+_var(--rdp-cell-pad)*2)] [--rdp-cal-w:calc(var(--rdp-day)*7)]",
+  "[--rdp-body-h:calc(var(--rdp-day)*6_+_var(--rdp-body-extra))] [--rdp-picker-body-h:calc(var(--rdp-body-h)_-_var(--rdp-header-gap))]",
+  "[--rdp-shell-w:calc(var(--rdp-cal-w)*var(--rdp-month-count,1)_+_var(--rdp-months-gap)*(var(--rdp-month-count,1)_-_1)_+_var(--rdp-pad)*2)]",
+].join(" ")
+
+// DayPicker toggles its animation classes one token at a time, so they stay single
+// marker classes and are animated from the shell. The keyframes ship with the theme.
+// Marker classes used in selectors are hyphenated: Tailwind reads `_` as a space.
+const shellAnimations = [
+  "motion-safe:data-[view-transition=fade]:[&_.rdp-view-panel]:animate-[rdp-view-fade_var(--rdp-animation-duration)_ease-out_both]",
+  "motion-safe:data-[view-transition=scale]:[&_.rdp-view-panel]:animate-[rdp-view-scale_var(--rdp-animation-duration)_ease-out_both]",
+  "motion-safe:data-[month-transition=slide]:[&_.rdp-weeks-before-enter]:animate-[rdp-slide-in-left_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=slide]:[&_.rdp-weeks-before-exit]:animate-[rdp-slide-out-left_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=slide]:[&_.rdp-weeks-after-enter]:animate-[rdp-slide-in-right_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=slide]:[&_.rdp-weeks-after-exit]:animate-[rdp-slide-out-right_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=slide]:[&_[dir=rtl]_.rdp-weeks-before-enter]:animate-[rdp-slide-in-right_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=slide]:[&_[dir=rtl]_.rdp-weeks-before-exit]:animate-[rdp-slide-out-right_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=slide]:[&_[dir=rtl]_.rdp-weeks-after-enter]:animate-[rdp-slide-in-left_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=slide]:[&_[dir=rtl]_.rdp-weeks-after-exit]:animate-[rdp-slide-out-left_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=fade]:[&_:is(.rdp-weeks-before-enter,.rdp-weeks-after-enter)]:animate-[rdp-fade-in_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:data-[month-transition=fade]:[&_:is(.rdp-weeks-before-exit,.rdp-weeks-after-exit)]:animate-[rdp-fade-out_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:not-data-[month-transition=none]:[&_:is(.rdp-caption-before-enter,.rdp-caption-after-enter)]:animate-[rdp-fade-in_var(--rdp-animation-duration)_ease-out_forwards]",
+  "motion-safe:not-data-[month-transition=none]:[&_:is(.rdp-caption-before-exit,.rdp-caption-after-exit)]:animate-[rdp-fade-out_var(--rdp-animation-duration)_ease-out_forwards]",
+].join(" ")
+
+const shellClassName = cn(
+  "rdp-shell box-border h-[calc(var(--rdp-pad)*2_+_var(--rdp-nav-h)_+_var(--rdp-body-h))] w-(--rdp-shell-w) max-w-full overflow-hidden rounded-(--radius,0.5rem) border border-border bg-popover text-popover-foreground shadow-sm data-[months=2]:max-w-none data-[months=3]:max-w-none",
+  "in-[.rdp-range-picker[data-framed=true]]:rounded-none in-[.rdp-range-picker[data-framed=true]]:border-0 in-[.rdp-range-picker[data-framed=true]]:shadow-none in-[.rdp-popover]:rounded-[inherit] in-[.rdp-popover]:border-0 in-[.rdp-popover]:shadow-none",
+  shellGeometry,
+  shellAnimations
+)
+
+const navButtonClassName = cn(
+  "relative m-0 inline-flex size-(--rdp-nav-btn) min-h-(--rdp-nav-btn) min-w-(--rdp-nav-btn) cursor-pointer appearance-none items-center justify-center border-0 bg-transparent p-0 text-popover-foreground shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150",
+  controlRadius,
+  "hover:bg-muted hover:text-foreground focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:m-0 [&_svg]:size-4 [&_svg]:opacity-100"
+)
+
+const gridButtonClassName = cn(
+  "m-0 inline-flex h-(--rdp-grid-btn-h) min-h-(--rdp-grid-btn-h) w-full cursor-pointer items-center justify-center border-0 bg-transparent px-2 text-(length:--rdp-grid-btn-fs) font-medium text-popover-foreground tabular-nums shadow-none transition-[background-color,color] duration-150",
+  controlRadius,
+  "[@media(hover:hover)]:enabled:hover:bg-muted [@media(hover:hover)]:enabled:hover:text-foreground enabled:active:bg-transparent focus-visible:relative focus-visible:z-1 focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:border-0 disabled:bg-transparent disabled:text-popover-foreground disabled:opacity-40 pointer-coarse:min-h-(--rdp-grid-btn-h) pointer-coarse:min-w-0"
+)
+
+const gridButtonSelectedClassName =
+  "bg-primary font-semibold text-primary-foreground [@media(hover:hover)]:enabled:hover:bg-primary [@media(hover:hover)]:enabled:hover:text-primary-foreground enabled:active:bg-primary"
+
+const gridButtonCurrentClassName =
+  "bg-muted font-semibold text-foreground [@media(hover:hover)]:enabled:hover:bg-muted enabled:active:bg-muted"
+
+// The popover keeps the picker's own frame: no padding, and a ring instead of a border.
+export const datePickerPopoverClassName =
+  "rdp-popover_content rdp-popover max-h-none w-auto max-w-[calc(100vw-1rem)] gap-0 overflow-hidden rounded-[calc(var(--radius)+4px)] border-0 p-0 text-sm/[calc(1.25/0.875)] shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_5%,transparent),0_25px_50px_-12px_rgb(0_0_0/0.25)] transition-none scale-none data-starting-style:scale-none data-ending-style:scale-none dark:shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_5%,transparent),0_25px_50px_-12px_rgb(0_0_0/0.25)]"
+
+const defaultCalendarClassNames: Partial<ClassNames> = {
+  root: "rdp-root rdp-root--embedded relative box-border size-full rounded-[inherit] bg-transparent p-(--rdp-pad) tabular-nums",
+  months:
+    "rdp-months relative flex w-[calc(var(--rdp-cal-w)*var(--rdp-month-count,1)_+_var(--rdp-months-gap)*(var(--rdp-month-count,1)_-_1))] max-w-none flex-nowrap items-stretch gap-(--rdp-months-gap)",
+  month:
+    "rdp-month w-(--rdp-cal-w) in-data-[nav-layout=after]:relative in-data-[nav-layout=around]:relative",
+  month_caption:
+    "rdp-month_caption flex h-(--rdp-nav-h) content-center items-center pe-[calc(var(--rdp-nav-btn)*2_+_0.5rem)] font-semibold in-data-[nav-layout=around]:relative in-data-[nav-layout=around]:mx-(--rdp-nav-btn) in-data-[nav-layout=around]:justify-center in-data-[nav-layout=around]:pe-0",
+  caption_label: cn(
+    "rdp-caption_label relative z-1 inline-flex items-center gap-1.5 border-0 text-(length:--rdp-caption-fs) font-semibold whitespace-nowrap text-popover-foreground"
+  ),
+  nav: "rdp-nav absolute end-0 top-0 flex h-(--rdp-nav-h) items-center gap-1",
+  button_previous: cn(
+    "rdp-button_previous",
+    navButtonClassName,
+    "in-data-[nav-layout=around]:absolute in-data-[nav-layout=around]:start-0 in-data-[nav-layout=around]:top-0 in-data-[nav-layout=around]:h-(--rdp-nav-h)"
+  ),
+  button_next: cn(
+    "rdp-button_next",
+    navButtonClassName,
+    "in-data-[nav-layout=around]:absolute in-data-[nav-layout=around]:end-0 in-data-[nav-layout=around]:top-0 in-data-[nav-layout=around]:h-(--rdp-nav-h)"
+  ),
+  chevron: "rdp-chevron inline-block text-current rtl:rotate-180",
+  month_grid:
+    "rdp-month_grid border-collapse border-spacing-0 in-[.rdp-range-panel]:h-(--rdp-body-h) in-[.rdp-range-panel]:w-full in-[.rdp-range-panel]:table-fixed",
+  weekday: "rdp-weekday py-2 text-center text-[smaller] font-medium text-muted-foreground",
+  week_number: cn(
+    "rdp-week_number h-(--rdp-day) w-(--rdp-day) border-0 text-center text-[small] font-normal text-muted-foreground opacity-75",
+    controlRadius
+  ),
+  day: "rdp-day h-(--rdp-day) w-(--rdp-day) p-(--rdp-cell-pad) text-center",
+  day_button: cn(
+    "rdp-day_button m-0 flex size-(--rdp-btn) cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-(length:--rdp-day-fs) text-popover-foreground outline-none transition-[background-color,color] duration-150 focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] disabled:cursor-not-allowed",
+    controlRadius
+  ),
+  hidden: "rdp-hidden invisible",
+  footer: "rdp-footer w-0 min-w-full pt-2",
+  dropdowns: "rdp-dropdowns relative inline-flex items-center gap-2",
+  dropdown:
+    "rdp-dropdown absolute inset-y-0 start-0 z-2 m-0 w-full cursor-[inherit] appearance-none border-0 p-0 leading-[inherit] opacity-0",
+  weeks_before_enter: "rdp-weeks-before-enter",
+  weeks_before_exit: "rdp-weeks-before-exit",
+  weeks_after_enter: "rdp-weeks-after-enter",
+  weeks_after_exit: "rdp-weeks-after-exit",
+  caption_before_enter: "rdp-caption-before-enter",
+  caption_before_exit: "rdp-caption-before-exit",
+  caption_after_enter: "rdp-caption-after-enter",
+  caption_after_exit: "rdp-caption-after-exit",
+  dropdown_root:
+    "rdp-dropdown_root relative inline-flex items-center data-[disabled=true]:[&_.rdp-chevron]:opacity-40",
+}
+
+function mergeCalendarClassNames(classNames: Partial<ClassNames> | undefined) {
+  if (!classNames) return defaultCalendarClassNames
+  const merged: Partial<ClassNames> = { ...defaultCalendarClassNames }
+  for (const [key, value] of Object.entries(classNames) as [keyof ClassNames, string][]) {
+    merged[key] = cn(defaultCalendarClassNames[key], value)
+  }
+  return merged
+}
+
+// Range days paint the cell so the band is continuous; the button stays transparent.
+const CalendarDay: CustomComponents["Day"] = ({ className, ...props }) => {
+  const { modifiers } = props
+  const inactive = modifiers.disabled || modifiers.outside
+  const active =
+    modifiers.selected || modifiers.range_start || modifiers.range_middle || modifiers.range_end
+  return (
+    <DefaultDay
+      {...props}
+      className={cn(
+        className,
+        !inactive && modifiers.range_middle && "bg-secondary",
+        !inactive &&
+          (modifiers.range_start || modifiers.range_end) &&
+          cn("bg-primary", controlRadius),
+        !inactive && modifiers.range_start && !modifiers.range_end && "rounded-e-none",
+        !inactive && modifiers.range_end && !modifiers.range_start && "rounded-s-none",
+        inactive && active && "rounded-none bg-transparent"
+      )}
+    />
+  )
+}
+
+const CalendarDayButton: CustomComponents["DayButton"] = ({ className, ...props }) => {
+  const { modifiers } = props
+  const inactive = modifiers.disabled || modifiers.outside
+  const rangeEdge = modifiers.range_start || modifiers.range_end
+  const active = modifiers.selected || rangeEdge || modifiers.range_middle
+
+  let state: string
+  if (inactive && active) {
+    state =
+      "bg-transparent text-muted-foreground opacity-40 hover:bg-transparent hover:text-muted-foreground"
+  } else if (rangeEdge) {
+    state = "bg-transparent text-primary-foreground hover:bg-transparent"
+  } else if (modifiers.range_middle) {
+    state = "bg-transparent text-secondary-foreground hover:bg-muted"
+  } else if (modifiers.selected) {
+    state = "bg-primary text-primary-foreground hover:bg-primary"
+  } else if (inactive) {
+    state = cn(
+      "opacity-40",
+      modifiers.outside && "text-muted-foreground hover:bg-muted",
+      modifiers.disabled && "cursor-not-allowed hover:bg-transparent"
+    )
+  } else if (modifiers.today) {
+    state = "bg-muted font-semibold text-foreground hover:bg-muted"
+  } else {
+    state = "hover:bg-muted hover:text-foreground"
+  }
+
+  return <DefaultDayButton {...props} className={cn(className, state)} />
+}
 
 type PickerView = "days" | "months" | "years"
 
@@ -529,14 +709,21 @@ function CaptionToggle({ label, expanded, onClick, ariaLabel }: CaptionTogglePro
       type="button"
       variant="ghost"
       size="sm"
-      className="rdp-caption_label rdp-caption_label--button"
+      className={cn(
+        "rdp-caption_label rdp-caption_label--button relative z-1 m-0 inline-flex h-(--rdp-nav-btn) min-h-(--rdp-nav-btn) min-w-0 cursor-pointer items-center justify-start gap-1.5 border-0 bg-transparent px-2 text-(length:--rdp-caption-fs) leading-none font-semibold whitespace-nowrap text-popover-foreground shadow-none transition-[background-color,color] duration-150 pointer-coarse:min-h-(--rdp-nav-btn) pointer-coarse:min-w-0",
+        controlRadius,
+        "[@media(hover:hover)]:enabled:hover:bg-muted [@media(hover:hover)]:enabled:hover:text-foreground enabled:active:bg-muted data-[expanded]:bg-muted data-[expanded]:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      )}
       onClick={onClick}
       data-expanded={expanded ? "" : undefined}
       aria-expanded={expanded}
       aria-label={ariaLabel}
     >
       <span>{label}</span>
-      <ChevronDownIcon className="rdp-caption_chevron" aria-hidden="true" />
+      <ChevronDownIcon
+        className="rdp-caption_chevron -mx-0.5 inline-block size-3.5 shrink-0 origin-center transition-none in-data-[animated=true]:transition-transform in-data-[animated=true]:duration-(--rdp-animation-duration) in-data-[animated=true]:ease-in-out in-data-[expanded]:rotate-180 motion-reduce:transition-none"
+        aria-hidden="true"
+      />
     </Button>
   )
 }
@@ -561,13 +748,17 @@ function PickerHeader({
   nextDisabled,
 }: PickerHeaderProps) {
   return (
-    <div className="rdp-picker_header">
+    <div className="rdp-picker_header mb-(--rdp-header-gap) flex h-(--rdp-nav-h) items-center justify-between gap-2">
       <CaptionToggle label={label} expanded={expanded} onClick={onClick} ariaLabel={ariaLabel} />
       {showNav ? (
-        <div className="rdp-picker_nav" role="group" aria-label="Navigate year">
+        <div
+          className="rdp-picker_nav inline-flex shrink-0 items-center gap-1"
+          role="group"
+          aria-label="Navigate year"
+        >
           <button
             type="button"
-            className="rdp-button_previous"
+            className={cn("rdp-button_previous", navButtonClassName)}
             onClick={onPrevious}
             disabled={previousDisabled}
             aria-label="Previous year"
@@ -576,7 +767,7 @@ function PickerHeader({
           </button>
           <button
             type="button"
-            className="rdp-button_next"
+            className={cn("rdp-button_next", navButtonClassName)}
             onClick={onNext}
             disabled={nextDisabled}
             aria-label="Next year"
@@ -617,7 +808,7 @@ function YearGrid({ years, selectedYear, currentYear, onSelect, onEscape }: Year
   return (
     <div
       ref={gridRef}
-      className="rdp-year_grid"
+      className="rdp-year_grid relative grid size-full auto-rows-(--rdp-grid-btn-h) grid-cols-3 content-start gap-x-(--rdp-grid-col-gap) gap-y-(--rdp-grid-row-gap) overflow-y-auto overscroll-contain px-1 pt-1 pb-2 [scrollbar-color:var(--muted-foreground)_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-[color-mix(in_oklab,var(--muted-foreground)_70%,transparent)] [&::-webkit-scrollbar-thumb]:bg-clip-padding [&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground [&::-webkit-scrollbar-track]:bg-transparent"
       role="listbox"
       aria-label="Choose year"
       onKeyDown={onKeyDown}
@@ -639,8 +830,9 @@ function YearGrid({ years, selectedYear, currentYear, onSelect, onEscape }: Year
             variant="ghost"
             className={cn(
               "rdp-grid_button",
-              isSelected && "rdp-grid_button--selected",
-              isCurrent && !isSelected && "rdp-grid_button--current"
+              gridButtonClassName,
+              isSelected && cn("rdp-grid_button--selected", gridButtonSelectedClassName),
+              isCurrent && !isSelected && cn("rdp-grid_button--current", gridButtonCurrentClassName)
             )}
             onClick={() => onSelect(year)}
           >
@@ -692,7 +884,7 @@ function MonthGrid({
   return (
     <div
       ref={gridRef}
-      className="rdp-month_picker_grid"
+      className="rdp-month_picker_grid grid size-full auto-rows-(--rdp-grid-btn-h) grid-cols-3 content-center gap-x-(--rdp-grid-col-gap) gap-y-(--rdp-grid-row-gap) p-1"
       role="listbox"
       aria-label="Choose month"
       onKeyDown={onKeyDown}
@@ -720,8 +912,9 @@ function MonthGrid({
             variant="ghost"
             className={cn(
               "rdp-grid_button",
-              isSelected && "rdp-grid_button--selected",
-              isCurrent && !isSelected && "rdp-grid_button--current"
+              gridButtonClassName,
+              isSelected && cn("rdp-grid_button--selected", gridButtonSelectedClassName),
+              isCurrent && !isSelected && cn("rdp-grid_button--current", gridButtonCurrentClassName)
             )}
             onClick={() => onSelect(monthIndex)}
           >
@@ -752,6 +945,11 @@ type CalendarSurfaceContextValue = {
   returnPanelToDays: (displayIndex: number) => void
 }
 
+const rangePanelClassName =
+  "rdp-range_panel rdp-range-panel h-[calc(var(--rdp-nav-h)_+_var(--rdp-body-h))] min-h-[calc(var(--rdp-nav-h)_+_var(--rdp-body-h))] w-(--rdp-cal-w) max-w-(--rdp-cal-w) min-w-(--rdp-cal-w) flex-[0_0_var(--rdp-cal-w)]"
+
+const viewPanelClassName = "rdp-view_panel rdp-view-panel h-(--rdp-picker-body-h) min-h-0 w-full"
+
 const CalendarSurfaceContext = React.createContext<CalendarSurfaceContextValue | null>(null)
 
 function useCalendarSurfaceContext() {
@@ -774,7 +972,7 @@ const CalendarMonth: CustomComponents["Month"] = ({
     return (
       <div
         {...props}
-        className={cn(className, context.numberOfMonths > 1 && "rdp-range_panel")}
+        className={cn(className, context.numberOfMonths > 1 && rangePanelClassName)}
         data-rdp-panel={displayIndex}
       >
         {children}
@@ -806,8 +1004,8 @@ const CalendarMonth: CustomComponents["Month"] = ({
       {...props}
       className={cn(
         className,
-        "rdp-month--picker",
-        context.numberOfMonths > 1 && "rdp-range_panel"
+        "rdp-month--picker flex h-[calc(var(--rdp-nav-h)_+_var(--rdp-body-h))] w-(--rdp-cal-w) flex-col",
+        context.numberOfMonths > 1 && rangePanelClassName
       )}
       data-panel-view={view}
       data-rdp-panel={displayIndex}
@@ -820,7 +1018,7 @@ const CalendarMonth: CustomComponents["Month"] = ({
             onClick={() => context.returnPanelToDays(displayIndex)}
             ariaLabel={`Close year picker for ${format(panelMonth, "MMMM yyyy")}`}
           />
-          <div key={`years-${displayIndex}`} className="rdp-view_panel">
+          <div key={`years-${displayIndex}`} className={viewPanelClassName}>
             <YearGrid
               years={years}
               selectedYear={panelYear}
@@ -846,7 +1044,7 @@ const CalendarMonth: CustomComponents["Month"] = ({
             previousDisabled={previousDisabled}
             nextDisabled={nextDisabled}
           />
-          <div key={`months-${displayIndex}`} className="rdp-view_panel">
+          <div key={`months-${displayIndex}`} className={viewPanelClassName}>
             <MonthGrid
               year={panelYear}
               displayMonth={panelMonthIndex}
@@ -898,6 +1096,20 @@ const CalendarMonthCaption: CustomComponents["MonthCaption"] = ({
   )
 }
 
+// DayPicker removes the outgoing month when its animation ends, so it must not
+// animate at all when motion is reduced and the animation never runs.
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = React.useState(false)
+  React.useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const update = () => setReduced(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+  return reduced
+}
+
 function CalendarSurface({
   mode,
   selection,
@@ -923,6 +1135,7 @@ function CalendarSurface({
   calendarProps,
 }: CalendarSurfaceProps) {
   const [now] = React.useState(() => new Date())
+  const reducedMotion = usePrefersReducedMotion()
   const boundaries = getEffectiveBoundaries({ minDate, maxDate, startMonth, endMonth })
   const requestedMonthCount = Number.isFinite(numberOfMonths) ? Math.round(numberOfMonths) : 1
   const availableMonthCount =
@@ -1016,7 +1229,8 @@ function CalendarSurface({
   }
 
   const disabledMatchers = getDisabledMatchers(disabled, disabledDates, minDate, maxDate)
-  const rootClassName = cn("rdp-root rdp-root--embedded", classNames?.root, className)
+  const calendarClassNames = mergeCalendarClassNames(classNames)
+  const rootClassName = cn(calendarClassNames.root, className)
   const contextValue: CalendarSurfaceContextValue = {
     enableYearMonthPicker,
     panelViews,
@@ -1036,16 +1250,18 @@ function CalendarSurface({
     ...calendarProps,
     // DayPicker clones month DOM for its slide animation. Custom picker panels do not
     // contain DayPicker's animation markers, so only animate complete day calendars.
-    animate: effectiveMonthTransition !== "none" && !hasOpenPanelPicker,
+    animate: effectiveMonthTransition !== "none" && !hasOpenPanelPicker && !reducedMotion,
     month: displayMonth,
     onMonthChange: setDisplayMonth,
     startMonth: boundaries.startMonth,
     endMonth: boundaries.endMonth,
     numberOfMonths: monthCount,
     disabled: disabledMatchers,
-    classNames: { ...classNames, root: rootClassName },
+    classNames: { ...calendarClassNames, root: rootClassName },
     components: {
       Chevron,
+      Day: CalendarDay,
+      DayButton: CalendarDayButton,
       ...calendarProps?.components,
       Month: CalendarMonth,
       MonthCaption: CalendarMonthCaption,
@@ -1081,7 +1297,7 @@ function CalendarSurface({
     <CalendarSurfaceContext.Provider value={contextValue}>
       <div
         ref={shellRef}
-        className="rdp-shell"
+        className={shellClassName}
         data-animated={animated ? "true" : "false"}
         data-disabled={disabled || undefined}
         data-month-transition={effectiveMonthTransition}
@@ -1093,6 +1309,7 @@ function CalendarSurface({
         style={
           {
             "--rdp-animation-duration": `${resolvedAnimationDuration}ms`,
+            "--rdp-month-count": monthCount,
           } as React.CSSProperties
         }
       >
@@ -1141,7 +1358,14 @@ export function DatePickerPresets({
   className,
 }: DatePickerPresetsProps) {
   return (
-    <div className={cn("rdp-presets", className)} role="group" aria-label="Date range presets">
+    <div
+      className={cn(
+        "rdp-presets flex flex-[0_0_9.5rem] flex-col gap-0.5 border-e border-border bg-muted p-2 max-[42rem]:w-full max-[42rem]:max-w-[calc(100vw-1rem)] max-[42rem]:flex-none max-[42rem]:flex-row max-[42rem]:overflow-x-auto max-[42rem]:border-e-0 max-[42rem]:border-b",
+        className
+      )}
+      role="group"
+      aria-label="Date range presets"
+    >
       {presets.map((preset) => {
         const presetValue = preset.getValue()
         return (
@@ -1150,7 +1374,7 @@ export function DatePickerPresets({
             type="button"
             variant="ghost"
             size="sm"
-            className="rdp-preset_button"
+            className="rdp-preset_button w-full justify-start border-0 shadow-none aria-pressed:bg-muted aria-pressed:font-semibold aria-pressed:text-foreground max-[42rem]:w-auto max-[42rem]:flex-none"
             aria-pressed={isSameRange(value, presetValue)}
             onClick={() => onValueChange(preset.getValue())}
           >
@@ -1174,7 +1398,7 @@ function DateRangePickerFooter({
   onApply: () => void
 }) {
   return (
-    <div className="rdp-picker_footer">
+    <div className="rdp-picker_footer flex flex-none items-center justify-between gap-3 border-t border-border bg-popover p-3">
       <Button
         type="button"
         variant="ghost"
@@ -1185,7 +1409,7 @@ function DateRangePickerFooter({
       >
         Clear
       </Button>
-      <div className="rdp-picker_footer_actions">
+      <div className="rdp-picker_footer_actions flex items-center gap-2">
         <Button
           type="button"
           variant="outline"
@@ -1226,14 +1450,14 @@ export function DateRangePicker({
 
   return (
     <div
-      className="rdp-range_picker"
+      className="rdp-range_picker rdp-range-picker flex w-fit max-w-full items-stretch overflow-hidden rounded-(--radius,0.5rem) bg-popover text-popover-foreground data-[framed=true]:not-in-[.rdp-popover]:border data-[framed=true]:not-in-[.rdp-popover]:border-border data-[framed=true]:not-in-[.rdp-popover]:shadow-sm in-[.rdp-popover]:rounded-[inherit] max-[42rem]:data-[with-presets=true]:flex-col"
       data-framed={showPresets || showFooter || undefined}
       data-with-presets={showPresets || undefined}
     >
       {showPresets ? (
         <DatePickerPresets presets={presets} value={value} onValueChange={setValue} />
       ) : null}
-      <div className="rdp-range_picker_main">
+      <div className="rdp-range_picker_main flex min-w-0 flex-col items-stretch overflow-x-auto overscroll-x-contain bg-popover *:[.rdp-shell]:flex-none">
         <CalendarSurface
           {...props}
           mode="range"
@@ -1286,11 +1510,23 @@ function DatePickerTrigger({
   const hasValue = Boolean(value)
 
   return (
-    <div className="rdp-input_control" data-size={size} data-disabled={disabled || undefined}>
-      <CalendarIcon className="rdp-input_icon" aria-hidden="true" />
+    <div
+      className="rdp-input_control group/rdp-input relative flex w-full min-w-0"
+      data-size={size}
+      data-disabled={disabled || undefined}
+    >
+      <CalendarIcon
+        className="rdp-input_icon pointer-events-none absolute start-3 top-1/2 z-2 size-4 -translate-y-1/2 text-muted-foreground group-data-[disabled=true]/rdp-input:opacity-64"
+        aria-hidden="true"
+      />
       <Input
         aria-hidden="true"
-        className={cn("rdp-input_surface", triggerClassName)}
+        className={cn(
+          "rdp-input_surface h-[calc(2.25rem+2px)] w-full rounded-(--radius) text-[1.1rem]/[1.875rem] data-[size=lg]:h-[calc(2.5rem+2px)] data-[size=sm]:h-[calc(2rem+2px)] data-[size=sm]:text-[1.1rem]/[1.875rem] sm:text-[0.98rem] sm:data-[size=sm]:text-[0.98rem] sm:data-[size=lg]:h-[calc(2.125rem+2px)] [&_[data-slot=input]]:cursor-pointer [&_[data-slot=input]]:overflow-hidden [&_[data-slot=input]]:ps-9 [&_[data-slot=input]]:text-ellipsis [&_[data-slot=input]]:whitespace-nowrap",
+          clearable && hasValue ? "[&_[data-slot=input]]:pe-10" : "[&_[data-slot=input]]:pe-3",
+          "group-has-[.rdp-input-trigger:focus-visible]/rdp-input:border-ring group-has-[.rdp-input-trigger:focus-visible]/rdp-input:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_24%,transparent)]",
+          triggerClassName
+        )}
         disabled={disabled}
         placeholder={placeholder}
         readOnly
@@ -1304,7 +1540,7 @@ function DatePickerTrigger({
           <button
             id={controlId}
             type="button"
-            className="rdp-input_trigger"
+            className="rdp-input_trigger rdp-input-trigger absolute inset-0 z-1 w-full min-w-0 cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 outline-none group-data-[disabled=true]/rdp-input:cursor-not-allowed"
             aria-label={ariaLabel}
           />
         }
@@ -1314,7 +1550,11 @@ function DatePickerTrigger({
           type="button"
           variant="ghost"
           size="icon-sm"
-          className="rdp-input_clear"
+          className={cn(
+            "rdp-input_clear absolute end-1 top-1/2 z-3 size-7 min-h-7 min-w-7 -translate-y-1/2 gap-2 pointer-coarse:min-h-7 pointer-coarse:min-w-7 [&_svg:not([class*='size-'])]:size-4",
+            size === "sm" && "size-6 min-h-6 min-w-6 pointer-coarse:min-h-6 pointer-coarse:min-w-6",
+            controlRadius
+          )}
           disabled={disabled}
           aria-label={clearLabel}
           onClick={onClear}
@@ -1337,10 +1577,10 @@ function PickerInputContainer({
   className?: string
   children: React.ReactNode
 }) {
-  if (!label) return <div className={cn("rdp-input", className)}>{children}</div>
+  if (!label) return <div className={cn("rdp-input w-full max-w-96", className)}>{children}</div>
 
   return (
-    <Field className={cn("rdp-input", className)}>
+    <Field className={cn("rdp-input w-full max-w-96", className)}>
       <FieldLabel htmlFor={controlId}>{label}</FieldLabel>
       {children}
     </Field>
@@ -1396,7 +1636,7 @@ export function DatePickerInput({
           align="start"
           sideOffset={8}
           initialFocus={(openType) => openType === "keyboard"}
-          className={cn("rdp-popover_content", popoverClassName)}
+          className={cn(datePickerPopoverClassName, popoverClassName)}
         >
           <DatePicker
             {...props}
@@ -1509,7 +1749,11 @@ export function DateRangePickerInput({
           align="start"
           sideOffset={8}
           initialFocus={(openType) => openType === "keyboard"}
-          className={cn("rdp-popover_content rdp-popover_content--range", popoverClassName)}
+          className={cn(
+            datePickerPopoverClassName,
+            "rdp-popover_content--range max-[42rem]:max-h-[min(36rem,calc(100vh-1rem))] max-[42rem]:overflow-auto",
+            popoverClassName
+          )}
         >
           <DateRangePicker
             {...props}

@@ -47,3 +47,6 @@ apps/www/repo-structure.txt
 
 # Packed CLI tarballs
 *.tgz
+
+__pycache__/
+*.pyc

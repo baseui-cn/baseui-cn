@@ -23,6 +23,27 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-6-0-tailwind-only-custom-colors",
+    date: "November 30, 2026",
+    isoDate: "2026-11-30",
+    title: "baseui-cn 1.6.0 — Tailwind-only components and custom colors",
+    badge: "Release",
+    summary:
+      "CLI 1.6.0 is published with Tailwind-only components, any hex brand color and Cyan as the new default theme.",
+    notes: [
+      "Every component except the date and time pickers now carries its layout and state styling as Tailwind classes in the component file, so baseui-cn add no longer writes a separate stylesheet for them.",
+      "--color accepts a 6-digit hex value such as e11d48 alongside the named presets, and derives accessible light and dark primary, accent and ring values from it.",
+      "Cyan is the new default color for create and init. Iris remains available as a preset.",
+      "Components use standard Tailwind sizes such as h-9, px-3 and text-sm, so they match a default 16px root.",
+      "The date and time pickers keep their stylesheets in this release and move to Tailwind in the next one.",
+      "Base UI remains 1.9.0.",
+    ],
+    links: [
+      { href: "/docs/theming", label: "View theming docs" },
+      { href: "https://www.npmjs.com/package/baseui-cn/v/1.6.0", label: "View 1.6.0 on npm" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-5-0-data-grid-v9",
     date: "November 7, 2026",
     isoDate: "2026-11-07",

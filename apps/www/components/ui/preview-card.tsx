@@ -13,7 +13,7 @@ function PreviewCardTrigger({ className, ...props }: PreviewCardPrimitive.Trigge
     <PreviewCardPrimitive.Trigger
       data-slot="hover-card-trigger"
       className={cn(
-        "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:[&:not(.rdp-input_trigger,.tp-input_trigger)]:inline-flex pointer-coarse:[&:not(.rdp-input_trigger,.tp-input_trigger)]:items-center pointer-coarse:[&:not(.rdp-input_trigger,.tp-input_trigger)]:min-h-11 pointer-coarse:[&:not(.rdp-input_trigger,.tp-input_trigger)]:min-w-11",
+        "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:inline-flex pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:items-center pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:min-h-11 pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:min-w-11",
         className
       )}
       {...props}
