@@ -144,6 +144,26 @@ In `apps/www/lib/registry.ts`, add your component to:
 
 ---
 
+## Branches and commits
+
+Name branches `{type}/{topic}`:
+
+| Type | Use for |
+| --- | --- |
+| `feat` | New components, blocks or features |
+| `fix` | Bug fixes |
+| `refactor` | Code changes with no behavior change |
+| `docs` | Documentation only |
+| `chore` | Tooling, CI, dependencies, releases |
+| `perf` | Performance work |
+| `test` | Tests only |
+
+Examples: `feat/date-range-picker`, `fix/drawer-swipe`, `docs/combobox-examples`. Keep the topic short and in kebab-case.
+
+Keep one change per pull request. Write short, imperative commit subjects, and describe what changed and how you tested it in the PR.
+
+---
+
 ## Pull request checklist
 
 Before submitting:
