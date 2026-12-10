@@ -64,6 +64,16 @@ npx baseui-cn add          # interactive picker
 npx baseui-cn list --json  # machine-readable list of everything installable
 ```
 
+In a project that uses the shadcn CLI, the same items are a shadcn registry. Add
+`"registries": { "@baseui-cn": "https://baseui-cn.com/r/{name}.json" }` to components.json, then:
+
+```bash
+npx shadcn@latest add @baseui-cn/drawer
+```
+
+The index is https://baseui-cn.com/r/registry.json. Components add only the status colors and
+keyframes they need; `@baseui-cn/theme` replaces the palette.
+
 ## Available components
 
 Each entry: name — description (Base UI primitive). Docs: https://baseui-cn.com/docs/components/<name>

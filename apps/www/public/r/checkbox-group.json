@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "checkbox-group",
+  "type": "registry:ui",
+  "title": "Checkbox Group",
+  "description": "A semantic group for managing multiple related checkboxes with shared state.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/checkbox-group.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { CheckboxGroup as CheckboxGroupPrimitive } from \"@base-ui/react/checkbox-group\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function CheckboxGroup({\n  className,\n  ...props\n}: CheckboxGroupPrimitive.Props): React.ReactElement {\n  return (\n    <CheckboxGroupPrimitive\n      className={cn(\"flex min-w-0 flex-col items-start gap-2\", className)}\n      data-slot=\"checkbox-group\"\n      {...props}\n    />\n  )\n}\n\nexport { CheckboxGroupPrimitive }\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "interactive",
+    "group"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/checkbox-group",
+    "baseUIPrimitive": "CheckboxGroup"
+  }
+}

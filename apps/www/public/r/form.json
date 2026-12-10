@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "form",
+  "type": "registry:ui",
+  "title": "Form",
+  "description": "A Base UI form wrapper for submission handling, validation wiring, and consistent layout.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/form.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { Form as FormPrimitive } from \"@base-ui/react/form\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Form<TValues extends object = object>({\n  className,\n  ...props\n}: FormPrimitive.Props<TValues>): React.ReactElement {\n  return (\n    <FormPrimitive\n      className={cn(\n        \"flex w-full min-w-0 flex-col gap-4 [&>[data-slot=fieldset]+[data-slot=fieldset]]:mt-2\",\n        className\n      )}\n      data-slot=\"form\"\n      {...props}\n    />\n  )\n}\n\nexport { FormPrimitive }\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "layout",
+    "validation"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/form",
+    "baseUIPrimitive": "Form"
+  }
+}

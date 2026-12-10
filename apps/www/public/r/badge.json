@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "A small status descriptor for UI elements.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import { mergeProps } from \"@base-ui/react\"\nimport { useRender } from \"@base-ui/react/use-render\"\n\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nconst badgeVariants = cva(\n  \"box-border inline-flex h-5.5 w-fit shrink-0 items-center justify-center gap-1 rounded-[max(0px,calc(var(--radius)-2px))] border border-transparent bg-primary px-[calc(--spacing(2)-1px)] text-xs/4 font-medium whitespace-nowrap text-primary-foreground transition-[background-color] duration-100 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] [@media(hover:hover)]:[&:is(a,button,[role=button]):not(:disabled,[aria-disabled=true],[data-disabled]):hover]:brightness-96 [&:is(:disabled,[aria-disabled=true],[data-disabled])]:border-border [&:is(:disabled,[aria-disabled=true],[data-disabled])]:bg-muted [&:is(:disabled,[aria-disabled=true],[data-disabled])]:text-muted-foreground\",\n  {\n    variants: {\n      variant: {\n        default: \"\",\n        primary: \"\",\n        \"primary-outline\":\n          \"border-primary bg-transparent text-primary [&:is([data-open],[data-popup-open],[data-state=open])]:bg-accent\",\n        secondary: \"bg-muted text-foreground\",\n        destructive: \"bg-destructive text-destructive-foreground\",\n        outline: \"border-border bg-transparent text-foreground\",\n        ghost:\n          \"bg-transparent text-foreground [@media(hover:hover)]:[&:is(a,button,[role=button]):not(:disabled,[aria-disabled=true],[data-disabled]):hover]:bg-muted\",\n        success: \"bg-success text-success-foreground\",\n        \"success-outline\":\n          \"border-success bg-[color-mix(in_srgb,var(--success)_10%,var(--card))] text-success\",\n        warning: \"bg-warning text-warning-foreground\",\n        \"warning-outline\":\n          \"border-warning bg-[color-mix(in_srgb,var(--warning)_10%,var(--card))] text-warning\",\n        info: \"bg-info text-info-foreground\",\n        \"info-outline\": \"border-info bg-[color-mix(in_srgb,var(--info)_10%,var(--card))] text-info\",\n      },\n      size: {\n        sm: \"h-4.5 px-[calc(--spacing(1.5)-1px)] text-[0.6875rem]/4\",\n        default: \"\",\n        lg: \"h-6.5 px-[calc(--spacing(2.5)-1px)]\",\n      },\n      shape: { default: \"\", pill: \"rounded-full\" },\n    },\n    defaultVariants: { variant: \"default\", size: \"default\", shape: \"default\" },\n  }\n)\n\nfunction Badge({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  shape = \"default\",\n  render,\n  ...props\n}: useRender.ComponentProps<\"span\"> & VariantProps<typeof badgeVariants>) {\n  return useRender({\n    defaultTagName: \"span\",\n    props: mergeProps<\"span\">(\n      { className: cn(badgeVariants({ variant, size, shape }), className) },\n      props\n    ),\n    render,\n    state: { slot: \"badge\", variant, size, shape },\n  })\n}\n\nexport { Badge, badgeVariants }\n"
+    }
+  ],
+  "categories": [
+    "display",
+    "display",
+    "primitive"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/badge"
+  }
+}

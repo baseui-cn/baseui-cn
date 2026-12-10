@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "fieldset",
+  "type": "registry:ui",
+  "title": "Fieldset",
+  "description": "A semantic form section wrapper with a legend for grouped inputs.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/fieldset.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { Fieldset as FieldsetPrimitive } from \"@base-ui/react/fieldset\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nconst fieldsetLegendVariants = cva(\n  \"flex w-full items-center gap-2 py-1.5 text-base/6 font-semibold text-foreground [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground\",\n  {\n    variants: {\n      variant: {\n        border: \"border-b border-border\",\n        default: \"\",\n      },\n      size: {\n        sm: \"py-1 text-sm/5\",\n        md: \"\",\n        lg: \"py-2.5 text-lg/6.5\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"md\",\n    },\n  }\n)\n\nexport function Fieldset({\n  className,\n  ...props\n}: FieldsetPrimitive.Root.Props): React.ReactElement {\n  return (\n    <FieldsetPrimitive.Root\n      className={cn(\"m-0 flex w-full min-w-0 flex-col gap-4 border-0 p-0\", className)}\n      data-slot=\"fieldset\"\n      {...props}\n    />\n  )\n}\nexport function FieldsetLegend({\n  className,\n  variant = \"default\",\n  size = \"md\",\n  ...props\n}: FieldsetPrimitive.Legend.Props &\n  VariantProps<typeof fieldsetLegendVariants>): React.ReactElement {\n  return (\n    <FieldsetPrimitive.Legend\n      className={cn(fieldsetLegendVariants({ variant, size }), className)}\n      data-slot=\"fieldset-legend\"\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "layout",
+    "semantic"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/fieldset",
+    "baseUIPrimitive": "Fieldset"
+  }
+}

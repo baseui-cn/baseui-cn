@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "A form field component that provides labeling, description, and validation for form controls.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/field.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Field({ className, ...props }: FieldPrimitive.Root.Props): React.ReactElement {\n  return (\n    <FieldPrimitive.Root\n      className={cn(\"flex w-full min-w-0 flex-col items-start gap-1.5\", className)}\n      data-slot=\"field\"\n      {...props}\n    />\n  )\n}\n\nexport function FieldLabel({\n  className,\n  ...props\n}: FieldPrimitive.Label.Props): React.ReactElement {\n  return (\n    <FieldPrimitive.Label\n      className={cn(\n        \"inline-flex items-center gap-1.5 text-sm/5 font-medium wrap-anywhere text-foreground data-[disabled]:text-muted-foreground [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground [&_[data-slot=field-required]]:text-destructive\",\n        className\n      )}\n      data-slot=\"field-label\"\n      {...props}\n    />\n  )\n}\n\nexport function FieldItem({ className, ...props }: FieldPrimitive.Item.Props): React.ReactElement {\n  return (\n    <FieldPrimitive.Item\n      className={cn(\"flex min-w-0 items-center gap-2\", className)}\n      data-slot=\"field-item\"\n      {...props}\n    />\n  )\n}\n\nexport function FieldDescription({\n  className,\n  ...props\n}: FieldPrimitive.Description.Props): React.ReactElement {\n  return (\n    <FieldPrimitive.Description\n      className={cn(\n        \"m-0 text-xs/4.5 wrap-anywhere text-muted-foreground [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground\",\n        className\n      )}\n      data-slot=\"field-description\"\n      {...props}\n    />\n  )\n}\n\nexport function FieldError({\n  className,\n  ...props\n}: FieldPrimitive.Error.Props): React.ReactElement {\n  return (\n    <FieldPrimitive.Error\n      className={cn(\n        \"m-0 text-xs/4.5 wrap-anywhere text-destructive [:is([data-slot=field],[data-slot=fieldset])[data-disabled]_&]:text-muted-foreground\",\n        className\n      )}\n      data-slot=\"field-error\"\n      {...props}\n    />\n  )\n}\n\nexport const FieldControl: typeof FieldPrimitive.Control = FieldPrimitive.Control\nexport const FieldValidity: typeof FieldPrimitive.Validity = FieldPrimitive.Validity\n\nexport { FieldPrimitive }\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "layout"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/field",
+    "baseUIPrimitive": "Field"
+  }
+}

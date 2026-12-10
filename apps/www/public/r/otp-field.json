@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "otp-field",
+  "type": "registry:ui",
+  "title": "Otp Field",
+  "description": "A one-time password input composed of individual character slots.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/otp-field.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { OTPField as OTPFieldPrimitive } from \"@base-ui/react/otp-field\"\nimport { cva } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype OTPFieldSize = \"sm\" | \"default\" | \"lg\"\n\nexport interface OTPFieldProps extends Omit<\n  OTPFieldPrimitive.Root.Props,\n  \"className\" | \"autoSubmit\" | \"onValueChange\"\n> {\n  className?: string\n  size?: OTPFieldSize\n  autoSubmit?: boolean\n  onValueChange?: OTPFieldPrimitive.Root.Props[\"onValueChange\"]\n}\n\nexport interface OTPFieldInputProps extends Omit<\n  OTPFieldPrimitive.Input.Props,\n  \"className\" | \"size\"\n> {\n  className?: string\n  size?: OTPFieldSize\n}\n\nexport interface OTPFieldSeparatorProps extends Omit<\n  OTPFieldPrimitive.Separator.Props,\n  \"className\"\n> {\n  className?: string\n  size?: OTPFieldSize\n}\n\nconst OTPFieldSizeContext = React.createContext<OTPFieldSize>(\"default\")\n\nconst otpFieldRootVariants = cva(\"flex w-full min-w-0 items-center gap-2\")\n\nconst otpFieldInputVariants = cva(\n  \"m-0 box-border h-11 w-10 shrink-0 rounded-lg border border-input bg-card p-0 text-center font-mono text-lg/none font-semibold text-foreground uppercase transition-[border-color,background-color] duration-100 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none placeholder:text-muted-foreground placeholder:opacity-100 data-[filled]:bg-muted read-only:bg-muted data-[readonly]:bg-muted data-[invalid]:border-destructive aria-invalid:border-destructive disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] [@media(hover:hover)]:[&:not(:disabled,[data-disabled],[data-readonly],[data-invalid],[aria-invalid=true]):hover]:border-[color-mix(in_oklab,var(--input)_75%,var(--foreground))]\",\n  {\n    variants: {\n      size: {\n        sm: \"h-10 w-9 text-base/none\",\n        default: \"\",\n        lg: \"h-12 w-11 text-xl/none\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  }\n)\n\nconst otpFieldSeparatorVariants = cva(\n  \"flex w-4 shrink-0 items-center justify-center text-sm text-muted-foreground\",\n  {\n    variants: {\n      size: {\n        sm: \"w-3 text-xs\",\n        default: \"\",\n        lg: \"w-5 text-base\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  }\n)\n\nexport function OTPField({\n  className,\n  size = \"default\",\n  autoSubmit = false,\n  onValueChange,\n  length,\n  value,\n  ...props\n}: OTPFieldProps): React.ReactElement {\n  const rootRef = React.useRef<React.ElementRef<typeof OTPFieldPrimitive.Root>>(null)\n  const lastValueRef = React.useRef(typeof value === \"string\" ? value : \"\")\n  const submitFrameRef = React.useRef<number | null>(null)\n  const submitQueuedRef = React.useRef(false)\n\n  React.useEffect(() => {\n    if (typeof value === \"string\") {\n      lastValueRef.current = value\n    }\n  }, [value])\n\n  React.useEffect(() => {\n    return () => {\n      if (submitFrameRef.current !== null) {\n        cancelAnimationFrame(submitFrameRef.current)\n      }\n    }\n  }, [])\n\n  const handleValueChange = React.useCallback<NonNullable<OTPFieldProps[\"onValueChange\"]>>(\n    (nextValue, eventDetails) => {\n      onValueChange?.(nextValue, eventDetails)\n\n      const targetLength = typeof length === \"number\" ? length : 0\n      if (!autoSubmit || targetLength < 1) {\n        lastValueRef.current = nextValue\n        return\n      }\n\n      const wasComplete = lastValueRef.current.length >= targetLength\n      const isComplete = nextValue.length >= targetLength\n\n      if (!isComplete) {\n        submitQueuedRef.current = false\n      }\n\n      if (!wasComplete && isComplete && !submitQueuedRef.current) {\n        submitQueuedRef.current = true\n\n        queueMicrotask(() => {\n          submitFrameRef.current = requestAnimationFrame(() => {\n            submitFrameRef.current = null\n            submitQueuedRef.current = false\n\n            const form = rootRef.current?.closest(\"form\")\n            if (form instanceof HTMLFormElement) {\n              form.requestSubmit()\n            }\n          })\n        })\n      }\n\n      lastValueRef.current = nextValue\n    },\n    [autoSubmit, length, onValueChange]\n  )\n\n  return (\n    <OTPFieldSizeContext.Provider value={size}>\n      <OTPFieldPrimitive.Root\n        ref={rootRef}\n        className={cn(otpFieldRootVariants(), className)}\n        data-size={size}\n        data-slot=\"otp-field\"\n        autoSubmit={false}\n        length={length}\n        onValueChange={handleValueChange}\n        value={value}\n        {...props}\n      />\n    </OTPFieldSizeContext.Provider>\n  )\n}\n\nexport function OTPFieldInput({\n  className,\n  size,\n  ...props\n}: OTPFieldInputProps): React.ReactElement {\n  const inheritedSize = React.useContext(OTPFieldSizeContext)\n\n  return (\n    <OTPFieldPrimitive.Input\n      className={cn(otpFieldInputVariants({ size: size ?? inheritedSize }), className)}\n      data-slot=\"otp-field-input\"\n      {...props}\n    />\n  )\n}\n\nexport function OTPFieldSeparator({\n  className,\n  size,\n  ...props\n}: OTPFieldSeparatorProps): React.ReactElement {\n  const inheritedSize = React.useContext(OTPFieldSizeContext)\n\n  return (\n    <OTPFieldPrimitive.Separator\n      className={cn(otpFieldSeparatorVariants({ size: size ?? inheritedSize }), className)}\n      data-slot=\"otp-field-separator\"\n      {...props}\n    />\n  )\n}\n\nexport { OTPFieldPrimitive }\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "primitive",
+    "interactive"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/otp-field",
+    "baseUIPrimitive": "OTPField"
+  }
+}
