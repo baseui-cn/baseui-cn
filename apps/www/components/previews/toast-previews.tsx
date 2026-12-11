@@ -37,7 +37,7 @@ function ToastDemo() {
         Default
       </Button>
       <Button
-        variant="outline"
+        variant="success-outline"
         onClick={() =>
           add({
             title: "Success!",
@@ -50,7 +50,7 @@ function ToastDemo() {
         Success
       </Button>
       <Button
-        variant="outline"
+        variant="destructive-outline"
         onClick={() =>
           add({
             title: "Error",
@@ -63,7 +63,7 @@ function ToastDemo() {
         Error
       </Button>
       <Button
-        variant="outline"
+        variant="warning-outline"
         onClick={() =>
           add({
             title: "Warning",
@@ -92,18 +92,18 @@ function ToastPreview() {
 function ToastVariantsDemo() {
   const { add } = useToast()
   const variants = [
-    { type: undefined, label: "Default", title: "Info", desc: "This is a default toast." },
-    { type: "success" as const, label: "Success", title: "Success!", desc: "Operation completed." },
-    { type: "error" as const, label: "Error", title: "Error", desc: "Something went wrong." },
-    { type: "warning" as const, label: "Warning", title: "Warning", desc: "Please be careful." },
-    { type: "info" as const, label: "Info", title: "Heads up", desc: "Here is some information." },
-  ]
+    { type: undefined, label: "Default", variant: "outline", title: "Info", desc: "This is a default toast." },
+    { type: "success", label: "Success", variant: "success-outline", title: "Success!", desc: "Operation completed." },
+    { type: "error", label: "Error", variant: "destructive-outline", title: "Error", desc: "Something went wrong." },
+    { type: "warning", label: "Warning", variant: "warning-outline", title: "Warning", desc: "Please be careful." },
+    { type: "info", label: "Info", variant: "info-outline", title: "Heads up", desc: "Here is some information." },
+  ] as const
   return (
     <div className="flex flex-wrap gap-2">
       {variants.map((v) => (
         <Button
           key={v.label}
-          variant="outline"
+          variant={v.variant}
           onClick={() => add({ title: v.title, description: v.desc, type: v.type, timeout: 3000 })}
         >
           {v.label}
@@ -147,7 +147,7 @@ function ToastActionDemo() {
   }
 
   return (
-    <Button variant="outline" onClick={performAction}>
+    <Button variant="destructive-outline" onClick={performAction}>
       Delete item
     </Button>
   )

@@ -23,11 +23,11 @@ function AlertVariantsPreview() {
     <div className="grid gap-3">
       <Alert variant="success">
         <CircleCheckIcon />
-        <AlertTitle>Heads up!</AlertTitle>
-        <AlertDescription>Describe what can be done about it here.</AlertDescription>
+        <AlertTitle>Changes saved</AlertTitle>
+        <AlertDescription>Your settings are live for everyone on the team.</AlertDescription>
       </Alert>
-      <Alert>
-        <Info className="size-4 text-info" />
+      <Alert variant="info">
+        <Info className="size-4" />
         <AlertTitle>Informational message</AlertTitle>
         <AlertDescription>
           This is a neutral inline message that keeps the current flow moving.
@@ -35,8 +35,8 @@ function AlertVariantsPreview() {
       </Alert>
       <Alert variant="warning">
         <TriangleAlertIcon />
-        <AlertTitle>Heads up!</AlertTitle>
-        <AlertDescription>Describe what can be done about it here.</AlertDescription>
+        <AlertTitle>Storage almost full</AlertTitle>
+        <AlertDescription>You have used 90% of your plan. Upgrade or free up space soon.</AlertDescription>
       </Alert>
       <Alert variant="destructive">
         <AlertCircle className="size-4" />

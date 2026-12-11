@@ -158,7 +158,7 @@ function DialogWithToastInner() {
 
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline">Delete project</Button>} />
+      <DialogTrigger render={<Button variant="destructive-outline">Delete project</Button>} />
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Delete project</DialogTitle>
