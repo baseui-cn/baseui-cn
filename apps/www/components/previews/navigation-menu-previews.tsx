@@ -19,7 +19,7 @@ function NavigationMenuPreview() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting Started</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid gap-2 p-3 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+            <ul className="grid w-[calc(100vw-2rem)] gap-2 p-3 sm:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
               <li className="row-span-3">
                 <NavigationMenuLink
                   className="flex h-full w-full select-none flex-col justify-end rounded-md bg-muted p-4 no-underline"
@@ -46,7 +46,7 @@ function NavigationMenuPreview() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-full sm:w-[400px] gap-2 p-3 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+            <ul className="grid w-[calc(100vw-2rem)] gap-2 p-3 sm:w-[400px] md:w-[500px] md:grid-cols-2 lg:w-[600px]">
               {components.map((component) => (
                 <ListItem key={component.title} title={component.title} href="#">
                   {component.description}

@@ -10,7 +10,7 @@ function CheckboxPreview() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-start gap-2">
-        <Checkbox id="terms-2" defaultChecked />
+        <Checkbox id="terms-2" defaultChecked className="mt-1" />
         <div className="flex flex-col gap-1 leading-snug">
           <Label htmlFor="terms-2">Accept terms and conditions</Label>
           <p className="text-sm text-muted-foreground">

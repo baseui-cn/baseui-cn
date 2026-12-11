@@ -67,6 +67,9 @@ const commandGroups = [
   { label: "Workspace", items: ["Open project", "Invite teammate"] },
   { label: "Tools", items: ["Search documentation", "Export report"] },
 ]
+const commandShortcutIndex = new Map(
+  commandGroups.flatMap((group) => group.items).map((item, index) => [item, index + 1])
+)
 
 function AsyncPeople({ kind }: { kind: "autocomplete" | "combobox" }) {
   const [query, setQuery] = React.useState("")
@@ -308,11 +311,11 @@ export function Phase3SystemPreview() {
             {(group) => (
               <CommandGroup key={group.label} items={group.items}>
                 <CommandGroupLabel>{group.label}</CommandGroupLabel>
-                {group.items.map((item: string, i: number) => (
+                {group.items.map((item: string) => (
                   <CommandItem key={item} value={item} onClick={() => setLastCommand(item)}>
                     <FileTextIcon aria-hidden="true" />
                     <span className="min-w-0 flex-1">{item}</span>
-                    <CommandShortcut>⌘ {i + 1}</CommandShortcut>
+                    <CommandShortcut>⌘ {commandShortcutIndex.get(item)}</CommandShortcut>
                   </CommandItem>
                 ))}
               </CommandGroup>

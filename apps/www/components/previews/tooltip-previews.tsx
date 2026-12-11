@@ -12,12 +12,12 @@ function TooltipPreview() {
         {[
           { label: "Save", tip: "Save document (⌘S)" },
           { label: "Share", tip: "Share with team" },
-          { label: "Delete", tip: "Delete permanently" },
-        ].map(({ label, tip }) => (
+          { label: "Delete", tip: "Delete permanently", variant: "destructive-outline" as const },
+        ].map(({ label, tip, variant }) => (
           <Tooltip key={label}>
             <TooltipTrigger
               render={
-                <Button variant="outline" size="sm">
+                <Button variant={variant ?? "outline"} size="sm">
                   {label}
                 </Button>
               }
@@ -77,11 +77,11 @@ function TooltipWithShortcutPreview() {
       <div className="flex gap-2">
         <Tooltip>
           <TooltipTrigger render={<Button variant="outline" size="sm">Save</Button>} />
-          <TooltipContent>Save document <kbd className="ml-2 rounded bg-muted px-1 py-0.5 text-[10px] font-mono">⌘S</kbd></TooltipContent>
+          <TooltipContent>Save document <kbd className="ml-1 rounded bg-background/20 px-1 py-0.5 font-mono text-[10px]">⌘S</kbd></TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger render={<Button variant="outline" size="sm">Undo</Button>} />
-          <TooltipContent>Undo last action <kbd className="ml-2 rounded bg-muted px-1 py-0.5 text-[10px] font-mono">⌘Z</kbd></TooltipContent>
+          <TooltipContent>Undo last action <kbd className="ml-1 rounded bg-background/20 px-1 py-0.5 font-mono text-[10px]">⌘Z</kbd></TooltipContent>
         </Tooltip>
       </div>
     </TooltipProvider>
