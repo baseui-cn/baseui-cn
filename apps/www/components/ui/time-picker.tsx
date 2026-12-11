@@ -1738,7 +1738,7 @@ function TimePickerInputTrigger({
       <Input
         aria-hidden="true"
         className={cn(
-          "tp-input_surface h-[calc(2.25rem+2px)] w-full rounded-(--radius) text-[1.1rem]/[1.875rem] data-[size=lg]:h-[calc(2.5rem+2px)] data-[size=sm]:h-[calc(2rem+2px)] data-[size=sm]:text-[1.1rem]/[1.875rem] sm:text-[0.98rem] sm:data-[size=sm]:text-[0.98rem] sm:data-[size=lg]:h-[calc(2.125rem+2px)] [&_[data-slot=input]]:cursor-pointer [&_[data-slot=input]]:overflow-hidden [&_[data-slot=input]]:ps-9 [&_[data-slot=input]]:text-ellipsis [&_[data-slot=input]]:whitespace-nowrap",
+          "tp-input_surface h-[calc(2.25rem+2px)] w-full rounded-(--radius) text-[1.1rem]/[1.875rem] data-[size=lg]:h-[calc(2.5rem+2px)] data-[size=sm]:h-[calc(2rem+2px)] data-[size=sm]:text-[1.1rem]/[1.875rem] sm:text-[0.98rem] sm:data-[size=sm]:text-[0.98rem] [&_[data-slot=input]]:cursor-pointer [&_[data-slot=input]]:overflow-hidden [&_[data-slot=input]]:ps-9 [&_[data-slot=input]]:text-ellipsis [&_[data-slot=input]]:whitespace-nowrap",
           clearable && formattedValue
             ? "[&_[data-slot=input]]:pe-10"
             : "[&_[data-slot=input]]:pe-3",
