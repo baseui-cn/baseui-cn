@@ -685,6 +685,21 @@
       "badge": "New"
     },
     {
+      "name": "sidebar",
+      "type": "component",
+      "section": "Layout",
+      "label": "Sidebar",
+      "description": "A composable app sidebar that collapses to an icon rail on desktop and opens as a Base UI Drawer on phones.",
+      "tags": [
+        "layout",
+        "navigation"
+      ],
+      "version": "1.7.0",
+      "exportName": "Sidebar",
+      "installedPath": "components/ui/sidebar.tsx",
+      "badge": "New"
+    },
+    {
       "name": "tabs",
       "type": "component",
       "section": "Layout",
@@ -802,6 +817,21 @@
       "version": "1.7.0",
       "exportName": "EmptyState",
       "installedPath": "components/ui/blocks.tsx"
+    },
+    {
+      "name": "app-shell",
+      "type": "block",
+      "section": "Blocks",
+      "label": "App Shell",
+      "description": "Application layout with a collapsible sidebar, workspace and user menus, nested navigation and a breadcrumb header.",
+      "tags": [
+        "block",
+        "layout",
+        "navigation"
+      ],
+      "version": "1.7.0",
+      "exportName": "AppShellBlock",
+      "installedPath": "components/ui/app-shell.tsx"
     },
     {
       "name": "login",
@@ -1047,6 +1077,11 @@
           "badge": "New"
         },
         {
+          "name": "sidebar",
+          "label": "Sidebar",
+          "badge": "New"
+        },
+        {
           "name": "tabs",
           "label": "Tabs"
         }
@@ -1088,6 +1123,10 @@
         {
           "name": "empty-state",
           "label": "Empty State"
+        },
+        {
+          "name": "app-shell",
+          "label": "App Shell"
         },
         {
           "name": "login",

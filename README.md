@@ -70,13 +70,13 @@ Components keep your colors and add only the status colors and keyframes they ne
 `alert-dialog` · `command` · `dialog` · `drawer` · `dropdown-menu` · `popover` · `preview-card` · `toast` · `tooltip`
 
 ### Layout
-`accordion` · `collapsible` · `frame` · `tabs`
+`accordion` · `collapsible` · `frame` · `sidebar` · `tabs`
 
 ### Navigation & Data
 `breadcrumb` · `data-grid` · `menubar` · `navigation-menu` · `pagination` · `table`
 
 ### Blocks
-`empty-state` · `login` · `signup`
+`app-shell` · `empty-state` · `login` · `signup`
 
 <!-- components:end -->
 

@@ -2376,6 +2376,39 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A composable app sidebar that collapses to an icon rail on desktop and opens as a Base UI Drawer on phones.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/drawer.json",
+        "https://baseui-cn.com/r/separator.json",
+        "https://baseui-cn.com/r/tooltip.json"
+      ],
+      "categories": [
+        "layout",
+        "layout",
+        "navigation"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/sidebar"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -2751,6 +2784,42 @@
       "files": [
         {
           "path": "registry/baseui-cn/ui/blocks.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App Shell",
+      "description": "Application layout with a collapsible sidebar, workspace and user menus, nested navigation and a breadcrumb header.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/avatar.json",
+        "https://baseui-cn.com/r/breadcrumb.json",
+        "https://baseui-cn.com/r/collapsible.json",
+        "https://baseui-cn.com/r/dropdown-menu.json",
+        "https://baseui-cn.com/r/separator.json",
+        "https://baseui-cn.com/r/sidebar.json"
+      ],
+      "categories": [
+        "blocks",
+        "block",
+        "layout",
+        "navigation"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/app-shell"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/app-shell.tsx",
           "type": "registry:ui"
         }
       ]
