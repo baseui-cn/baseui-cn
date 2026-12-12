@@ -459,6 +459,15 @@ export const componentMeta = {
     badge: COMPONENT_BADGE,
     registryDeps: ["utils"],
   }),
+  sidebar: defineEntry("sidebar", {
+    section: "Layout",
+    description:
+      "A composable app sidebar that collapses to an icon rail on desktop and opens as a Base UI Drawer on phones.",
+    tags: ["layout", "navigation"],
+    badge: COMPONENT_BADGE,
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "button", "drawer", "separator", "tooltip"],
+  }),
   tabs: defineEntry("tabs", {
     section: "Layout",
     description:
@@ -665,6 +674,25 @@ export const componentMeta = {
     targetPath: "blocks.tsx",
     exportName: "EmptyState",
     registryDeps: ["utils"],
+  }),
+  "app-shell": defineEntry("app-shell", {
+    section: "Blocks",
+    type: "block",
+    label: "App Shell",
+    description:
+      "Application layout with a collapsible sidebar, workspace and user menus, nested navigation and a breadcrumb header.",
+    tags: ["block", "layout", "navigation"],
+    deps: ["@base-ui/react", "lucide-react"],
+    exportName: "AppShellBlock",
+    registryDeps: [
+      "utils",
+      "avatar",
+      "breadcrumb",
+      "collapsible",
+      "dropdown-menu",
+      "separator",
+      "sidebar",
+    ],
   }),
   login: defineEntry("login", {
     section: "Blocks",

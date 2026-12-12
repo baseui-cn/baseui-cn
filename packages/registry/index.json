@@ -435,6 +435,16 @@
       "badge": "New"
     },
     {
+      "name": "sidebar",
+      "type": "component",
+      "description": "A composable app sidebar that collapses to an icon rail on desktop and opens as a Base UI Drawer on phones.",
+      "tags": [
+        "layout",
+        "navigation"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "tabs",
       "type": "component",
       "description": "A set of layered sections of content known as tab panels that are displayed one at a time.",
@@ -508,6 +518,16 @@
       "tags": [
         "block",
         "feedback"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "block",
+      "description": "Application layout with a collapsible sidebar, workspace and user menus, nested navigation and a breadcrumb header.",
+      "tags": [
+        "block",
+        "layout",
+        "navigation"
       ]
     },
     {
