@@ -10,13 +10,16 @@ component: true
 
 <InstallTabs slug="color-picker" addCmd="baseui-cn@latest add color-picker" />
 
-The registry installs the component and its token-based stylesheet, plus Button, Input Group, Dropdown Menu, Popover, Separator, and their dependencies. Colors, focus indicators, spacing, and corner radii follow your theme. Manual installations need `@base-ui/react`, `lucide-react`, `class-variance-authority`, `clsx`, and `tailwind-merge`, alongside React and React DOM 19.
+The CLI installs the component plus Button, Input Group, Dropdown Menu, Popover, Separator, and their dependencies. It is styled with Tailwind classes only, so there is no stylesheet to copy. Colors, focus indicators, spacing, and corner radii follow your theme. Manual installations need `@base-ui/react`, `lucide-react`, `class-variance-authority`, `clsx`, and `tailwind-merge`, alongside React and React DOM 19.
 
 ## Usage
 
 ```tsx
-import { ColorPicker, ColorPickerContent, ColorPickerInput } from "@/components/ui/color-picker"
-;<ColorPicker defaultValue="#0ea5e9" aria-label="Accent color" />
+import { ColorPicker } from "@/components/ui/color-picker"
+```
+
+```tsx
+<ColorPicker defaultValue="#0ea5e9" aria-label="Accent color" />
 ```
 
 Use `value` and `onValueChange` for controlled state, or `defaultValue` for an uncontrolled field. `null` represents no color. Changes emit immediately; `onValueCommit` fires after an interaction ends. Set `name` to submit the serialized value with a native form; `required`, `form`, and form reset are supported.

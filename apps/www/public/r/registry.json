@@ -1825,6 +1825,43 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "A composable color picker with CSS color input, channels, opacity, and presets.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/dropdown-menu.json",
+        "https://baseui-cn.com/r/input-group.json",
+        "https://baseui-cn.com/r/popover.json",
+        "https://baseui-cn.com/r/separator.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "color",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/color-picker",
+        "baseUIPrimitive": "Popover, Menu, Input, Button"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",

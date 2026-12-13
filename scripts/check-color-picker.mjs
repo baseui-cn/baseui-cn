@@ -78,10 +78,6 @@ const run = (args) =>
     }
   )
 run(["init", "-y", "--css", "globals.css"])
-run(["add", "input-group", "-y"])
-const shared = path.join(fixture, "styles/text-control.styles.css")
-await fs.appendFile(shared, "\n/* Consumer customization. */\n")
-const customized = await fs.readFile(shared, "utf8")
 run(["add", "color-picker", "-y"])
 for (const name of [
   "color-picker",
@@ -98,17 +94,10 @@ for (const name of [
     (await fs.stat(path.join(fixture, "components/ui", `${name}.tsx`))).isFile(),
     `Installs ${name}`
   )
-for (const name of ["color-picker", "button", "text-control", "overlay"])
-  assert.ok(
-    (await fs.stat(path.join(fixture, "styles", `${name}.styles.css`))).isFile(),
-    `Installs ${name} stylesheet`
-  )
-assert.equal(await fs.readFile(shared, "utf8"), customized)
 const installed = await fs.readFile(path.join(fixture, "components/ui/color-picker.tsx"), "utf8")
-assert.ok(installed.includes("@/styles/color-picker.styles.css"))
+assert.ok(!installed.includes(".styles.css"), "Tailwind only: no stylesheet import")
 assert.ok(!/style-(vega|nova|maia|lyra|mira|luma|rhea|sera):/i.test(installed))
 run(["add", "color-picker", "-y"])
-assert.equal(await fs.readFile(shared, "utf8"), customized)
 const dependencies = await fs.readFile(path.join(fixture, "dependencies.txt"), "utf8")
 for (const dependency of [
   "@base-ui/react",
@@ -118,7 +107,5 @@ for (const dependency of [
   "tailwind-merge",
 ])
   assert.ok(dependencies.includes(dependency), `Installer requests ${dependency}`)
-console.log(
-  "PASS bundled CLI install, all transitive sources/styles/dependencies, repeat install, consumer CSS preservation"
-)
+console.log("PASS bundled CLI install, all transitive sources and dependencies, repeat install")
 console.log(`Fixture: ${fixture} (package-manager execution stubbed; no network install)`)

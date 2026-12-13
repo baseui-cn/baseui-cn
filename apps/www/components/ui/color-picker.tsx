@@ -37,8 +37,6 @@ import { Separator } from "@/components/ui/separator"
 
 import { CheckIcon, CopyIcon, ChevronDownIcon, PipetteIcon } from "lucide-react"
 
-import "@/styles/color-picker.styles.css"
-
 /* -------------------------------------------------------------------------- */
 /*                                    Types                                   */
 /* -------------------------------------------------------------------------- */
@@ -1296,7 +1294,7 @@ export function ColorPicker({
 const SWATCH_CLASS =
   "forced-color-adjust-none relative inline-flex size-4 shrink-0 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-foreground/10"
 
-const SWATCH_SQUARE = "color-picker-swatch-square"
+const SWATCH_SQUARE = "rounded-md"
 
 /* A slash through an empty swatch, the convention for "no color". */
 const EMPTY_SWATCH =
@@ -1591,7 +1589,7 @@ export function ColorPickerContent({
   )
 }
 
-const PANEL_CLASS = "color-picker-panel-layout"
+const PANEL_CLASS = "flex w-full min-w-0 flex-col gap-3"
 
 export type ColorPickerPanelProps = ComponentProps<"div">
 
@@ -1689,7 +1687,8 @@ function useEscapeRevert(
   }, [editing, field])
 }
 
-const THUMB_CLASS = "color-picker-thumb-layout"
+const THUMB_CLASS =
+  "pointer-events-none absolute size-(--color-picker-thumb-size) -translate-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_0_0/0.12),0_1px_3px_rgb(0_0_0/0.3)] group-focus-visible/color-picker-control:outline-2 group-focus-visible/color-picker-control:outline-offset-2 group-focus-visible/color-picker-control:outline-ring forced-colors:outline-2 forced-colors:outline-[Highlight]"
 
 /* A hairline inside the edge, so the white corner of the area and the light
    end of a track stay visible on a white surface. */
@@ -1777,7 +1776,8 @@ function keyDelta(event: ReactKeyboardEvent, step: number) {
 const snap = (value: number, step: number) => Number((Math.round(value / step) * step).toFixed(4))
 
 /* Both ends of the area run 0 to 100: saturation across, brightness up. */
-const AREA_CLASS = "color-picker-area-layout"
+const AREA_CLASS =
+  "forced-color-adjust-none h-40 w-full touch-none rounded-lg bg-[linear-gradient(to_top,#000,transparent),linear-gradient(to_right,#fff,transparent)]"
 
 export type ColorPickerAreaProps = ComponentProps<"div">
 
@@ -1851,7 +1851,8 @@ export function ColorPickerArea({ className, style, onKeyDown, ...props }: Color
    dropper); min-h-3 keeps its height in a column. A vertical one never shrinks.
    Every color surface opts out of forced colors, which would paint it over
    with a system color and drop its gradient: the color is the content. */
-const SLIDER_CLASS = "color-picker-slider-layout"
+const SLIDER_CLASS =
+  "forced-color-adjust-none rounded-full data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:min-h-3 data-[orientation=horizontal]:w-full data-[orientation=horizontal]:min-w-0 data-[orientation=horizontal]:touch-pan-y data-[orientation=vertical]:h-40 data-[orientation=vertical]:w-3 data-[orientation=vertical]:shrink-0 data-[orientation=vertical]:touch-pan-x"
 
 export type ColorPickerSliderProps = Omit<ComponentProps<"div">, "children"> & {
   channel: ColorPickerChannel
@@ -2404,10 +2405,15 @@ const STEP_KEYS: Record<string, number> = {
   PageDown: -10,
 }
 
+/* The channels share one border and its separators, so each field drops its
+   own frame and inset; a focused channel gets its own ring inside the group. */
+const FIELDS_CLASS =
+  "[&_[data-slot=input-control]]:min-w-0 [&_[data-slot=input-control]]:rounded-none [&_[data-slot=input-control]]:border-0 [&_[data-slot=input-control]]:bg-transparent [&_[data-channel]]:px-0 [&_[data-channel]:focus-visible]:outline-2 [&_[data-channel]:focus-visible]:-outline-offset-2 [&_[data-channel]:focus-visible]:outline-ring"
+
 /* Full height, so the fields read as cells of one control. */
 const DIVIDER = <Separator orientation="vertical" aria-hidden="true" />
 
-const FORMAT_ADDON_CLASS = "color-picker-format-addon-layout"
+const FORMAT_ADDON_CLASS = "px-0.5"
 
 export type ColorPickerFieldsProps = Omit<ComponentProps<typeof InputGroup>, "children"> & {
   /** The format shown, controlled. It does not change what `onValueChange` emits. */
@@ -2459,7 +2465,7 @@ export function ColorPickerFields({
       dir="ltr"
       data-slot="color-picker-fields"
       data-disabled={context.disabled ? "" : undefined}
-      className={className}
+      className={cn(FIELDS_CLASS, className)}
       {...props}
     >
       {menu && (
@@ -2483,7 +2489,9 @@ export function ColorPickerFields({
               >
                 {formats.map((item) => (
                   <DropdownMenuRadioItem key={item} value={item} closeOnClick>
-                    <span className="w-12 shrink-0 font-medium">{FORMAT_LABELS[item]}</span>
+                    <span className="w-14 shrink-0 font-medium whitespace-nowrap">
+                      {FORMAT_LABELS[item]}
+                    </span>
                     <span className="text-muted-foreground truncate text-xs tabular-nums">
                       {formatColor(context.display, item).replace(/^\w+\(|\)$/g, "")}
                     </span>
@@ -2647,7 +2655,7 @@ export function ColorPickerSwatches({
   )
 }
 
-const SWATCH_ITEM_SQUARE = "color-picker-preset-square"
+const SWATCH_ITEM_SQUARE = "rounded-lg"
 
 const SWATCH_ITEM_CLASS =
   "forced-color-adjust-none relative flex size-(--color-picker-swatch-size) shrink-0 cursor-default items-center justify-center outline-offset-2 transition-[scale] duration-150 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-foreground/10 not-aria-disabled:hover:scale-110 aria-disabled:opacity-40 motion-reduce:transition-none group-focus-visible/color-picker-swatches:data-active:outline-2 group-focus-visible/color-picker-swatches:data-active:outline-ring [&_svg]:size-3.5"
