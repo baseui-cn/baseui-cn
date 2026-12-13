@@ -1,0 +1,106 @@
+---
+title: Color Picker
+description: A composable color picker with CSS color input, channels, opacity, and presets.
+component: true
+---
+
+<ComponentPreview name="color-picker-demo" />
+
+## Installation
+
+<InstallTabs slug="color-picker" addCmd="baseui-cn@latest add color-picker" />
+
+The registry installs the component and its token-based stylesheet, plus Button, Input Group, Dropdown Menu, Popover, Separator, and their dependencies. Colors, focus indicators, spacing, and corner radii follow your theme. Manual installations need `@base-ui/react`, `lucide-react`, `class-variance-authority`, `clsx`, and `tailwind-merge`, alongside React and React DOM 19.
+
+## Usage
+
+```tsx
+import { ColorPicker, ColorPickerContent, ColorPickerInput } from "@/components/ui/color-picker"
+;<ColorPicker defaultValue="#0ea5e9" aria-label="Accent color" />
+```
+
+Use `value` and `onValueChange` for controlled state, or `defaultValue` for an uncontrolled field. `null` represents no color. Changes emit immediately; `onValueCommit` fires after an interaction ends. Set `name` to submit the serialized value with a native form; `required`, `form`, and form reset are supported.
+
+## Examples
+
+### Choose an interface accent
+
+With no children, `ColorPicker` supplies its own trigger and popup. Connect a `FieldLabel` using `htmlFor` and `aria-labelledby`; the trigger's accessible name includes both the label and current value. Use unique IDs when rendering several fields.
+
+<ComponentPreview name="color-picker-field" />
+
+### Type a drawing-surface color
+
+Compose `ColorPickerInput` and `ColorPickerContent` to allow typing. Blur or Enter commits valid CSS colors and normalizes them to the root `format`. Invalid text returns to the previous value; an empty input clears it. Escape discards a pending edit, and Alt+ArrowDown opens the popup.
+
+<ComponentPreview name="color-picker-input" />
+
+### Tint an announcement
+
+An alpha-enabled Artwork tint picker darkens a gradient artwork behind a live headline. The RGB format keeps opacity visible in the trigger; adjust the alpha slider to see the artwork show through.
+
+<ComponentPreview name="color-picker-banner" />
+
+### Personalize a workspace
+
+Keep the chosen color in React state and reuse it across your workspace icon and call to action. Restore the default or open Workspace settings to use the same controlled picker inside a dialog. `swatches` adds presets to the default popup. Escape closes the format menu first, then the picker, then the dialog, returning focus at each layer.
+
+<ComponentPreview name="color-picker-brand" />
+
+### Compare a color pair
+
+Edit both the text and background, or swap them. `getContrastRatio` updates the live preview and the Body AA (4.5:1), Body AAA (7:1), and Large AA (3:1) results. Evaluate contrast against the actual rendered background and text size in your application.
+
+<ComponentPreview name="color-picker-contrast" />
+
+### Tune individual channels
+
+A persistent `ColorPickerPanel` pairs RGB and opacity sliders with editable numeric fields. Each row controls the same value; use arrows or type a channel value. This composition fits an inline design inspector without requiring a popup.
+
+<ComponentPreview name="color-picker-inline" />
+
+### Create a project tag
+
+Give a project tag a name and choose from accessible named swatches. The custom color button opens the full picker; both choices update the same tag preview. Presets use a single keyboard stop with arrow navigation.
+
+<ComponentPreview name="color-picker-label" />
+
+### Brand scale
+
+Generate 11 shades from one controlled base color. The demo interpolates OKLCH lightness and chroma around the base at step 500, then exports hex CSS variables with Copy CSS. View CSS provides a manual fallback when clipboard access is unavailable. The generated shades are a starting point; check contrast for their intended uses.
+
+<ComponentPreview name="color-picker-scale" />
+
+## Formats and composition
+
+`format` accepts `"hex"`, `"rgb"`, `"hsl"`, `"hsb"`, and `"oklch"`. It controls emitted values. The menu in `ColorPickerFields` changes the visible editing format independently; use its `formats`, `format`, and `onFormatChange` props to constrain or control the menu. HSB is an editor format rather than a CSS function; convert it with `parseColor` and `formatColor(color, "rgb")` before applying it as a CSS value.
+
+The parser accepts hex (including alpha), named colors, RGB, HSL, HSB/HSV, OKLCH, and other absolute CSS color functions. The editable input can additionally resolve colors supported by the browser. Context-dependent values such as `currentColor` and `var(...)` need resolving in your application first.
+
+| Export                                                                                 | Purpose                                                                                      |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ColorPicker`                                                                          | State, serialization, popup, form integration, `disabled`, `readOnly`, `invalid`, and `i18n` |
+| `ColorPickerTrigger`, `ColorPickerValue`, `ColorPickerSwatch`                          | Compose a custom trigger or current-value display                                            |
+| `ColorPickerInput`, `ColorPickerContent`                                               | Editable CSS input and popup                                                                 |
+| `ColorPickerPanel`, `ColorPickerArea`, `ColorPickerWheel`                              | Inline layout, saturation/brightness area, and hue wheel                                     |
+| `ColorPickerSlider`, `ColorPickerChannelInput`, `ColorPickerFields`                    | Individual channels and joined format fields                                                 |
+| `ColorPickerSwatches`, `ColorPickerSwatchItem`                                         | Presets; `shape` supports square or circle, items accept accessible labels                   |
+| `ColorPickerCopy`, `ColorPickerClear`, `ColorPickerEyeDropper`                         | Copy, clear, and sample a color; sampler appears only in supporting browsers                 |
+| `useColorPicker`                                                                       | Access current value and actions from a child component                                      |
+| `parseColor`, `formatColor`, `getContrastRatio`, `getForegroundColor`, `isColorInSrgb` | Color conversion, contrast, foreground selection, and gamut helpers                          |
+
+`getForegroundColor` uses a heuristic with a 3:1 minimum for light text; use `getContrastRatio` to verify normal text at 4.5:1, as in the color-pair example above. Clipboard actions depend on browser permissions and a secure context. EyeDropper support is optional.
+
+## Keyboard and accessibility
+
+- Enter or Space opens a focused trigger. Escape closes the popup and returns focus to the trigger.
+- Tab and Shift+Tab cycle through the popup controls. The format menu uses the standard Base UI menu keyboard behavior.
+- In the area, Left/Right adjusts saturation and Up/Down adjusts brightness; Shift steps by ten. PageUp/PageDown adjusts brightness by ten. Home/End sets saturation to its bounds.
+- Sliders and the hue wheel support arrows, Shift, PageUp/PageDown, Home, and End. Numeric channel fields support Up/Down and PageUp/PageDown; hue wraps around.
+- Presets have one tab stop. Arrow keys move the active preset, Home/End moves to the ends, and Enter/Space selects. Horizontal navigation follows text direction.
+- Escape in an edited input first restores its current value. Ctrl+C or Cmd+C copies the displayed color when no text is selected.
+- `disabled` removes controls from the tab order. `readOnly` permits inspection and copying while preventing value changes. Set `aria-label` or connect `aria-labelledby`, and use `aria-describedby` for instructions.
+
+Use `i18n={{ labels: { ... }, functions: { getColorName: ... } }}` to localize control names and spoken color descriptions.
+
+Credits go to [reui](https://reui.io/) for the Color Picker examples.
