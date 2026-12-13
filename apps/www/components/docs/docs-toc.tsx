@@ -107,8 +107,12 @@ export function DocsTocDropdown({ toc, className }: { toc: TocItem[]; className?
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="outline" size="sm" className={cn("min-h-[44px] gap-1.5", className)}>
-            <svg className="size-4" viewBox="0 0 16 16" fill="none">
+          <Button
+            variant="outline"
+            size="sm"
+            className={cn("size-9 gap-1.5 px-0 sm:w-auto sm:px-3", className)}
+          >
+            <svg className="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
                 d="M2 4h12M2 8h8M2 12h10"
                 stroke="currentColor"
@@ -116,11 +120,11 @@ export function DocsTocDropdown({ toc, className }: { toc: TocItem[]; className?
                 strokeLinecap="round"
               />
             </svg>
-            On This Page
+            <span className="sr-only sm:not-sr-only">On this page</span>
           </Button>
         }
       />
-      <DropdownMenuContent align="start" className="max-h-[70svh] overflow-y-auto">
+      <DropdownMenuContent align="end" className="max-h-[70svh] overflow-y-auto">
         {flat.map((item) => (
           <DropdownMenuItem
             key={item.url}

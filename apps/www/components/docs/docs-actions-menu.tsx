@@ -117,7 +117,7 @@ export function DocsActionsMenu({ title, markdown, pageUrl }: DocsActionsMenuPro
           <Button
             aria-live="polite"
             className={cn(
-              "group min-w-[11rem] justify-center gap-2 transition-[background-color,border-color,color,box-shadow,transform]",
+              "group h-9 justify-center gap-1.5 px-2.5 transition-[background-color,border-color,color,box-shadow,transform] sm:min-w-[11rem] sm:gap-2 sm:px-3",
               state === "copied" &&
                 "border-success/30 bg-success/8 text-success hover:bg-success/10",
               state === "opened" && "border-info/30 bg-info/8 text-info hover:bg-info/10"
@@ -181,7 +181,7 @@ export function DocsActionsMenu({ title, markdown, pageUrl }: DocsActionsMenuPro
                 </svg>
               )}
             </span>
-            <span className="inline-flex items-center gap-1">
+            <span className="sr-only items-center gap-1 sm:not-sr-only sm:inline-flex">
               <span>
                 {state === "copied"
                   ? "Markdown Copied"

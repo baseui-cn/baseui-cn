@@ -229,19 +229,22 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         <TrackComponentView component={slug} />
 
         <div className="mb-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <h1 className="mb-2 text-[32px] leading-[40px] font-semibold tracking-tight">
-                {title}
-              </h1>
-              {description ? (
-                <p className="text-base text-muted-foreground">{description}</p>
-              ) : null}
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="min-w-0 text-[28px] leading-[36px] font-semibold tracking-tight sm:text-[32px] sm:leading-[40px]">
+              {title}
+            </h1>
+            <div className="flex shrink-0 items-center gap-2 pt-0.5 sm:pt-1">
+              {toc.length > 0 && <DocsTocDropdown toc={toc} className="xl:hidden" />}
+              <DocsActionsMenu markdown={markdown} pageUrl={pageUrl} title={title} />
             </div>
-            <DocsActionsMenu markdown={markdown} pageUrl={pageUrl} title={title} />
           </div>
+          {description ? (
+            <p className="mt-2 text-base text-muted-foreground sm:max-w-[80%] sm:text-balance">
+              {description}
+            </p>
+          ) : null}
           {comp?.type === "block" && (
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <div className="mt-3 hidden flex-wrap items-center gap-2 text-xs text-muted-foreground sm:flex">
               <span className="rounded bg-muted px-2 py-1 font-mono">{comp.installedPath}</span>
               <span>export</span>
               <span className="rounded bg-muted px-2 py-1 font-mono">
@@ -250,7 +253,9 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             </div>
           )}
           {comp && (comp.badge || comp.tags?.length) && (
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div
+              className={`mt-3 flex-wrap items-center gap-2 ${comp.badge ? "flex" : "hidden sm:flex"}`}
+            >
               {comp.badge ? (
                 <span className="rounded bg-foreground px-1.5 py-0.5 text-[12px] font-medium text-background">
                   {comp.badge}
@@ -259,7 +264,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
               {comp.tags?.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded bg-muted px-2 py-0.5 font-mono text-[12px] text-muted-foreground"
+                  className="hidden rounded bg-muted px-2 py-0.5 font-mono text-[12px] text-muted-foreground sm:inline"
                 >
                   {tag}
                 </span>
@@ -267,12 +272,6 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             </div>
           )}
         </div>
-
-        {toc.length > 0 && (
-          <div className="mb-6 xl:hidden">
-            <DocsTocDropdown toc={toc} />
-          </div>
-        )}
 
         <div className="docs-prose">
           <MDX components={components} />
