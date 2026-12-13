@@ -1,8 +1,9 @@
-import { ComponentPagination } from "@/components/docs/component-pagination"
+import {
+  ComponentPagination,
+  ComponentPaginationButtons,
+} from "@/components/docs/component-pagination"
 import { notFound } from "next/navigation"
 import type React from "react"
-import { readFile } from "fs/promises"
-import { join } from "path"
 import { mdxComponents, Callout } from "@/components/docs/mdx-components"
 import { CodeBlock } from "@/components/docs/code-block"
 import { CodeTabs } from "@/components/docs/code-tabs"
@@ -13,6 +14,7 @@ import { DocsToc } from "@/components/docs/docs-toc"
 import { DocsTocDropdown } from "@/components/docs/docs-toc"
 import { getComponent } from "@/lib/registry"
 import { getRegistryFileContent } from "@/lib/registry-server"
+import { getDocsMarkdown, loadPreviewSources } from "@/lib/docs-markdown"
 import { ComponentPreviewMdx } from "@/components/docs/component-preview-mdx"
 import { ComponentSource } from "@/components/docs/component-source"
 import { DocsActionsMenu } from "@/components/docs/docs-actions-menu"
@@ -22,33 +24,12 @@ import { TrackComponentView } from "@/components/shared/track-page-view"
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { source } from "@/lib/source"
 
-const PREVIEW_SOURCES_PATH = join(process.cwd(), "lib/__generated__/preview-sources.json")
-const DOCS_MARKDOWN_PATH = join(process.cwd(), "lib/__generated__/docs-markdown.json")
-
 type TocItem = { title: string; url: string; depth: number; items?: TocItem[] }
 type DocsPageData = {
   title?: string
   description?: string
   toc?: unknown
   body: React.ComponentType<{ components?: Record<string, unknown> }>
-}
-
-async function loadPreviewSources(): Promise<Record<string, string>> {
-  try {
-    const raw = await readFile(PREVIEW_SOURCES_PATH, "utf-8")
-    return JSON.parse(raw)
-  } catch {
-    return {}
-  }
-}
-
-async function loadDocsMarkdown(): Promise<Record<string, string>> {
-  try {
-    const raw = await readFile(DOCS_MARKDOWN_PATH, "utf-8")
-    return JSON.parse(raw)
-  } catch {
-    return {}
-  }
 }
 
 function normalizeToc(toc: unknown): TocItem[] {
@@ -179,7 +160,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const [registryData, previewSources, docsMarkdown] = await Promise.all([
     getRegistryFileContent(slug),
     loadPreviewSources(),
-    loadDocsMarkdown(),
+    getDocsMarkdown(slug),
   ])
   const sourceCode = registryData?.code ?? ""
   const title =
@@ -187,7 +168,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     comp?.label ??
     slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
   const description = docsPage.data.description ?? comp?.description
-  const markdown = docsMarkdown[slug] ?? ""
+  const markdown = docsMarkdown ?? ""
   const pageUrl = `${siteConfig.url}/docs/components/${slug}`
   const toc = normalizeToc(docsPage.data.toc)
   const MDX = docsPage.data.body
@@ -236,6 +217,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             <div className="flex shrink-0 items-center gap-2 pt-0.5 sm:pt-1">
               {toc.length > 0 && <DocsTocDropdown toc={toc} className="xl:hidden" />}
               <DocsActionsMenu markdown={markdown} pageUrl={pageUrl} title={title} />
+              <ComponentPaginationButtons slug={slug} className="sm:hidden" />
             </div>
           </div>
           {description ? (
