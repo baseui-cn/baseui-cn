@@ -122,7 +122,7 @@ export function AvatarGroup({
   return (
     <div
       className={cn(
-        "flex items-center *:not-first:-ms-2 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-2 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-card",
+        "flex items-center *:not-first:-ms-1.5 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-2 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-card",
         className
       )}
       data-slot="avatar-group"
