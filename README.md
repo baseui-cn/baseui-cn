@@ -1,46 +1,55 @@
-# baseui-cn
+<p align="center">
+  <a href="https://baseui-cn.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.webp" />
+      <img src=".github/assets/hero-light.webp" alt="baseui-cn: components you own, built on Base UI" width="840" />
+    </picture>
+  </a>
+</p>
 
-**Base UI components. One command install.**
+<h1 align="center">baseui-cn</h1>
 
-A component registry built exclusively on [`@base-ui/react`](https://base-ui.com) with shadcn-style developer experience. 50+ accessible, Tailwind-styled components — copy into your project and own the code.
+<p align="center">
+  Accessible React components built only on <a href="https://base-ui.com">Base UI</a>.<br />
+  Copy them into your project and own the code, shadcn-style.
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/baseui-cn"><img src="https://img.shields.io/npm/v/baseui-cn" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/baseui-cn"><img src="https://img.shields.io/npm/dm/baseui-cn" alt="npm downloads" /></a>
+  <a href="https://github.com/baseui-cn/baseui-cn/actions/workflows/ci.yml"><img src="https://github.com/baseui-cn/baseui-cn/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
+  <a href="https://github.com/baseui-cn/baseui-cn/stargazers"><img src="https://img.shields.io/github/stars/baseui-cn/baseui-cn?style=social" alt="GitHub stars" /></a>
+</p>
+
+<p align="center">
+  <a href="https://baseui-cn.com/docs">Docs</a> ·
+  <a href="https://baseui-cn.com/docs/components/button">Components</a> ·
+  <a href="https://github.com/baseui-cn/baseui-cn/discussions">Discussions</a> ·
+  <a href="https://baseui-cn.com/llms.txt">llms.txt</a>
+</p>
 
 ```bash
 npx baseui-cn init
-npx baseui-cn add drawer select combobox
+npx baseui-cn add drawer select toast
 ```
 
-[Documentation](https://baseui-cn.com) · [Component list](https://baseui-cn.com/docs/components/button) · [llms.txt](https://baseui-cn.com/llms.txt)
+## Why baseui-cn
 
----
+When overlays come from different libraries, they fight over focus and portals: a toast closes the drawer it sits in, a select inside a dialog loses focus, a combobox opens behind a sheet.
 
-## Why
+baseui-cn builds **every** component on Base UI, including Toast and Command, so all overlays share one portal and focus system:
 
-shadcn/ui mixes Radix UI, Vaul, Sonner, and cmdk — different portal and focus systems that conflict when composed. Select inside a Drawer breaks focus. Closing a Sonner toast dismisses the Drawer. Combobox portals render behind overlays.
+- **Toast inside a Drawer or Dialog:** closing the toast leaves the parent open
+- **Select and Combobox inside any overlay:** focus and stacking just work
+- **One primitive library:** one dependency to update, one API to learn
+- **Tested:** CI runs accessibility tests and browser tests of overlays nested inside overlays, in Chromium and WebKit
 
-baseui-cn uses **Base UI exclusively**. Every overlay, floating element, and interactive primitive shares one system:
+shadcn/ui's Base UI style covers most primitives too, but its Toast still uses Sonner and its Command uses cmdk. baseui-cn also ships a Data Grid, Date Picker, Time Picker and Color Picker.
 
-- **Select inside Drawer** → works correctly
-- **Toast inside Drawer/Dialog** → closing toast doesn't close the parent
-- **Combobox inside any overlay** → no workaround needed
-- **One dependency** to update, one API to learn, smaller bundles
+### Using shadcn/ui already?
 
-## Quick start
-
-```bash
-# Initialize — installs deps, sets up CSS variables and utils
-npx baseui-cn init
-
-# Add components
-npx baseui-cn add button
-npx baseui-cn add dialog drawer toast
-npx baseui-cn add --all
-```
-
-Works with **Next.js**, **Vite**, **Remix**, **Astro**, and any React project.
-
-### With the shadcn CLI
-
-Every component, block and theme is also a [shadcn registry](https://ui.shadcn.com/docs/registry) at `https://baseui-cn.com/r`. In a project set up with `shadcn init`, add the namespace to `components.json`:
+Keep it. Every baseui-cn component, block and theme is also a [shadcn registry](https://ui.shadcn.com/docs/registry), and it uses the same CSS variable names, so your theme carries over. In a project set up with `shadcn init`, add the namespace to `components.json`:
 
 ```json
 {
@@ -51,13 +60,23 @@ Every component, block and theme is also a [shadcn registry](https://ui.shadcn.c
 ```
 
 ```bash
-npx shadcn@latest add @baseui-cn/drawer
+npx shadcn@latest add @baseui-cn/toast
 npx shadcn@latest search @baseui-cn
 ```
 
 Without the namespace, add an item by URL: `npx shadcn@latest add https://baseui-cn.com/r/drawer.json`. See the [installation guide](https://baseui-cn.com/docs/installation#shadcn).
 
 Components keep your colors and add only the status colors and keyframes they need. Add `@baseui-cn/theme` to switch to the baseui-cn palette. The shadcn MCP server can browse, search and install the same items.
+
+## Quick start
+
+```bash
+npx baseui-cn init            # installs deps, CSS variables and utils
+npx baseui-cn add button      # add one component
+npx baseui-cn add --all       # or all of them
+```
+
+Works with Next.js, TanStack Start, React Router, Vite and any React 18+ app. Styled with Tailwind CSS v4.
 
 ## Components
 
@@ -83,92 +102,25 @@ Components keep your colors and add only the status colors and keyframes they ne
 
 <!-- components:end -->
 
-Data Grid uses `@tanstack/react-table@^9.2.8` and needs Node 20+. See the [v8 to v9 migration guide](docs/data-grid-v9-migration.md).
-
-All overlay components share the same Base UI portal system — they compose safely without extra wrappers or z-index fixes.
-
-## Theming
-
-CSS variables follow the same naming convention as shadcn/ui. If you're migrating, your theme transfers directly:
-
-```css
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0 0);
-  --primary: oklch(0.21 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  /* ... same token names as shadcn */
-}
-```
-
-Tailwind classes like `bg-primary`, `text-muted-foreground`, `border-border` work out of the box.
-
-## Stack
-
-- [@base-ui/react](https://base-ui.com) `1.9.0` — primitives
-- [Tailwind CSS](https://tailwindcss.com) v4 — styling
-- [class-variance-authority](https://cva.style) — variants
-- [tailwind-merge](https://github.com/dcastil/tailwind-merge) — class merging
-- React 18+ / Next.js 13+
+Data Grid uses TanStack Table v9 and needs Node 20+. See the [v8 to v9 migration guide](docs/data-grid-v9-migration.md).
 
 ## For AI agents
 
-baseui-cn ships a [`llms.txt`](https://baseui-cn.com/llms.txt) manifest. AI agents (Cursor, Windsurf, Claude, etc.) read it to understand every component, its import path, usage patterns, and which dependencies belong to this project.
-
-## Project structure
-
-```
-apps/www/          → Documentation site (Next.js)
-packages/cli/      → CLI tool (npx baseui-cn)
-packages/registry/ → Component registry JSON files
-scripts/           → Build scripts for registry and previews
-```
+baseui-cn ships an [llms.txt](https://baseui-cn.com/llms.txt) so Cursor, Claude and other agents know every component, its import path and its dependencies. Every docs page is also available as Markdown.
 
 ## Contributing
 
-Contributions are welcome. To get started:
+New here? Look for issues labeled [good first issue](https://github.com/baseui-cn/baseui-cn/labels/good%20first%20issue), or ask in [Discussions](https://github.com/baseui-cn/baseui-cn/discussions). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ```bash
-# Clone and install
 git clone https://github.com/baseui-cn/baseui-cn.git
 cd baseui-cn
 pnpm install
-
-# Start the docs site
 pnpm dev --filter www
-
-# Build the registry after editing components
-node scripts/build-registry.mjs
-
-# Build preview sources
-node scripts/build-preview-sources.mjs
 ```
 
-When adding or updating a component:
-
-1. Edit/create the component in `apps/www/components/ui/`
-2. Add metadata in `scripts/registry-meta.mjs`
-3. Run `node scripts/build-registry.mjs` to regenerate registry JSON
-4. Create previews in `apps/www/components/previews/`
-5. Create/update the MDX doc in `apps/www/content/docs/components/`
+Thanks to [@abhishekkumarwhiteleaf](https://github.com/abhishekkumarwhiteleaf) for the original Data Grid v9 contribution ([#3](https://github.com/baseui-cn/baseui-cn/pull/3)).
 
 ## License
 
-MIT
-
-## Runtime compatibility
-
-Develop the website with Node 20.9+ and pnpm 9. The published CLI supports Node 18+
-for init, list, ordinary add/update commands and compatible upstream create flows.
-Data Grid v9 alone requires Node 20+ and an ES2022-capable application runtime.
-An add/update whose selection or dependency closure includes Data Grid rejects
-Node <20 before project writes or dependency installation. `--all` rejects the
-whole operation when Data Grid is included; it does not silently skip the Grid.
-Install named compatible components instead, or upgrade Node and retry.
-The Grid registry uses `@tanstack/react-table@^9.2.8` (integration lockfile: 9.3.1).
-This scopes the 1.5.0 Grid requirement without globally dropping CLI Node 18 compatibility.
-Any future CLI-wide runtime drop needs its own explicit compatibility/versioning decision.
-
-## Data Grid contribution
-
-Thanks to [@abhishekkumarwhiteleaf](https://github.com/abhishekkumarwhiteleaf) for the original Data Grid v9 feature contribution in [PR #3](https://github.com/baseui-cn/baseui-cn/pull/3). The feature was selectively reconciled with released 1.4.2, audited and corrected, and integrated into 1.5.0; compatibility, accessibility and release validation were completed separately.
+[MIT](LICENSE)
