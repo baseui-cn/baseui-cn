@@ -258,13 +258,21 @@ export default function Page() {
             <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
               https://baseui-cn.com/r
             </code>
-            . Add the namespace to your{" "}
+            . Use it in a project that already has a{" "}
             <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
               components.json
-            </code>
-            :
+            </code>{" "}
+            from{" "}
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">shadcn init</code>{" "}
+            and Tailwind CSS v4.
           </p>
         </div>
+        <p className="text-sm text-muted-foreground">
+          Add the{" "}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">@baseui-cn</code>{" "}
+          namespace to your{" "}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">components.json</code>:
+        </p>
         <CodeBlock
           filename="components.json"
           code={`{
@@ -273,7 +281,19 @@ export default function Page() {
   }
 }`}
         />
+        <p className="text-sm text-muted-foreground">Then add items by name:</p>
         <PackageManagerTabs command="shadcn@latest add @baseui-cn/drawer" />
+        <p className="text-sm text-muted-foreground">
+          Without the namespace, add an item by its URL:
+        </p>
+        <PackageManagerTabs command="shadcn@latest add https://baseui-cn.com/r/drawer.json" />
+        <p className="text-sm text-muted-foreground">
+          Browse and preview items before you add them:
+        </p>
+        <CodeBlock
+          code={`npx shadcn@latest search @baseui-cn
+npx shadcn@latest view @baseui-cn/drawer`}
+        />
         <p className="text-sm text-muted-foreground">
           Components keep your existing colors. They only add the status colors (
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">success</code>,{" "}
@@ -285,7 +305,15 @@ export default function Page() {
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
             @baseui-cn/theme-iris
           </code>
-          . The shadcn MCP server can browse, search and install the same items.
+          . The shadcn MCP server can browse, search and install the same items. The full index is
+          at{" "}
+          <a
+            href="https://baseui-cn.com/r/registry.json"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            baseui-cn.com/r/registry.json
+          </a>
+          .
         </p>
       </div>
 

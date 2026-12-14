@@ -3,6 +3,7 @@ import {
   ComponentPaginationButtons,
 } from "@/components/docs/component-pagination"
 import { notFound } from "next/navigation"
+import { Fragment } from "react"
 import type React from "react"
 import { mdxComponents, Callout } from "@/components/docs/mdx-components"
 import { CodeBlock } from "@/components/docs/code-block"
@@ -263,16 +264,28 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <div className="mt-12 border-t border-border pt-[24px]">
             <h2 className="mb-1.5 text-sm font-semibold">API Reference</h2>
             <p className="text-sm text-muted-foreground">
-              See the{" "}
-              <a
-                href={`https://base-ui.com/react/components/${slug}#api-reference`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80"
-              >
-                Base UI {comp.baseUIPrimitive} documentation
-              </a>{" "}
-              for the full API reference, including all props, data attributes, and CSS classes.
+              See the Base UI{" "}
+              {/* One link per primitive, at Base UI's own page for it: a wrapper
+                  such as Dropdown Menu or Color Picker has no page of its own. */}
+              {comp.baseUIPrimitive.split(/\s*,\s*/).map((primitive, index, all) => (
+                <Fragment key={primitive}>
+                  {index > 0 && (index === all.length - 1 ? " and " : ", ")}
+                  <a
+                    href={`https://base-ui.com/react/components/${primitive
+                      /* "RadioGroup + Radio": the parts share one page. */
+                      .split(" + ")[0]
+                      .replace(/([a-z])([A-Z])|([A-Z])([A-Z][a-z])/g, "$1$3-$2$4")
+                      .toLowerCase()}#api-reference`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80"
+                  >
+                    {primitive}
+                  </a>
+                </Fragment>
+              ))}{" "}
+              documentation for the full API reference, including all props, data attributes, and
+              CSS classes.
             </p>
           </div>
         )}

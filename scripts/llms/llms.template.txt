@@ -69,6 +69,8 @@ In a project that uses the shadcn CLI, the same items are a shadcn registry. Add
 
 ```bash
 npx shadcn@latest add @baseui-cn/drawer
+npx shadcn@latest add https://baseui-cn.com/r/drawer.json   # same item, no namespace needed
+npx shadcn@latest search @baseui-cn
 ```
 
 The index is https://baseui-cn.com/r/registry.json. Components add only the status colors and
