@@ -163,8 +163,6 @@ The 1.5.0 Data Grid v9 upgrade retains the released 1.4.2 create/theme/typograph
 5. `publish-cli.yml` accepts release-tag pushes only. It verifies and publishes the exact prepared tarball, without rebuilding or repacking. The preserved workflow supports trusted publishing and retains its transitional token fallback. Preparation does not authorize changing either authentication configuration or publication.
 6. Verify public npm version, latest tag and tarball SHA-256, then run a remote-first consumer. Verify hosted component source/styles and the remote-first consumer against the approved artifact; keep the already released typography controls enabled.
 
-See [release automation hardening](../../docs/releases/npm-publish-automation-hardening.md) for the authoritative artifact and approval contract. No release action is authorized by this README.
-
 ## Create versus initialize
 
 ```bash
