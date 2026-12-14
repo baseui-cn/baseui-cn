@@ -25,6 +25,11 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
 const teams = ["Design", "Engineering", "Operations"]
+const visibilityItems = [
+  { value: "private", label: "Private" },
+  { value: "team", label: "Team" },
+  { value: "public", label: "Public (unavailable)" },
+]
 
 function ProjectFields({ prefix }: { prefix: string }) {
   return (
@@ -35,7 +40,7 @@ function ProjectFields({ prefix }: { prefix: string }) {
       </Field>
       <Field>
         <FieldLabel id={`${prefix}-visibility-label`}>Visibility</FieldLabel>
-        <Select defaultValue="private">
+        <Select items={visibilityItems} defaultValue="private">
           <SelectTrigger
             id={`${prefix}-select`}
             aria-labelledby={`${prefix}-visibility-label`}

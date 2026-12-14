@@ -59,7 +59,7 @@ function RadioGroupWithLabelsPreview() {
 
 function RadioGroupHorizontalPreview() {
   return (
-    <RadioGroup defaultValue="xs" className="flex flex-row gap-4">
+    <RadioGroup defaultValue="xs" className="w-auto flex-row gap-4">
       {["xs", "sm", "md", "lg"].map((v) => (
         <div key={v} className="flex items-center gap-2">
           <RadioGroupItem value={v} id={`rg-h-${v}`} />
