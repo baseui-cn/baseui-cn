@@ -89,11 +89,15 @@ assert.ok(
   ),
   "Format menu must receive pointer hits above dialog and popover"
 )
+/* The menu focuses itself once open; keys sent before that are lost. */
+await wait(`document.querySelector('${menu}')?.contains(document.activeElement)`)
 await press("Home")
+await wait(`document.activeElement?.textContent.includes('HEX')`)
 await press("ArrowDown")
+await wait(`document.activeElement?.textContent.includes('RGB')`)
 await press("Enter")
 await wait(`!document.querySelector('${menu}')`)
-assert.ok(await evaluate(`document.querySelector('${format}').textContent.includes('RGB')`))
+await wait(`document.querySelector('${format}').textContent.includes('RGB')`)
 assert.equal(
   await evaluate(
     `document.querySelector('${popup} input[data-channel=red]').getAttribute('aria-label')`
@@ -131,12 +135,11 @@ assert.equal(
 )
 assert.ok(await evaluate(`!!document.querySelector('${popup}')`))
 await browser("click", format)
+await wait(`document.querySelector('${menu}')?.contains(document.activeElement)`)
 await press("Escape")
 await wait(`!document.querySelector('${menu}')`)
-assert.ok(
-  await evaluate(`document.activeElement.matches('${format}')`),
-  "Menu Escape restores format trigger focus"
-)
+/* Menu Escape restores format trigger focus. */
+await wait(`document.activeElement?.matches('${format}')`)
 assert.ok(
   await evaluate(
     `!!document.querySelector('${popup}') && !!document.querySelector('[data-slot=dialog-content]')`
@@ -144,11 +147,9 @@ assert.ok(
 )
 await press("Escape")
 await wait(`!document.querySelector('${popup}')`)
-assert.ok(
-  await evaluate(
-    `document.activeElement.matches('[data-slot=dialog-content] [data-slot=color-picker-trigger]')`
-  ),
-  "Picker Escape restores project accent focus"
+/* Picker Escape restores project accent focus. */
+await wait(
+  `document.activeElement?.matches('[data-slot=dialog-content] [data-slot=color-picker-trigger]')`
 )
 assert.ok(await evaluate(`!!document.querySelector('[data-slot=dialog-content]')`))
 await press("Escape")
@@ -341,9 +342,7 @@ await browser("click", `${label} [data-slot=color-picker-trigger]`)
 await wait(`!!document.querySelector('${popup}')`)
 await press("Escape")
 await wait(`!document.querySelector('${popup}')`)
-assert.ok(
-  await evaluate(`document.activeElement.matches('${label} [data-slot=color-picker-trigger]')`)
-)
+await wait(`document.activeElement?.matches('${label} [data-slot=color-picker-trigger]')`)
 const scale = '[data-color-picker-demo="scale"]'
 await browser("fill", `${scale} input`, "#16a34a")
 await press("Enter")
