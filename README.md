@@ -40,7 +40,7 @@ Works with **Next.js**, **Vite**, **Remix**, **Astro**, and any React project.
 
 ### With the shadcn CLI
 
-Every component, block and theme is also a [shadcn registry](https://ui.shadcn.com/docs/registry) at `https://baseui-cn.com/r`. Add the namespace to `components.json`:
+Every component, block and theme is also a [shadcn registry](https://ui.shadcn.com/docs/registry) at `https://baseui-cn.com/r`. In a project set up with `shadcn init`, add the namespace to `components.json`:
 
 ```json
 {
@@ -52,7 +52,10 @@ Every component, block and theme is also a [shadcn registry](https://ui.shadcn.c
 
 ```bash
 npx shadcn@latest add @baseui-cn/drawer
+npx shadcn@latest search @baseui-cn
 ```
+
+Without the namespace, add an item by URL: `npx shadcn@latest add https://baseui-cn.com/r/drawer.json`. See the [installation guide](https://baseui-cn.com/docs/installation#shadcn).
 
 Components keep your colors and add only the status colors and keyframes they need. Add `@baseui-cn/theme` to switch to the baseui-cn palette. The shadcn MCP server can browse, search and install the same items.
 

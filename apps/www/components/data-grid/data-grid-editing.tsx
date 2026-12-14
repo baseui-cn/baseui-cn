@@ -534,14 +534,14 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
           setValue(parsedValue)
           void commit(parsedValue)
         }}
-        className="flex flex-wrap gap-3"
+        className="w-auto flex-row flex-nowrap items-center gap-3"
       >
         {(editor.options ?? []).map((option) => {
           const optionValue = normalizeOptionValue(option.value) || option.label
           const optionId = `${rowId}-${columnId}-${optionValue}`
 
           return (
-            <div key={optionId} className="flex items-center gap-2">
+            <div key={optionId} className="flex shrink-0 items-center gap-1.5">
               <RadioGroupItem
                 value={optionValue}
                 id={optionId}

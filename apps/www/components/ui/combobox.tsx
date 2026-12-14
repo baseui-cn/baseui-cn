@@ -77,7 +77,7 @@ function ComboboxInput({
   disabled,
   showTrigger = true,
   showClear = false,
-  autoFocus = true,
+  autoFocus = false,
   startAddon,
   onChange,
   ...props
@@ -85,9 +85,9 @@ function ComboboxInput({
   showTrigger?: boolean
   showClear?: boolean
   /**
-   * Whether the input receives focus when the popup opens.
-   * Defaults to `true` — standard combobox UX so the user can type immediately.
-   * Pass `false` to opt out (e.g. on mobile where auto-keyboard is unwanted).
+   * Whether the input takes focus when it mounts.
+   * Defaults to `false` so an inline combobox doesn't steal focus or scroll the page on load.
+   * Pass `true` for an input rendered inside the popup so the user can type immediately.
    */
   autoFocus?: boolean
   /**
