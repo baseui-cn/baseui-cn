@@ -4,6 +4,7 @@ import { useCallback, useId, useState } from "react"
 import type { RowData } from "@tanstack/react-table"
 import { FilterIcon, ListFilterIcon, SearchIcon, XIcon } from "lucide-react"
 import { Input } from "@/components/ui/input"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DatePickerInput } from "@/components/ui/date-picker"
@@ -255,9 +256,12 @@ export function DataGridFilterMenu<TData extends RowData, TValue>({
               onChange={(operator) => updateDraft({ ...draft, operator, ...(operator === "blank" || operator === "notBlank" ? { value: "" } : {}) })}
             />
             {draft.operator !== "blank" && draft.operator !== "notBlank" && (
-              <div className="relative">
-                <SearchIcon className="pointer-events-none absolute start-2 top-2 size-3.5 text-muted-foreground" />
-                <Input
+              <InputGroup className="rounded-md text-xs">
+                <InputGroupAddon>
+                  <SearchIcon className="size-3.5" />
+                </InputGroupAddon>
+                <InputGroupInput
+                  size="sm"
                   aria-label={`${resolvedTitle} filter value`}
                   aria-invalid={!!error}
                   aria-describedby={error ? errorId : undefined}
@@ -265,9 +269,9 @@ export function DataGridFilterMenu<TData extends RowData, TValue>({
                   value={draft.value}
                   onChange={(event) => updateDraft({ ...draft, value: event.target.value })}
                   placeholder="Enter text"
-                  className="h-8 w-full rounded-md border border-input bg-background ps-7 pe-2 text-xs outline-none focus:border-ring focus:ring-2 focus:ring-ring/30"
+                  className="text-xs"
                 />
-              </div>
+              </InputGroup>
             )}
           </>
         )}
@@ -289,7 +293,8 @@ export function DataGridFilterMenu<TData extends RowData, TValue>({
               value={draft.value}
               onChange={(event) => updateDraft({ ...draft, value: event.target.value })}
               placeholder="Enter value"
-              className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs outline-none focus:border-ring focus:ring-2 focus:ring-ring/30"
+              size="sm"
+              className="rounded-md text-xs"
             />
           </>
         )}
