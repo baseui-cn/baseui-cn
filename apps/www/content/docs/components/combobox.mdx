@@ -81,7 +81,7 @@ A single-value selector with a flat filtered list, trigger, and clear button.
 
 ### With trigger button
 
-Use `ComboboxTrigger` with a custom `Button` as the anchor. The search input lives inside the popup with `autoFocus={false}` to prevent scroll-jank on open.
+Use `ComboboxTrigger` with a custom `Button` as the anchor. The search input lives inside the popup.
 
 <ComponentPreview name="combobox-with-trigger" />
 
@@ -126,7 +126,7 @@ Root component — a thin alias for `ComboboxPrimitive.Root`.
 | ------------- | ----------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `showTrigger` | `boolean`         | `true`  | Show the chevron trigger button at the trailing edge                                                                                            |
 | `showClear`   | `boolean`         | `false` | Show an X clear button when the input has a value                                                                                               |
-| `autoFocus`   | `boolean`         | `true`  | Focus the input when the popup opens. Set to `false` when the input lives inside the popup (e.g. trigger-button pattern) to prevent scroll-jank |
+| `autoFocus`   | `boolean`         | `false` | Focus the input when it mounts. Leave it off for inline inputs so the page doesn't jump to the combobox on load |
 | `startAddon`  | `React.ReactNode` | —       | Content rendered at the leading edge (e.g. `<SearchIcon />`)                                                                                    |
 | `disabled`    | `boolean`         | `false` | Disables the input and its buttons                                                                                                              |
 

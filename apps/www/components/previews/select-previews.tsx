@@ -81,11 +81,17 @@ function SelectDisabledPreview() {
   )
 }
 
+const frameworkItems = [
+  { value: "next", label: "Next.js" },
+  { value: "remix", label: "Remix" },
+  { value: "astro", label: "Astro" },
+]
+
 function SelectControlledPreview() {
   const [val, setVal] = React.useState("next")
   return (
     <div className="flex flex-col gap-2">
-      <Select value={val} onValueChange={(v) => v && setVal(v)}>
+      <Select items={frameworkItems} value={val} onValueChange={(v) => v && setVal(v)}>
         <SelectTrigger className="w-48" aria-label="Select an option">
           <SelectValue />
         </SelectTrigger>
