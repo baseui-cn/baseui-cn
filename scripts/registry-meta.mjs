@@ -285,6 +285,15 @@ export const componentMeta = {
     deps: ["@base-ui/react", "lucide-react"],
     registryDeps: ["utils", "scroll-area", "input", "input-group"],
   }),
+  "color-picker": defineEntry("color-picker", {
+    section: "Form",
+    description: "A composable color picker with CSS color input, channels, opacity, and presets.",
+    tags: ["form", "color", "overlay", "interactive"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Popover, Menu, Input, Button",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "button", "dropdown-menu", "input-group", "popover", "separator"],
+  }),
   slider: defineEntry("slider", {
     section: "Form",
     description: "An input where the user selects a value from within a given range.",
