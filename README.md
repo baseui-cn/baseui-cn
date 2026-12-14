@@ -110,7 +110,7 @@ baseui-cn ships an [llms.txt](https://baseui-cn.com/llms.txt) so Cursor, Claude 
 
 ## Contributing
 
-New here? Look for issues labeled [good first issue](https://github.com/baseui-cn/baseui-cn/labels/good%20first%20issue), or ask in [Discussions](https://github.com/baseui-cn/baseui-cn/discussions). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+New here? Look for issues labeled [good first issue](https://github.com/baseui-cn/baseui-cn/labels/good%20first%20issue), or ask in [Discussions](https://github.com/baseui-cn/baseui-cn/discussions). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ```bash
 git clone https://github.com/baseui-cn/baseui-cn.git
