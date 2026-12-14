@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/shared/site-header"
+import { getGitHubStars } from "@/lib/github"
 import { DocsSidebar } from "@/components/docs/docs-sidebar"
 import { DocsContentTransition } from "@/components/docs/docs-content-transition"
 import { SiteFooter } from "@/components/shared/site-footer"
@@ -23,10 +24,12 @@ export const metadata: Metadata = {
   },
 }
 
-export default function DocsLayout({ children }: { children: React.ReactNode }) {
+export default async function DocsLayout({ children }: { children: React.ReactNode }) {
+  const stars = await getGitHubStars()
+
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+      <SiteHeader stars={stars} />
       <div className="mx-auto w-full max-w-screen-2xl flex-1">
         <div className="flex">
           <DocsSidebar />

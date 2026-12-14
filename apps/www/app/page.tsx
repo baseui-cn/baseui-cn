@@ -3,6 +3,7 @@ import "@/styles/landing.css"
 import "@/styles/landing-v3.css"
 import Link from "next/link"
 import { SiteHeader } from "@/components/shared/site-header"
+import { getGitHubStars } from "@/lib/github"
 import { SiteFooter } from "@/components/shared/site-footer"
 import { HomeShowcase } from "@/components/shared/home-showcase"
 import { SetupBuilder, QuickInstall, CreateProjectTrigger } from "@/components/shared/setup-builder"
@@ -91,7 +92,8 @@ const homeFaqs = [
   },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  const stars = await getGitHubStars()
   const homeStructuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -130,7 +132,7 @@ export default function HomePage() {
 
   return (
     <HomeThemeProvider>
-      <SiteHeader />
+      <SiteHeader stars={stars} />
       <main id="main-content" tabIndex={-1} className={`home-page lp ${display.variable} flex-1`}>
         <script
           type="application/ld+json"
