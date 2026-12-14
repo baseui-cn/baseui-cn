@@ -1,5 +1,6 @@
 "use client"
 
+import { AppShellBlock } from "@/components/ui/app-shell"
 import { LoginBlock, SignupBlock } from "@/components/ui/auth"
 import { EmptyState, EmptyStateIcons } from "@/components/ui/blocks"
 import { Button } from "@/components/ui/button"
@@ -11,6 +12,20 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+
+function AppShellPreview() {
+  return <AppShellBlock className="h-[36rem] w-full rounded-xl border border-border" />
+}
+
+function AppShellOffcanvasPreview() {
+  return (
+    <AppShellBlock
+      collapsible="offcanvas"
+      defaultActiveHref="/projects/shared"
+      className="h-[36rem] w-full rounded-xl border border-border"
+    />
+  )
+}
 
 function EmptyStatePreview() {
   return (
@@ -111,6 +126,9 @@ function LoginInDialogPreview() {
 }
 
 export const blocksPreviewMap: Record<string, React.ComponentType> = {
+  "app-shell": AppShellPreview,
+  "app-shell-demo": AppShellPreview,
+  "app-shell-offcanvas-demo": AppShellOffcanvasPreview,
   "empty-state": EmptyStatePreview,
   "empty-state-demo": EmptyStatePreview,
   login: LoginPreview,

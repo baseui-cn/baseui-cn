@@ -1,0 +1,49 @@
+name: Bug report
+description: A component or the CLI doesn't work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. A small reproduction makes a fix much faster.
+  - type: input
+    id: component
+    attributes:
+      label: Component or command
+      placeholder: drawer, select, npx baseui-cn add ...
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A link to a StackBlitz, CodeSandbox or a small repository.
+  - type: input
+    id: cli-version
+    attributes:
+      label: baseui-cn CLI version
+      placeholder: "1.7.0"
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed with
+      options:
+        - baseui-cn CLI
+        - shadcn CLI
+        - Copied by hand
+  - type: input
+    id: framework
+    attributes:
+      label: Framework and versions
+      placeholder: Next.js 16, React 19, Tailwind 4, @base-ui/react 1.9.0
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Safari 19 on iOS
