@@ -1,0 +1,51 @@
+---
+title: App Shell
+description: Application layout with a collapsible sidebar, workspace and user menus, nested navigation and a breadcrumb header.
+component: true
+---
+
+<ComponentPreview name="app-shell-demo" />
+
+## Installation
+
+<InstallTabs slug="app-shell" addCmd="baseui-cn add app-shell" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/app-shell.tsx`, which exports `AppShellBlock`, along with the [Sidebar](/docs/components/sidebar) and the components it uses.
+
+## Usage
+
+```tsx
+import { AppShellBlock } from "@/components/ui/app-shell"
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return <AppShellBlock>{children}</AppShellBlock>
+}
+```
+
+The block is meant to be edited. Replace the `workspaces`, `mainNav`, `workspaceNav` and `user` data at the top of the file, and swap the `<a>` links for your router's `Link`.
+
+## Off-canvas
+
+<ComponentPreview name="app-shell-offcanvas-demo" />
+
+Pass `collapsible="offcanvas"` to slide the sidebar fully away instead of collapsing it to icons. On phones both variants open the sidebar in a Base UI Drawer, and the workspace and account menus open above it.
+
+## Props
+
+<PropsTable>
+  <PropRow name="children" type="ReactNode">
+    Page content. Without it, the block shows placeholder panels.
+  </PropRow>
+  <PropRow name="defaultActiveHref" type="string" defaultValue="'/dashboard'">
+    Route marked as current on first render.
+  </PropRow>
+  <PropRow name="onNavigate" type="(href: string) => void">
+    Called when a sidebar link is chosen.
+  </PropRow>
+  <PropRow name="collapsible" type="'icon' | 'offcanvas'" defaultValue="'icon'">
+    How the desktop sidebar collapses.
+  </PropRow>
+  <PropRow name="defaultOpen" type="boolean" defaultValue="true">
+    Initial desktop state.
+  </PropRow>
+</PropsTable>

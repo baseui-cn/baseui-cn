@@ -92,13 +92,13 @@ Works with Next.js, TanStack Start, React Router, Vite and any React 18+ app. St
 `alert-dialog` · `command` · `dialog` · `drawer` · `dropdown-menu` · `popover` · `preview-card` · `toast` · `tooltip`
 
 ### Layout
-`accordion` · `collapsible` · `frame` · `tabs`
+`accordion` · `collapsible` · `frame` · `sidebar` · `tabs`
 
 ### Navigation & Data
 `breadcrumb` · `data-grid` · `menubar` · `navigation-menu` · `pagination` · `table`
 
 ### Blocks
-`empty-state` · `login` · `signup`
+`app-shell` · `empty-state` · `login` · `signup`
 
 <!-- components:end -->
 

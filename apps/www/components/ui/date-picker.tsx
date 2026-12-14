@@ -75,7 +75,7 @@ const shellAnimations = [
 ].join(" ")
 
 const shellClassName = cn(
-  "rdp-shell box-border h-[calc(var(--rdp-pad)*2_+_var(--rdp-nav-h)_+_var(--rdp-body-h))] w-(--rdp-shell-w) max-w-full overflow-hidden rounded-(--radius,0.5rem) border border-border bg-popover text-popover-foreground shadow-sm data-[months=2]:max-w-none data-[months=3]:max-w-none",
+  "rdp-shell box-border h-[calc(var(--rdp-pad)*2_+_var(--rdp-nav-h)_+_var(--rdp-body-h))] w-(--rdp-shell-w) max-w-full overflow-hidden rounded-(--radius,0.5rem) border border-border bg-popover text-popover-foreground shadow-sm data-[months=2]:max-w-none data-[months=3]:max-w-none data-pending:[&>*]:invisible",
   "in-[.rdp-range-picker[data-framed=true]]:rounded-none in-[.rdp-range-picker[data-framed=true]]:border-0 in-[.rdp-range-picker[data-framed=true]]:shadow-none in-[.rdp-popover]:rounded-[inherit] in-[.rdp-popover]:border-0 in-[.rdp-popover]:shadow-none",
   shellGeometry,
   shellAnimations
@@ -1110,6 +1110,28 @@ function usePrefersReducedMotion() {
   return reduced
 }
 
+const subscribeToNothing = () => () => {}
+
+// Reads the current date only in the browser. Server and prerender passes get
+// `null`, so frameworks that prerender (Next.js Cache Components) never see
+// `new Date()` during render, and static HTML never bakes in the build date.
+function useNow() {
+  const isClient = React.useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false
+  )
+  const [now, setNow] = React.useState<Date | null>(() => (isClient ? new Date() : null))
+  React.useEffect(() => {
+    if (!now) setNow(new Date())
+  }, [now])
+  return now
+}
+
+// Stands in for "today" until the browser date is known. Days before 1900 are
+// never shown, so nothing is marked as today while the calendar is hidden.
+const PENDING_TODAY = new Date(1900, 0, 1)
+
 function CalendarSurface({
   mode,
   selection,
@@ -1134,7 +1156,7 @@ function CalendarSurface({
   numberOfMonths = 1,
   calendarProps,
 }: CalendarSurfaceProps) {
-  const [now] = React.useState(() => new Date())
+  const now = useNow()
   const reducedMotion = usePrefersReducedMotion()
   const boundaries = getEffectiveBoundaries({ minDate, maxDate, startMonth, endMonth })
   const requestedMonthCount = Number.isFinite(numberOfMonths) ? Math.round(numberOfMonths) : 1
@@ -1143,14 +1165,19 @@ function CalendarSurface({
       ? differenceInCalendarMonths(boundaries.endMonth, boundaries.startMonth) + 1
       : requestedMonthCount
   const monthCount = Math.min(3, Math.max(1, requestedMonthCount), Math.max(1, availableMonthCount))
-  const [internalMonth, setInternalMonth] = React.useState(() => {
+  const [internalMonth, setInternalMonth] = React.useState<Date | null>(() => {
     const candidate =
       (isValidDate(controlledMonth) && controlledMonth) ||
       (isValidDate(defaultMonth) && defaultMonth) ||
       getSelectionAnchor(selection) ||
       now
-    return normalizeVisibleMonth(candidate, boundaries.startMonth, boundaries.endMonth, monthCount)
+    return candidate
+      ? normalizeVisibleMonth(candidate, boundaries.startMonth, boundaries.endMonth, monthCount)
+      : null
   })
+  // With no month to anchor on, the calendar waits for the browser date and
+  // keeps its space hidden until then.
+  const pending = !now && !isValidDate(controlledMonth) && !internalMonth
   const [panelViews, setPanelViews] = React.useState<Record<number, PickerView>>({})
   const shellRef = React.useRef<HTMLDivElement>(null)
 
@@ -1165,7 +1192,11 @@ function CalendarSurface({
   }, [enableYearMonthPicker, monthCount])
 
   const displayMonth = normalizeVisibleMonth(
-    (isValidDate(controlledMonth) && controlledMonth) || internalMonth,
+    (isValidDate(controlledMonth) && controlledMonth) ||
+      internalMonth ||
+      now ||
+      boundaries.startMonth ||
+      PENDING_TODAY,
     boundaries.startMonth,
     boundaries.endMonth,
     monthCount
@@ -1234,7 +1265,7 @@ function CalendarSurface({
   const contextValue: CalendarSurfaceContextValue = {
     enableYearMonthPicker,
     panelViews,
-    now,
+    now: now ?? displayMonth,
     startMonth: boundaries.startMonth,
     endMonth: boundaries.endMonth,
     numberOfMonths: monthCount,
@@ -1253,6 +1284,7 @@ function CalendarSurface({
     animate: effectiveMonthTransition !== "none" && !hasOpenPanelPicker && !reducedMotion,
     month: displayMonth,
     onMonthChange: setDisplayMonth,
+    today: calendarProps?.today ?? now ?? PENDING_TODAY,
     startMonth: boundaries.startMonth,
     endMonth: boundaries.endMonth,
     numberOfMonths: monthCount,
@@ -1305,6 +1337,9 @@ function CalendarSurface({
         data-picker-view={hasOpenPanelPicker ? "mixed" : "days"}
         data-size={size}
         data-view-transition={effectiveViewTransition}
+        data-pending={pending || undefined}
+        aria-hidden={pending || undefined}
+        inert={pending || undefined}
         onKeyDownCapture={handleShellKeyDownCapture}
         style={
           {

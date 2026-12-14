@@ -1,0 +1,137 @@
+---
+title: Sidebar
+description: A composable app sidebar that collapses to an icon rail on desktop and opens as a Base UI Drawer on phones.
+component: true
+---
+
+<ComponentPreview name="sidebar-demo" />
+
+## Installation
+
+<InstallTabs slug="sidebar" addCmd="baseui-cn add sidebar" manualDeps="npm install @base-ui/react lucide-react" />
+
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+```
+
+```tsx
+<SidebarProvider>
+  <Sidebar collapsible="icon">
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupLabel>Application</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton isActive tooltip="Home" render={<a href="/" />}>
+                <HomeIcon />
+                <span>Home</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </SidebarContent>
+  </Sidebar>
+  <SidebarInset>
+    <header>
+      <SidebarTrigger />
+    </header>
+    {children}
+  </SidebarInset>
+</SidebarProvider>
+```
+
+`SidebarProvider` fills the viewport (`h-svh`) and `SidebarInset` is the scroll container for your page. Put it in your root layout so the sidebar stays mounted between routes.
+
+## Phones use the Drawer
+
+Below 768px the sidebar renders inside the baseui-cn [Drawer](/docs/components/drawer), so swipe to dismiss, focus trapping and the shared portal stack come from Base UI. Menus, selects and tooltips opened from the sidebar layer correctly on top of it. Following a link in the drawer closes it.
+
+## Examples
+
+### Off-canvas
+
+With `collapsible="offcanvas"` the sidebar slides fully away on desktop. Press <kbd>⌘</kbd> <kbd>B</kbd> or <kbd>Ctrl</kbd> <kbd>B</kbd> to toggle it, or set `keyboardShortcut={false}` to turn the shortcut off.
+
+<ComponentPreview name="sidebar-offcanvas-demo" />
+
+### Links and nested menus
+
+`SidebarMenuButton` and `SidebarMenuSubButton` take a `render` prop, so they work with your router's `Link`. Use `Collapsible` for nested pages and `DropdownMenuTrigger render={<SidebarMenuButton />}` for workspace or account menus. The [App Shell](/docs/components/app-shell) block puts all of these together.
+
+### Controlled state
+
+```tsx
+const [open, setOpen] = React.useState(true)
+
+<SidebarProvider open={open} onOpenChange={setOpen}>
+  ...
+</SidebarProvider>
+```
+
+Read the state anywhere inside the provider with `useSidebar()`, which returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
+
+## Props
+
+### SidebarProvider
+
+<PropsTable>
+  <PropRow name="defaultOpen" type="boolean" defaultValue="true">
+    Initial desktop state when uncontrolled.
+  </PropRow>
+  <PropRow name="open" type="boolean">
+    Controlled desktop state.
+  </PropRow>
+  <PropRow name="onOpenChange" type="(open: boolean) => void">
+    Called when the desktop state changes.
+  </PropRow>
+  <PropRow name="keyboardShortcut" type="string | false" defaultValue="'b'">
+    Key pressed with Cmd or Ctrl to toggle the sidebar. Ignored while typing in a field.
+  </PropRow>
+</PropsTable>
+
+### Sidebar
+
+<PropsTable>
+  <PropRow name="side" type="'left' | 'right'" defaultValue="'left'">
+    Edge of the layout the sidebar sits on. The mobile drawer opens from the same edge.
+  </PropRow>
+  <PropRow name="collapsible" type="'offcanvas' | 'icon' | 'none'" defaultValue="'offcanvas'">
+    How the desktop sidebar collapses.
+  </PropRow>
+  <PropRow name="mobileLabel" type="string" defaultValue="'Navigation'">
+    Accessible name of the mobile drawer.
+  </PropRow>
+</PropsTable>
+
+### SidebarMenuButton
+
+<PropsTable>
+  <PropRow name="isActive" type="boolean" defaultValue="false">
+    Marks the current page. Also set `aria-current="page"` on links.
+  </PropRow>
+  <PropRow name="size" type="'sm' | 'default' | 'lg'" defaultValue="'default'">
+    Row height. Use `lg` for workspace and account rows.
+  </PropRow>
+  <PropRow name="tooltip" type="ReactNode">
+    Shown beside the button while the sidebar is collapsed to icons.
+  </PropRow>
+  <PropRow name="render" type="ReactElement | function">
+    Replaces the default `button`, for example with a link.
+  </PropRow>
+</PropsTable>
