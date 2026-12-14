@@ -1,0 +1,30 @@
+name: Component request
+description: Suggest a new component, block or variant.
+labels: ["component request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Component
+      placeholder: Meter, Toolbar, Context Menu ...
+    validations:
+      required: true
+  - type: input
+    id: primitive
+    attributes:
+      label: Base UI primitive
+      description: Every component builds on @base-ui/react. Link the primitive it would use, or say if there isn't one.
+      placeholder: https://base-ui.com/react/components/meter
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What you're building and why the existing components don't cover it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to build this myself.
