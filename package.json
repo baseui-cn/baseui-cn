@@ -26,7 +26,9 @@
     "llms:check": "node scripts/build-llms.mjs --check",
     "test": "pnpm --filter @baseui-cn/www test",
     "typecheck": "pnpm --filter @baseui-cn/www typecheck && pnpm --filter ./packages/cli exec tsc --noEmit",
-    "overlays:browser": "node scripts/check-overlay-composition-browser.mjs"
+    "overlays:browser": "node scripts/check-overlay-composition-browser.mjs",
+    "color-picker:check": "node scripts/check-color-picker.mjs",
+    "color-picker:browser": "node scripts/check-color-picker-browser.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0",

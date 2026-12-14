@@ -400,6 +400,24 @@
       "baseUIPrimitive": "Autocomplete"
     },
     {
+      "name": "color-picker",
+      "type": "component",
+      "section": "Form",
+      "label": "Color Picker",
+      "description": "A composable color picker with CSS color input, channels, opacity, and presets.",
+      "tags": [
+        "form",
+        "color",
+        "overlay",
+        "interactive"
+      ],
+      "version": "1.7.0",
+      "exportName": "ColorPicker",
+      "installedPath": "components/ui/color-picker.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "Popover, Menu, Input, Button"
+    },
+    {
       "name": "slider",
       "type": "component",
       "section": "Form",
@@ -952,6 +970,11 @@
         {
           "name": "autocomplete",
           "label": "Autocomplete",
+          "badge": "New"
+        },
+        {
+          "name": "color-picker",
+          "label": "Color Picker",
           "badge": "New"
         },
         {

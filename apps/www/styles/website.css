@@ -47,11 +47,19 @@
   border-radius: 6px;
   color: var(--muted-foreground);
 }
+/* Phones: a plain icon button that matches the theme toggle. */
 .site-search-trigger {
   width: 44px;
   height: 44px;
-  border-color: var(--border);
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
   color: var(--muted-foreground);
+}
+.site-search-trigger:hover {
+  background: var(--accent);
+  color: var(--foreground);
 }
 .site-header a:focus-visible,
 .site-footer a:focus-visible,
@@ -479,18 +487,28 @@
     display: block;
   }
 }
+/* Tablet and up: an input-like pill with the shortcut. */
+@media (min-width: 768px) {
+  .site-search-trigger {
+    width: 200px;
+    height: 36px;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-inline: 12px 6px;
+    border-color: var(--border);
+    background: var(--muted);
+    font-weight: 400;
+  }
+}
 @media (min-width: 1024px) {
   .site-search-trigger {
-    width: auto;
-    height: 36px;
-    gap: 8px;
-    padding-inline: 12px;
+    width: 260px;
   }
 }
 @media (max-width: 767px) {
   .site-header-inner {
-    padding-inline: 16px;
-    gap: 8px;
+    padding-inline: 8px 12px;
+    gap: 4px;
   }
   .docs-content {
     padding: 24px 16px 0;

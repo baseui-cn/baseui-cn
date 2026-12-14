@@ -96,7 +96,6 @@ export function SiteSearch() {
       <Button
         ref={trigger}
         variant="outline"
-        size="icon-xl"
         type="button"
         aria-label="Search documentation"
         onClick={() => {
@@ -106,9 +105,11 @@ export function SiteSearch() {
         }}
         className="site-search-trigger"
       >
-        <SearchIcon className="size-3.5" aria-hidden="true" />
-        <span className="hidden lg:inline">Search documentation...</span>
-        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-0.5 rounded border border-border bg-muted px-1.5 font-mono text-[12px] font-medium text-muted-foreground lg:inline-flex">
+        <SearchIcon className="size-4" aria-hidden="true" />
+        <span className="hidden flex-1 text-left md:inline">
+          Search<span className="hidden lg:inline"> documentation</span>...
+        </span>
+        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-0.5 rounded border border-border bg-background px-1.5 font-mono text-[12px] font-medium text-muted-foreground md:inline-flex">
           <span className="text-xs">⌘</span>K
         </kbd>
       </Button>
