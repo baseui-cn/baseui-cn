@@ -255,6 +255,18 @@
       "badge": "New"
     },
     {
+      "name": "color-picker",
+      "type": "component",
+      "description": "A composable color picker with CSS color input, channels, opacity, and presets.",
+      "tags": [
+        "form",
+        "color",
+        "overlay",
+        "interactive"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "slider",
       "type": "component",
       "description": "An input where the user selects a value from within a given range.",

@@ -41,6 +41,7 @@ jobs:
       - run: pnpm run llms:check
       - run: pnpm --filter ./packages/cli build
       - run: pnpm run cli:fixtures
+      - run: pnpm run color-picker:check
 
   browser:
     name: Site build and overlay browser tests
@@ -76,3 +77,7 @@ jobs:
         env:
           OVERLAY_ORIGIN: http://127.0.0.1:3142
           OVERLAY_BROWSER: webkit
+      - name: Color Picker interactions
+        run: pnpm run color-picker:browser
+        env:
+          COLOR_PICKER_TEST_URL: http://127.0.0.1:3142/docs/components/color-picker

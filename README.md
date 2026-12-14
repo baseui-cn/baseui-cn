@@ -64,7 +64,7 @@ Components keep your colors and add only the status colors and keyframes they ne
 `alert` · `avatar` · `badge` · `button` · `card` · `item` · `progress` · `scroll-area` · `separator` · `skeleton` · `spinner` · `toggle` · `toggle-group`
 
 ### Form
-`autocomplete` · `checkbox` · `checkbox-group` · `combobox` · `date-picker` · `field` · `fieldset` · `form` · `input` · `input-group` · `label` · `number-field` · `otp-field` · `radio-group` · `select` · `slider` · `switch` · `textarea` · `time-picker`
+`autocomplete` · `checkbox` · `checkbox-group` · `color-picker` · `combobox` · `date-picker` · `field` · `fieldset` · `form` · `input` · `input-group` · `label` · `number-field` · `otp-field` · `radio-group` · `select` · `slider` · `switch` · `textarea` · `time-picker`
 
 ### Overlays
 `alert-dialog` · `command` · `dialog` · `drawer` · `dropdown-menu` · `popover` · `preview-card` · `toast` · `tooltip`

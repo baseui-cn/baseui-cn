@@ -14,6 +14,7 @@ import { buttonPreviewMap } from "@/components/previews/button-previews"
 import { cardPreviewMap } from "@/components/previews/card-previews"
 import { checkboxPreviewMap } from "@/components/previews/checkbox-previews"
 import { collapsiblePreviewMap } from "@/components/previews/collapsible-previews"
+import { colorPickerPreviewMap } from "@/components/previews/color-picker-previews"
 import { comboboxPreviewMap } from "@/components/previews/combobox-previews"
 import { commandPreviewMap } from "@/components/previews/command-previews"
 import { dataGridPreviewMap } from "@/components/previews/data-grid-previews"
@@ -75,6 +76,7 @@ export const previewMap: Record<string, ComponentType> = {
   ...buttonPreviewMap,
   ...checkboxPreviewMap,
   ...comboboxPreviewMap,
+  ...colorPickerPreviewMap,
   ...datePickerPreviewMap,
   ...fieldPreviewMap,
   ...fieldsetPreviewMap,
