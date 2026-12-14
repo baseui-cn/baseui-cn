@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/baseui-cn/baseui-cn/discussions
+    about: Ask questions and share ideas in Discussions.
+  - name: Documentation
+    url: https://baseui-cn.com/docs
+    about: Installation, theming and every component's API.

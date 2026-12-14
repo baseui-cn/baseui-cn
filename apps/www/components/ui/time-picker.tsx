@@ -343,8 +343,12 @@ function normalizeTimeShape(
   return parts ? serializeTime(parts, showSeconds) : null
 }
 
-function nowValue(showSeconds: boolean, minuteStep: TimeStep, secondStep: TimeStep): TimeValue {
-  const now = new Date()
+function timeValueFromDate(
+  now: Date,
+  showSeconds: boolean,
+  minuteStep: TimeStep,
+  secondStep: TimeStep
+): TimeValue {
   return (
     normalizeCanonicalValue(
       serializeTime(
@@ -356,6 +360,28 @@ function nowValue(showSeconds: boolean, minuteStep: TimeStep, secondStep: TimeSt
       secondStep
     ) ?? (showSeconds ? "00:00:00" : "00:00")
   )
+}
+
+function nowValue(showSeconds: boolean, minuteStep: TimeStep, secondStep: TimeStep): TimeValue {
+  return timeValueFromDate(new Date(), showSeconds, minuteStep, secondStep)
+}
+
+const subscribeToNothing = () => () => {}
+
+// Reads the current time only in the browser. Server and prerender passes get
+// `null`, so frameworks that prerender (Next.js Cache Components) never see
+// `new Date()` during render, and static HTML never bakes in the build time.
+function useNow() {
+  const isClient = React.useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false
+  )
+  const [now, setNow] = React.useState<Date | null>(() => (isClient ? new Date() : null))
+  React.useEffect(() => {
+    if (!now) setNow(new Date())
+  }, [now])
+  return now
 }
 
 function matcherMatches(value: TimeValue, matcher: TimeMatcher): boolean {
@@ -597,6 +623,7 @@ type TimePickerContextValue = {
   cancel: () => void
   commit: () => void
   canCommit: boolean
+  pending: boolean
 }
 
 const TimePickerContext = React.createContext<TimePickerContextValue | null>(null)
@@ -678,8 +705,17 @@ function TimePickerProvider({
     initialView === "seconds" && !showSeconds ? "minutes" : initialView
   )
   const draftValue = deferred ? draftState : committedValue
+  const now = useNow()
+  const shapedDraft = normalizeTimeShape(draftValue, showSeconds)
+  // With no value yet, the picker shows the current time, which only the browser knows.
+  const pending = !shapedDraft && !now
   const selectedValue =
-    normalizeTimeShape(draftValue, showSeconds) ?? nowValue(showSeconds, minuteStep, secondStep)
+    shapedDraft ??
+    (now
+      ? timeValueFromDate(now, showSeconds, minuteStep, secondStep)
+      : showSeconds
+        ? "00:00:00"
+        : "00:00")
   const parts = parseTimeValue(selectedValue) ?? { hour: 0, minute: 0, second: 0 }
   const draftValueRef = React.useRef(draftValue)
   const draftUnavailableRef = React.useRef(draftUnavailable)
@@ -886,6 +922,7 @@ function TimePickerProvider({
         cancel,
         commit,
         canCommit: !draftUnavailable,
+        pending,
       }}
     >
       {children}
@@ -1584,14 +1621,23 @@ function TimePickerSurface({
   className?: string
   header?: React.ReactNode
 }) {
-  const { pickerMode, variant, orientation, showSeconds, disabled, size, classNames, actions } =
-    useTimePickerContext()
+  const {
+    pickerMode,
+    variant,
+    orientation,
+    showSeconds,
+    disabled,
+    size,
+    classNames,
+    actions,
+    pending,
+  } = useTimePickerContext()
   const surface = variant === "desktop" ? "popover" : variant === "mobile" ? "dialog" : "static"
   const landscape = orientation === "landscape"
   return (
     <div
       className={cn(
-        "tp-shell w-(--tp-shell-w) max-w-full overflow-hidden rounded-(--radius,0.5rem) border border-border bg-popover text-popover-foreground shadow-sm data-[disabled=true]:opacity-64",
+        "tp-shell w-(--tp-shell-w) max-w-full overflow-hidden rounded-(--radius,0.5rem) border border-border bg-popover text-popover-foreground shadow-sm data-[disabled=true]:opacity-64 data-pending:[&>*]:invisible",
         "[--tp-clock:17rem] [--tp-display-h:5.25rem] [--tp-option:2.25rem] max-[32rem]:data-[size=md]:[--tp-clock:min(16.5rem,calc(100vw_-_4rem))]",
         "data-[size=sm]:[--tp-clock:15rem] data-[size=sm]:[--tp-display-h:4.5rem] data-[size=sm]:[--tp-option:2rem]",
         "data-[size=lg]:[--tp-clock:18rem] data-[size=lg]:[--tp-display-h:5.75rem] data-[size=lg]:[--tp-option:2.5rem]",
@@ -1618,6 +1664,9 @@ function TimePickerSurface({
       data-orientation={orientation}
       data-seconds={showSeconds || undefined}
       data-disabled={disabled || undefined}
+      data-pending={pending || undefined}
+      aria-hidden={pending || undefined}
+      inert={pending || undefined}
     >
       <div
         className={cn(
