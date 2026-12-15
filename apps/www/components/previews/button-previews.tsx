@@ -52,7 +52,12 @@ function ButtonVariantsPreview() {
       <Button variant="ghost">Ghost</Button>
       <Button variant="destructive">Destructive</Button>
       <Button variant="destructive-outline">Destructive outline</Button>
+      <Button variant="success">Success</Button>
+      <Button variant="success-outline">Success outline</Button>
       <Button variant="warning">Warning</Button>
+      <Button variant="warning-outline">Warning outline</Button>
+      <Button variant="info">Info</Button>
+      <Button variant="info-outline">Info outline</Button>
       <Button variant="link">Link</Button>
     </div>
   )

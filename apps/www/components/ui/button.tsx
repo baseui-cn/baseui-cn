@@ -55,8 +55,18 @@ export const buttonVariants = cva(
           "border-input bg-background text-foreground [@media(hover:hover)]:enabled:hover:bg-muted enabled:active:bg-secondary",
         secondary:
           "bg-secondary text-secondary-foreground [@media(hover:hover)]:enabled:hover:bg-muted enabled:active:bg-secondary/80",
+        success:
+          "bg-success text-success-foreground [@media(hover:hover)]:enabled:hover:bg-success/90 enabled:active:bg-success/95",
+        "success-outline":
+          "border-success bg-background text-success [@media(hover:hover)]:enabled:hover:bg-success/10 enabled:active:bg-success/15",
         warning:
           "bg-warning text-warning-foreground [@media(hover:hover)]:enabled:hover:bg-warning/90 enabled:active:bg-warning/95",
+        "warning-outline":
+          "border-warning bg-background text-warning [@media(hover:hover)]:enabled:hover:bg-warning/10 enabled:active:bg-warning/15",
+        info:
+          "bg-info text-info-foreground [@media(hover:hover)]:enabled:hover:bg-info/90 enabled:active:bg-info/95",
+        "info-outline":
+          "border-info bg-background text-info [@media(hover:hover)]:enabled:hover:bg-info/10 enabled:active:bg-info/15",
       },
     },
   }
