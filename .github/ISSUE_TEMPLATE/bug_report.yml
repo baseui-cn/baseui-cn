@@ -28,7 +28,7 @@ body:
     id: cli-version
     attributes:
       label: baseui-cn CLI version
-      placeholder: "1.9.0"
+      placeholder: "1.10.0"
   - type: dropdown
     id: install
     attributes:

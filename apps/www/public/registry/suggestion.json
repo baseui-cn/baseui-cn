@@ -4,7 +4,7 @@
   "label": "Suggestion",
   "section": "AI",
   "description": "A row of suggested prompts that fill or send a message when picked.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "baseUIVersion": "1.9.0",
   "files": [
     {
