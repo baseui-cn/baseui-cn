@@ -4,7 +4,7 @@
   "label": "Message",
   "section": "AI",
   "description": "A chat message for user and assistant turns, with avatar, header, typing indicator and actions.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "baseUIVersion": "1.9.0",
   "files": [
     {

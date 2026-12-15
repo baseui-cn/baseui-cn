@@ -23,6 +23,27 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-10-0-ai-components",
+    date: "December 15, 2026",
+    isoDate: "2026-12-15",
+    title: "baseui-cn 1.10.0 — AI components",
+    badge: "Release",
+    summary:
+      "The CLI adds AI chat components and an AI Chat block built on the AI SDK, all on Base UI.",
+    notes: [
+      "New AI section: Message, Message Scroller, Prompt Input, Model Selector, Reasoning, Question Prompt, Suggestion, Tool, Trace and Code Block. Install any of them with baseui-cn add.",
+      "Question Prompt lets the AI ask the user to choose, with an Other answer, Skip and number-key shortcuts, and collapses to a one-line summary once answered.",
+      "Trace shows agent steps, command output and sources. Code Block shows generated code with a copy button, line numbers and diff colors.",
+      "New AI Chat block runs on the AI SDK's useChat. It works without an API key out of the box; pass a DefaultChatTransport to connect a real model.",
+      "The components follow the AI SDK's status and tool states but do not depend on it, so they work with any backend.",
+      "Base UI remains 1.9.0.",
+    ],
+    links: [
+      { href: "/docs/components/ai-chat", label: "See the AI Chat block" },
+      { href: "https://www.npmjs.com/package/baseui-cn/v/1.10.0", label: "View 1.10.0 on npm" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-9-0-mcp-server",
     date: "December 15, 2026",
     isoDate: "2026-12-15",

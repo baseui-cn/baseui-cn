@@ -4,7 +4,7 @@
   "label": "Message Scroller",
   "section": "AI",
   "description": "A conversation scroll area that follows streaming replies and offers a jump to the latest message.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "baseUIVersion": "1.9.0",
   "files": [
     {
