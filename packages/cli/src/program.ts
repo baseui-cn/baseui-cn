@@ -4,6 +4,7 @@ import { add } from "./commands/add"
 import { list } from "./commands/list"
 import { update } from "./commands/update"
 import { create } from "./commands/create"
+import { mcp, mcpInit } from "./commands/mcp"
 import { inProject } from "./utils/project"
 
 export function createProgram(
@@ -13,9 +14,11 @@ export function createProgram(
     add: typeof add
     list: typeof list
     update: typeof update
+    mcp: typeof mcp
+    mcpInit: typeof mcpInit
   }> = {}
 ) {
-  const actions = { init, create, add, list, update, ...overrides }
+  const actions = { init, create, add, list, update, mcp, mcpInit, ...overrides }
   const program = new Command()
 
   program
@@ -95,6 +98,17 @@ export function createProgram(
     .option("-p, --path <path>", "Custom path to update components in")
     .option("--workspace <path>", "Target an application workspace relative to its root")
     .action((components, options) => inProject(options, () => actions.update(components, options)))
+
+  const mcpCommand = program
+    .command("mcp")
+    .description("Start the baseui-cn MCP server so AI tools can find and install components.")
+    .action(() => actions.mcp())
+
+  mcpCommand
+    .command("init")
+    .description("Add the baseui-cn MCP server to an AI tool's config.")
+    .option("--client <client>", "claude, cursor, vscode or codex")
+    .action((options) => actions.mcpInit(options))
 
   return program
 }

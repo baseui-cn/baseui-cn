@@ -1,7 +1,7 @@
 {
   "name": "baseui-cn",
   "version": "1.8.0",
-  "description": "Add Base UI components to your app \u2014 one command at a time.",
+  "description": "Add Base UI components to your app — one command at a time.",
   "keywords": [
     "base-ui",
     "components",
@@ -40,10 +40,12 @@
     "prompts": "^2.4.2"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^20.14.9",
     "@types/prompts": "^2.4.9",
     "tsup": "^8.2.2",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "zod": "^4"
   }
 }
