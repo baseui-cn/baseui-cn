@@ -5,4 +5,6 @@ export default defineConfig({
   format: ["cjs"],
   dts: true,
   clean: true,
+  // Bundle the MCP SDK so `npx baseui-cn` doesn't install its server dependencies.
+  noExternal: ["@modelcontextprotocol/sdk", "zod"],
 })

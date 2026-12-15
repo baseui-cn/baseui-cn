@@ -117,6 +117,22 @@ npx baseui-cn list
 npx baseui-cn list --json
 ```
 
+### `mcp`
+
+Start the baseui-cn MCP server over stdio, so AI coding tools can search the
+registry, read component source and docs, and get the add command for the project.
+`mcp init` adds the server to a tool's config and keeps any servers already there.
+
+```bash
+npx baseui-cn mcp init --client claude   # .mcp.json
+npx baseui-cn mcp init --client cursor   # .cursor/mcp.json
+npx baseui-cn mcp init --client vscode   # .vscode/mcp.json
+npx baseui-cn mcp init --client codex    # prints the ~/.codex/config.toml entry
+```
+
+Tools: `list_components`, `search_components`, `view_components`,
+`get_component_docs` and `get_add_command`. See https://baseui-cn.com/docs/mcp.
+
 ## Installable families
 
 Some installables write a single file, while others install a small family of related files.

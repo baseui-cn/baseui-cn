@@ -43,6 +43,7 @@ export const navSections: NavSection[] = [
       { name: "theming", href: "/docs/theming", label: "Theming" },
       { name: "changelog", href: "/docs/changelog", label: "Changelog" },
       { name: "llms", href: "/docs/llms", label: "LLM Usage" },
+      { name: "mcp", href: "/docs/mcp", label: "MCP Server" },
     ],
   },
   ...catalog.sections.map((section) => ({

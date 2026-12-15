@@ -187,10 +187,10 @@ export function SettingsDrawer() {
           ← Theming
         </a>
         <a
-          href="/docs/components/button"
+          href="/docs/mcp"
           className="flex items-center gap-1.5 font-medium hover:underline underline-offset-4"
         >
-          Components →
+          MCP Server →
         </a>
       </div>
     </div>

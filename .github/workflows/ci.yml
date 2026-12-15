@@ -41,6 +41,7 @@ jobs:
       - run: pnpm run llms:check
       - run: pnpm --filter ./packages/cli build
       - run: pnpm run cli:fixtures
+      - run: pnpm run mcp:check
       - run: pnpm run color-picker:check
 
   browser:
