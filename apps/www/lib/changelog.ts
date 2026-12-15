@@ -23,6 +23,30 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-8-0-color-picker-sidebar",
+    date: "December 14, 2026",
+    isoDate: "2026-12-14",
+    title: "baseui-cn 1.8.0 — Color Picker, Sidebar and App Shell",
+    badge: "Release",
+    summary:
+      "The CLI adds the Color Picker, the Sidebar component and the App Shell block, and the registry is also available in the shadcn format.",
+    notes: [
+      "New Color Picker: a popover with a color area, hue and opacity channels, hex, RGB and HSL formats, presets and the browser eyedropper where available. Install it with baseui-cn add color-picker.",
+      "New Sidebar with an icon rail, off-canvas and fixed modes and a Cmd/Ctrl+B shortcut. Below 768px it opens in the Base UI Drawer.",
+      "New App Shell block: the Sidebar with a workspace switcher, account menu, nested navigation and a header with a breadcrumb.",
+      "Every component, block and theme is also a shadcn registry at baseui-cn.com/r, so npx shadcn add @baseui-cn/drawer works in projects set up with shadcn init.",
+      "Date Picker and Time Picker no longer read the current date during server rendering, which fixes builds with Next.js 16 Cache Components.",
+      "Date and time picker inputs match the Input height, and the date range picker shows one month on phones.",
+      "Combobox inputs no longer focus themselves on mount, disabled tabs and switches are dimmed, and Skeleton and the Progress track are easier to see in light mode.",
+      "Base UI remains 1.9.0.",
+    ],
+    links: [
+      { href: "/docs/components/color-picker", label: "View Color Picker docs" },
+      { href: "/docs/components/sidebar", label: "View Sidebar docs" },
+      { href: "https://www.npmjs.com/package/baseui-cn/v/1.8.0", label: "View 1.8.0 on npm" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-7-0-tailwind-pickers",
     date: "December 10, 2026",
     isoDate: "2026-12-10",
