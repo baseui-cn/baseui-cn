@@ -23,6 +23,27 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-9-0-mcp-server",
+    date: "December 15, 2026",
+    isoDate: "2026-12-15",
+    title: "baseui-cn 1.9.0 — MCP server",
+    badge: "Release",
+    summary:
+      "The CLI includes an MCP server, so Claude Code, Cursor, VS Code and Codex can search, read and install baseui-cn components.",
+    notes: [
+      "npx baseui-cn mcp starts a Model Context Protocol server with five tools: list_components, search_components, view_components, get_component_docs and get_add_command.",
+      "npx baseui-cn mcp init --client claude, cursor, vscode or codex adds the server to that tool's config and keeps the servers already there.",
+      "Search understands names from other libraries, so modal finds Dialog and sheet finds Drawer.",
+      "get_add_command returns the command for the project's package manager, with init first when baseui-cn is not set up yet.",
+      "The server only reads the registry. Your AI tool runs the add command, so installs go through its normal command approval.",
+      "Base UI remains 1.9.0.",
+    ],
+    links: [
+      { href: "/docs/mcp", label: "Set up the MCP server" },
+      { href: "https://www.npmjs.com/package/baseui-cn/v/1.9.0", label: "View 1.9.0 on npm" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-8-0-color-picker-sidebar",
     date: "December 14, 2026",
     isoDate: "2026-12-14",
