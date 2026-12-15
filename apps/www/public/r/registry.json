@@ -2801,6 +2801,265 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "A chat message for user and assistant turns, with avatar, header, typing indicator and actions.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/avatar.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/tooltip.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/message",
+        "baseUIPrimitive": "Avatar, Tooltip"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "A conversation scroll area that follows streaming replies and offers a jump to the latest message.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "layout"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/message-scroller",
+        "baseUIPrimitive": "ScrollArea"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "A chat input with an auto-growing textarea, attachments, toolbar buttons and a send or stop button.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/spinner.json",
+        "https://baseui-cn.com/r/tooltip.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "form"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/prompt-input",
+        "baseUIPrimitive": "Button, Tooltip"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "model-selector",
+      "type": "registry:ui",
+      "title": "Model Selector",
+      "description": "A compact menu for picking a model, mode or effort level, with grouped options.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "overlay"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/model-selector",
+        "baseUIPrimitive": "Menu"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/model-selector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "A collapsible panel for model reasoning that opens while thinking and shows how long it took.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/reasoning",
+        "baseUIPrimitive": "Collapsible"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/reasoning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "question-prompt",
+      "type": "registry:ui",
+      "title": "Question Prompt",
+      "description": "A question from the assistant with single or multiple choice options, a free-text answer and skip.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/input.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "form"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/question-prompt",
+        "baseUIPrimitive": "RadioGroup, CheckboxGroup"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/question-prompt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "suggestion",
+      "type": "registry:ui",
+      "title": "Suggestion",
+      "description": "A row of suggested prompts that fill or send a message when picked.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/suggestion",
+        "baseUIPrimitive": "Button"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/suggestion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "tool",
+      "type": "registry:ui",
+      "title": "Tool",
+      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/spinner.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/tool",
+        "baseUIPrimitive": "Collapsible"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/tool.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "empty-state",
       "type": "registry:block",
       "title": "Empty State",
@@ -2821,6 +3080,45 @@
       "files": [
         {
           "path": "registry/baseui-cn/ui/blocks.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "ai-chat",
+      "type": "registry:block",
+      "title": "AI Chat",
+      "description": "A complete chat with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
+        "https://baseui-cn.com/r/message.json",
+        "https://baseui-cn.com/r/message-scroller.json",
+        "https://baseui-cn.com/r/model-selector.json",
+        "https://baseui-cn.com/r/prompt-input.json",
+        "https://baseui-cn.com/r/question-prompt.json",
+        "https://baseui-cn.com/r/reasoning.json",
+        "https://baseui-cn.com/r/suggestion.json",
+        "https://baseui-cn.com/r/tool.json"
+      ],
+      "categories": [
+        "blocks",
+        "block",
+        "ai",
+        "chat"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/ai-chat"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/ai-chat.tsx",
           "type": "registry:ui"
         }
       ]

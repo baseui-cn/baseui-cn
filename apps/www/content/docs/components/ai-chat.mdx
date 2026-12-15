@@ -1,0 +1,25 @@
+---
+title: AI Chat
+description: A complete chat with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.
+component: true
+---
+
+<ComponentPreview name="ai-chat-demo" />
+
+## Installation
+
+<InstallTabs slug="ai-chat" addCmd="baseui-cn add ai-chat" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/ai-chat.tsx`, which exports `AiChatBlock`, along with every AI component it uses: [Message](/docs/components/message), [Message Scroller](/docs/components/message-scroller), [Prompt Input](/docs/components/prompt-input), [Model Selector](/docs/components/model-selector), [Reasoning](/docs/components/reasoning), [Question Prompt](/docs/components/question-prompt), [Suggestion](/docs/components/suggestion) and [Tool](/docs/components/tool).
+
+## Usage
+
+```tsx
+import { AiChatBlock } from "@/components/ui/ai-chat"
+
+export default function AssistantPage() {
+  return <AiChatBlock className="h-dvh max-w-none rounded-none border-0" />
+}
+```
+
+The block streams canned replies so you can see every part working. Try "Plan a product launch" for a question, and "Summarize this week's pipeline" for a tool call. Replace the `respond` function with your model call, or keep the layout and swap the local state for the AI SDK's `useChat`, which already returns `messages`, `status`, `sendMessage` and `stop` in the shapes these components expect.

@@ -1,0 +1,43 @@
+---
+title: Reasoning
+description: A collapsible panel for model reasoning that opens while thinking and shows how long it took.
+component: true
+links:
+  doc: https://base-ui.com/react/components/collapsible
+---
+
+<ComponentPreview name="reasoning-demo" />
+
+## Installation
+
+<InstallTabs slug="reasoning" addCmd="baseui-cn add reasoning" manualDeps="npm install @base-ui/react lucide-react" />
+
+## Usage
+
+```tsx
+import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ui/reasoning"
+```
+
+```tsx
+<Reasoning isStreaming={isStreaming}>
+  <ReasoningTrigger />
+  <ReasoningContent>{reasoningText}</ReasoningContent>
+</Reasoning>
+```
+
+While `isStreaming` is true the trigger reads "Thinking..." and the panel stays open. When it turns false the component measures how long it took, shows "Thought for 4 seconds" and closes after `closeDelay` milliseconds. If the reader opens or closes the panel themselves, it stays the way they left it. Set `autoToggle={false}` to turn this off, or pass `duration` if your API reports the thinking time.
+
+Use `getLabel` on `ReasoningTrigger` to change or translate the text.
+
+## With the AI SDK
+
+```tsx
+{message.parts.map((part, index) =>
+  part.type === "reasoning" ? (
+    <Reasoning isStreaming={part.state === "streaming"} key={index}>
+      <ReasoningTrigger />
+      <ReasoningContent>{part.text}</ReasoningContent>
+    </Reasoning>
+  ) : null
+)}
+```

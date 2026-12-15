@@ -1,0 +1,34 @@
+---
+title: Model Selector
+description: A compact menu for picking a model, mode or effort level, with grouped options.
+component: true
+links:
+  doc: https://base-ui.com/react/components/menu
+---
+
+<ComponentPreview name="model-selector-demo" />
+
+## Installation
+
+<InstallTabs slug="model-selector" addCmd="baseui-cn add model-selector" manualDeps="npm install @base-ui/react lucide-react" />
+
+## Usage
+
+```tsx
+import { ModelSelector } from "@/components/ui/model-selector"
+```
+
+```tsx
+<ModelSelector
+  value={model}
+  onValueChange={setModel}
+  options={[
+    { label: "OpenAI", options: [{ value: "gpt-5", label: "GPT-5" }] },
+    { label: "Anthropic", options: [{ value: "claude-sonnet", label: "Claude Sonnet" }] },
+  ]}
+/>
+```
+
+`options` is either a flat list or a list of groups with a heading. Each option can have a `description` and an `icon`. Use `label` for a muted prefix such as "Effort". The popup opens above the trigger by default, which suits a toolbar under a chat input; pass `contentProps={{ side: "bottom" }}` to open it below.
+
+It is built on Base UI Menu radio items, so arrow keys, type-ahead and Escape work as in any menu, and it layers correctly inside a Dialog or Drawer.

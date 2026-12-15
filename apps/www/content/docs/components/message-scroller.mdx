@@ -1,0 +1,42 @@
+---
+title: Message Scroller
+description: A conversation scroll area that follows streaming replies and offers a jump to the latest message.
+component: true
+links:
+  doc: https://base-ui.com/react/components/scroll-area
+---
+
+<ComponentPreview name="message-scroller-demo" />
+
+## Installation
+
+<InstallTabs slug="message-scroller" addCmd="baseui-cn add message-scroller" manualDeps="npm install @base-ui/react lucide-react" />
+
+## Usage
+
+```tsx
+import { MessageScroller, MessageScrollerContent } from "@/components/ui/message-scroller"
+```
+
+```tsx
+<div className="h-[600px]">
+  <MessageScroller>
+    <MessageScrollerContent>
+      {messages.map((message) => (
+        <Message from={message.role} key={message.id}>…</Message>
+      ))}
+    </MessageScrollerContent>
+  </MessageScroller>
+</div>
+```
+
+Give the scroller a height, for example with `flex-1` inside a column layout. It opens scrolled to the newest message and keeps following while content grows. As soon as the reader scrolls up it stops following and shows a button to jump back down. It follows again once the reader returns to the bottom.
+
+The viewport is a `log` region, so screen readers know new messages are appended at the end.
+
+## Customizing
+
+- `scrollButton={false}` hides the jump button. Pass your own `<MessageScrollerButton />` to change its label or icon.
+- `threshold` sets how close to the bottom, in pixels, still counts as at the bottom. The default is 48.
+- `useMessageScroller()` returns `isAtBottom` and `scrollToBottom()`, for example to scroll down after the user sends a message.
+- `MessageScrollerEmpty` centers an empty state while there are no messages.

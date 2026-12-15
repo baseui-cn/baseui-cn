@@ -4,6 +4,7 @@ import type { ComponentType } from "react"
 
 import { accordionPreviewMap } from "@/components/previews/accordion-previews"
 import { alertPreviewMap } from "@/components/previews/alert-previews"
+import { aiPreviewMap } from "@/components/previews/ai-previews"
 import { alertDialogPreviewMap } from "@/components/previews/alert-dialog-previews"
 import { autocompletePreviewMap } from "@/components/previews/autocomplete-previews"
 import { avatarPreviewMap } from "@/components/previews/avatar-previews"
@@ -74,6 +75,7 @@ export const previewMap: Record<string, ComponentType> = {
   // Form
   ...autocompletePreviewMap,
   ...buttonPreviewMap,
+  ...aiPreviewMap,
   ...checkboxPreviewMap,
   ...comboboxPreviewMap,
   ...colorPickerPreviewMap,

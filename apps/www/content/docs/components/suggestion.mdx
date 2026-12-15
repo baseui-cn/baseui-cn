@@ -1,0 +1,26 @@
+---
+title: Suggestion
+description: A row of suggested prompts that fill or send a message when picked.
+component: true
+---
+
+<ComponentPreview name="suggestion-demo" />
+
+## Installation
+
+<InstallTabs slug="suggestion" addCmd="baseui-cn add suggestion" manualDeps="npm install @base-ui/react" />
+
+## Usage
+
+```tsx
+import { Suggestion, Suggestions } from "@/components/ui/suggestion"
+```
+
+```tsx
+<Suggestions aria-label="Suggested prompts">
+  <Suggestion onSelect={(text) => sendMessage({ text })}>Summarize this thread</Suggestion>
+  <Suggestion onSelect={setInput}>Draft a reply</Suggestion>
+</Suggestions>
+```
+
+`onSelect` receives the button text, or `suggestion` when the visible label differs from the prompt. The row scrolls sideways on small screens; add `data-wrap` to wrap it onto several lines instead.

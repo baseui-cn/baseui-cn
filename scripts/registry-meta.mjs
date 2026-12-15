@@ -25,6 +25,7 @@ export const SECTION_ORDER = [
   "Overlays",
   "Layout",
   "Navigation & Data",
+  "AI",
   "Blocks",
 ]
 
@@ -673,6 +674,86 @@ export const componentMeta = {
     registryDeps: ["utils"],
   }),
 
+  // AI
+  message: defineEntry("message", {
+    section: "AI",
+    description:
+      "A chat message for user and assistant turns, with avatar, header, typing indicator and actions.",
+    tags: ["ai", "chat", "display"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Avatar, Tooltip",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "avatar", "button", "tooltip"],
+  }),
+  "message-scroller": defineEntry("message-scroller", {
+    section: "AI",
+    description:
+      "A conversation scroll area that follows streaming replies and offers a jump to the latest message.",
+    tags: ["ai", "chat", "layout"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "ScrollArea",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "button"],
+  }),
+  "prompt-input": defineEntry("prompt-input", {
+    section: "AI",
+    description:
+      "A chat input with an auto-growing textarea, attachments, toolbar buttons and a send or stop button.",
+    tags: ["ai", "chat", "form"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Button, Tooltip",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "button", "spinner", "tooltip"],
+  }),
+  "model-selector": defineEntry("model-selector", {
+    section: "AI",
+    description: "A compact menu for picking a model, mode or effort level, with grouped options.",
+    tags: ["ai", "chat", "overlay"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Menu",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "button", "dropdown-menu"],
+  }),
+  reasoning: defineEntry("reasoning", {
+    section: "AI",
+    description:
+      "A collapsible panel for model reasoning that opens while thinking and shows how long it took.",
+    tags: ["ai", "chat", "disclosure"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Collapsible",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils"],
+  }),
+  "question-prompt": defineEntry("question-prompt", {
+    section: "AI",
+    description:
+      "A question from the assistant with single or multiple choice options, a free-text answer and skip.",
+    tags: ["ai", "chat", "form"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "RadioGroup, CheckboxGroup",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "button", "input"],
+  }),
+  suggestion: defineEntry("suggestion", {
+    section: "AI",
+    description: "A row of suggested prompts that fill or send a message when picked.",
+    tags: ["ai", "chat"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Button",
+    deps: ["@base-ui/react"],
+    registryDeps: ["utils", "button"],
+  }),
+  tool: defineEntry("tool", {
+    section: "AI",
+    description:
+      "A collapsible card for an agent tool call with its status, parameters, result or error.",
+    tags: ["ai", "chat", "disclosure"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Collapsible",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "spinner"],
+  }),
+
   // Blocks
   "empty-state": defineEntry("empty-state", {
     section: "Blocks",
@@ -683,6 +764,29 @@ export const componentMeta = {
     targetPath: "blocks.tsx",
     exportName: "EmptyState",
     registryDeps: ["utils"],
+  }),
+  "ai-chat": defineEntry("ai-chat", {
+    section: "Blocks",
+    type: "block",
+    label: "AI Chat",
+    description:
+      "A complete chat with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.",
+    tags: ["block", "ai", "chat"],
+    badge: COMPONENT_BADGE,
+    deps: ["@base-ui/react", "lucide-react"],
+    exportName: "AiChatBlock",
+    registryDeps: [
+      "utils",
+      "button",
+      "message",
+      "message-scroller",
+      "model-selector",
+      "prompt-input",
+      "question-prompt",
+      "reasoning",
+      "suggestion",
+      "tool",
+    ],
   }),
   "app-shell": defineEntry("app-shell", {
     section: "Blocks",

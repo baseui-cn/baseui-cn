@@ -823,6 +823,141 @@
       "baseUIPrimitive": "NavigationMenu"
     },
     {
+      "name": "message",
+      "type": "component",
+      "section": "AI",
+      "label": "Message",
+      "description": "A chat message for user and assistant turns, with avatar, header, typing indicator and actions.",
+      "tags": [
+        "ai",
+        "chat",
+        "display"
+      ],
+      "version": "1.9.0",
+      "exportName": "Message",
+      "installedPath": "components/ui/message.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "Avatar, Tooltip"
+    },
+    {
+      "name": "message-scroller",
+      "type": "component",
+      "section": "AI",
+      "label": "Message Scroller",
+      "description": "A conversation scroll area that follows streaming replies and offers a jump to the latest message.",
+      "tags": [
+        "ai",
+        "chat",
+        "layout"
+      ],
+      "version": "1.9.0",
+      "exportName": "MessageScroller",
+      "installedPath": "components/ui/message-scroller.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "ScrollArea"
+    },
+    {
+      "name": "prompt-input",
+      "type": "component",
+      "section": "AI",
+      "label": "Prompt Input",
+      "description": "A chat input with an auto-growing textarea, attachments, toolbar buttons and a send or stop button.",
+      "tags": [
+        "ai",
+        "chat",
+        "form"
+      ],
+      "version": "1.9.0",
+      "exportName": "PromptInput",
+      "installedPath": "components/ui/prompt-input.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "Button, Tooltip"
+    },
+    {
+      "name": "model-selector",
+      "type": "component",
+      "section": "AI",
+      "label": "Model Selector",
+      "description": "A compact menu for picking a model, mode or effort level, with grouped options.",
+      "tags": [
+        "ai",
+        "chat",
+        "overlay"
+      ],
+      "version": "1.9.0",
+      "exportName": "ModelSelector",
+      "installedPath": "components/ui/model-selector.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "Menu"
+    },
+    {
+      "name": "reasoning",
+      "type": "component",
+      "section": "AI",
+      "label": "Reasoning",
+      "description": "A collapsible panel for model reasoning that opens while thinking and shows how long it took.",
+      "tags": [
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "version": "1.9.0",
+      "exportName": "Reasoning",
+      "installedPath": "components/ui/reasoning.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "Collapsible"
+    },
+    {
+      "name": "question-prompt",
+      "type": "component",
+      "section": "AI",
+      "label": "Question Prompt",
+      "description": "A question from the assistant with single or multiple choice options, a free-text answer and skip.",
+      "tags": [
+        "ai",
+        "chat",
+        "form"
+      ],
+      "version": "1.9.0",
+      "exportName": "QuestionPrompt",
+      "installedPath": "components/ui/question-prompt.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "RadioGroup, CheckboxGroup"
+    },
+    {
+      "name": "suggestion",
+      "type": "component",
+      "section": "AI",
+      "label": "Suggestion",
+      "description": "A row of suggested prompts that fill or send a message when picked.",
+      "tags": [
+        "ai",
+        "chat"
+      ],
+      "version": "1.9.0",
+      "exportName": "Suggestion",
+      "installedPath": "components/ui/suggestion.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "Button"
+    },
+    {
+      "name": "tool",
+      "type": "component",
+      "section": "AI",
+      "label": "Tool",
+      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "tags": [
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "version": "1.9.0",
+      "exportName": "Tool",
+      "installedPath": "components/ui/tool.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "Collapsible"
+    },
+    {
       "name": "empty-state",
       "type": "block",
       "section": "Blocks",
@@ -835,6 +970,22 @@
       "version": "1.9.0",
       "exportName": "EmptyState",
       "installedPath": "components/ui/blocks.tsx"
+    },
+    {
+      "name": "ai-chat",
+      "type": "block",
+      "section": "Blocks",
+      "label": "AI Chat",
+      "description": "A complete chat with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.",
+      "tags": [
+        "block",
+        "ai",
+        "chat"
+      ],
+      "version": "1.9.0",
+      "exportName": "AiChatBlock",
+      "installedPath": "components/ui/ai-chat.tsx",
+      "badge": "New"
     },
     {
       "name": "app-shell",
@@ -1141,11 +1292,61 @@
       ]
     },
     {
+      "title": "AI",
+      "items": [
+        {
+          "name": "message",
+          "label": "Message",
+          "badge": "New"
+        },
+        {
+          "name": "message-scroller",
+          "label": "Message Scroller",
+          "badge": "New"
+        },
+        {
+          "name": "prompt-input",
+          "label": "Prompt Input",
+          "badge": "New"
+        },
+        {
+          "name": "model-selector",
+          "label": "Model Selector",
+          "badge": "New"
+        },
+        {
+          "name": "reasoning",
+          "label": "Reasoning",
+          "badge": "New"
+        },
+        {
+          "name": "question-prompt",
+          "label": "Question Prompt",
+          "badge": "New"
+        },
+        {
+          "name": "suggestion",
+          "label": "Suggestion",
+          "badge": "New"
+        },
+        {
+          "name": "tool",
+          "label": "Tool",
+          "badge": "New"
+        }
+      ]
+    },
+    {
       "title": "Blocks",
       "items": [
         {
           "name": "empty-state",
           "label": "Empty State"
+        },
+        {
+          "name": "ai-chat",
+          "label": "AI Chat",
+          "badge": "New"
         },
         {
           "name": "app-shell",
