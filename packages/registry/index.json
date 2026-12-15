@@ -524,6 +524,115 @@
       ]
     },
     {
+      "name": "message",
+      "type": "component",
+      "description": "A chat message for user and assistant turns, with avatar, header, typing indicator and actions.",
+      "tags": [
+        "ai",
+        "chat",
+        "display"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "message-scroller",
+      "type": "component",
+      "description": "A conversation scroll area that follows streaming replies and offers a jump to the latest message.",
+      "tags": [
+        "ai",
+        "chat",
+        "layout"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "prompt-input",
+      "type": "component",
+      "description": "A chat input with an auto-growing textarea, attachments, toolbar buttons and a send or stop button.",
+      "tags": [
+        "ai",
+        "chat",
+        "form"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "model-selector",
+      "type": "component",
+      "description": "A compact menu for picking a model, mode or effort level, with grouped options.",
+      "tags": [
+        "ai",
+        "chat",
+        "overlay"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "reasoning",
+      "type": "component",
+      "description": "A collapsible panel for model reasoning that opens while thinking and shows how long it took.",
+      "tags": [
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "question-prompt",
+      "type": "component",
+      "description": "A question from the assistant with single or multiple choice options, a free-text answer and skip.",
+      "tags": [
+        "ai",
+        "chat",
+        "form"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "suggestion",
+      "type": "component",
+      "description": "A row of suggested prompts that fill or send a message when picked.",
+      "tags": [
+        "ai",
+        "chat"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "trace",
+      "type": "component",
+      "description": "A list of the steps an agent took, such as thinking, commands, errors and sources, each expandable.",
+      "tags": [
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "code-block",
+      "type": "component",
+      "description": "A block for generated code with a file name, copy button, line numbers and diff colors.",
+      "tags": [
+        "ai",
+        "chat",
+        "display"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "tool",
+      "type": "component",
+      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "tags": [
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "empty-state",
       "type": "block",
       "description": "Empty state with icon, title, description, and action.",
@@ -531,6 +640,17 @@
         "block",
         "feedback"
       ]
+    },
+    {
+      "name": "ai-chat",
+      "type": "block",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "tags": [
+        "block",
+        "ai",
+        "chat"
+      ],
+      "badge": "New"
     },
     {
       "name": "app-shell",

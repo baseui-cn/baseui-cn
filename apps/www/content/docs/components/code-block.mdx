@@ -1,0 +1,49 @@
+---
+title: Code Block
+description: A block for generated code with a file name, copy button, line numbers and diff colors.
+component: true
+---
+
+<ComponentPreview name="code-block-demo" />
+
+## Installation
+
+<InstallTabs slug="code-block" addCmd="baseui-cn add code-block" manualDeps="npm install @base-ui/react lucide-react" />
+
+## Usage
+
+```tsx
+import { CodeBlock } from "@/components/ui/code-block"
+```
+
+```tsx
+<CodeBlock code={code} filename="src/hooks/use-debounced-value.ts" language="tsx" />
+```
+
+The header shows the file name, the language and a copy button. `showLineNumbers` adds line numbers that are not copied or selected. Long lines scroll sideways instead of wrapping, so code keeps its shape.
+
+## Examples
+
+### Diff
+
+<ComponentPreview name="code-block-diff" />
+
+With `language="diff"`, lines that start with `+` and `-` are colored as added and removed.
+
+### In a message
+
+<ComponentPreview name="message-code-generation" />
+
+## Syntax highlighting
+
+The block has no highlighter, so it adds no dependencies. To highlight, pass `renderCode` and return highlighted markup, for example from Shiki:
+
+```tsx
+<CodeBlock
+  code={code}
+  language="tsx"
+  renderCode={(code) => <span dangerouslySetInnerHTML={{ __html: highlight(code) }} />}
+/>
+```
+
+Only pass HTML from a highlighter you trust, since model output can contain markup.

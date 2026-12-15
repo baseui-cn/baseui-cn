@@ -1,0 +1,89 @@
+---
+title: AI Chat
+description: A complete chat on the AI SDK with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.
+component: true
+---
+
+<ComponentPreview name="ai-chat-demo" />
+
+## Installation
+
+<InstallTabs slug="ai-chat" addCmd="baseui-cn add ai-chat" manualDeps="npm install @base-ui/react lucide-react ai @ai-sdk/react" />
+
+Running the install command adds `components/ui/ai-chat.tsx`, which exports `AiChatBlock`, along with every AI component it uses: [Message](/docs/components/message), [Message Scroller](/docs/components/message-scroller), [Prompt Input](/docs/components/prompt-input), [Model Selector](/docs/components/model-selector), [Reasoning](/docs/components/reasoning), [Question Prompt](/docs/components/question-prompt), [Suggestion](/docs/components/suggestion), [Tool](/docs/components/tool), [Trace](/docs/components/trace) and [Code Block](/docs/components/code-block).
+
+## Usage
+
+```tsx
+import { AiChatBlock } from "@/components/ui/ai-chat"
+
+export default function AssistantPage() {
+  return <AiChatBlock className="h-dvh max-w-none rounded-none border-0" />
+}
+```
+
+The block runs on the [AI SDK](https://ai-sdk.dev)'s `useChat`. Out of the box it uses a demo transport that streams scripted AI SDK chunks in the browser, so it works without an API key. Try "Write a useDebounce hook" for code generation, "Why is CI failing?" for agent steps with an error and sources, "Plan a product launch" for a question the agent waits on, and "Summarize this week's pipeline" for a tool call.
+
+The AI components themselves have no AI SDK dependency. Only this block imports it.
+
+## Connect a model
+
+Pass a `DefaultChatTransport` that points at your route handler:
+
+```tsx
+"use client"
+
+import { DefaultChatTransport } from "ai"
+import { AiChatBlock } from "@/components/ui/ai-chat"
+
+const transport = new DefaultChatTransport({ api: "/api/chat" })
+
+export default function AssistantPage() {
+  return <AiChatBlock transport={transport} />
+}
+```
+
+The block sends the selected model and effort in the request body. A route handler that streams back to it:
+
+```ts title="app/api/chat/route.ts"
+import { convertToModelMessages, streamText, tool, type UIMessage } from "ai"
+import { z } from "zod"
+
+export async function POST(request: Request) {
+  const { messages, model }: { messages: UIMessage[]; model: string } = await request.json()
+
+  const result = streamText({
+    model, // for example "openai/gpt-5" through the AI Gateway
+    messages: await convertToModelMessages(messages),
+    tools: {
+      // No execute: the block shows a Question Prompt and sends the answer back.
+      ask_question: tool({
+        description: "Ask the user to choose before answering.",
+        inputSchema: z.object({
+          title: z.string(),
+          description: z.string().optional(),
+          options: z.array(z.object({ value: z.string(), label: z.string() })),
+        }),
+      }),
+    },
+  })
+
+  return result.toUIMessageStreamResponse({ sendReasoning: true, sendSources: true })
+}
+```
+
+## Message parts
+
+`AiChatMessage` types the tools and data parts the block renders:
+
+| Part | Renders |
+| --- | --- |
+| `text` | `MessageContent` |
+| `reasoning` | `Reasoning`, open while it streams |
+| `tool-search_code`, `tool-read_file`, `tool-write_file`, `tool-run_command` | One `Trace` per run of steps |
+| `source-url` | A "Read N pages" `TraceStep` with `TraceSource` links |
+| `tool-search_deals` | `Tool` with input and output |
+| `tool-ask_question` | `QuestionPrompt`; the answer goes back with `addToolOutput` and the chat continues |
+| `data-code` | `CodeBlock` |
+
+Rename the tools to match your own, and add a `case` in `AssistantPart` for each new one.

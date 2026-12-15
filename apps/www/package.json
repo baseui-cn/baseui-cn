@@ -12,6 +12,7 @@
     "typecheck": "fumadocs-mdx && tsc --noEmit"
   },
   "dependencies": {
+    "@ai-sdk/react": "4.0.201",
     "@base-ui/react": "1.9.0",
     "@daypicker/react": "^10.0.1",
     "@dnd-kit/core": "^6.3.1",
@@ -28,6 +29,7 @@
     "@tanstack/react-table": "^9.2.8",
     "@tanstack/react-virtual": "^3.13.23",
     "@vercel/analytics": "^2.0.1",
+    "ai": "7.1.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",

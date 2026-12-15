@@ -1,0 +1,84 @@
+---
+title: Message
+description: A chat message for user and assistant turns, with avatar, header, typing indicator and actions.
+component: true
+---
+
+<ComponentPreview name="message-demo" />
+
+## Installation
+
+<InstallTabs slug="message" addCmd="baseui-cn add message" manualDeps="npm install @base-ui/react lucide-react" />
+
+The CLI also installs [Avatar](/docs/components/avatar), [Button](/docs/components/button) and [Tooltip](/docs/components/tooltip).
+
+## Usage
+
+```tsx
+import {
+  Message,
+  MessageActions,
+  MessageBody,
+  MessageContent,
+  MessageCopyAction,
+} from "@/components/ui/message"
+```
+
+```tsx
+<Message from="assistant">
+  <MessageBody>
+    <MessageContent>Hello! How can I help?</MessageContent>
+    <MessageActions aria-label="Message actions">
+      <MessageCopyAction value="Hello! How can I help?" />
+    </MessageActions>
+  </MessageBody>
+</Message>
+```
+
+`from="user"` aligns the message to the end and draws a bubble. Assistant messages render as plain flowing text, so long answers, lists and code read like a document. Set `variant="bubble"` or `variant="plain"` on `MessageContent` to override either default.
+
+`MessageContent` styles paragraphs, lists, links and code blocks inside it, so you can pass the output of your Markdown renderer straight in.
+
+## Examples
+
+### Avatar, header and typing indicator
+
+<ComponentPreview name="message-avatar" />
+
+`MessageAvatar` shows initials when there is no image. `MessageLoading` is a status indicator for a turn that has not produced text yet.
+
+### Code generation
+
+<ComponentPreview name="message-code-generation" />
+
+An assistant turn with the agent's steps in a [Trace](/docs/components/trace) and the result in a [Code Block](/docs/components/code-block).
+
+## With the AI SDK
+
+```tsx
+const { messages } = useChat()
+
+{messages.map((message) => (
+  <Message from={message.role} key={message.id}>
+    <MessageBody>
+      {message.parts.map((part, index) =>
+        part.type === "text" ? <MessageContent key={index}>{part.text}</MessageContent> : null
+      )}
+    </MessageBody>
+  </Message>
+))}
+```
+
+## API
+
+| Export | Purpose |
+| --- | --- |
+| `Message` | Row for one turn. `from` is `"user"`, `"assistant"` or `"system"`. |
+| `MessageAvatar` | Avatar with `name`, optional `src` and `fallback`. |
+| `MessageBody` | Column that holds the header, content and actions. |
+| `MessageHeader`, `MessageName` | Name and metadata such as a timestamp. |
+| `MessageContent` | Text of the message. `variant` is `"bubble"` or `"plain"`. |
+| `MessageActions` | Toolbar under the message. Give it an `aria-label`. |
+| `MessageAction` | Icon button with a tooltip. `label` is required and is the accessible name. |
+| `MessageCopyAction` | Copies `value` and shows a check for two seconds. |
+| `MessageLoading` | Typing dots with a `label` for screen readers. |

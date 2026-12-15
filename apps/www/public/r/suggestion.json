@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "suggestion",
+  "type": "registry:ui",
+  "title": "Suggestion",
+  "description": "A row of suggested prompts that fill or send a message when picked.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json",
+    "https://baseui-cn.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/suggestion.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button, type ButtonProps } from \"@/components/ui/button\"\n\nexport function Suggestions({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"flex w-full gap-2 overflow-x-auto overscroll-x-contain [scrollbar-width:none] data-[wrap]:flex-wrap [&::-webkit-scrollbar]:hidden\",\n        className\n      )}\n      data-slot=\"suggestions\"\n      role=\"group\"\n      {...props}\n    />\n  )\n}\n\nexport interface SuggestionProps extends Omit<ButtonProps, \"onSelect\"> {\n  /** Text passed to `onSelect`. Defaults to the button's text content when it is a string. */\n  suggestion?: string\n  onSelect?: (suggestion: string) => void\n}\n\nexport function Suggestion({\n  className,\n  suggestion,\n  onSelect,\n  onClick,\n  children,\n  size = \"sm\",\n  variant = \"outline\",\n  ...props\n}: SuggestionProps) {\n  return (\n    <Button\n      className={cn(\"rounded-full font-normal\", className)}\n      data-slot=\"suggestion\"\n      onClick={(event) => {\n        onClick?.(event)\n        if (event.defaultPrevented) return\n        const text = suggestion ?? (typeof children === \"string\" ? children : \"\")\n        onSelect?.(text)\n      }}\n      size={size}\n      variant={variant}\n      {...props}\n    >\n      {children ?? suggestion}\n    </Button>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "ai",
+    "ai",
+    "chat"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/suggestion",
+    "baseUIPrimitive": "Button"
+  }
+}

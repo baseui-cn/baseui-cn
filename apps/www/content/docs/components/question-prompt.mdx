@@ -1,0 +1,67 @@
+---
+title: Question Prompt
+description: A question from the assistant with single or multiple choice options, a free-text answer and skip.
+component: true
+links:
+  doc: https://base-ui.com/react/components/radio
+---
+
+<ComponentPreview name="question-prompt-demo" />
+
+## Installation
+
+<InstallTabs slug="question-prompt" addCmd="baseui-cn add question-prompt" manualDeps="npm install @base-ui/react lucide-react" />
+
+## Usage
+
+```tsx
+import {
+  QuestionPrompt,
+  QuestionPromptDescription,
+  QuestionPromptFooter,
+  QuestionPromptHeader,
+  QuestionPromptOption,
+  QuestionPromptOptions,
+  QuestionPromptOther,
+  QuestionPromptSkip,
+  QuestionPromptSubmit,
+  QuestionPromptTitle,
+} from "@/components/ui/question-prompt"
+```
+
+```tsx
+<QuestionPrompt onSubmit={({ values, other }) => answer(other ?? values[0])} onSkip={skip}>
+  <QuestionPromptHeader>
+    <QuestionPromptTitle>Which database should the service use?</QuestionPromptTitle>
+  </QuestionPromptHeader>
+  <QuestionPromptOptions>
+    <QuestionPromptOption value="postgres" label="PostgreSQL" shortcut={1} />
+    <QuestionPromptOption value="mongodb" label="MongoDB" shortcut={2} />
+    <QuestionPromptOther />
+  </QuestionPromptOptions>
+  <QuestionPromptFooter>
+    <QuestionPromptSkip />
+    <QuestionPromptSubmit />
+  </QuestionPromptFooter>
+</QuestionPrompt>
+```
+
+Use it when an agent needs the user to choose before it continues, for example as the UI for a tool call that asks a question. Options use Base UI Radio Group, or Checkbox Group with `multiple`. `QuestionPromptOther` adds a free-text answer that is selected as soon as the reader types in it.
+
+After Submit or Skip the prompt locks and collapses into one line with the question and the answer. The reader can expand it to see the options again. Pass `submitted` with `defaultValue` to render an answered prompt when you replay a conversation, and `collapseOnSubmit={false}` to keep the full card.
+
+## Examples
+
+### Multiple choice
+
+<ComponentPreview name="question-prompt-multiple" />
+
+### Answered
+
+<ComponentPreview name="question-prompt-answered" />
+
+## Keyboard
+
+- Tab moves into the options, and arrow keys move between radio options.
+- Number keys 1 to 9 pick an option when focus is inside the prompt. Show the hint with `shortcut`.
+- Enter in the free-text field submits.
