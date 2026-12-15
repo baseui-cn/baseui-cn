@@ -792,7 +792,7 @@ export const componentMeta = {
       "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
     tags: ["block", "ai", "chat"],
     badge: COMPONENT_BADGE,
-    deps: ["@base-ui/react", "lucide-react"],
+    deps: ["@base-ui/react", "lucide-react", "ai", "@ai-sdk/react"],
     exportName: "AiChatBlock",
     registryDeps: [
       "utils",

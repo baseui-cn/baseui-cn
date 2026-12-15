@@ -1,14 +1,31 @@
 "use client"
 
 import * as React from "react"
-import { GlobeIcon, RefreshCwIcon, SquarePenIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
+import { useChat } from "@ai-sdk/react"
+import {
+  lastAssistantMessageIsCompleteWithToolCalls,
+  type ChatTransport,
+  type UIMessage,
+  type UIMessageChunk,
+} from "ai"
+import {
+  FileSearchIcon,
+  FileTextIcon,
+  GlobeIcon,
+  PencilIcon,
+  RefreshCwIcon,
+  SquarePenIcon,
+  TerminalIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
 import {
   Message,
-  MessageActions,
   MessageAction,
+  MessageActions,
   MessageBody,
   MessageContent,
   MessageCopyAction,
@@ -28,8 +45,6 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
-  type PromptInputMessage,
-  type PromptInputStatus,
 } from "@/components/ui/prompt-input"
 import {
   QuestionPrompt,
@@ -45,29 +60,337 @@ import {
 } from "@/components/ui/question-prompt"
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ui/reasoning"
 import { Suggestion, Suggestions } from "@/components/ui/suggestion"
+import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/components/ui/tool"
 import {
-  Tool,
-  ToolContent,
-  ToolHeader,
-  ToolInput,
-  ToolOutput,
-  type ToolState,
-} from "@/components/ui/tool"
-import { Trace, TraceOutput, TraceSource, TraceStep, type TraceStatus } from "@/components/ui/trace"
+  Trace,
+  TraceOutput,
+  TraceSource,
+  TraceStep,
+  type TraceStatus,
+} from "@/components/ui/trace"
+
+/* -------------------------------------------------------------------------------------------------
+ * Message types
+ *
+ * The block uses AI SDK UI messages. Tools and data parts are typed here so the
+ * renderer below knows their inputs and outputs. Match these to the tools your
+ * route handler registers.
+ * -----------------------------------------------------------------------------------------------*/
+
+interface QuestionInput {
+  title: string
+  description?: string
+  multiple?: boolean
+  options: { value: string; label: string; description?: string }[]
+}
+
+type ChatTools = {
+  /** Asks the user to choose. Has no `execute`, so the answer comes from `addToolOutput`. */
+  ask_question: { input: QuestionInput; output: { answer: string } }
+  search_deals: {
+    input: { stage: string; updatedSince: string }
+    output: { count: number; value: string; movedForward: number; stalled: number }
+  }
+  search_code: { input: { query: string }; output: { matches: number } }
+  read_file: { input: { path: string }; output: { content: string } }
+  write_file: { input: { path: string }; output: { bytes: number } }
+  run_command: { input: { command: string }; output: { stdout: string } }
+}
+
+type ChatData = {
+  code: { filename: string; language: string; code: string }
+}
+
+export type AiChatMessage = UIMessage<unknown, ChatData, ChatTools>
+type ChatPart = AiChatMessage["parts"][number]
+
+/* -------------------------------------------------------------------------------------------------
+ * Demo transport
+ *
+ * Streams scripted AI SDK chunks in the browser, so the block runs without an
+ * API key. To use a real model, replace it with
+ * `new DefaultChatTransport({ api: "/api/chat" })` from "ai".
+ * -----------------------------------------------------------------------------------------------*/
+
+const sleep = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason)
+    const timer = setTimeout(resolve, ms)
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer)
+      reject(signal.reason)
+    })
+  })
+
+type Emit = (chunk: UIMessageChunk) => void
+
+let chunkId = 0
+const nextChunkId = (prefix: string) => `${prefix}-${++chunkId}`
+
+async function streamText(emit: Emit, text: string, signal?: AbortSignal) {
+  const id = nextChunkId("text")
+  emit({ type: "text-start", id })
+  for (const word of text.split(/(?<= )/)) {
+    await sleep(30, signal)
+    emit({ type: "text-delta", id, delta: word })
+  }
+  emit({ type: "text-end", id })
+}
+
+async function streamReasoning(emit: Emit, text: string, signal?: AbortSignal) {
+  const id = nextChunkId("reasoning")
+  emit({ type: "reasoning-start", id })
+  for (const word of text.split(/(?<= )/)) {
+    await sleep(40, signal)
+    emit({ type: "reasoning-delta", id, delta: word })
+  }
+  await sleep(300, signal)
+  emit({ type: "reasoning-end", id })
+}
+
+async function callTool(
+  emit: Emit,
+  toolName: keyof ChatTools,
+  input: unknown,
+  result: { output: unknown } | { errorText: string },
+  signal?: AbortSignal,
+  delay = 700
+) {
+  const toolCallId = nextChunkId("call")
+  emit({ type: "tool-input-available", toolCallId, toolName, input })
+  await sleep(delay, signal)
+  if ("errorText" in result) emit({ type: "tool-output-error", toolCallId, ...result })
+  else emit({ type: "tool-output-available", toolCallId, output: result.output })
+  // Tools with a result run on the server, so the model continues in a new step,
+  // as with `stopWhen` in streamText. Only `ask_question` ends a step without one.
+  emit({ type: "finish-step" })
+  emit({ type: "start-step" })
+}
+
+const debounceHook = `import { useEffect, useState } from "react"
+
+export function useDebouncedValue<T>(value: T, delay = 300): T {
+  const [debounced, setDebounced] = useState(value)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay)
+    return () => clearTimeout(timer)
+  }, [value, delay])
+
+  return debounced
+}
+`
+
+async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSignal) {
+  const last = messages.at(-1)
+
+  // The user answered a question: the SDK resends with the tool output, so continue.
+  if (last?.role === "assistant") {
+    const answered = last.parts.findLast(
+      (part): part is Extract<ChatPart, { type: "tool-ask_question" }> =>
+        part.type === "tool-ask_question" && part.state === "output-available"
+    )
+    const answer = answered?.output?.answer ?? "your team"
+    await streamText(
+      emit,
+      `Here is a three-week launch plan for ${answer.toLowerCase()}. Week one: announce the change and share a short walkthrough. Week two: run a live session and collect questions. Week three: follow up with the people who have not tried it yet, and share what changed based on their feedback.`,
+      signal
+    )
+    return
+  }
+
+  const prompt =
+    last?.parts
+      .filter((part) => part.type === "text")
+      .map((part) => part.text)
+      .join(" ")
+      .toLowerCase() ?? ""
+  await sleep(500, signal)
+
+  if (prompt.includes("launch") || prompt.includes("plan")) {
+    await streamReasoning(
+      emit,
+      "The request is open ended. A launch plan depends on the audience, so ask before writing a long answer.",
+      signal
+    )
+    emit({
+      type: "tool-input-available",
+      toolCallId: nextChunkId("call"),
+      toolName: "ask_question",
+      input: {
+        title: "Who is the launch for?",
+        description: "I'll tailor the plan to the audience you pick.",
+        options: [
+          { value: "existing", label: "Existing customers", description: "Upsell and adoption" },
+          { value: "new", label: "New customers", description: "Awareness and sign-ups" },
+          { value: "internal", label: "Internal team", description: "Enablement and rollout" },
+        ],
+      } satisfies QuestionInput,
+    })
+    return
+  }
+
+  if (prompt.includes("hook") || prompt.includes("code") || prompt.includes("write")) {
+    await streamReasoning(
+      emit,
+      "Check whether the project already has a debounce helper, follow the hooks folder conventions, then write a typed hook and run the tests.",
+      signal
+    )
+    await callTool(emit, "search_code", { query: "useDebounce" }, { output: { matches: 0 } }, signal)
+    await callTool(
+      emit,
+      "read_file",
+      { path: "src/hooks/index.ts" },
+      { output: { content: 'export * from "./use-media-query"\nexport * from "./use-mounted"' } },
+      signal
+    )
+    await callTool(
+      emit,
+      "write_file",
+      { path: "src/hooks/use-debounced-value.ts" },
+      { output: { bytes: debounceHook.length } },
+      signal
+    )
+    await callTool(
+      emit,
+      "run_command",
+      { command: "pnpm test hooks" },
+      { output: { stdout: "✓ use-debounced-value.test.ts (3 tests)\nTests  3 passed (3)" } },
+      signal,
+      1100
+    )
+    await streamText(
+      emit,
+      "I added a typed hook that returns the value once it has stopped changing for the given delay:",
+      signal
+    )
+    emit({
+      type: "data-code",
+      data: { filename: "src/hooks/use-debounced-value.ts", language: "tsx", code: debounceHook },
+    })
+    await streamText(
+      emit,
+      "It is exported from src/hooks/index.ts. Use it to wait until the user stops typing before you search.",
+      signal
+    )
+    return
+  }
+
+  if (/\bci\b/.test(prompt) || prompt.includes("fail")) {
+    await streamReasoning(
+      emit,
+      "CI installs with a frozen lockfile, so a mismatch between package.json and the lockfile stops the install. Check the last change, then reproduce it.",
+      signal
+    )
+    await callTool(
+      emit,
+      "run_command",
+      { command: "git diff --stat HEAD~1" },
+      { output: { stdout: "package.json | 2 +-\n1 file changed, 1 insertion(+), 1 deletion(-)" } },
+      signal
+    )
+    await callTool(
+      emit,
+      "run_command",
+      { command: "pnpm install --frozen-lockfile" },
+      { errorText: "ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with a frozen lockfile" },
+      signal,
+      1200
+    )
+    await sleep(400, signal)
+    emit({
+      type: "source-url",
+      sourceId: nextChunkId("source"),
+      url: "https://pnpm.io/cli/install",
+      title: "pnpm install",
+    })
+    emit({
+      type: "source-url",
+      sourceId: nextChunkId("source"),
+      url: "https://pnpm.io/continuous-integration",
+      title: "Continuous integration",
+    })
+    await streamText(
+      emit,
+      "The last commit changed a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the updated lockfile.",
+      signal
+    )
+    return
+  }
+
+  if (prompt.includes("pipeline") || prompt.includes("summar")) {
+    await streamReasoning(
+      emit,
+      "Look up the open deals first, then summarize the changes since Monday.",
+      signal
+    )
+    await callTool(
+      emit,
+      "search_deals",
+      { stage: "open", updatedSince: "monday" },
+      { output: { count: 12, value: "$184,000", movedForward: 5, stalled: 2 } },
+      signal,
+      1000
+    )
+    await streamText(
+      emit,
+      "This week 12 deals are open, worth $184,000 in total. Five moved forward a stage and two have had no activity for more than ten days. The stalled ones are worth a quick follow-up before Friday.",
+      signal
+    )
+    return
+  }
+
+  await streamReasoning(emit, "Answer briefly, then offer to expand.", signal)
+  await streamText(
+    emit,
+    "This demo streams scripted replies through the AI SDK's useChat, so nothing leaves your browser. Swap the demo transport for DefaultChatTransport and a route handler to talk to a real model. Every part you see is a separate component you can install.",
+    signal
+  )
+}
+
+export function createDemoTransport(): ChatTransport<AiChatMessage> {
+  return {
+    async sendMessages({ messages, abortSignal }) {
+      return new ReadableStream<UIMessageChunk>({
+        async start(controller) {
+          const emit: Emit = (chunk) => controller.enqueue(chunk)
+          try {
+            emit({ type: "start" })
+            emit({ type: "start-step" })
+            await respond(messages, emit, abortSignal)
+            emit({ type: "finish-step" })
+            emit({ type: "finish" })
+            controller.close()
+          } catch (error) {
+            if (abortSignal?.aborted) controller.close()
+            else controller.error(error)
+          }
+        },
+      })
+    },
+    async reconnectToStream() {
+      return null
+    },
+  }
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Rendering
+ * -----------------------------------------------------------------------------------------------*/
 
 const models: ModelGroup[] = [
   {
     label: "OpenAI",
     options: [
-      { value: "gpt-5", label: "GPT-5" },
-      { value: "gpt-5-mini", label: "GPT-5 mini" },
+      { value: "openai/gpt-5", label: "GPT-5" },
+      { value: "openai/gpt-5-mini", label: "GPT-5 mini" },
     ],
   },
   {
     label: "Anthropic",
     options: [
-      { value: "claude-sonnet", label: "Claude Sonnet" },
-      { value: "claude-haiku", label: "Claude Haiku" },
+      { value: "anthropic/claude-sonnet", label: "Claude Sonnet" },
+      { value: "anthropic/claude-haiku", label: "Claude Haiku" },
     ],
   },
 ]
@@ -85,354 +408,216 @@ const starterPrompts = [
   "Summarize this week's pipeline",
 ]
 
-type ChatPart =
-  | { type: "text"; text: string }
-  | { type: "reasoning"; text: string; streaming: boolean }
-  | { type: "tool"; name: string; state: ToolState; input: unknown; output?: unknown }
-  | QuestionPart
-  | { type: "trace"; steps: TraceStepData[] }
-  | { type: "code"; filename: string; language: string; code: string }
+const traceTools = new Set(["search_code", "read_file", "write_file", "run_command"])
 
-interface QuestionPart {
-  type: "question"
-  title: string
-  description: string
-  options: { value: string; label: string; description?: string }[]
-  answered?: boolean
-}
+type TracePart = Extract<
+  ChatPart,
+  { type: "tool-search_code" | "tool-read_file" | "tool-write_file" | "tool-run_command" }
+>
+type SourcePart = Extract<ChatPart, { type: "source-url" }>
+type Block =
+  | { kind: "part"; part: ChatPart; index: number }
+  | { kind: "trace"; steps: TracePart[]; index: number }
+  | { kind: "sources"; sources: SourcePart[]; index: number }
 
-interface TraceStepData {
-  title: string
-  status: TraceStatus
-  output?: string
-  sources?: { title: string; site: string; href: string }[]
-}
-
-interface Script {
-  reasoning: string
-  tool?: Extract<ChatPart, { type: "tool" }>
-  steps?: TraceStepData[]
-  question?: QuestionPart
-  text?: string
-  code?: Extract<ChatPart, { type: "code" }>
-  after?: string
-}
-
-interface ChatMessage {
-  id: string
-  role: "user" | "assistant"
-  parts: ChatPart[]
-}
-
-let messageId = 0
-const nextId = () => `message-${++messageId}`
-
-const debounceHook = `import { useEffect, useState } from "react"
-
-export function useDebouncedValue<T>(value: T, delay = 300): T {
-  const [debounced, setDebounced] = useState(value)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setDebounced(value), delay)
-    return () => clearTimeout(timer)
-  }, [value, delay])
-
-  return debounced
-}
-`
-
-function scriptFor(prompt: string): Script {
-  const lower = prompt.toLowerCase()
-  if (lower.includes("launch") || lower.includes("plan")) {
-    return {
-      reasoning:
-        "The request is open ended. A launch plan depends on the audience, so ask before writing a long answer.",
-      question: {
-        type: "question",
-        title: "Who is the launch for?",
-        description: "I'll tailor the plan to the audience you pick.",
-        options: [
-          { value: "existing", label: "Existing customers", description: "Upsell and adoption" },
-          { value: "new", label: "New customers", description: "Awareness and sign-ups" },
-          { value: "internal", label: "Internal team", description: "Enablement and rollout" },
-        ],
-      },
+/** Groups consecutive agent steps and sources so they render as one trace. */
+function toBlocks(parts: ChatPart[]): Block[] {
+  const blocks: Block[] = []
+  parts.forEach((part, index) => {
+    const previous = blocks.at(-1)
+    if (part.type.startsWith("tool-") && traceTools.has(part.type.slice(5))) {
+      if (previous?.kind === "trace") previous.steps.push(part as TracePart)
+      else blocks.push({ kind: "trace", steps: [part as TracePart], index })
+    } else if (part.type === "source-url") {
+      if (previous?.kind === "sources") previous.sources.push(part)
+      else blocks.push({ kind: "sources", sources: [part], index })
+    } else if (part.type !== "step-start") {
+      blocks.push({ kind: "part", part, index })
     }
-  }
-  if (lower.includes("hook") || lower.includes("code") || lower.includes("write")) {
-    return {
-      reasoning:
-        "Check whether the project already has a debounce helper, follow the hooks folder conventions, then write a typed hook and run the tests.",
-      steps: [
-        { title: "Searched for useDebounce in src", status: "done", output: "No matches" },
-        {
-          title: "Read src/hooks/index.ts",
-          status: "done",
-          output: 'export * from "./use-media-query"\nexport * from "./use-mounted"',
-        },
-        { title: "Wrote src/hooks/use-debounced-value.ts", status: "done" },
-        {
-          title: "Ran pnpm test hooks",
-          status: "done",
-          output: "✓ use-debounced-value.test.ts (3 tests)\nTests  3 passed (3)",
-        },
-      ],
-      text: "I added a typed hook that returns the value once it has stopped changing for the given delay:",
-      code: {
-        type: "code",
-        filename: "src/hooks/use-debounced-value.ts",
-        language: "tsx",
-        code: debounceHook,
-      },
-      after:
-        "It is exported from src/hooks/index.ts. Use it to wait until the user stops typing before you search, for example with a delay of 250 milliseconds on a search box.",
-    }
-  }
-  if (/\bci\b/.test(lower) || lower.includes("fail")) {
-    return {
-      reasoning:
-        "CI installs with a frozen lockfile, so a mismatch between package.json and the lockfile stops the install. Check the last change, then reproduce it.",
-      steps: [
-        {
-          title: "Ran git diff --stat HEAD~1",
-          status: "done",
-          output: "package.json | 2 +-\n1 file changed",
-        },
-        {
-          title: "Ran pnpm install --frozen-lockfile",
-          status: "error",
-          output: "ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with a frozen lockfile",
-        },
-        {
-          title: "Read 2 pages",
-          status: "done",
-          sources: [
-            { title: "pnpm install", site: "pnpm.io", href: "https://pnpm.io/cli/install" },
-            {
-              title: "Continuous integration",
-              site: "pnpm.io",
-              href: "https://pnpm.io/continuous-integration",
-            },
-          ],
-        },
-      ],
-      text: "The last commit changed a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the updated lockfile.",
-    }
-  }
-  if (lower.includes("pipeline") || lower.includes("summar")) {
-    return {
-      reasoning: "Look up the open deals first, then summarize the changes since Monday.",
-      tool: {
-        type: "tool",
-        name: "search_deals",
-        state: "output-available",
-        input: { stage: "open", updatedSince: "monday" },
-        output: { count: 12, value: "$184,000", movedForward: 5, stalled: 2 },
-      },
-      text: "This week 12 deals are open, worth $184,000 in total. Five moved forward a stage and two have had no activity for more than ten days. The stalled ones are worth a quick follow-up before Friday.",
-    }
-  }
-  return {
-    reasoning: "Answer briefly, then offer to expand.",
-    text: `Here is a short answer to "${prompt.trim()}". This demo streams canned text, so connect your own model with the AI SDK or any API that returns text. Every part you see, from the reasoning panel to the actions below, is a separate component you can install.`,
-  }
-}
-
-const wait = (ms: number, signal: AbortSignal) =>
-  new Promise<void>((resolve, reject) => {
-    const timer = setTimeout(resolve, ms)
-    signal.addEventListener("abort", () => {
-      clearTimeout(timer)
-      reject(new DOMException("Aborted", "AbortError"))
-    })
   })
+  return blocks
+}
 
-export function AiChatBlock({ className }: { className?: string }) {
-  const [messages, setMessages] = React.useState<ChatMessage[]>([])
-  const [status, setStatus] = React.useState<PromptInputStatus>("ready")
-  const [model, setModel] = React.useState("gpt-5")
-  const [effort, setEffort] = React.useState("medium")
-  const abortRef = React.useRef<AbortController | null>(null)
+function stepStatus(state: TracePart["state"]): TraceStatus {
+  if (state === "output-available") return "done"
+  if (state === "output-error" || state === "output-denied") return "error"
+  return "running"
+}
 
-  React.useEffect(() => () => abortRef.current?.abort(), [])
-
-  const updateLast = (update: (message: ChatMessage) => ChatMessage) =>
-    setMessages((current) => {
-      const last = current.at(-1)
-      if (!last || last.role !== "assistant") return current
-      return [...current.slice(0, -1), update(last)]
-    })
-
-  const streamText = async (text: string, signal: AbortSignal) => {
-    updateLast((message) => ({ ...message, parts: [...message.parts, { type: "text", text: "" }] }))
-    const words = text.split(" ")
-    for (let index = 0; index < words.length; index++) {
-      await wait(35, signal)
-      const chunk = words.slice(0, index + 1).join(" ")
-      updateLast((message) => ({
-        ...message,
-        parts: message.parts.map((part, partIndex) =>
-          partIndex === message.parts.length - 1 && part.type === "text"
-            ? { ...part, text: chunk }
-            : part
-        ),
-      }))
-    }
-  }
-
-  const respond = async (prompt: string) => {
-    abortRef.current?.abort()
-    const controller = new AbortController()
-    abortRef.current = controller
-    const { signal } = controller
-    const script = scriptFor(prompt)
-    setStatus("submitted")
-    try {
-      await wait(500, signal)
-      setMessages((current) => [
-        ...current,
-        {
-          id: nextId(),
-          role: "assistant",
-          parts: [{ type: "reasoning", text: "", streaming: true }],
-        },
-      ])
-      setStatus("streaming")
-      const reasoningWords = script.reasoning.split(" ")
-      for (let index = 0; index < reasoningWords.length; index++) {
-        await wait(45, signal)
-        updateLast((message) => ({
-          ...message,
-          parts: [
-            {
-              type: "reasoning",
-              text: reasoningWords.slice(0, index + 1).join(" "),
-              streaming: true,
-            },
-          ],
-        }))
-      }
-      await wait(400, signal)
-      updateLast((message) => ({
-        ...message,
-        parts: message.parts.map((part) =>
-          part.type === "reasoning" ? { ...part, streaming: false } : part
-        ),
-      }))
-      if (script.tool) {
-        const tool = script.tool
-        updateLast((message) => ({
-          ...message,
-          parts: [...message.parts, { ...tool, state: "input-available", output: undefined }],
-        }))
-        await wait(900, signal)
-        updateLast((message) => ({
-          ...message,
-          parts: message.parts.map((part) => (part.type === "tool" ? tool : part)),
-        }))
-      }
-      if (script.steps) {
-        const steps = script.steps
-        for (let index = 0; index < steps.length; index++) {
-          const shown = [
-            ...steps.slice(0, index),
-            { ...steps[index], status: "running" as const, output: undefined, sources: undefined },
-          ]
-          updateLast((message) => {
-            const others = message.parts.filter((part) => part.type !== "trace")
-            return { ...message, parts: [...others, { type: "trace", steps: shown }] }
-          })
-          await wait(800, signal)
-        }
-        updateLast((message) => ({
-          ...message,
-          parts: message.parts.map((part) =>
-            part.type === "trace" ? { type: "trace", steps } : part
-          ),
-        }))
-      }
-      const question = script.question
-      if (question) {
-        updateLast((message) => ({ ...message, parts: [...message.parts, question] }))
-      }
-      if (script.text) await streamText(script.text, signal)
-      const code = script.code
-      if (code) {
-        await wait(300, signal)
-        updateLast((message) => ({ ...message, parts: [...message.parts, code] }))
-      }
-      if (script.after) await streamText(script.after, signal)
-    } catch (error) {
-      if ((error as DOMException).name !== "AbortError") throw error
-      updateLast((message) => ({
-        ...message,
-        parts: message.parts.map((part) =>
-          part.type === "reasoning" ? { ...part, streaming: false } : part
-        ),
-      }))
-    } finally {
-      if (abortRef.current === controller) {
-        abortRef.current = null
-        setStatus("ready")
-      }
-    }
-  }
-
-  const send = (text: string, files: File[] = []) => {
-    const content = [text.trim(), ...files.map((file) => `📎 ${file.name}`)]
-      .filter(Boolean)
-      .join("\n")
-    if (!content) return
-    setMessages((current) => [
-      ...current,
-      { id: nextId(), role: "user", parts: [{ type: "text", text: content }] },
-    ])
-    void respond(text)
-  }
-
-  const answerQuestion = (messageIdToUpdate: string, answer: string) => {
-    setMessages((current) =>
-      current.map((message) =>
-        message.id === messageIdToUpdate
-          ? {
-              ...message,
-              parts: message.parts.map((part) =>
-                part.type === "question" ? { ...part, answered: true } : part
-              ),
-            }
-          : message
+function TraceStepView({ part }: { part: TracePart }) {
+  const status = stepStatus(part.state)
+  const errorText = part.state === "output-error" ? part.errorText : undefined
+  switch (part.type) {
+    case "tool-run_command":
+      return (
+        <TraceStep icon={<TerminalIcon />} status={status} title={`Ran ${part.input?.command ?? ""}`}>
+          {errorText ? <TraceOutput>{errorText}</TraceOutput> : null}
+          {part.output?.stdout ? <TraceOutput>{part.output.stdout}</TraceOutput> : null}
+        </TraceStep>
       )
-    )
-    setMessages((current) => [
-      ...current,
-      { id: nextId(), role: "user", parts: [{ type: "text", text: answer }] },
-    ])
-    abortRef.current?.abort()
-    const controller = new AbortController()
-    abortRef.current = controller
-    setStatus("submitted")
-    void (async () => {
-      try {
-        await wait(500, controller.signal)
-        setMessages((current) => [...current, { id: nextId(), role: "assistant", parts: [] }])
-        setStatus("streaming")
-        await streamText(
-          `Great, here is a launch plan for ${answer.toLowerCase()}. Week one: announce the change and share a short walkthrough. Week two: run a live session and collect questions. Week three: follow up with the people who have not tried it yet, and share what changed based on their feedback.`,
-          controller.signal
-        )
-      } catch (error) {
-        if ((error as DOMException).name !== "AbortError") throw error
-      } finally {
-        if (abortRef.current === controller) {
-          abortRef.current = null
-          setStatus("ready")
-        }
-      }
-    })()
+    case "tool-read_file":
+      return (
+        <TraceStep icon={<FileTextIcon />} status={status} title={`Read ${part.input?.path ?? ""}`}>
+          {part.output?.content ? <TraceOutput>{part.output.content}</TraceOutput> : null}
+        </TraceStep>
+      )
+    case "tool-write_file":
+      return (
+        <TraceStep icon={<PencilIcon />} status={status} title={`Wrote ${part.input?.path ?? ""}`} />
+      )
+    case "tool-search_code":
+      return (
+        <TraceStep
+          description={part.output ? `${part.output.matches} matches` : undefined}
+          icon={<FileSearchIcon />}
+          status={status}
+          title={`Searched for ${part.input?.query ?? ""}`}
+        />
+      )
   }
+}
+
+function hostname(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "")
+  } catch {
+    return url
+  }
+}
+
+function AssistantPart({
+  part,
+  onAnswer,
+}: {
+  part: ChatPart
+  onAnswer: (toolCallId: string, answer: string) => void
+}) {
+  switch (part.type) {
+    case "text":
+      return <MessageContent className="whitespace-pre-wrap">{part.text}</MessageContent>
+    case "reasoning":
+      return (
+        <Reasoning isStreaming={part.state === "streaming"}>
+          <ReasoningTrigger />
+          <ReasoningContent>{part.text}</ReasoningContent>
+        </Reasoning>
+      )
+    case "data-code":
+      return (
+        <CodeBlock
+          code={part.data.code}
+          filename={part.data.filename}
+          language={part.data.language}
+        />
+      )
+    case "tool-search_deals":
+      return (
+        <Tool>
+          <ToolHeader name="search_deals" state={part.state} />
+          <ToolContent>
+            <ToolInput input={part.input} />
+            <ToolOutput
+              errorText={part.state === "output-error" ? part.errorText : undefined}
+              output={part.output}
+            />
+          </ToolContent>
+        </Tool>
+      )
+    case "tool-ask_question": {
+      // Input is partial while it streams; render once the whole question is in.
+      if (part.state === "input-streaming") return null
+      const input = part.input as QuestionInput
+      const answered = part.state === "output-available"
+      return (
+        <QuestionPrompt
+          multiple={input.multiple}
+          onSkip={() => onAnswer(part.toolCallId, "No preference")}
+          onSubmit={({ values, other }) => {
+            const labels = input.options
+              .filter((option) => values.includes(option.value))
+              .map((option) => option.label)
+            onAnswer(part.toolCallId, other ?? labels.join(", "))
+          }}
+          submitted={answered || undefined}
+        >
+          <QuestionPromptHeader>
+            <QuestionPromptTitle>{input.title}</QuestionPromptTitle>
+            {input.description ? (
+              <QuestionPromptDescription>{input.description}</QuestionPromptDescription>
+            ) : null}
+          </QuestionPromptHeader>
+          <QuestionPromptOptions>
+            {input.options.map((option, index) => (
+              <QuestionPromptOption
+                description={option.description}
+                key={option.value}
+                label={option.label}
+                shortcut={index + 1}
+                value={option.value}
+              />
+            ))}
+            <QuestionPromptOther />
+          </QuestionPromptOptions>
+          <QuestionPromptFooter>
+            <QuestionPromptSkip />
+            <QuestionPromptSubmit />
+          </QuestionPromptFooter>
+        </QuestionPrompt>
+      )
+    }
+    default:
+      return null
+  }
+}
+
+export interface AiChatBlockProps {
+  className?: string
+  /**
+   * Where messages are sent. Defaults to a demo transport that streams scripted
+   * replies. Pass `new DefaultChatTransport({ api: "/api/chat" })` for a real model.
+   */
+  transport?: ChatTransport<AiChatMessage>
+}
+
+export function AiChatBlock({ className, transport: transportProp }: AiChatBlockProps) {
+  const [model, setModel] = React.useState("openai/gpt-5")
+  const [effort, setEffort] = React.useState("medium")
+  const [transport] = React.useState(() => transportProp ?? createDemoTransport())
+  const { messages, sendMessage, status, stop, regenerate, setMessages, addToolOutput, error } =
+    useChat<AiChatMessage>({
+      transport,
+      // Send again once every tool call, including questions, has an output.
+      sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
+    })
 
   const busy = status === "submitted" || status === "streaming"
   const lastMessage = messages.at(-1)
+  const body = { model, effort }
+
+  const send = (text: string, files: File[] = []) => {
+    if (!text.trim() && !files.length) return
+    void sendMessage(
+      {
+        text,
+        files: files.map((file) => ({
+          type: "file" as const,
+          mediaType: file.type || "application/octet-stream",
+          filename: file.name,
+          url: URL.createObjectURL(file),
+        })),
+      },
+      { body }
+    )
+  }
+
+  const answer = (toolCallId: string, text: string) => {
+    void addToolOutput({
+      tool: "ask_question",
+      toolCallId,
+      output: { answer: text },
+      options: { body },
+    })
+  }
 
   return (
     <div
@@ -447,7 +632,7 @@ export function AiChatBlock({ className }: { className?: string }) {
         <Button
           disabled={!messages.length}
           onClick={() => {
-            abortRef.current?.abort()
+            void stop()
             setMessages([])
           }}
           size="sm"
@@ -470,110 +655,66 @@ export function AiChatBlock({ className }: { className?: string }) {
               const text = message.parts
                 .filter((part) => part.type === "text")
                 .map((part) => part.text)
-                .join("\n")
-              const isStreamingMessage = busy && message === lastMessage
+                .join("\n\n")
+              const isLive = busy && message === lastMessage
+
+              if (message.role === "user") {
+                return (
+                  <Message from="user" key={message.id}>
+                    <MessageBody>
+                      {message.parts.map((part, index) =>
+                        part.type === "file" ? (
+                          <MessageContent className="text-xs" key={index}>
+                            📎 {part.filename}
+                          </MessageContent>
+                        ) : part.type === "text" ? (
+                          <MessageContent className="whitespace-pre-wrap" key={index}>
+                            {part.text}
+                          </MessageContent>
+                        ) : null
+                      )}
+                    </MessageBody>
+                  </Message>
+                )
+              }
+
               return (
-                <Message from={message.role} key={message.id}>
-                  <MessageBody>
-                    {message.parts.map((part, index) => {
-                      switch (part.type) {
-                        case "reasoning":
-                          return (
-                            <Reasoning isStreaming={part.streaming} key={index}>
-                              <ReasoningTrigger />
-                              <ReasoningContent>{part.text}</ReasoningContent>
-                            </Reasoning>
-                          )
-                        case "tool":
-                          return (
-                            <Tool key={index}>
-                              <ToolHeader name={part.name} state={part.state} />
-                              <ToolContent>
-                                <ToolInput input={part.input} />
-                                <ToolOutput output={part.output} />
-                              </ToolContent>
-                            </Tool>
-                          )
-                        case "trace":
-                          return (
-                            <Trace key={index}>
-                              {part.steps.map((step) => (
-                                <TraceStep
-                                  icon={step.sources ? <GlobeIcon /> : undefined}
-                                  key={step.title}
-                                  status={step.status}
-                                  title={step.title}
-                                >
-                                  {step.output ? <TraceOutput>{step.output}</TraceOutput> : null}
-                                  {step.sources?.map((source) => (
-                                    <TraceSource
-                                      href={source.href}
-                                      icon={<GlobeIcon />}
-                                      key={source.href}
-                                      site={source.site}
-                                    >
-                                      {source.title}
-                                    </TraceSource>
-                                  ))}
-                                </TraceStep>
-                              ))}
-                            </Trace>
-                          )
-                        case "code":
-                          return (
-                            <CodeBlock
-                              code={part.code}
-                              filename={part.filename}
-                              key={index}
-                              language={part.language}
-                            />
-                          )
-                        case "question":
-                          return (
-                            <QuestionPrompt
-                              key={index}
-                              onSkip={() => answerQuestion(message.id, "No preference")}
-                              onSubmit={({ values, other }) => {
-                                const labels = part.options
-                                  .filter((option) => values.includes(option.value))
-                                  .map((option) => option.label)
-                                answerQuestion(message.id, other ?? labels.join(", "))
-                              }}
-                              submitted={part.answered}
-                            >
-                              <QuestionPromptHeader>
-                                <QuestionPromptTitle>{part.title}</QuestionPromptTitle>
-                                <QuestionPromptDescription>
-                                  {part.description}
-                                </QuestionPromptDescription>
-                              </QuestionPromptHeader>
-                              <QuestionPromptOptions>
-                                {part.options.map((option, optionIndex) => (
-                                  <QuestionPromptOption
-                                    description={option.description}
-                                    key={option.value}
-                                    label={option.label}
-                                    shortcut={optionIndex + 1}
-                                    value={option.value}
-                                  />
-                                ))}
-                                <QuestionPromptOther />
-                              </QuestionPromptOptions>
-                              <QuestionPromptFooter>
-                                <QuestionPromptSkip />
-                                <QuestionPromptSubmit />
-                              </QuestionPromptFooter>
-                            </QuestionPrompt>
-                          )
-                        default:
-                          return (
-                            <MessageContent className="whitespace-pre-wrap" key={index}>
-                              {part.text}
-                            </MessageContent>
-                          )
+                <Message from="assistant" key={message.id}>
+                  <MessageBody className="gap-3">
+                    {toBlocks(message.parts).map((block) => {
+                      if (block.kind === "trace") {
+                        return (
+                          <Trace key={block.index}>
+                            {block.steps.map((step) => (
+                              <TraceStepView key={step.toolCallId} part={step} />
+                            ))}
+                          </Trace>
+                        )
                       }
+                      if (block.kind === "sources") {
+                        return (
+                          <Trace key={block.index}>
+                            <TraceStep
+                              icon={<GlobeIcon />}
+                              title={`Read ${block.sources.length} ${block.sources.length === 1 ? "page" : "pages"}`}
+                            >
+                              {block.sources.map((source) => (
+                                <TraceSource
+                                  href={source.url}
+                                  icon={<GlobeIcon />}
+                                  key={source.sourceId}
+                                  site={hostname(source.url)}
+                                >
+                                  {source.title ?? source.url}
+                                </TraceSource>
+                              ))}
+                            </TraceStep>
+                          </Trace>
+                        )
+                      }
+                      return <AssistantPart key={block.index} onAnswer={answer} part={block.part} />
                     })}
-                    {message.role === "assistant" && text && !isStreamingMessage ? (
+                    {text && !isLive ? (
                       <MessageActions aria-label="Message actions">
                         <MessageCopyAction value={text} />
                         <MessageAction label="Good response">
@@ -585,14 +726,7 @@ export function AiChatBlock({ className }: { className?: string }) {
                         {message === lastMessage ? (
                           <MessageAction
                             label="Regenerate"
-                            onClick={() => {
-                              const lastUser = [...messages]
-                                .reverse()
-                                .find((item) => item.role === "user")
-                              const prompt = lastUser?.parts[0]
-                              setMessages((current) => current.slice(0, -1))
-                              if (prompt?.type === "text") void respond(prompt.text)
-                            }}
+                            onClick={() => void regenerate({ body })}
                           >
                             <RefreshCwIcon />
                           </MessageAction>
@@ -603,12 +737,23 @@ export function AiChatBlock({ className }: { className?: string }) {
                 </Message>
               )
             })}
-            {status === "submitted" ? (
+            {status === "submitted" && lastMessage?.role === "user" ? (
               <Message from="assistant">
                 <MessageBody>
                   <MessageLoading />
                 </MessageBody>
               </Message>
+            ) : null}
+            {error ? (
+              <div
+                className="flex items-center justify-between gap-3 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+                role="alert"
+              >
+                Something went wrong. {error.message}
+                <Button onClick={() => void regenerate({ body })} size="sm" variant="outline">
+                  Retry
+                </Button>
+              </div>
             ) : null}
           </MessageScrollerContent>
         )}
@@ -625,8 +770,8 @@ export function AiChatBlock({ className }: { className?: string }) {
           </Suggestions>
         ) : null}
         <PromptInput
-          onStop={() => abortRef.current?.abort()}
-          onSubmit={(message: PromptInputMessage) => send(message.text, message.files)}
+          onStop={() => void stop()}
+          onSubmit={(message) => send(message.text, message.files)}
           status={status}
         >
           <PromptInputAttachments />
@@ -636,12 +781,7 @@ export function AiChatBlock({ className }: { className?: string }) {
               <PromptInputAttachButton />
             </PromptInputTools>
             <PromptInputTools>
-              <ModelSelector
-                aria-label={`Model: ${models.flatMap((group) => group.options).find((option) => option.value === model)?.label}`}
-                onValueChange={setModel}
-                options={models}
-                value={model}
-              />
+              <ModelSelector onValueChange={setModel} options={models} value={model} />
               <ModelSelector
                 className="max-sm:hidden"
                 label="Effort"
