@@ -1,5 +1,4 @@
-// Deterministic onboarding coverage. Actual official scaffold consumers are
-// separately recorded in docs/internal/landing-cli-onboarding-report.md.
+// Deterministic onboarding coverage.
 import test from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs/promises"
