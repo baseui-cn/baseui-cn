@@ -743,6 +743,25 @@ export const componentMeta = {
     deps: ["@base-ui/react"],
     registryDeps: ["utils", "button"],
   }),
+  trace: defineEntry("trace", {
+    section: "AI",
+    description:
+      "A list of the steps an agent took, such as thinking, commands, errors and sources, each expandable.",
+    tags: ["ai", "chat", "disclosure"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "Collapsible",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "spinner"],
+  }),
+  "code-block": defineEntry("code-block", {
+    section: "AI",
+    description:
+      "A block for generated code with a file name, copy button, line numbers and diff colors.",
+    tags: ["ai", "chat", "display"],
+    badge: COMPONENT_BADGE,
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "button"],
+  }),
   tool: defineEntry("tool", {
     section: "AI",
     description:
@@ -770,7 +789,7 @@ export const componentMeta = {
     type: "block",
     label: "AI Chat",
     description:
-      "A complete chat with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.",
+      "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
     tags: ["block", "ai", "chat"],
     badge: COMPONENT_BADGE,
     deps: ["@base-ui/react", "lucide-react"],
@@ -786,6 +805,8 @@ export const componentMeta = {
       "reasoning",
       "suggestion",
       "tool",
+      "trace",
+      "code-block",
     ],
   }),
   "app-shell": defineEntry("app-shell", {

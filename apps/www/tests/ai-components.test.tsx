@@ -15,6 +15,7 @@ import {
   QuestionPromptTitle,
 } from "@/components/ui/question-prompt"
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ui/reasoning"
+import { Trace, TraceOutput, TraceStep } from "@/components/ui/trace"
 
 // jsdom has no PointerEvent, which Base UI Radio uses to forward clicks.
 if (typeof window !== "undefined" && !("PointerEvent" in window)) {
@@ -88,11 +89,15 @@ describe("QuestionPrompt", () => {
     await user.click(screen.getByRole("radio", { name: "MongoDB" }))
     await user.click(submit)
     expect(onSubmit).toHaveBeenCalledWith({ values: ["mongodb"], other: undefined })
-    expect(screen.getByRole("status")).toHaveTextContent("Answer sent")
+    const summary = screen.getByRole("button", { name: /Which database\? · MongoDB/ })
+    expect(summary).toHaveAttribute("aria-expanded", "false")
+    await user.click(summary)
+    expect(summary).toHaveAttribute("aria-expanded", "true")
     expect(screen.getByRole("radio", { name: "PostgreSQL" })).toHaveAttribute(
       "aria-disabled",
       "true"
     )
+    expect(screen.getByRole("radio", { name: "MongoDB" })).toBeChecked()
   })
 
   it("selects Other when the reader types an answer", async () => {
@@ -152,5 +157,25 @@ describe("ModelSelector", () => {
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Model: Claude Sonnet" })).toBeInTheDocument()
     )
+  })
+})
+
+describe("Trace", () => {
+  it("expands a step with details and announces each status", async () => {
+    const user = userEvent.setup()
+    render(
+      <Trace>
+        <TraceStep title="Ran pnpm --version">
+          <TraceOutput>10.18.0</TraceOutput>
+        </TraceStep>
+        <TraceStep status="error" title="Ran pnpm install" />
+      </Trace>
+    )
+    const step = screen.getByRole("button", { name: /Ran pnpm --version/ })
+    expect(step).toHaveAttribute("aria-expanded", "false")
+    await user.click(step)
+    expect(step).toHaveAttribute("aria-expanded", "true")
+    expect(screen.getByText("10.18.0")).toBeVisible()
+    expect(screen.getByText("Ran pnpm install").closest("li")).toHaveTextContent("Failed")
   })
 })

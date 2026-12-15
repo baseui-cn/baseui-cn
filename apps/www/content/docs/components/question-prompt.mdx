@@ -48,13 +48,17 @@ import {
 
 Use it when an agent needs the user to choose before it continues, for example as the UI for a tool call that asks a question. Options use Base UI Radio Group, or Checkbox Group with `multiple`. `QuestionPromptOther` adds a free-text answer that is selected as soon as the reader types in it.
 
-After Submit or Skip the prompt locks and shows "Answer sent". Pass `submitted` to render an answered prompt when you replay a conversation.
+After Submit or Skip the prompt locks and collapses into one line with the question and the answer. The reader can expand it to see the options again. Pass `submitted` with `defaultValue` to render an answered prompt when you replay a conversation, and `collapseOnSubmit={false}` to keep the full card.
 
 ## Examples
 
 ### Multiple choice
 
 <ComponentPreview name="question-prompt-multiple" />
+
+### Answered
+
+<ComponentPreview name="question-prompt-answered" />
 
 ## Keyboard
 

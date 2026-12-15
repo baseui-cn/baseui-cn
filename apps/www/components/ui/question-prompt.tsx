@@ -5,7 +5,8 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
-import { CheckIcon } from "lucide-react"
+import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -57,6 +58,13 @@ export interface QuestionPromptProps extends Omit<
   disabled?: boolean
   /** Lock the prompt after an answer, for example when replaying a conversation. */
   submitted?: boolean
+  /**
+   * After an answer, collapse into a one-line summary that expands to show the
+   * question again. Defaults to true.
+   */
+  collapseOnSubmit?: boolean
+  /** Summary text for a skipped question. */
+  skippedLabel?: string
 }
 
 export function QuestionPrompt({
@@ -69,7 +77,10 @@ export function QuestionPrompt({
   onSkip,
   disabled = false,
   submitted: submittedProp,
+  collapseOnSubmit = true,
+  skippedLabel = "Skipped",
   onKeyDown,
+  children,
   ...props
 }: QuestionPromptProps) {
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
@@ -79,6 +90,11 @@ export function QuestionPrompt({
   const submitted = submittedProp ?? submittedState
   const titleId = React.useId()
   const descriptionId = React.useId()
+  const summaryId = React.useId()
+  const [skipped, setSkipped] = React.useState(false)
+  const [expanded, setExpanded] = React.useState(false)
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const [summary, setSummary] = React.useState({ title: "", answer: "" })
 
   const setValue = React.useCallback(
     (next: string[]) => {
@@ -101,9 +117,34 @@ export function QuestionPrompt({
     })
   }
 
+  const collapsed = submitted && collapseOnSubmit
+
+  // Read the title and the chosen labels from the rendered prompt for the summary row.
+  React.useLayoutEffect(() => {
+    if (!collapsed) return
+    const root = rootRef.current
+    if (!root) return
+    const text = (id: string | null) =>
+      (id ? root.ownerDocument.getElementById(id)?.textContent : "")?.trim() ?? ""
+    const chosen = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-slot=question-prompt-option-control][data-checked]")
+    )
+      .map((control) =>
+        control.hasAttribute("data-other")
+          ? other.trim()
+          : text(control.getAttribute("aria-labelledby"))
+      )
+      .filter(Boolean)
+    setSummary({
+      title: text(titleId),
+      answer: skipped || chosen.length === 0 ? skippedLabel : chosen.join(", "),
+    })
+  }, [collapsed, value, other, skipped, skippedLabel, titleId])
+
   const skip = onSkip
     ? () => {
         setSubmitted(true)
+        setSkipped(true)
         onSkip()
       }
     : undefined
@@ -126,14 +167,16 @@ export function QuestionPrompt({
       }}
     >
       <div
-        aria-describedby={descriptionId}
-        aria-labelledby={titleId}
+        aria-describedby={collapsed ? undefined : descriptionId}
+        aria-labelledby={collapsed ? summaryId : titleId}
         className={cn(
-          "flex w-full flex-col gap-4 rounded-2xl border border-border bg-card p-4 text-card-foreground",
+          "flex w-full flex-col gap-4 rounded-2xl border border-border bg-card p-4 text-card-foreground data-[collapsible]:gap-0 data-[collapsible]:p-0",
           className
         )}
+        data-collapsible={collapsed ? "" : undefined}
         data-slot="question-prompt"
         data-submitted={submitted ? "" : undefined}
+        ref={rootRef}
         onKeyDown={(event) => {
           onKeyDown?.(event)
           const target = event.target as HTMLElement
@@ -150,7 +193,40 @@ export function QuestionPrompt({
         }}
         role="group"
         {...props}
-      />
+      >
+        {collapsed ? (
+          <CollapsiblePrimitive.Root onOpenChange={setExpanded} open={expanded}>
+            <CollapsiblePrimitive.Trigger
+              className="group/question-summary flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-2xl px-4 py-2.5 text-start text-sm/5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(hover:hover)]:hover:bg-muted/50"
+              data-slot="question-prompt-summary"
+              id={summaryId}
+            >
+              <CheckIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1 truncate">
+                <span className="font-medium">{summary.title}</span>
+                {summary.answer ? (
+                  <span className="text-muted-foreground"> · {summary.answer}</span>
+                ) : null}
+              </span>
+              <ChevronDownIcon
+                aria-hidden
+                className="size-4 shrink-0 text-muted-foreground transition-transform duration-160 group-data-[panel-open]/question-summary:rotate-180 motion-reduce:transition-none"
+              />
+            </CollapsiblePrimitive.Trigger>
+            <CollapsiblePrimitive.Panel
+              className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-160 ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
+              data-slot="question-prompt-details"
+              keepMounted
+            >
+              <div className="flex flex-col gap-4 px-4 pt-1 pb-4 [&>[data-slot=question-prompt-footer]]:hidden [&>[data-slot=question-prompt-header]>[data-slot=question-prompt-title]]:sr-only">
+                {children}
+              </div>
+            </CollapsiblePrimitive.Panel>
+          </CollapsiblePrimitive.Root>
+        ) : (
+          children
+        )}
+      </div>
     </QuestionPromptContext.Provider>
   )
 }
@@ -243,6 +319,7 @@ function OptionControl({
     "aria-describedby": descriptionId,
     "aria-labelledby": labelId,
     "data-slot": "question-prompt-option-control",
+    "data-other": value === OTHER_VALUE ? "" : undefined,
     value,
   }
   if (multiple) {

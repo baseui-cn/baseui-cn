@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { RefreshCwIcon, SquarePenIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
+import { GlobeIcon, RefreshCwIcon, SquarePenIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { CodeBlock } from "@/components/ui/code-block"
 import {
   Message,
   MessageActions,
@@ -52,6 +53,7 @@ import {
   ToolOutput,
   type ToolState,
 } from "@/components/ui/tool"
+import { Trace, TraceOutput, TraceSource, TraceStep, type TraceStatus } from "@/components/ui/trace"
 
 const models: ModelGroup[] = [
   {
@@ -77,23 +79,44 @@ const efforts = [
 ]
 
 const starterPrompts = [
+  "Write a useDebounce hook",
+  "Why is CI failing?",
   "Plan a product launch",
   "Summarize this week's pipeline",
-  "Draft a follow-up email",
-  "Explain Base UI in one paragraph",
 ]
 
 type ChatPart =
   | { type: "text"; text: string }
   | { type: "reasoning"; text: string; streaming: boolean }
   | { type: "tool"; name: string; state: ToolState; input: unknown; output?: unknown }
-  | {
-      type: "question"
-      title: string
-      description: string
-      options: { value: string; label: string; description?: string }[]
-      answered?: boolean
-    }
+  | QuestionPart
+  | { type: "trace"; steps: TraceStepData[] }
+  | { type: "code"; filename: string; language: string; code: string }
+
+interface QuestionPart {
+  type: "question"
+  title: string
+  description: string
+  options: { value: string; label: string; description?: string }[]
+  answered?: boolean
+}
+
+interface TraceStepData {
+  title: string
+  status: TraceStatus
+  output?: string
+  sources?: { title: string; site: string; href: string }[]
+}
+
+interface Script {
+  reasoning: string
+  tool?: Extract<ChatPart, { type: "tool" }>
+  steps?: TraceStepData[]
+  question?: QuestionPart
+  text?: string
+  code?: Extract<ChatPart, { type: "code" }>
+  after?: string
+}
 
 interface ChatMessage {
   id: string
@@ -104,14 +127,28 @@ interface ChatMessage {
 let messageId = 0
 const nextId = () => `message-${++messageId}`
 
-function scriptFor(prompt: string) {
+const debounceHook = `import { useEffect, useState } from "react"
+
+export function useDebouncedValue<T>(value: T, delay = 300): T {
+  const [debounced, setDebounced] = useState(value)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay)
+    return () => clearTimeout(timer)
+  }, [value, delay])
+
+  return debounced
+}
+`
+
+function scriptFor(prompt: string): Script {
   const lower = prompt.toLowerCase()
   if (lower.includes("launch") || lower.includes("plan")) {
     return {
       reasoning:
         "The request is open ended. A launch plan depends on the audience, so ask before writing a long answer.",
       question: {
-        type: "question" as const,
+        type: "question",
         title: "Who is the launch for?",
         description: "I'll tailor the plan to the audience you pick.",
         options: [
@@ -122,13 +159,73 @@ function scriptFor(prompt: string) {
       },
     }
   }
+  if (lower.includes("hook") || lower.includes("code") || lower.includes("write")) {
+    return {
+      reasoning:
+        "Check whether the project already has a debounce helper, follow the hooks folder conventions, then write a typed hook and run the tests.",
+      steps: [
+        { title: "Searched for useDebounce in src", status: "done", output: "No matches" },
+        {
+          title: "Read src/hooks/index.ts",
+          status: "done",
+          output: 'export * from "./use-media-query"\nexport * from "./use-mounted"',
+        },
+        { title: "Wrote src/hooks/use-debounced-value.ts", status: "done" },
+        {
+          title: "Ran pnpm test hooks",
+          status: "done",
+          output: "✓ use-debounced-value.test.ts (3 tests)\nTests  3 passed (3)",
+        },
+      ],
+      text: "I added a typed hook that returns the value once it has stopped changing for the given delay:",
+      code: {
+        type: "code",
+        filename: "src/hooks/use-debounced-value.ts",
+        language: "tsx",
+        code: debounceHook,
+      },
+      after:
+        "It is exported from src/hooks/index.ts. Use it to wait until the user stops typing before you search, for example with a delay of 250 milliseconds on a search box.",
+    }
+  }
+  if (/\bci\b/.test(lower) || lower.includes("fail")) {
+    return {
+      reasoning:
+        "CI installs with a frozen lockfile, so a mismatch between package.json and the lockfile stops the install. Check the last change, then reproduce it.",
+      steps: [
+        {
+          title: "Ran git diff --stat HEAD~1",
+          status: "done",
+          output: "package.json | 2 +-\n1 file changed",
+        },
+        {
+          title: "Ran pnpm install --frozen-lockfile",
+          status: "error",
+          output: "ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with a frozen lockfile",
+        },
+        {
+          title: "Read 2 pages",
+          status: "done",
+          sources: [
+            { title: "pnpm install", site: "pnpm.io", href: "https://pnpm.io/cli/install" },
+            {
+              title: "Continuous integration",
+              site: "pnpm.io",
+              href: "https://pnpm.io/continuous-integration",
+            },
+          ],
+        },
+      ],
+      text: "The last commit changed a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the updated lockfile.",
+    }
+  }
   if (lower.includes("pipeline") || lower.includes("summar")) {
     return {
       reasoning: "Look up the open deals first, then summarize the changes since Monday.",
       tool: {
-        type: "tool" as const,
+        type: "tool",
         name: "search_deals",
-        state: "output-available" as ToolState,
+        state: "output-available",
         input: { stage: "open", updatedSince: "monday" },
         output: { count: 12, value: "$184,000", movedForward: 5, stalled: 2 },
       },
@@ -222,24 +319,49 @@ export function AiChatBlock({ className }: { className?: string }) {
           part.type === "reasoning" ? { ...part, streaming: false } : part
         ),
       }))
-      if ("tool" in script && script.tool) {
+      if (script.tool) {
+        const tool = script.tool
         updateLast((message) => ({
           ...message,
-          parts: [
-            ...message.parts,
-            { ...script.tool, state: "input-available", output: undefined },
-          ],
+          parts: [...message.parts, { ...tool, state: "input-available", output: undefined }],
         }))
         await wait(900, signal)
         updateLast((message) => ({
           ...message,
-          parts: message.parts.map((part) => (part.type === "tool" ? script.tool : part)),
+          parts: message.parts.map((part) => (part.type === "tool" ? tool : part)),
         }))
       }
-      if ("question" in script && script.question) {
-        updateLast((message) => ({ ...message, parts: [...message.parts, script.question] }))
+      if (script.steps) {
+        const steps = script.steps
+        for (let index = 0; index < steps.length; index++) {
+          const shown = [
+            ...steps.slice(0, index),
+            { ...steps[index], status: "running" as const, output: undefined, sources: undefined },
+          ]
+          updateLast((message) => {
+            const others = message.parts.filter((part) => part.type !== "trace")
+            return { ...message, parts: [...others, { type: "trace", steps: shown }] }
+          })
+          await wait(800, signal)
+        }
+        updateLast((message) => ({
+          ...message,
+          parts: message.parts.map((part) =>
+            part.type === "trace" ? { type: "trace", steps } : part
+          ),
+        }))
       }
-      if ("text" in script && script.text) await streamText(script.text, signal)
+      const question = script.question
+      if (question) {
+        updateLast((message) => ({ ...message, parts: [...message.parts, question] }))
+      }
+      if (script.text) await streamText(script.text, signal)
+      const code = script.code
+      if (code) {
+        await wait(300, signal)
+        updateLast((message) => ({ ...message, parts: [...message.parts, code] }))
+      }
+      if (script.after) await streamText(script.after, signal)
     } catch (error) {
       if ((error as DOMException).name !== "AbortError") throw error
       updateLast((message) => ({
@@ -371,6 +493,40 @@ export function AiChatBlock({ className }: { className?: string }) {
                                 <ToolOutput output={part.output} />
                               </ToolContent>
                             </Tool>
+                          )
+                        case "trace":
+                          return (
+                            <Trace key={index}>
+                              {part.steps.map((step) => (
+                                <TraceStep
+                                  icon={step.sources ? <GlobeIcon /> : undefined}
+                                  key={step.title}
+                                  status={step.status}
+                                  title={step.title}
+                                >
+                                  {step.output ? <TraceOutput>{step.output}</TraceOutput> : null}
+                                  {step.sources?.map((source) => (
+                                    <TraceSource
+                                      href={source.href}
+                                      icon={<GlobeIcon />}
+                                      key={source.href}
+                                      site={source.site}
+                                    >
+                                      {source.title}
+                                    </TraceSource>
+                                  ))}
+                                </TraceStep>
+                              ))}
+                            </Trace>
+                          )
+                        case "code":
+                          return (
+                            <CodeBlock
+                              code={part.code}
+                              filename={part.filename}
+                              key={index}
+                              language={part.language}
+                            />
                           )
                         case "question":
                           return (

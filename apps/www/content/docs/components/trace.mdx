@@ -1,0 +1,86 @@
+---
+title: Trace
+description: A list of the steps an agent took, such as thinking, commands, errors and sources, each expandable.
+component: true
+links:
+  doc: https://base-ui.com/react/components/collapsible
+---
+
+<ComponentPreview name="trace-demo" />
+
+## Installation
+
+<InstallTabs slug="trace" addCmd="baseui-cn add trace" manualDeps="npm install @base-ui/react lucide-react" />
+
+## Usage
+
+```tsx
+import { Trace, TraceOutput, TraceSource, TraceStep } from "@/components/ui/trace"
+```
+
+```tsx
+<Trace>
+  <TraceStep title="Ran pnpm --version">
+    <TraceOutput>10.18.0</TraceOutput>
+  </TraceStep>
+  <TraceStep status="error" title="Ran pnpm install --frozen-lockfile" />
+  <TraceStep icon={<GlobeIcon />} title="Read 2 pages">
+    <TraceSource href="https://pnpm.io/cli/install" site="pnpm.io">pnpm install</TraceSource>
+  </TraceStep>
+</Trace>
+```
+
+Each `TraceStep` is one line with an icon and a title. A step with children becomes a button that expands to show them, such as command output, a diff, or the pages the agent read. A step without children is a plain line.
+
+Use Trace for the work an agent did on the way to an answer, and [Message](/docs/components/message) for the answer itself. [Reasoning](/docs/components/reasoning) and [Tool](/docs/components/tool) suit a single thinking block or tool call; Trace suits a sequence of them.
+
+## Examples
+
+### Status and description
+
+<ComponentPreview name="trace-status" />
+
+`status` is `done` (the default), `running`, `error` or `pending`. A running step shows a spinner and opens its details while it runs, then follows the reader's choice once they toggle it. Screen readers hear the status after the title. `description` adds short secondary text such as a duration or a count, and `icon` replaces the status icon.
+
+### Code generation
+
+<ComponentPreview name="trace-code-generation" />
+
+An agent turn that reads a file, edits it, and runs the type check, followed by the generated code in a [Code Block](/docs/components/code-block). The edit step expands to show the diff.
+
+## With the AI SDK
+
+Map the parts of an assistant message to steps, and keep the text parts as the reply:
+
+```tsx
+<Trace>
+  {message.parts.map((part, index) => {
+    if (part.type === "reasoning")
+      return (
+        <TraceStep key={index} status={part.state === "streaming" ? "running" : "done"} title="Thinking">
+          <p>{part.text}</p>
+        </TraceStep>
+      )
+    if (part.type.startsWith("tool-"))
+      return (
+        <TraceStep
+          key={part.toolCallId}
+          status={part.state === "output-error" ? "error" : part.state === "output-available" ? "done" : "running"}
+          title={part.type.slice(5)}
+        >
+          <TraceOutput>{JSON.stringify(part.output ?? part.input, null, 2)}</TraceOutput>
+        </TraceStep>
+      )
+    return null
+  })}
+</Trace>
+```
+
+## API
+
+| Export | Purpose |
+| --- | --- |
+| `Trace` | Ordered list of steps. |
+| `TraceStep` | `title`, `status`, `description`, `icon`; `open`, `defaultOpen` and `onOpenChange` when it has children. |
+| `TraceOutput` | Scrollable monospace block for logs and command output. |
+| `TraceSource` | Link to a page the agent read, with `site` and `icon`. Opens in a new tab. |

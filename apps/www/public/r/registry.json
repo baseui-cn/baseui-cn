@@ -3028,6 +3028,69 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "A list of the steps an agent took, such as thinking, commands, errors and sources, each expandable.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/spinner.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/trace",
+        "baseUIPrimitive": "Collapsible"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "A block for generated code with a file name, copy button, line numbers and diff colors.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/code-block"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "tool",
       "type": "registry:ui",
       "title": "Tool",
@@ -3089,7 +3152,7 @@
       "name": "ai-chat",
       "type": "registry:block",
       "title": "AI Chat",
-      "description": "A complete chat with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -3105,7 +3168,9 @@
         "https://baseui-cn.com/r/question-prompt.json",
         "https://baseui-cn.com/r/reasoning.json",
         "https://baseui-cn.com/r/suggestion.json",
-        "https://baseui-cn.com/r/tool.json"
+        "https://baseui-cn.com/r/tool.json",
+        "https://baseui-cn.com/r/trace.json",
+        "https://baseui-cn.com/r/code-block.json"
       ],
       "categories": [
         "blocks",

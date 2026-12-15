@@ -1,9 +1,18 @@
 "use client"
 
 import * as React from "react"
-import { GlobeIcon, PencilIcon, RefreshCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
+import {
+  FileSearchIcon,
+  GlobeIcon,
+  PencilIcon,
+  TerminalIcon,
+  RefreshCwIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+} from "lucide-react"
 import { AiChatBlock } from "@/components/ui/ai-chat"
 import { Button } from "@/components/ui/button"
+import { CodeBlock } from "@/components/ui/code-block"
 import {
   Message,
   MessageAction,
@@ -44,6 +53,7 @@ import {
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ui/reasoning"
 import { Suggestion, Suggestions } from "@/components/ui/suggestion"
 import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/components/ui/tool"
+import { Trace, TraceOutput, TraceSource, TraceStep, type TraceStatus } from "@/components/ui/trace"
 
 const models: ModelGroup[] = [
   {
@@ -365,7 +375,9 @@ function QuestionPromptPreview() {
     <div className="flex w-full max-w-lg flex-col gap-3">
       <QuestionPrompt
         onSkip={() => setAnswer("Skipped")}
-        onSubmit={({ values, other }) => setAnswer(other ?? values.join(", "))}
+        onSubmit={({ values, other }) =>
+          setAnswer(other ?? (values[0] === "postgres" ? "PostgreSQL" : "MongoDB"))
+        }
       >
         <QuestionPromptHeader>
           <QuestionPromptTitle>Which database should the new service use?</QuestionPromptTitle>
@@ -473,6 +485,246 @@ function ToolPreview() {
   )
 }
 
+interface DemoStep {
+  title: string
+  icon?: React.ReactNode
+  status: TraceStatus
+  details?: React.ReactNode
+}
+
+function useReplay(length: number, interval = 700) {
+  const [shown, setShown] = React.useState(length)
+  const timer = React.useRef<ReturnType<typeof setInterval>>(undefined)
+  React.useEffect(() => () => clearInterval(timer.current), [])
+  const replay = () => {
+    clearInterval(timer.current)
+    setShown(0)
+    let count = 0
+    timer.current = setInterval(() => {
+      count++
+      setShown(count)
+      if (count >= length) clearInterval(timer.current)
+    }, interval)
+  }
+  return { shown, replay }
+}
+
+function ReplayTrace({ steps }: { steps: DemoStep[] }) {
+  const { shown, replay } = useReplay(steps.length)
+  const done = shown >= steps.length
+  return (
+    <>
+      <Trace>
+        {steps.slice(0, Math.min(shown + 1, steps.length)).map((step, index) => (
+          <TraceStep
+            icon={step.icon}
+            key={step.title}
+            status={index === shown ? "running" : step.status}
+            title={step.title}
+          >
+            {index === shown ? null : step.details}
+          </TraceStep>
+        ))}
+      </Trace>
+      <Button className="self-start" disabled={!done} onClick={replay} size="sm" variant="outline">
+        Replay
+      </Button>
+    </>
+  )
+}
+
+const ciSteps: DemoStep[] = [
+  {
+    title: "Thought for 4s",
+    status: "done",
+    details: (
+      <p>
+        CI installs with a frozen lockfile, so a mismatch between package.json and the lockfile
+        stops the install. Check what the last commit changed, then reproduce it.
+      </p>
+    ),
+  },
+  {
+    title: "Ran git diff --stat HEAD~1",
+    icon: <TerminalIcon />,
+    status: "done",
+    details: (
+      <TraceOutput>
+        {"package.json | 2 +-\n1 file changed, 1 insertion(+), 1 deletion(-)"}
+      </TraceOutput>
+    ),
+  },
+  {
+    title: "Ran pnpm install --frozen-lockfile",
+    status: "error",
+    details: (
+      <TraceOutput>ERR_PNPM_OUTDATED_LOCKFILE Cannot install with a frozen lockfile</TraceOutput>
+    ),
+  },
+  {
+    title: "Read 2 pages",
+    icon: <GlobeIcon />,
+    status: "done",
+    details: (
+      <>
+        <TraceSource href="https://pnpm.io/cli/install" icon={<GlobeIcon />} site="pnpm.io">
+          pnpm install
+        </TraceSource>
+        <TraceSource
+          href="https://pnpm.io/continuous-integration"
+          icon={<GlobeIcon />}
+          site="pnpm.io"
+        >
+          Continuous integration
+        </TraceSource>
+      </>
+    ),
+  },
+]
+
+function TracePreview() {
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-4">
+      <Message from="user">
+        <MessageBody>
+          <MessageContent>Why does pnpm install fail in CI?</MessageContent>
+        </MessageBody>
+      </Message>
+      <Message from="assistant">
+        <MessageBody className="gap-3">
+          <ReplayTrace steps={ciSteps} />
+        </MessageBody>
+      </Message>
+    </div>
+  )
+}
+
+function TraceStatusPreview() {
+  return (
+    <Trace className="max-w-md">
+      <TraceStep description="2s" title="Planned the change" />
+      <TraceStep icon={<FileSearchIcon />} description="14 files" title="Searched the codebase" />
+      <TraceStep status="running" title="Running the test suite" />
+      <TraceStep status="error" title="Could not reach the staging database" />
+      <TraceStep status="pending" title="Open a pull request" />
+    </Trace>
+  )
+}
+
+const generatedComponent = `type StatusBadgeProps = {
+  status: "open" | "won" | "lost"
+}
+
+const labels = { open: "Open", won: "Won", lost: "Lost" }
+
+export function StatusBadge({ status }: StatusBadgeProps) {
+  return (
+    <Badge variant={status === "lost" ? "secondary" : "default"}>
+      {labels[status]}
+    </Badge>
+  )
+}
+`
+
+function CodeGenerationPreview() {
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-4">
+      <Message from="user">
+        <MessageBody>
+          <MessageContent>Add a status badge to the deals table.</MessageContent>
+        </MessageBody>
+      </Message>
+      <Message from="assistant">
+        <MessageBody className="gap-3">
+          <Trace>
+            <TraceStep icon={<FileSearchIcon />} title="Read components/deals-table.tsx" />
+            <TraceStep title="Created components/status-badge.tsx" />
+            <TraceStep title="Edited components/deals-table.tsx" description="+3 −1">
+              <CodeBlock
+                code={`-  <TableCell>{deal.status}</TableCell>
++  <TableCell>
++    <StatusBadge status={deal.status} />
++  </TableCell>`}
+                filename="components/deals-table.tsx"
+                language="diff"
+              />
+            </TraceStep>
+            <TraceStep icon={<TerminalIcon />} title="Ran pnpm typecheck">
+              <TraceOutput>Done in 3.2s, no errors</TraceOutput>
+            </TraceStep>
+          </Trace>
+          <MessageContent>
+            I added a <code>StatusBadge</code> component and used it in the status column:
+          </MessageContent>
+          <CodeBlock
+            code={generatedComponent}
+            filename="components/status-badge.tsx"
+            language="tsx"
+            showLineNumbers
+          />
+          <MessageActions aria-label="Message actions">
+            <MessageCopyAction value={generatedComponent} />
+            <MessageAction label="Regenerate">
+              <RefreshCwIcon />
+            </MessageAction>
+          </MessageActions>
+        </MessageBody>
+      </Message>
+    </div>
+  )
+}
+
+function CodeBlockPreview() {
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-4">
+      <CodeBlock code={generatedComponent} filename="components/status-badge.tsx" language="tsx" />
+      <CodeBlock code="pnpm dlx baseui-cn@latest add ai-chat" language="bash" />
+    </div>
+  )
+}
+
+function CodeBlockDiffPreview() {
+  return (
+    <CodeBlock
+      className="max-w-2xl"
+      code={`  const query = useDebouncedValue(input, 250)
+-  const results = useSearch(input)
++  const results = useSearch(query)`}
+      filename="app/search.tsx"
+      language="diff"
+      showLineNumbers
+    />
+  )
+}
+
+function QuestionPromptAnsweredPreview() {
+  return (
+    <div className="flex w-full max-w-lg flex-col gap-3">
+      <QuestionPrompt defaultValue={["postgres"]} submitted>
+        <QuestionPromptHeader>
+          <QuestionPromptTitle>Which database should the new service use?</QuestionPromptTitle>
+        </QuestionPromptHeader>
+        <QuestionPromptOptions>
+          <QuestionPromptOption label="PostgreSQL" value="postgres" />
+          <QuestionPromptOption label="MongoDB" value="mongodb" />
+        </QuestionPromptOptions>
+        <QuestionPromptFooter />
+      </QuestionPrompt>
+      <QuestionPrompt defaultValue={["summary", "risk"]} multiple submitted>
+        <QuestionPromptHeader>
+          <QuestionPromptTitle>Which sections should the report include?</QuestionPromptTitle>
+        </QuestionPromptHeader>
+        <QuestionPromptOptions>
+          <QuestionPromptOption label="Pipeline summary" value="summary" />
+          <QuestionPromptOption label="Deals at risk" value="risk" />
+          <QuestionPromptOption label="Forecast" value="forecast" />
+        </QuestionPromptOptions>
+        <QuestionPromptFooter />
+      </QuestionPrompt>
+    </div>
+  )
+}
+
 export const aiPreviewMap: Record<string, React.ComponentType> = {
   "ai-chat": AiChatPreview,
   "ai-chat-demo": AiChatPreview,
@@ -493,6 +745,15 @@ export const aiPreviewMap: Record<string, React.ComponentType> = {
   "question-prompt-multiple": QuestionPromptMultiplePreview,
   suggestion: SuggestionPreview,
   "suggestion-demo": SuggestionPreview,
+  trace: TracePreview,
+  "trace-demo": TracePreview,
+  "trace-status": TraceStatusPreview,
+  "trace-code-generation": CodeGenerationPreview,
+  "message-code-generation": CodeGenerationPreview,
+  "code-block": CodeBlockPreview,
+  "code-block-demo": CodeBlockPreview,
+  "code-block-diff": CodeBlockDiffPreview,
+  "question-prompt-answered": QuestionPromptAnsweredPreview,
   tool: ToolPreview,
   "tool-demo": ToolPreview,
 }

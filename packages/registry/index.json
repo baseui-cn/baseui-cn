@@ -600,6 +600,28 @@
       "badge": "New"
     },
     {
+      "name": "trace",
+      "type": "component",
+      "description": "A list of the steps an agent took, such as thinking, commands, errors and sources, each expandable.",
+      "tags": [
+        "ai",
+        "chat",
+        "disclosure"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "code-block",
+      "type": "component",
+      "description": "A block for generated code with a file name, copy button, line numbers and diff colors.",
+      "tags": [
+        "ai",
+        "chat",
+        "display"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "tool",
       "type": "component",
       "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
@@ -622,7 +644,7 @@
     {
       "name": "ai-chat",
       "type": "block",
-      "description": "A complete chat with streaming replies, reasoning, tool calls, questions, suggestions and a model picker.",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
       "tags": [
         "block",
         "ai",
