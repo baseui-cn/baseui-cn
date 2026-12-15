@@ -1110,6 +1110,19 @@ function usePrefersReducedMotion() {
   return reduced
 }
 
+// Side-by-side months do not fit on phones, so show one month below this width.
+function useIsNarrowViewport() {
+  const [narrow, setNarrow] = React.useState(false)
+  React.useEffect(() => {
+    const query = window.matchMedia("(max-width: 39.99rem)")
+    const update = () => setNarrow(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+  return narrow
+}
+
 const subscribeToNothing = () => () => {}
 
 // Reads the current date only in the browser. Server and prerender passes get
@@ -1159,7 +1172,12 @@ function CalendarSurface({
   const now = useNow()
   const reducedMotion = usePrefersReducedMotion()
   const boundaries = getEffectiveBoundaries({ minDate, maxDate, startMonth, endMonth })
-  const requestedMonthCount = Number.isFinite(numberOfMonths) ? Math.round(numberOfMonths) : 1
+  const isNarrowViewport = useIsNarrowViewport()
+  const requestedMonthCount = isNarrowViewport
+    ? 1
+    : Number.isFinite(numberOfMonths)
+      ? Math.round(numberOfMonths)
+      : 1
   const availableMonthCount =
     boundaries.startMonth && boundaries.endMonth
       ? differenceInCalendarMonths(boundaries.endMonth, boundaries.startMonth) + 1
@@ -1557,7 +1575,7 @@ function DatePickerTrigger({
       <Input
         aria-hidden="true"
         className={cn(
-          "rdp-input_surface h-[calc(2.25rem+2px)] w-full rounded-(--radius) text-[1.1rem]/[1.875rem] data-[size=lg]:h-[calc(2.5rem+2px)] data-[size=sm]:h-[calc(2rem+2px)] data-[size=sm]:text-[1.1rem]/[1.875rem] sm:text-[0.98rem] sm:data-[size=sm]:text-[0.98rem] [&_[data-slot=input]]:cursor-pointer [&_[data-slot=input]]:overflow-hidden [&_[data-slot=input]]:ps-9 [&_[data-slot=input]]:text-ellipsis [&_[data-slot=input]]:whitespace-nowrap",
+          "rdp-input_surface w-full rounded-(--radius) text-[1.1rem]/[1.875rem] data-[size=sm]:text-[1.1rem]/[1.875rem] sm:text-[0.98rem] sm:data-[size=sm]:text-[0.98rem] [&_[data-slot=input]]:cursor-pointer [&_[data-slot=input]]:overflow-hidden [&_[data-slot=input]]:ps-9 [&_[data-slot=input]]:text-ellipsis [&_[data-slot=input]]:whitespace-nowrap",
           clearable && hasValue ? "[&_[data-slot=input]]:pe-10" : "[&_[data-slot=input]]:pe-3",
           "group-has-[.rdp-input-trigger:focus-visible]/rdp-input:border-ring group-has-[.rdp-input-trigger:focus-visible]/rdp-input:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_24%,transparent)]",
           triggerClassName

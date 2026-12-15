@@ -5,7 +5,7 @@ function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>)
     <div
       data-slot="skeleton"
       className={cn(
-        "animate-pulse motion-reduce:animate-none rounded-[min(var(--radius,6px),6px)] bg-muted",
+        "animate-pulse motion-reduce:animate-none rounded-[min(var(--radius,6px),6px)] bg-foreground/10",
         className
       )}
       {...props}

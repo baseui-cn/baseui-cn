@@ -257,6 +257,7 @@ export function DataGridFeaturesPreview({ dataSource: suppliedSource }: { dataSo
       {
         accessorKey: "name",
         id: "name",
+        size: 180,
         header: ({ column }) => (
           <DataGridColumnHeader
             title="Name"
@@ -281,6 +282,7 @@ export function DataGridFeaturesPreview({ dataSource: suppliedSource }: { dataSo
       {
         accessorKey: "team",
         id: "team",
+        size: 160,
         header: ({ column }) => (
           <DataGridColumnHeader
             title="Team"
@@ -310,6 +312,7 @@ export function DataGridFeaturesPreview({ dataSource: suppliedSource }: { dataSo
       {
         accessorKey: "title",
         id: "title",
+        size: 220,
         header: ({ column }) => (
           <DataGridColumnHeader
             title="Title"
@@ -334,6 +337,7 @@ export function DataGridFeaturesPreview({ dataSource: suppliedSource }: { dataSo
       {
         accessorKey: "salary",
         id: "salary",
+        size: 160,
         header: ({ column }) => (
           <DataGridColumnHeader
             title="Salary"
@@ -359,9 +363,10 @@ export function DataGridFeaturesPreview({ dataSource: suppliedSource }: { dataSo
       {
         accessorKey: "startDate",
         id: "startDate",
+        size: 180,
         header: ({ column }) => (
           <DataGridColumnHeader
-            title="StartDate"
+            title="Start date"
             column={column}
             filterType={features.excelFilters ? "date" : undefined}
           />
@@ -382,6 +387,7 @@ export function DataGridFeaturesPreview({ dataSource: suppliedSource }: { dataSo
       {
         accessorKey: "status",
         id: "status",
+        size: 160,
         header: ({ column }) => (
           <DataGridColumnHeader
             title="Status"
