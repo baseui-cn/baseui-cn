@@ -55,6 +55,12 @@ for (const order of [
       (await fs.stat(path.join(dir, "components/ui", name + ".tsx"))).isFile(),
       `${name}: source must install despite shared style collision`
     )
+    const installed = await fs.readFile(path.join(dir, "components/ui", name + ".tsx"), "utf8")
+    assert.ok(
+      installed.startsWith(`/*! @license MIT | baseui-cn/${name} | https://baseui-cn.com */\n`) &&
+        new RegExp(`"?data-bcn"?(=|: )"${name}"`).test(installed),
+      `${name}: installed source must carry the baseui-cn watermark`
+    )
     for (const [file, content] of customizedStyles)
       assert.equal(await fs.readFile(file, "utf8"), content, "shared consumer style must be reused")
     await assertNoStylesheets(dir, name)
