@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/drawer | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -59,6 +60,7 @@ const DrawerPortal = DrawerPrimitive.Portal
 function DrawerBackdrop({ className, ...props }: DrawerPrimitive.Backdrop.Props) {
   return (
     <DrawerPrimitive.Backdrop
+      data-bcn="drawer"
       data-slot="drawer-backdrop"
       className={cn(
         "fixed inset-0 z-50 bg-black/32 supports-backdrop-filter:backdrop-blur-xs transition-opacity duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none dark:bg-black/60 opacity-[calc(1_-_var(--drawer-swipe-progress,0))] data-swiping:transition-none",
@@ -89,10 +91,12 @@ function DrawerContent({ className, children, side: sideProp, ...props }: Drawer
     <DrawerPortal>
       <DrawerBackdrop />
       <DrawerPrimitive.Viewport
+        data-bcn="drawer"
         data-slot="drawer-viewport"
         className="fixed inset-0 z-50 h-dvh max-h-full"
       >
         <DrawerPrimitive.Popup
+          data-bcn="drawer"
           data-slot="drawer-content"
           data-side={side}
           className={cn(
@@ -108,6 +112,7 @@ function DrawerContent({ className, children, side: sideProp, ...props }: Drawer
           {(side === "bottom" || side === "top") && (
             <div
               aria-hidden="true"
+              data-bcn="drawer"
               data-slot="drawer-handle"
               className="mx-auto mt-3 mb-0 h-1 w-10 shrink-0 rounded-full bg-muted"
             />
@@ -121,6 +126,7 @@ function DrawerContent({ className, children, side: sideProp, ...props }: Drawer
 
 const DrawerHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
+    data-bcn="drawer"
     data-slot="drawer-header"
     className={cn("flex flex-[0_0_auto] flex-col gap-1.5 p-6", className)}
     {...props}
@@ -130,6 +136,7 @@ DrawerHeader.displayName = "DrawerHeader"
 
 const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
+    data-bcn="drawer"
     data-slot="drawer-footer"
     className={cn("mt-auto flex flex-[0_0_auto] flex-col gap-3 p-6", className)}
     {...props}
@@ -140,6 +147,7 @@ DrawerFooter.displayName = "DrawerFooter"
 function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
   return (
     <DrawerPrimitive.Title
+      data-bcn="drawer"
       data-slot="drawer-title"
       className={cn("text-lg/6 font-semibold", className)}
       {...props}
@@ -150,6 +158,7 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
 function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.Props) {
   return (
     <DrawerPrimitive.Description
+      data-bcn="drawer"
       data-slot="drawer-description"
       className={cn("text-sm/5 text-muted-foreground", className)}
       {...props}

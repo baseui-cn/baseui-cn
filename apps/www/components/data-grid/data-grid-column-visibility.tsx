@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-column-visibility | https://baseui-cn.com */
 "use client"
 
 import { type ReactElement } from "react"
@@ -22,7 +23,7 @@ function DataGridColumnVisibility<TData extends RowData>({
   trigger: ReactElement<Record<string, unknown>>
 }) {
   return (
-    <DropdownMenu>
+    <DropdownMenu data-bcn="data-grid-column-visibility">
       <DropdownMenuTrigger render={trigger} />
       <DropdownMenuContent align="end" className="min-w-[150px]">
         <DropdownMenuGroup>

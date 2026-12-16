@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/time-picker | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -941,6 +942,7 @@ function TimePickerPeriodToggle() {
 
   return (
     <div
+      data-bcn="time-picker"
       className={cn(
         "tp-period grid flex-none overflow-hidden border border-border",
         controlRadius,
@@ -1013,6 +1015,7 @@ function TimePickerDisplay() {
 
   return (
     <div
+      data-bcn="time-picker"
       className={cn(
         "tp-display flex flex-col items-stretch justify-center gap-2.5 p-4 max-[32rem]:px-3.5",
         landscape
@@ -1271,6 +1274,7 @@ function TimePickerClockFace() {
 
   return (
     <div
+      data-bcn="time-picker"
       className={cn(
         "tp-clock relative aspect-square w-(--tp-clock) max-w-full touch-none overscroll-contain rounded-full bg-muted outline-none select-none [-webkit-touch-callout:none]",
         "after:absolute after:top-1/2 after:left-1/2 after:z-1 after:size-1.5 after:-translate-1/2 after:rounded-full after:bg-primary after:content-['']",
@@ -1388,6 +1392,7 @@ function TimePickerListColumn({
 
   return (
     <div
+      data-bcn="time-picker"
       className={cn(
         "tp-list_column grid min-w-0 grid-rows-[auto_1fr] overflow-hidden [&+&]:border-s [&+&]:border-border",
         classNames?.listColumn
@@ -1447,6 +1452,7 @@ function TimePickerListSelector() {
   const hour = format === "12h" ? parts.hour % 12 || 12 : parts.hour
   return (
     <div
+      data-bcn="time-picker"
       className={cn(
         "tp-list grid h-(--tp-clock) w-full auto-cols-[minmax(0,1fr)] grid-flow-col overflow-hidden border border-border",
         controlRadius,
@@ -1502,6 +1508,7 @@ function TimePickerActions() {
 
   return (
     <div
+      data-bcn="time-picker"
       className={cn(
         "tp-footer flex min-h-13 flex-wrap items-center justify-between gap-3 border-t border-border p-2.5",
         compact && "min-h-0 gap-2 p-2",
@@ -1636,6 +1643,7 @@ function TimePickerSurface({
   const landscape = orientation === "landscape"
   return (
     <div
+      data-bcn="time-picker"
       className={cn(
         "tp-shell w-(--tp-shell-w) max-w-full overflow-hidden rounded-(--radius,0.5rem) border border-border bg-popover text-popover-foreground shadow-sm data-[disabled=true]:opacity-64 data-pending:[&>*]:invisible",
         "[--tp-clock:17rem] [--tp-display-h:5.25rem] [--tp-option:2.25rem] max-[32rem]:data-[size=md]:[--tp-clock:min(16.5rem,calc(100vw_-_4rem))]",
@@ -1715,6 +1723,7 @@ export function TimePicker({
   const [value, setValue] = useControllableValue(controlledValue, defaultValue, onValueChange)
   return (
     <TimePickerProvider
+      data-bcn="time-picker"
       key={props.actions?.showOk ? `static-${value ?? "empty"}` : "static"}
       {...props}
       variant={variant}
@@ -1776,6 +1785,7 @@ function TimePickerInputTrigger({
 
   return (
     <div
+      data-bcn="time-picker"
       className="tp-input_control group/tp-input relative flex w-full min-w-0"
       data-size={size}
       data-disabled={disabled || undefined}
@@ -1838,9 +1848,14 @@ function TimeInputContainer({
   className?: string
   children: React.ReactNode
 }) {
-  if (!label) return <div className={cn("tp-input w-full max-w-96", className)}>{children}</div>
+  if (!label)
+    return (
+      <div data-bcn="time-picker" className={cn("tp-input w-full max-w-96", className)}>
+        {children}
+      </div>
+    )
   return (
-    <Field className={cn("tp-input w-full max-w-96", className)}>
+    <Field data-bcn="time-picker" className={cn("tp-input w-full max-w-96", className)}>
       <FieldLabel htmlFor={controlId}>{label}</FieldLabel>
       {children}
     </Field>
@@ -1877,6 +1892,7 @@ function TimePickerPopoverRoot({
 
   return (
     <Popover
+      data-bcn="time-picker"
       modal
       open={open}
       onOpenChange={(nextOpen, eventDetails) => {
@@ -1945,7 +1961,12 @@ export function TimePickerInput({
   const deferred = props.actions?.showOk ?? true
 
   return (
-    <TimeInputContainer label={label} controlId={controlId} className={className}>
+    <TimeInputContainer
+      data-bcn="time-picker"
+      label={label}
+      controlId={controlId}
+      className={className}
+    >
       <TimePickerProvider
         key={deferred ? (value ?? "empty") : "immediate"}
         {...props}
@@ -1995,6 +2016,7 @@ function TimePickerDialogContent({
   )
   return (
     <DialogContent
+      data-bcn="time-picker"
       size={orientation === "landscape" ? "lg" : "xs"}
       showCloseButton={false}
       className={cn(
@@ -2043,7 +2065,7 @@ function TimePickerDialogRoot({
   }
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog data-bcn="time-picker" open={open} onOpenChange={handleOpenChange}>
       <TimePickerInputTrigger
         kind="dialog"
         controlId={controlId}
@@ -2088,7 +2110,12 @@ export function TimePickerDialog({
   const deferred = props.actions?.showOk ?? true
 
   return (
-    <TimeInputContainer label={label} controlId={controlId} className={className}>
+    <TimeInputContainer
+      data-bcn="time-picker"
+      label={label}
+      controlId={controlId}
+      className={className}
+    >
       <TimePickerProvider
         key={deferred ? (value ?? "empty") : "immediate"}
         {...props}

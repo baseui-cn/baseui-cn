@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/alert | https://baseui-cn.com */
 import { cva, type VariantProps } from "class-variance-authority"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
@@ -31,6 +32,7 @@ export function Alert({
   return (
     <div
       className={cn(alertVariants({ variant }), className)}
+      data-bcn="alert"
       data-slot="alert"
       role="alert"
       {...props}
@@ -48,6 +50,7 @@ export function AlertTitle({
         "col-start-1 min-w-0 font-semibold wrap-anywhere [[data-slot=alert]:has(>svg)>&]:col-start-2",
         className
       )}
+      data-bcn="alert"
       data-slot="alert-title"
       {...props}
     />
@@ -64,6 +67,7 @@ export function AlertDescription({
         "col-start-1 flex min-w-0 flex-col gap-2 wrap-anywhere text-muted-foreground [[data-slot=alert]:has(>svg)>&]:col-start-2",
         className
       )}
+      data-bcn="alert"
       data-slot="alert-description"
       {...props}
     />
@@ -80,6 +84,7 @@ export function AlertAction({
         "col-start-[-2] row-[1/3] flex flex-wrap gap-2 self-center max-sm:col-[1/-1] max-sm:row-auto max-sm:mt-2 max-sm:[[data-slot=alert]:has(>svg)>&]:col-[2/-1]",
         className
       )}
+      data-bcn="alert"
       data-slot="alert-action"
       {...props}
     />

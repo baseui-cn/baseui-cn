@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-table-dnd-rows | https://baseui-cn.com */
 "use client"
 
 import { getDataGridRowReorderDisabledReason, getDataGridVisibleColumns } from "./data-grid-utils"
@@ -76,6 +77,7 @@ function DataGridTableDndRowHandle({ className }: { className?: string }) {
     // Fallback if context is not available (shouldn't happen in normal usage)
     return (
       <Button
+        data-bcn="data-grid-table-dnd-rows"
         variant="ghost"
         size="icon-sm"
         className={cn(
@@ -92,6 +94,7 @@ function DataGridTableDndRowHandle({ className }: { className?: string }) {
 
   return (
     <Button
+      data-bcn="data-grid-table-dnd-rows"
       variant="ghost"
       size="icon-sm"
       className={cn(
@@ -221,6 +224,7 @@ function DataGridTableDndRows<TData extends RowData>({
 
   return (
     <DndContext
+      data-bcn="data-grid-table-dnd-rows"
       id={useId()}
       collisionDetection={closestCenter}
       modifiers={modifiers}

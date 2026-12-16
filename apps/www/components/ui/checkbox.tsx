@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/checkbox | https://baseui-cn.com */
 "use client"
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
@@ -27,11 +28,13 @@ export function Checkbox({
 
         className
       )}
+      data-bcn="checkbox"
       data-slot="checkbox"
       {...props}
     >
       <CheckboxPrimitive.Indicator
         className="pointer-events-none flex size-full items-center justify-center data-[unchecked]:not-data-[indeterminate]:hidden"
+        data-bcn="checkbox"
         data-slot="checkbox-indicator"
         render={(props: React.ComponentProps<"span">, state: CheckboxPrimitive.Indicator.State) => (
           <span {...props}>

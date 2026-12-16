@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/number-field | https://baseui-cn.com */
 "use client"
 
 import { createContext, type ReactNode, useContext, useId } from "react"
@@ -66,6 +67,7 @@ function NumberField({
       <NumberFieldPrimitive.Root
         className={cn("flex w-full min-w-0 flex-col items-start gap-1.5", className)}
         data-size={sizeValue}
+        data-bcn="number-field"
         data-slot="number-field"
         id={fieldId}
         {...props}
@@ -88,6 +90,7 @@ function NumberFieldGroup({
   return (
     <NumberFieldPrimitive.Group
       className={cn(numberFieldGroupVariants({ size }), className)}
+      data-bcn="number-field"
       data-slot="number-field-group"
       {...props}
     />
@@ -112,6 +115,7 @@ function NumberFieldDecrement({
   return (
     <NumberFieldPrimitive.Decrement
       className={cn(numberFieldButtonVariants({ size }), className)}
+      data-bcn="number-field"
       data-slot="number-field-decrement"
       tabIndex={0}
       {...props}
@@ -139,6 +143,7 @@ function NumberFieldIncrement({
   return (
     <NumberFieldPrimitive.Increment
       className={cn(numberFieldButtonVariants({ size }), className)}
+      data-bcn="number-field"
       data-slot="number-field-increment"
       tabIndex={0}
       {...props}
@@ -162,6 +167,7 @@ function NumberFieldInput({
   return (
     <NumberFieldPrimitive.Input
       className={cn(numberFieldInputVariants({ size }), className)}
+      data-bcn="number-field"
       data-slot="number-field-input"
       {...props}
     />
@@ -188,6 +194,7 @@ function NumberFieldScrubArea({
         "flex cursor-ew-resize [&:is([data-disabled],[data-readonly])_label]:cursor-default",
         className
       )}
+      data-bcn="number-field"
       data-slot="number-field-scrub-area"
       {...props}
     >
@@ -204,6 +211,7 @@ function NumberFieldScrubArea({
 function CursorGrowIcon(props: React.ComponentProps<"svg">) {
   return (
     <svg
+      data-bcn="number-field"
       fill="black"
       height="14"
       stroke="white"

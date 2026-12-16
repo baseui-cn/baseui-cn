@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/avatar | https://baseui-cn.com */
 "use client"
 
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
@@ -36,6 +37,7 @@ export function Avatar({
       <AvatarPrimitive.Root
         className={cn(avatarBaseClasses, avatarSizeClasses[size], className)}
         data-size={size}
+        data-bcn="avatar"
         data-slot="avatar"
         {...props}
       >
@@ -53,6 +55,7 @@ export function AvatarImage({
   return (
     <AvatarPrimitive.Image
       className={cn("size-full object-cover", className)}
+      data-bcn="avatar"
       data-slot="avatar-image"
       {...props}
     />
@@ -69,6 +72,7 @@ export function AvatarFallback({
         "flex size-full items-center justify-center rounded-[inherit] text-current",
         className
       )}
+      data-bcn="avatar"
       data-slot="avatar-fallback"
       {...props}
     />
@@ -109,6 +113,7 @@ export function AvatarBadge({
     <span
       aria-hidden="true"
       className={cn(avatarBadgeVariants({ variant, badgePosition }), className)}
+      data-bcn="avatar"
       data-slot="avatar-badge"
       {...props}
     />
@@ -125,6 +130,7 @@ export function AvatarGroup({
         "flex items-center *:not-first:-ms-1.5 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-2 [&_:is([data-slot=avatar],[data-slot=avatar-group-count])]:outline-card",
         className
       )}
+      data-bcn="avatar"
       data-slot="avatar-group"
       {...props}
     />
@@ -144,6 +150,7 @@ export function AvatarGroupCount({
         avatarSizeClasses[size],
         className
       )}
+      data-bcn="avatar"
       data-slot="avatar-group-count"
       {...props}
     />

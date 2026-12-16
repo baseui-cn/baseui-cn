@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/textarea | https://baseui-cn.com */
 "use client"
 
 import { Field as FieldPrimitive } from "@base-ui/react/field"
@@ -29,6 +30,7 @@ export function Textarea({
         ) || undefined
       }
       data-size={size}
+      data-bcn="textarea"
       data-slot="textarea-control"
     >
       <FieldPrimitive.Control
@@ -41,6 +43,7 @@ export function Textarea({
         render={(defaultProps: React.ComponentProps<"textarea">) => (
           <textarea
             className="box-border w-full min-w-0 rounded-[inherit] border-0 bg-transparent px-[calc(var(--control-inset)-1px)] outline-none max-sm:not-read-only:text-base/6 pointer-coarse:not-read-only:text-base/6 placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed field-sizing-content min-h-[calc(var(--textarea-min)-2px)] resize-y py-[calc(var(--textarea-block)-1px)]"
+            data-bcn="textarea"
             data-slot="textarea"
             {...mergeProps(defaultProps, props)}
           />
