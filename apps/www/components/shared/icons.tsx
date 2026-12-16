@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/icons | https://baseui-cn.com */
 "use client"
 
 type IconProps = React.HTMLAttributes<SVGElement>

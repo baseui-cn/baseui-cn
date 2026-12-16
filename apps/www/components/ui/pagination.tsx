@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/pagination | https://baseui-cn.com */
 "use client"
 
 import { mergeProps } from "@base-ui/react/merge-props"
@@ -16,6 +17,7 @@ export function Pagination({
     <nav
       aria-label="pagination"
       className={cn("mx-auto flex w-full justify-center", className)}
+      data-bcn="pagination"
       data-slot="pagination"
       {...props}
     />
@@ -29,6 +31,7 @@ export function PaginationContent({
   return (
     <ul
       className={cn("gap-1 flex flex-row flex-wrap items-center justify-center", className)}
+      data-bcn="pagination"
       data-slot="pagination-content"
       {...props}
     />
@@ -36,7 +39,7 @@ export function PaginationContent({
 }
 
 export function PaginationItem({ ...props }: React.ComponentProps<"li">): React.ReactElement {
-  return <li data-slot="pagination-item" {...props} />
+  return <li data-bcn="pagination" data-slot="pagination-item" {...props} />
 }
 
 export type PaginationLinkProps = {
@@ -64,6 +67,7 @@ export function PaginationLink({
           className
         ),
     "data-active": isActive,
+    "data-bcn": "pagination",
     "data-slot": "pagination-link",
   }
 
@@ -80,6 +84,7 @@ export function PaginationPrevious({
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
   return (
     <PaginationLink
+      data-bcn="pagination"
       aria-label="Go to previous page"
       className={cn("max-sm:aspect-square max-sm:p-0", className)}
       size="default"
@@ -97,6 +102,7 @@ export function PaginationNext({
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
   return (
     <PaginationLink
+      data-bcn="pagination"
       aria-label="Go to next page"
       className={cn("max-sm:aspect-square max-sm:p-0", className)}
       size="default"
@@ -116,6 +122,7 @@ export function PaginationEllipsis({
     <span
       aria-hidden
       className={cn("flex min-w-7 justify-center", className)}
+      data-bcn="pagination"
       data-slot="pagination-ellipsis"
       {...props}
     >

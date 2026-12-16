@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/ai-chat | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -450,24 +451,25 @@ function TraceStepView({ part }: { part: TracePart }) {
   switch (part.type) {
     case "tool-run_command":
       return (
-        <TraceStep icon={<TerminalIcon />} status={status} title={`Ran ${part.input?.command ?? ""}`}>
+        <TraceStep data-bcn="ai-chat" icon={<TerminalIcon />} status={status} title={`Ran ${part.input?.command ?? ""}`}>
           {errorText ? <TraceOutput>{errorText}</TraceOutput> : null}
           {part.output?.stdout ? <TraceOutput>{part.output.stdout}</TraceOutput> : null}
         </TraceStep>
       )
     case "tool-read_file":
       return (
-        <TraceStep icon={<FileTextIcon />} status={status} title={`Read ${part.input?.path ?? ""}`}>
+        <TraceStep data-bcn="ai-chat" icon={<FileTextIcon />} status={status} title={`Read ${part.input?.path ?? ""}`}>
           {part.output?.content ? <TraceOutput>{part.output.content}</TraceOutput> : null}
         </TraceStep>
       )
     case "tool-write_file":
       return (
-        <TraceStep icon={<PencilIcon />} status={status} title={`Wrote ${part.input?.path ?? ""}`} />
+        <TraceStep data-bcn="ai-chat" icon={<PencilIcon />} status={status} title={`Wrote ${part.input?.path ?? ""}`} />
       )
     case "tool-search_code":
       return (
         <TraceStep
+          data-bcn="ai-chat"
           description={part.output ? `${part.output.matches} matches` : undefined}
           icon={<FileSearchIcon />}
           status={status}
@@ -494,10 +496,10 @@ function AssistantPart({
 }) {
   switch (part.type) {
     case "text":
-      return <MessageContent className="whitespace-pre-wrap">{part.text}</MessageContent>
+      return <MessageContent data-bcn="ai-chat" className="whitespace-pre-wrap">{part.text}</MessageContent>
     case "reasoning":
       return (
-        <Reasoning isStreaming={part.state === "streaming"}>
+        <Reasoning data-bcn="ai-chat" isStreaming={part.state === "streaming"}>
           <ReasoningTrigger />
           <ReasoningContent>{part.text}</ReasoningContent>
         </Reasoning>
@@ -505,6 +507,7 @@ function AssistantPart({
     case "data-code":
       return (
         <CodeBlock
+          data-bcn="ai-chat"
           code={part.data.code}
           filename={part.data.filename}
           language={part.data.language}
@@ -512,7 +515,7 @@ function AssistantPart({
       )
     case "tool-search_deals":
       return (
-        <Tool>
+        <Tool data-bcn="ai-chat">
           <ToolHeader name="search_deals" state={part.state} />
           <ToolContent>
             <ToolInput input={part.input} />
@@ -530,6 +533,7 @@ function AssistantPart({
       const answered = part.state === "output-available"
       return (
         <QuestionPrompt
+          data-bcn="ai-chat"
           multiple={input.multiple}
           onSkip={() => onAnswer(part.toolCallId, "No preference")}
           onSubmit={({ values, other }) => {
@@ -625,6 +629,7 @@ export function AiChatBlock({ className, transport: transportProp }: AiChatBlock
         "flex h-[640px] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-background",
         className
       )}
+      data-bcn="ai-chat"
       data-slot="ai-chat"
     >
       <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-border ps-4 pe-2">

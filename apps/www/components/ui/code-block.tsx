@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/code-block | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -63,6 +64,7 @@ export function CodeBlock({
         className
       )}
       data-language={language}
+      data-bcn="code-block"
       data-slot="code-block"
       {...props}
     >
@@ -95,6 +97,7 @@ export function CodeBlock({
       ) : null}
       <pre
         className="overflow-x-auto py-3 font-mono text-[0.8125rem]/5.5"
+        data-bcn="code-block"
         data-slot="code-block-pre"
         tabIndex={0}
       >

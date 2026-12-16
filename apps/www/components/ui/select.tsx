@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/select | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -11,6 +12,7 @@ const Select = SelectPrimitive.Root
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
+      data-bcn="select"
       data-slot="select-group"
       className={cn("[&+&]:mt-1", className)}
       {...props}
@@ -21,6 +23,7 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
+      data-bcn="select"
       data-slot="select-value"
       className={cn("flex min-w-0 flex-1 items-center gap-1.5 truncate text-start", className)}
       {...props}
@@ -38,6 +41,7 @@ function SelectTrigger({
 }) {
   return (
     <SelectPrimitive.Trigger
+      data-bcn="select"
       data-slot="select-trigger"
       data-size={size}
       className={cn(
@@ -85,6 +89,7 @@ function SelectContent({
         className="isolate z-50"
       >
         <SelectPrimitive.Popup
+          data-bcn="select"
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
@@ -107,6 +112,7 @@ function SelectContent({
 function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) {
   return (
     <SelectPrimitive.GroupLabel
+      data-bcn="select"
       data-slot="select-label"
       className={cn("p-2 text-xs/4.5 font-medium text-muted-foreground", className)}
       {...props}
@@ -117,6 +123,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
 function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {
   return (
     <SelectPrimitive.Item
+      data-bcn="select"
       data-slot="select-item"
       className={cn(
         "box-border flex min-h-8 w-full min-w-0 cursor-default items-center gap-2 rounded-[max(0px,calc(var(--radius)-2px))] px-2 py-1.5 text-sm/5 font-normal wrap-anywhere outline-none select-none [&_:where(svg:not([class*='size-']))]:pointer-events-none [&_:where(svg:not([class*='size-']))]:size-4 [&_:where(svg:not([class*='size-']))]:shrink-0 data-disabled:pointer-events-none pointer-coarse:min-h-11 forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] group/option text-popover-foreground data-[highlighted]:bg-muted",
@@ -144,6 +151,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
 function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Props) {
   return (
     <SelectPrimitive.Separator
+      data-bcn="select"
       data-slot="select-separator"
       className={cn(
         "pointer-events-none m-1 h-px bg-border dark:bg-[color-mix(in_oklab,var(--border)_60%,transparent)]",
@@ -160,6 +168,7 @@ function SelectScrollUpButton({
 }: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
   return (
     <SelectPrimitive.ScrollUpArrow
+      data-bcn="select"
       data-slot="select-scroll-up-button"
       className={cn(
         "sticky z-1 flex min-h-6 w-full items-center justify-center bg-popover [&_svg:not([class*='size-'])]:size-4 top-0",
@@ -178,6 +187,7 @@ function SelectScrollDownButton({
 }: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
   return (
     <SelectPrimitive.ScrollDownArrow
+      data-bcn="select"
       data-slot="select-scroll-down-button"
       className={cn(
         "sticky z-1 flex min-h-6 w-full items-center justify-center bg-popover [&_svg:not([class*='size-'])]:size-4 bottom-0",

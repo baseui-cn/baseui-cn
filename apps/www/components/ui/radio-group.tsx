@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/radio-group | https://baseui-cn.com */
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -8,6 +9,7 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
     <RadioGroupPrimitive
+      data-bcn="radio-group"
       data-slot="radio-group"
       className={cn("flex w-full min-w-0 flex-col items-start gap-2", className)}
       {...props}
@@ -18,6 +20,7 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
+      data-bcn="radio-group"
       data-slot="radio-group-item"
       className={cn(
         "group/radio-group-item peer rounded-full",
@@ -36,6 +39,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
       {...props}
     >
       <RadioPrimitive.Indicator
+        data-bcn="radio-group"
         data-slot="radio-group-indicator"
         className="pointer-events-none flex size-full items-center justify-center"
       >

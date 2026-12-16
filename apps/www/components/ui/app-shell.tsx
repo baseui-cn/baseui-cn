@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/app-shell | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -112,7 +113,7 @@ function WorkspaceSwitcher() {
   const [active, setActive] = React.useState(workspaces[0])
 
   return (
-    <SidebarMenu>
+    <SidebarMenu data-bcn="app-shell">
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -164,7 +165,7 @@ function NavGroup({
   const { state, isMobile, setOpen } = useSidebar()
 
   return (
-    <SidebarGroup>
+    <SidebarGroup data-bcn="app-shell">
       <SidebarGroupLabel>{label}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
@@ -244,7 +245,7 @@ function NavGroup({
 
 function UserMenu() {
   return (
-    <SidebarMenu>
+    <SidebarMenu data-bcn="app-shell">
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -317,7 +318,7 @@ function AppShellBlock({
   }
 
   return (
-    <SidebarProvider defaultOpen={defaultOpen} className={className}>
+    <SidebarProvider data-bcn="app-shell" defaultOpen={defaultOpen} className={className}>
       <Sidebar collapsible={collapsible}>
         <SidebarHeader>
           <WorkspaceSwitcher />

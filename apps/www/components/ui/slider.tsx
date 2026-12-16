@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/slider | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -23,6 +24,7 @@ function Slider({
         "group/slider w-full min-w-0 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto",
         className
       )}
+      data-bcn="slider"
       data-slot="slider"
       defaultValue={defaultValue}
       value={value}
@@ -32,20 +34,24 @@ function Slider({
       {...props}
     >
       <SliderPrimitive.Control
+        data-bcn="slider"
         data-slot="slider-control"
         className="relative flex h-6 w-full touch-none items-center select-none pointer-coarse:h-11 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-35 data-[orientation=vertical]:w-6 data-[orientation=vertical]:flex-col pointer-coarse:data-[orientation=vertical]:w-11"
       >
         <SliderPrimitive.Track
+          data-bcn="slider"
           data-slot="slider-track"
           className="relative h-1 w-full rounded-full bg-input group-data-[invalid]/slider:bg-destructive group-data-[disabled]/slider:bg-border data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1 data-[orientation=vertical]:grow"
         >
           <SliderPrimitive.Indicator
+            data-bcn="slider"
             data-slot="slider-range"
             className="h-full rounded-[inherit] bg-primary group-data-[disabled]/slider:bg-muted-foreground data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-full forced-colors:bg-[Highlight] forced-colors:forced-color-adjust-none"
           />
         </SliderPrimitive.Track>
         {Array.from({ length: _values.length }, (_, index) => (
           <SliderPrimitive.Thumb
+            data-bcn="slider"
             data-slot="slider-thumb"
             key={index}
             index={index}

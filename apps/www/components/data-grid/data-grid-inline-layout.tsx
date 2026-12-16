@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-inline-layout | https://baseui-cn.com */
 "use client"
 
 import { type RefObject, useLayoutEffect } from "react"
@@ -53,7 +54,7 @@ export function DataGridInlineError({
 }) {
   if (!error) return null
   return (
-    <TooltipProvider>
+    <TooltipProvider data-bcn="data-grid-inline-layout">
       <Tooltip open={Boolean(error)}>
         <TooltipContent side="bottom" align="start" positionerProps={{ anchor, style: { pointerEvents: "none" } }}
           className="pointer-events-none max-w-[min(24rem,calc(100vw-2rem))] whitespace-normal border border-destructive bg-popover text-destructive">

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-editing | https://baseui-cn.com */
 "use client"
 
 import {
@@ -260,6 +261,7 @@ function DataGridInlineSelectEditor<TData extends EditableRow>(
   if (!isEditing) {
     return (
       <button
+        data-bcn="data-grid-editing"
         type="button"
         className={cn(
           "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex min-h-9 w-full items-center rounded-md px-2 py-1 text-left transition-colors",
@@ -377,6 +379,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
     if (!isEditing) {
       return (
         <button
+          data-bcn="data-grid-editing"
           type="button"
           className={cn(
             "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
@@ -392,6 +395,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
 
     return (
       <Input
+        data-bcn="data-grid-editing"
         aria-label={editor.label ?? columnId}
         aria-invalid={!!error}
         aria-describedby={error ? errorId : undefined}
@@ -410,7 +414,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
 
   if (editor.kind === "date") {
     if (!isEditing) return (
-      <button type="button" disabled={isPending}
+      <button data-bcn="data-grid-editing" type="button" disabled={isPending}
         className={cn("data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] data-grid-date-edit-trigger-layout text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors", !value && "text-muted-foreground")}
         onClick={(event) => {
           const root = event.currentTarget.closest<HTMLElement>('[data-slot="data-grid-editable-cell"]')
@@ -433,7 +437,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
         {getDisplayValue(value)}
       </button>
     )
-    return <DataGridInlineEditor value={value} editorType="date" disabled={isPending}
+    return <DataGridInlineEditor data-bcn="data-grid-editing" value={value} editorType="date" disabled={isPending}
       label={editor.label ?? columnId} error={error} errorId={errorId} onDraftChange={setValue} onCommit={commit}
       onCancel={() => { cancel(); restoreDisplayFocus() }} onNavigate={navigate} />
   }
@@ -442,6 +446,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
     if (!isEditing) {
       return (
         <button
+          data-bcn="data-grid-editing"
           type="button"
           className={cn(
             "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
@@ -457,6 +462,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
 
     return (
       <NumberField
+        data-bcn="data-grid-editing"
         disabled={isPending}
         value={typeof value === "number" ? value : undefined}
         onValueChange={(nextValue) => setValue(nextValue)}
@@ -505,6 +511,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
   if (editor.kind === "select") {
     return (
       <DataGridInlineSelectEditor
+        data-bcn="data-grid-editing"
         table={table}
         row={row}
         rowId={rowId}
@@ -526,6 +533,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
   if (editor.kind === "radio") {
     return (
       <RadioGroup
+        data-bcn="data-grid-editing"
         aria-label={editor.label ?? columnId}
         aria-describedby={error ? errorId : undefined}
         value={normalizeOptionValue(value)}
@@ -559,7 +567,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
 
   if (editor.kind === "checkbox") {
     return (
-      <div className="flex min-h-9 items-center justify-center">
+      <div data-bcn="data-grid-editing" className="flex min-h-9 items-center justify-center">
         <Checkbox
           aria-label={editor.label ?? columnId}
           aria-describedby={error ? errorId : undefined}
@@ -573,7 +581,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
 
   if (editor.kind === "switch") {
     return (
-      <div className="flex min-h-9 items-center">
+      <div data-bcn="data-grid-editing" className="flex min-h-9 items-center">
         <Switch
           aria-label={editor.label ?? columnId}
           aria-describedby={error ? errorId : undefined}
@@ -587,7 +595,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
 
   if (editor.kind === "rating") {
     return (
-      <div className="flex min-h-9 items-center">
+      <div data-bcn="data-grid-editing" className="flex min-h-9 items-center">
         <Rating
           rating={typeof value === "number" ? value : 0}
           aria-label={editor.label ?? columnId}
@@ -600,6 +608,7 @@ function DataGridInlineCellEditor<TData extends EditableRow>({
 
   return (
     <button
+      data-bcn="data-grid-editing"
       type="button"
       className={cn(
         "data-grid-edit-trigger-layout [@media(hover:hover)]:enabled:hover:bg-muted focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] text-foreground flex w-full items-center rounded-md px-2 py-1 text-left transition-colors",
@@ -916,7 +925,7 @@ export function DataGridEditableCell<TData extends EditableRow, TValue = unknown
   }
 
   return (
-    <div ref={editorRef} data-row-id={rowId} data-column-id={columnId} data-slot="data-grid-editable-cell" aria-busy={isPending || undefined}
+    <div ref={editorRef} data-row-id={rowId} data-column-id={columnId} data-bcn="data-grid-editing" data-slot="data-grid-editable-cell" aria-busy={isPending || undefined}
       data-inline-editor-active={layoutActive || undefined}
       role={error ? "group" : undefined} aria-label={error ? editor.label ?? columnId : undefined}
       aria-describedby={error ? errorId : undefined}
@@ -933,7 +942,7 @@ export function DataGridEditableCell<TData extends EditableRow, TValue = unknown
           if (!isPending) editing.cancelCellEdit(rowId, columnId)
         }
       }} className={cn("data-grid-editable-cell-layout box-border data-[inline-editor-active]:!static data-[inline-editor-active]:h-(--data-grid-editor-content-height) [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:absolute [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:inset-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:z-2 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:flex [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:items-center [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:overflow-clip [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:min-h-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]]:min-w-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]>*]:max-h-full [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]>*]:!min-h-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]>*]:min-w-0 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:outline-2 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:-outline-offset-2 [&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:outline-ring forced-colors:[&[data-inline-editor-active]>[data-slot=data-grid-inline-editor-content]:focus-within:not(:has(.data-grid-inline-date-trigger-layout))]:outline-[Highlight] [&_.data-grid-date-edit-trigger-layout:focus-visible]:shadow-none [&_.data-grid-date-edit-trigger-layout:focus-visible]:outline-2 [&_.data-grid-date-edit-trigger-layout:focus-visible]:-outline-offset-2 [&_.data-grid-date-edit-trigger-layout:focus-visible]:outline-ring forced-colors:[&_.data-grid-date-edit-trigger-layout:focus-visible]:outline-[Highlight]", className)}>
-      <div data-slot="data-grid-inline-editor-content" className="[&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:box-border [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:h-full [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:max-h-full [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:!min-h-0 [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:my-0 [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:py-0 [&_[data-slot=number-field-group]]:flex [&_[data-slot=number-field-group]]:flex-row">
+      <div data-bcn="data-grid-editing" data-slot="data-grid-inline-editor-content" className="[&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:box-border [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:h-full [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:max-h-full [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:!min-h-0 [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:my-0 [&_:is(.data-grid-inline-control-layout,[data-slot=number-field],[data-slot=number-field-input])]:py-0 [&_[data-slot=number-field-group]]:flex [&_[data-slot=number-field-group]]:flex-row">
         <DataGridInlineCellEditor
           table={table} row={row} rowId={rowId} columnId={columnId} editor={editor} value={value}
           setValue={(nextValue) => editing.updateCellDraft(rowId, columnId, nextValue)}
@@ -976,6 +985,7 @@ export function DataGridEditDialog<TData extends EditableRow>({
 
   return (
     <Dialog
+      data-bcn="data-grid-editing"
       open={editing.dialogOpen}
       onOpenChange={(open) => {
         if (!open) {

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/message-scroller | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -111,17 +112,19 @@ export function MessageScroller({
       <ScrollAreaPrimitive.Root
         className={cn("relative flex size-full min-h-0 flex-col overflow-hidden", className)}
         data-at-bottom={isAtBottom ? "" : undefined}
+        data-bcn="message-scroller"
         data-slot="message-scroller"
         {...props}
       >
         <ScrollAreaPrimitive.Viewport
           aria-label="Messages"
           className="h-full overscroll-y-contain rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          data-bcn="message-scroller"
           data-slot="message-scroller-viewport"
           ref={viewportRef}
           role="log"
         >
-          <div data-slot="message-scroller-sizer" ref={contentRef}>
+          <div data-bcn="message-scroller" data-slot="message-scroller-sizer" ref={contentRef}>
             {children}
           </div>
         </ScrollAreaPrimitive.Viewport>
@@ -141,6 +144,7 @@ export function MessageScrollerContent({ className, ...props }: React.ComponentP
   return (
     <div
       className={cn("mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6", className)}
+      data-bcn="message-scroller"
       data-slot="message-scroller-content"
       {...props}
     />
@@ -154,6 +158,7 @@ export function MessageScrollerEmpty({ className, ...props }: React.ComponentPro
         "flex min-h-60 flex-1 flex-col items-center justify-center gap-2 px-6 text-center text-sm text-muted-foreground [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-foreground",
         className
       )}
+      data-bcn="message-scroller"
       data-slot="message-scroller-empty"
       {...props}
     />
@@ -177,6 +182,7 @@ export function MessageScrollerButton({
         className
       )}
       data-hidden={isAtBottom ? "" : undefined}
+      data-bcn="message-scroller"
       data-slot="message-scroller-button"
       onClick={(event) => {
         onClick?.(event)

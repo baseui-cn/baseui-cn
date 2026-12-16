@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/toggle | https://baseui-cn.com */
 "use client"
 
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
@@ -49,6 +50,7 @@ export function Toggle({
   return (
     <TogglePrimitive
       className={cn(toggleVariants({ className, size, variant }))}
+      data-bcn="toggle"
       data-slot="toggle"
       {...props}
     />
