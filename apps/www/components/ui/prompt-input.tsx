@@ -91,8 +91,11 @@ export function PromptInput({
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
   const value = valueProp ?? uncontrolledValue
   const [attachments, setAttachments] = React.useState<PromptInputAttachment[]>([])
+  // Event handlers and the unmount cleanup read the latest list through this ref.
   const attachmentsRef = React.useRef(attachments)
-  attachmentsRef.current = attachments
+  React.useEffect(() => {
+    attachmentsRef.current = attachments
+  }, [attachments])
   const fileInputRef = React.useRef<HTMLInputElement>(null)
   const textareaRef = React.useRef<HTMLTextAreaElement>(null)
   const formRef = React.useRef<HTMLFormElement>(null)
