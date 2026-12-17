@@ -7,6 +7,7 @@ import {
   type RegistryListEntry,
 } from "../utils/registry"
 import { detectPackageManager, runner, type PackageManager } from "../utils/package-manager"
+import { fetchProIndex, isProName, normalizeItemName, proSlug } from "../utils/pro"
 
 export const SITE_URL = "https://baseui-cn.com"
 const DOCS_FETCH_TIMEOUT_MS = 6000
@@ -17,8 +18,14 @@ export function docsUrl(name: string) {
   return `${SITE_URL}/docs/components/${name}`
 }
 
+/** Free items, then Pro items ("@pro/<name>") when the Pro registry can be reached. */
+async function allItems(): Promise<RegistryListEntry[]> {
+  const [{ components }, pro] = await Promise.all([fetchRegistry(), fetchProIndex()])
+  return [...components, ...pro]
+}
+
 export async function listItems(filter: { type?: ItemType; tag?: string } = {}) {
-  const { components } = await fetchRegistry()
+  const components = await allItems()
   const tag = filter.tag?.toLowerCase()
   return components.filter(
     (item) =>
@@ -95,7 +102,7 @@ const ALIASES: Record<string, string[]> = {
 }
 
 export async function searchItems(query: string, limit = 10) {
-  const { components } = await fetchRegistry()
+  const components = await allItems()
   const aliased = new Set(ALIASES[query.trim().toLowerCase()] ?? [])
   return components
     .map((item) => ({
@@ -109,12 +116,15 @@ export async function searchItems(query: string, limit = 10) {
 }
 
 export async function splitKnownNames(names: string[]) {
-  const { components } = await fetchRegistry()
+  const components = await allItems()
   const known = new Set(components.map((item) => item.name))
-  const unique = [...new Set(names.map((name) => name.trim().toLowerCase()).filter(Boolean))]
+  const unique = [...new Set(names.map(normalizeItemName).filter(Boolean))]
+  // A Pro name is passed through even when the Pro index is unreachable:
+  // the Pro registry gives the real answer when the item is fetched.
+  const isKnown = (name: string) => known.has(name) || isProName(name)
   return {
-    found: unique.filter((name) => known.has(name)),
-    missing: unique.filter((name) => !known.has(name)),
+    found: unique.filter(isKnown),
+    missing: unique.filter((name) => !isKnown(name)),
   }
 }
 
@@ -136,7 +146,7 @@ function editDistance(a: string, b: string) {
 
 /** Close names for an unknown one: misspellings first, then search matches. */
 export async function suggestionsFor(name: string) {
-  const { components } = await fetchRegistry()
+  const components = await allItems()
   const query = name.trim().toLowerCase()
   const misspelt = components
     .map((item) => ({ name: item.name, distance: editDistance(query, item.name) }))
@@ -191,9 +201,12 @@ export function addCommands(names: string[], project: ProjectState) {
   return {
     init: commandLine(pm, "baseui-cn@latest", ["init", "--yes"]),
     add: commandLine(pm, "baseui-cn@latest", ["add", ...names, "--yes"]),
+    login: commandLine(pm, "baseui-cn@latest", ["login"]),
     shadcn: commandLine(pm, "shadcn@latest", [
       "add",
-      ...names.map((name) => `${SITE_URL}/r/${name}.json`),
+      ...names.map((name) =>
+        isProName(name) ? `@baseui-cn-pro/${proSlug(name)}` : `${SITE_URL}/r/${name}.json`
+      ),
     ]),
   }
 }

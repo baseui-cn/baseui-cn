@@ -12,6 +12,7 @@ import {
   type ComponentEntry,
 } from "../utils/registry"
 import { detectPackageManager } from "../utils/package-manager"
+import { isProName, normalizeItemName } from "../utils/pro"
 import { ensureThemeCSS } from "../utils/ensure-styles"
 import { detectStyleFiles, promptForStyleFile } from "../utils/style-file"
 import { init } from "./init"
@@ -122,6 +123,7 @@ export async function installComponents(components: string[], options: InstallOp
     components = selected
   }
 
+  components = components.map((name) => (isProName(name) ? normalizeItemName(name) : name))
   assertDataGridRuntime(components, options.mode)
   const allComponents = await resolveComponentDependencies(components)
   assertDataGridRuntime(allComponents, options.mode)
