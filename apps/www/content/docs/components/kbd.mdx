@@ -1,0 +1,69 @@
+---
+title: Kbd
+description: Displays a keyboard key or shortcut.
+component: true
+---
+
+<ComponentPreview name="kbd-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<PackageManagerTabs command="baseui-cn add kbd" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="kbd" title="components/ui/kbd.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+```
+
+```tsx
+<KbdGroup>
+  <Kbd>⌘</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+Use `Kbd` for one key and `KbdGroup` to keep the keys of a shortcut together. Icons from `lucide-react` are sized to fit.
+
+## Examples
+
+### Hints
+
+Show the keys a list or palette responds to, as in the [Command](/docs/components/command) footer.
+
+<ComponentPreview name="kbd-group" />
+
+### In a button or tooltip
+
+<ComponentPreview name="kbd-button" />
+
+## Props
+
+`Kbd` and `KbdGroup` render a native `kbd` element and accept all of its props.
