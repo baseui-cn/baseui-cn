@@ -147,6 +147,21 @@
       "installedPath": "components/ui/spinner.tsx"
     },
     {
+      "name": "kbd",
+      "type": "component",
+      "section": "Display",
+      "label": "Kbd",
+      "description": "Displays a keyboard key or shortcut.",
+      "tags": [
+        "display",
+        "primitive"
+      ],
+      "version": "1.10.0",
+      "exportName": "Kbd",
+      "installedPath": "components/ui/kbd.tsx",
+      "badge": "New"
+    },
+    {
       "name": "progress",
       "type": "component",
       "section": "Display",
@@ -1109,6 +1124,11 @@
         {
           "name": "spinner",
           "label": "Spinner"
+        },
+        {
+          "name": "kbd",
+          "label": "Kbd",
+          "badge": "New"
         },
         {
           "name": "progress",
