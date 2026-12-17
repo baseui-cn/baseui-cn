@@ -4,6 +4,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod"
 import type { RegistryListEntry } from "../utils/registry"
+import { PRO_SITE_URL, PRO_TOKEN_ENV, ProAccessError, getProToken, isProName } from "../utils/pro"
 import {
   addCommands,
   docsUrl,
@@ -23,6 +24,8 @@ Use these tools when the user wants UI built with baseui-cn or Base UI:
 2. view_components to read the source, dependencies and install path.
 3. get_component_docs for usage examples and the API notes.
 4. get_add_command for the exact command to run in the user's project, then run it.
+
+Items named @pro/<name> are baseui-cn Pro blocks. They install the same way but need the user's Pro token (saved with \`baseui-cn login\` or set as ${PRO_TOKEN_ENV}). If a Pro tool call reports a missing token, tell the user how to add one; never ask them to paste the token into the chat.
 
 Prefer baseui-cn components over writing new primitives. Import them from the installed path (usually @/components/ui/<name>). Overlays (Dialog, Drawer, Popover, Select, Combobox, Toast) are all Base UI, so they nest without extra portal or focus workarounds.`
 
@@ -47,7 +50,8 @@ function formatList(items: RegistryListEntry[]) {
   return items
     .map((item) => {
       const tags = item.tags?.length ? ` [${item.tags.join(", ")}]` : ""
-      return `- ${item.name} (${item.type}): ${item.description}${tags}`
+      const kind = item.badge === "Pro" ? `${item.type}, Pro` : item.type
+      return `- ${item.name} (${kind}): ${item.description}${tags}`
     })
     .join("\n")
 }
@@ -78,7 +82,7 @@ export function createMcpServer() {
     {
       title: "List baseui-cn components",
       description:
-        "List every baseui-cn component and block with its description and tags. Filter by type or tag (for example form, overlay, navigation, auth).",
+        "List every baseui-cn component and block with its description and tags, including Pro items (@pro/<name>). Filter by type or tag (for example form, overlay, navigation, auth, pro).",
       inputSchema: {
         type: z.enum(["component", "block"]).optional().describe("Only components or only blocks"),
         tag: z.string().optional().describe("Only items with this tag, such as form or overlay"),
@@ -137,7 +141,14 @@ export function createMcpServer() {
       const sections: string[] = []
 
       for (const name of found) {
-        const item = await getItem(name)
+        let item
+        try {
+          item = await getItem(name)
+        } catch (error) {
+          if (!(error instanceof ProAccessError)) throw error
+          sections.push(`## ${name}\n${error.message}`)
+          continue
+        }
         const details = [
           `Type: ${item.type}`,
           item.installedPath ? `Installs to: ${item.installedPath}` : "",
@@ -147,7 +158,7 @@ export function createMcpServer() {
             ? `Peer dependencies: ${item.dependencies.peer.join(", ")}`
             : "",
           `Registry dependencies: ${item.registryDependencies.join(", ") || "none"}`,
-          `Docs: ${docsUrl(item.name)}`,
+          isProName(item.name) ? `Pro item: ${PRO_SITE_URL}` : `Docs: ${docsUrl(item.name)}`,
         ].filter(Boolean)
         const lines = [
           `## ${item.label ?? item.name} (${item.name})`,
@@ -167,7 +178,8 @@ export function createMcpServer() {
       const note = await missingNote(missing)
       if (note) sections.push(note)
       const body = sections.join("\n\n")
-      return found.length ? text(body) : errorText(body)
+      const anyViewed = sections.some((section) => section.includes("\nType: "))
+      return anyViewed ? text(body) : errorText(body)
     }
   )
 
@@ -185,6 +197,11 @@ export function createMcpServer() {
     async ({ name }) => {
       const { found, missing } = await splitKnownNames([name])
       if (!found.length) return errorText(await missingNote(missing))
+      if (isProName(found[0]!)) {
+        return text(
+          `${found[0]} is a baseui-cn Pro item. Its docs ship with the source: call view_components for the props, usage comments and files.`
+        )
+      }
       const markdown = await fetchDocsMarkdown(found[0]!)
       if (!markdown) {
         return errorText(
@@ -213,6 +230,18 @@ export function createMcpServer() {
       const project = await readProjectState()
       const commands = addCommands(found, project)
       const lines: string[] = []
+      const pro = found.filter(isProName)
+
+      if (pro.length && !(await getProToken())) {
+        lines.push(
+          `${pro.join(", ")} ${pro.length === 1 ? "is a Pro item" : "are Pro items"} and no Pro token is set up. Ask the user to run this in their own terminal (it prompts for the token; don't ask for it in chat), or to set ${PRO_TOKEN_ENV}:`,
+          "",
+          commands.login,
+          "",
+          `Tokens come from ${PRO_SITE_URL}.`,
+          ""
+        )
+      }
 
       if (project.hasBaseuiConfig) {
         lines.push("Run in the project root:", "", commands.add)
@@ -221,6 +250,12 @@ export function createMcpServer() {
           "This project uses the shadcn CLI (components.json). Either run the shadcn CLI with the baseui-cn registry URLs:",
           "",
           commands.shadcn,
+          ...(pro.length
+            ? [
+                "",
+                `For Pro items, components.json needs the Pro registry with the token read from the environment: "registries": { "@baseui-cn-pro": { "url": "https://pro.baseui-cn.com/r/{name}.json", "headers": { "Authorization": "Bearer \${${PRO_TOKEN_ENV}}" } } }`,
+              ]
+            : []),
           "",
           "or set up baseui-cn first and use its CLI:",
           "",

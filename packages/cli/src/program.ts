@@ -5,6 +5,7 @@ import { list } from "./commands/list"
 import { update } from "./commands/update"
 import { create } from "./commands/create"
 import { mcp, mcpInit } from "./commands/mcp"
+import { login, logout } from "./commands/login"
 import { inProject } from "./utils/project"
 
 export function createProgram(
@@ -16,9 +17,22 @@ export function createProgram(
     update: typeof update
     mcp: typeof mcp
     mcpInit: typeof mcpInit
+    login: typeof login
+    logout: typeof logout
   }> = {}
 ) {
-  const actions = { init, create, add, list, update, mcp, mcpInit, ...overrides }
+  const actions = {
+    init,
+    create,
+    add,
+    list,
+    update,
+    mcp,
+    mcpInit,
+    login,
+    logout,
+    ...overrides,
+  }
   const program = new Command()
 
   program
@@ -74,7 +88,7 @@ export function createProgram(
 
   program
     .command("add [components...]")
-    .description("Add one or more components to your project.")
+    .description("Add one or more components to your project. Pro items use @pro/<name>.")
     .option("-y, --yes", "Skip confirmation prompts", false)
     .option("-o, --overwrite", "Overwrite existing requested and dependency component files", false)
     .option("-a, --all", "Add all available components", false)
@@ -98,6 +112,17 @@ export function createProgram(
     .option("-p, --path <path>", "Custom path to update components in")
     .option("--workspace <path>", "Target an application workspace relative to its root")
     .action((components, options) => inProject(options, () => actions.update(components, options)))
+
+  program
+    .command("login")
+    .description("Save your baseui-cn Pro token so add, update and mcp can install @pro/ items.")
+    .option("--token <token>", "Token to save (prompts when omitted)")
+    .action((options) => actions.login(options))
+
+  program
+    .command("logout")
+    .description("Remove the saved baseui-cn Pro token.")
+    .action(() => actions.logout())
 
   const mcpCommand = program
     .command("mcp")
