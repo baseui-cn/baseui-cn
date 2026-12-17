@@ -47,6 +47,16 @@ import {
 
 `MessageAvatar` shows initials when there is no image. `MessageLoading` is a status indicator for a turn that has not produced text yet.
 
+### Bubble tail
+
+<ComponentPreview name="message-tail" />
+
+Set `tail` on a bubble to point it at the sender. Use `tail="top"` on the first bubble of a group of messages from the same sender. The tail sits on the start side for assistant and system messages and on the end side for user messages, and it flips in right-to-left layouts.
+
+<ComponentPreview name="message-tail-bottom" />
+
+Use `tail="bottom"` on the last bubble of a group instead. The tail takes the bubble's own background, so it follows light and dark themes and any bubble color you set, such as `data-[variant=bubble]:bg-primary`. It is cut out with a mask rather than painted over with the page color, so it works on any background.
+
 ### Code generation
 
 <ComponentPreview name="message-code-generation" />
@@ -77,7 +87,7 @@ const { messages } = useChat()
 | `MessageAvatar` | Avatar with `name`, optional `src` and `fallback`. |
 | `MessageBody` | Column that holds the header, content and actions. |
 | `MessageHeader`, `MessageName` | Name and metadata such as a timestamp. |
-| `MessageContent` | Text of the message. `variant` is `"bubble"` or `"plain"`. |
+| `MessageContent` | Text of the message. `variant` is `"bubble"` or `"plain"`. `tail` is `"top"` or `"bottom"` and draws a tail on a bubble. |
 | `MessageActions` | Toolbar under the message. Give it an `aria-label`. |
 | `MessageAction` | Icon button with a tooltip. `label` is required and is the accessible name. |
 | `MessageCopyAction` | Copies `value` and shows a check for two seconds. |
