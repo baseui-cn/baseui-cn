@@ -16,6 +16,7 @@ import { siteConfig } from "@/lib/site-config"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/blocks"
 import { HeroThemePicker } from "@/components/shared/home-hero-stage"
+import { HomeDataShowcase } from "@/components/shared/home-data-showcase"
 import { HomeAgentRun } from "@/components/shared/home-agent-run"
 import { AiComponentGrid, HomeAiChat, InstallCards } from "@/components/shared/home-ai-sections"
 import {
@@ -168,9 +169,9 @@ export default async function HomePage() {
               </Link>
               <h1 id="lp-hero-title">Base UI components, ready for your agent.</h1>
               <p className="lp-lede">
-                {componentCount} React components and {blockCount} blocks on one primitive layer,
-                including chat, reasoning, tool calls and traces for AI apps. Install them with the
-                CLI, or let your agent add them through the MCP server.
+                {componentCount} React components and {blockCount} blocks on one primitive layer: AI
+                chat, agent traces, date and time pickers, a full data grid and the everyday pieces.
+                Install them with the CLI, or let your agent add them through the MCP server.
               </p>
               <div className="lp-actions">
                 <Button size="xl" render={<Link href="/docs/components/ai-chat" />}>
@@ -239,6 +240,24 @@ export default async function HomePage() {
               </div>
             </div>
             <HomeAiChat />
+          </div>
+        </section>
+
+        <section id="pickers" className="lp-section" aria-labelledby="lp-data-title">
+          <div className="lp-wrap">
+            <header className="lp-heading">
+              <div>
+                <h2 id="lp-data-title">Pickers and a data grid, done properly.</h2>
+                <p>
+                  The parts most libraries leave to you: date and time pickers and a full data grid,
+                  built on Base UI and ready for real forms and real data.
+                </p>
+              </div>
+              <Link className="lp-link" href="/docs/components/data-grid">
+                Explore the Data Grid <ArrowUpRightIcon size={15} aria-hidden="true" />
+              </Link>
+            </header>
+            <HomeDataShowcase />
           </div>
         </section>
 

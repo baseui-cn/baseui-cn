@@ -174,3 +174,7 @@
 .lp [data-slot="ai-chat"] :is(h1, h2, h3) {
   all: revert-layer;
 }
+
+.lp-data-card-stage {
+  background: var(--lp-soft);
+}
