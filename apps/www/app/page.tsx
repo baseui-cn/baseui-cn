@@ -174,8 +174,8 @@ export default async function HomePage() {
                 Install them with the CLI, or let your agent add them through the MCP server.
               </p>
               <div className="lp-actions">
-                <Button size="xl" render={<Link href="/docs/components/ai-chat" />}>
-                  See the AI components <ArrowRightIcon aria-hidden="true" />
+                <Button size="xl" render={<Link href="/docs/components/button" />}>
+                  Browse components <ArrowRightIcon aria-hidden="true" />
                 </Button>
                 <Button size="xl" variant="outline" render={<Link href="/docs/mcp" />}>
                   Set up the MCP server
