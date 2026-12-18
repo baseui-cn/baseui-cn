@@ -142,6 +142,36 @@ Filtering works with `multiple` too. `autoHighlight` on the provider highlights 
 
 <ComponentPreview name="select-filterable-multiple" />
 
+### Multiple selection
+
+Set `multiple` on `Select` and pass a function to `SelectValue` to summarize the choice.
+
+<ComponentPreview name="select-multiple" />
+
+### Multiple with badges
+
+Render the selection as badges with an overflow count. With `autoHighlight`, typing then Enter toggles the first match.
+
+<ComponentPreview name="select-multiple-badges" />
+
+### Assignee picker
+
+Items can hold avatars and secondary text. Set `label` on each item so filtering and typeahead match the name.
+
+<ComponentPreview name="select-assignees" />
+
+### Custom filter
+
+Pass `filter` to `SelectFilterProvider` to change how items match. Here digits match the dial code and letters match the start of any word.
+
+<ComponentPreview name="select-custom-filter" />
+
+### In a form
+
+A named multiple select submits an array through `Form`, and `Field` handles validation.
+
+<ComponentPreview name="select-form-multiple" />
+
 ## API
 
 ### SelectTrigger
