@@ -5,7 +5,7 @@
   "section": "Form",
   "description": "A composable color picker with CSS color input, channels, opacity, and presets.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "color-picker.tsx",

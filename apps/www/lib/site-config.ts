@@ -6,7 +6,7 @@ export const siteConfig = {
   version: "1.10.0",
   description:
     "Copy-paste React components built with Base UI and Tailwind CSS, including buttons, forms, data display, OTP fields, and production-ready date and time pickers.",
-  baseUIVersion: "1.9.0",
+  baseUIVersion: "1.10.0",
   license: "MIT",
 } as const
 
