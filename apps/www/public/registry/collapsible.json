@@ -5,7 +5,7 @@
   "section": "Layout",
   "description": "An interactive component which expands or collapses a panel.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "collapsible.tsx",

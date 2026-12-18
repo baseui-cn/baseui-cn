@@ -5,7 +5,7 @@
   "section": "Form",
   "description": "A control that allows the user to toggle between checked and not checked.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "switch.tsx",

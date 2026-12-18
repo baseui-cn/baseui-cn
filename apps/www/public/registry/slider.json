@@ -5,7 +5,7 @@
   "section": "Form",
   "description": "An input where the user selects a value from within a given range.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "slider.tsx",

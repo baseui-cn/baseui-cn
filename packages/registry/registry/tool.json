@@ -5,7 +5,7 @@
   "section": "AI",
   "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "tool.tsx",

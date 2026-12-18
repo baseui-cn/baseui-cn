@@ -5,7 +5,7 @@
   "section": "AI",
   "description": "A block for generated code with a file name, copy button, line numbers and diff colors.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "code-block.tsx",

@@ -1,6 +1,6 @@
 # baseui-cn
 
-> Accessible React components built exclusively on Base UI (@base-ui/react 1.9.0),
+> Accessible React components built exclusively on Base UI (@base-ui/react 1.10.0),
 > styled with Tailwind CSS v4 and installed with one command. You own the copied code.
 > 63 components and 5 blocks. No Radix UI, no Vaul, no Sonner, no cmdk.
 
