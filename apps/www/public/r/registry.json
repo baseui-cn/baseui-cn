@@ -1955,6 +1955,37 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "A password input with a built-in show and hide toggle.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/password-field",
+        "baseUIPrimitive": "PasswordField"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
