@@ -54,6 +54,32 @@ Set `orientation="horizontal"` for a row of options navigated with Left and Righ
 
 <ComponentPreview name="listbox-horizontal" />
 
+### Sortable list
+
+Combine Listbox with `@dnd-kit` to reorder items. Only the grip starts a drag, so clicks and the arrow keys keep working as usual, and Alt+Up / Alt+Down moves the highlighted item from the keyboard.
+
+<ComponentPreview name="listbox-sortable" />
+
+### Transfer between two lists
+
+Two opt-in multiple listboxes share one drag context. Drag items across, double-click one, or select several and use the buttons. Handy for column pickers, permissions and playlist builders.
+
+<ComponentPreview name="listbox-transfer" />
+
+### Searchable
+
+Filter the options with an `Input` above the list. The selection is kept while options are hidden.
+
+<ComponentPreview name="listbox-searchable" />
+
+### Rich options
+
+Items can hold any layout. Set `label` so typeahead matches the plan name.
+
+<ComponentPreview name="listbox-rich-options" />
+
+The drag-and-drop examples use [`@dnd-kit/core`](https://dndkit.com) and `@dnd-kit/sortable`, which you install yourself; the `listbox` component does not depend on them.
+
 ## API
 
 ### Listbox

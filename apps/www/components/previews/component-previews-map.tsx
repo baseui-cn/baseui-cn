@@ -33,6 +33,7 @@ import { inputGroupPreviewMap } from "@/components/previews/input-group-previews
 import { itemPreviewMap } from "@/components/previews/item-previews"
 import { labelPreviewMap } from "@/components/previews/label-previews"
 import { listboxPreviewMap } from "@/components/previews/listbox-previews"
+import { listboxDndPreviewMap } from "@/components/previews/listbox-dnd-previews"
 import { menubarPreviewMap } from "@/components/previews/menubar-previews"
 import { navigationMenuPreviewMap } from "@/components/previews/navigation-menu-previews"
 import { numberFieldPreviewMap } from "@/components/previews/number-field-previews"
@@ -90,6 +91,7 @@ export const previewMap: Record<string, ComponentType> = {
   ...numberFieldPreviewMap,
   ...otpFieldPreviewMap,
   ...listboxPreviewMap,
+  ...listboxDndPreviewMap,
   ...radioGroupPreviewMap,
   ...selectPreviewMap,
   ...sliderPreviewMap,
