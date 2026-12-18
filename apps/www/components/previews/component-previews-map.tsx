@@ -38,6 +38,7 @@ import { menubarPreviewMap } from "@/components/previews/menubar-previews"
 import { navigationMenuPreviewMap } from "@/components/previews/navigation-menu-previews"
 import { numberFieldPreviewMap } from "@/components/previews/number-field-previews"
 import { otpFieldPreviewMap } from "@/components/previews/otp-field-previews"
+import { passwordFieldPreviewMap } from "@/components/previews/password-field-previews"
 import { paginationPreviewMap } from "@/components/previews/pagination-previews"
 import { popoverPreviewMap } from "@/components/previews/popover-previews"
 import { previewCardPreviewMap } from "@/components/previews/preview-card-previews"
@@ -45,6 +46,7 @@ import { progressPreviewMap } from "@/components/previews/progress-previews"
 import { radioGroupPreviewMap } from "@/components/previews/radio-group-previews"
 import { scrollAreaPreviewMap } from "@/components/previews/scroll-area-previews"
 import { selectPreviewMap } from "@/components/previews/select-previews"
+import { selectMultiplePreviewMap } from "@/components/previews/select-multiple-previews"
 import { sidebarPreviewMap } from "@/components/previews/sidebar-previews"
 import { separatorPreviewMap } from "@/components/previews/separator-previews"
 import { skeletonPreviewMap } from "@/components/previews/skeleton-previews"
@@ -92,8 +94,10 @@ export const previewMap: Record<string, ComponentType> = {
   ...otpFieldPreviewMap,
   ...listboxPreviewMap,
   ...listboxDndPreviewMap,
+  ...passwordFieldPreviewMap,
   ...radioGroupPreviewMap,
   ...selectPreviewMap,
+  ...selectMultiplePreviewMap,
   ...sliderPreviewMap,
   ...switchPreviewMap,
   ...textareaPreviewMap,

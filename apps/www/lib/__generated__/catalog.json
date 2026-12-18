@@ -485,6 +485,23 @@
       "baseUIPrimitive": "Listbox"
     },
     {
+      "name": "password-field",
+      "type": "component",
+      "section": "Form",
+      "label": "Password Field",
+      "description": "A password input with a built-in show and hide toggle.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "version": "1.10.0",
+      "exportName": "PasswordField",
+      "installedPath": "components/ui/password-field.tsx",
+      "badge": "Preview",
+      "baseUIPrimitive": "PasswordField"
+    },
+    {
       "name": "date-picker",
       "type": "component",
       "section": "Form",
@@ -1226,6 +1243,11 @@
         {
           "name": "listbox",
           "label": "Listbox",
+          "badge": "Preview"
+        },
+        {
+          "name": "password-field",
+          "label": "Password Field",
           "badge": "Preview"
         },
         {

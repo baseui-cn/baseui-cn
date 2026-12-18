@@ -307,6 +307,17 @@
       "badge": "Preview"
     },
     {
+      "name": "password-field",
+      "type": "component",
+      "description": "A password input with a built-in show and hide toggle.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "badge": "Preview"
+    },
+    {
       "name": "date-picker",
       "type": "component",
       "description": "Single-date and date-range calendars with popover inputs, presets, and formatting.",
