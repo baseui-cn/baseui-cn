@@ -113,6 +113,35 @@ A disabled select and disabled items.
 
 <ComponentPreview name="select-disabled" />
 
+### Filterable
+
+Wrap the select in `SelectFilterProvider` and pass a `SelectSearch` to `SelectContent` to filter long lists. Focus moves to the search input when the popup opens, the arrow keys still move through the options, and `empty` shows when nothing matches. Filterable Select is a Base UI preview feature (added in Base UI 1.10.0).
+
+<ComponentPreview name="select-filterable" />
+
+```tsx
+<SelectFilterProvider>
+  <Select items={timezones}>
+    <SelectTrigger className="w-64">
+      <SelectValue placeholder="Select a time zone" />
+    </SelectTrigger>
+    <SelectContent search={<SelectSearch placeholder="Search time zones" />} empty="No time zones found.">
+      {timezones.map((zone) => (
+        <SelectItem key={zone.value} value={zone.value}>
+          {zone.label}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+</SelectFilterProvider>
+```
+
+### Filterable, multiple
+
+Filtering works with `multiple` too. `autoHighlight` on the provider highlights the first match as you type, so Enter picks it.
+
+<ComponentPreview name="select-filterable-multiple" />
+
 ## API
 
 ### SelectTrigger
@@ -130,3 +159,13 @@ A disabled select and disabled items.
 | `align`                | `"start" \| "center" \| "end"`           | `"center"` | Alignment relative to the trigger                                       |
 | `alignOffset`          | `number`                                 | `0`        | Offset in px along the alignment axis                                   |
 | `alignItemWithTrigger` | `boolean`                                | `true`     | Visually align the selected item inside the popup with the trigger text |
+| `search`               | `ReactNode`                              | -          | A `SelectSearch` shown above the list. Needs `SelectFilterProvider`     |
+| `empty`                | `ReactNode`                              | -          | Shown when no item matches the search                                   |
+
+### SelectFilterProvider
+
+Wraps `Select` to make it filterable. Accepts Base UI's filter options: `filter`, `autoHighlight`, `locale`, and a controlled query with `value`, `defaultValue` and `onValueChange` (the query, not the selected value).
+
+### SelectSearch
+
+The search input with a search icon and a clear button. Accepts the Base UI `Select.Input` props; `placeholder` defaults to `"Search..."`.

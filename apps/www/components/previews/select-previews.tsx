@@ -6,9 +6,11 @@ import * as React from "react"
 import {
   Select,
   SelectContent,
+  SelectFilterProvider,
   SelectGroup,
   SelectItem,
   SelectLabel,
+  SelectSearch,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
@@ -143,7 +145,117 @@ function SelectSizesPreview() {
   )
 }
 
+const timezones = [
+  {
+    region: "Americas",
+    zones: [
+      { value: "America/Los_Angeles", label: "Los Angeles (UTC-8)" },
+      { value: "America/Denver", label: "Denver (UTC-7)" },
+      { value: "America/Chicago", label: "Chicago (UTC-6)" },
+      { value: "America/New_York", label: "New York (UTC-5)" },
+      { value: "America/Sao_Paulo", label: "São Paulo (UTC-3)" },
+    ],
+  },
+  {
+    region: "Europe & Africa",
+    zones: [
+      { value: "Europe/London", label: "London (UTC+0)" },
+      { value: "Europe/Berlin", label: "Berlin (UTC+1)" },
+      { value: "Africa/Cairo", label: "Cairo (UTC+2)" },
+      { value: "Africa/Nairobi", label: "Nairobi (UTC+3)" },
+    ],
+  },
+  {
+    region: "Asia & Pacific",
+    zones: [
+      { value: "Asia/Dubai", label: "Dubai (UTC+4)" },
+      { value: "Asia/Kolkata", label: "Kolkata (UTC+5:30)" },
+      { value: "Asia/Singapore", label: "Singapore (UTC+8)" },
+      { value: "Asia/Tokyo", label: "Tokyo (UTC+9)" },
+      { value: "Australia/Sydney", label: "Sydney (UTC+10)" },
+    ],
+  },
+]
+
+const timezoneItems = timezones.flatMap((group) => group.zones)
+
+function SelectFilterablePreview() {
+  return (
+    <SelectFilterProvider>
+      <Select items={timezoneItems}>
+        <SelectTrigger className="w-64" aria-label="Time zone">
+          <SelectValue placeholder="Select a time zone" />
+        </SelectTrigger>
+        <SelectContent
+          search={<SelectSearch placeholder="Search time zones" aria-label="Search time zones" />}
+          empty="No time zones found."
+        >
+          {timezones.map((group) => (
+            <SelectGroup key={group.region}>
+              <SelectLabel>{group.region}</SelectLabel>
+              {group.zones.map((zone) => (
+                <SelectItem key={zone.value} value={zone.value}>
+                  {zone.label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          ))}
+        </SelectContent>
+      </Select>
+    </SelectFilterProvider>
+  )
+}
+
+const labels = [
+  { value: "bug", label: "Bug" },
+  { value: "feature", label: "Feature" },
+  { value: "docs", label: "Documentation" },
+  { value: "a11y", label: "Accessibility" },
+  { value: "perf", label: "Performance" },
+  { value: "design", label: "Design" },
+  { value: "good-first-issue", label: "Good first issue" },
+]
+
+function SelectFilterableMultiplePreview() {
+  const [value, setValue] = React.useState<string[]>(["a11y"])
+
+  return (
+    <div className="flex flex-col gap-2">
+      <SelectFilterProvider autoHighlight>
+        <Select multiple items={labels} value={value} onValueChange={setValue}>
+          <SelectTrigger className="w-64" aria-label="Labels">
+            <SelectValue>
+              {(selected: string[]) =>
+                selected.length === 0
+                  ? "Add labels"
+                  : selected.length === 1
+                    ? labels.find((item) => item.value === selected[0])?.label
+                    : `${selected.length} labels`
+              }
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent
+            search={<SelectSearch placeholder="Filter labels" aria-label="Filter labels" />}
+            empty="No labels match."
+          >
+            {labels.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </SelectFilterProvider>
+      <p className="text-xs text-muted-foreground">
+        Selected: {value.length ? value.join(", ") : "none"}
+      </p>
+    </div>
+  )
+}
+
 export const selectPreviewMap: Record<string, React.ComponentType> = {
+  "select-filterable": SelectFilterablePreview,
+  "select-filterable-multiple": SelectFilterableMultiplePreview,
   select: SelectPreview,
   "selection-system": Phase3SystemPreview,
   "select-demo": SelectPreview,
