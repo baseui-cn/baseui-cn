@@ -322,6 +322,15 @@ export const componentMeta = {
     deps: ["@base-ui/react", "class-variance-authority"],
     registryDeps: ["utils"],
   }),
+  "password-field": defineEntry("password-field", {
+    section: "Form",
+    description: "A password input with a built-in show and hide toggle.",
+    tags: ["form", "primitive", "interactive"],
+    badge: "Preview",
+    baseUIPrimitive: "PasswordField",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils"],
+  }),
   "date-picker": defineEntry("date-picker", {
     section: "Form",
     description:
