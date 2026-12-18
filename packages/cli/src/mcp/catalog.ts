@@ -80,6 +80,7 @@ const ALIASES: Record<string, string[]> = {
   datagrid: ["data-grid", "table"],
   grid: ["data-grid"],
   calendar: ["date-picker"],
+  list: ["listbox"],
   otp: ["otp-field"],
   pin: ["otp-field"],
   palette: ["command"],
