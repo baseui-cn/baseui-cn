@@ -24,6 +24,7 @@ import { cacheLife } from "next/cache"
 import { siteConfig } from "@/lib/site-config"
 import { TrackComponentView } from "@/components/shared/track-page-view"
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Skeleton } from "@/components/ui/skeleton"
 import { source } from "@/lib/source"
 
 type TocItem = { title: string; url: string; depth: number; items?: TocItem[] }
@@ -166,12 +167,33 @@ export default function ComponentPage({ params }: { params: Promise<{ slug: stri
   )
 }
 
+// Shaped like the page it stands in for: title, actions, description, preview
+// and the Installation section.
 function ComponentPageFallback() {
   return (
-    <div className="mx-auto w-full max-w-[80ch]" aria-busy="true">
-      <div className="h-9 w-48 animate-pulse rounded-md bg-muted" />
-      <div className="mt-3 h-5 w-full max-w-md animate-pulse rounded-md bg-muted" />
-      <div className="mt-8 h-72 w-full animate-pulse rounded-xl bg-muted" />
+    <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_13rem] xl:gap-10">
+      <div className="mx-auto w-full max-w-[80ch] min-w-0" aria-busy="true" aria-label="Loading">
+        <div className="mb-8">
+          <div className="flex items-start justify-between gap-3">
+            <Skeleton className="h-9 w-40 sm:h-10" />
+            <div className="flex shrink-0 gap-2 pt-0.5 sm:pt-1">
+              <Skeleton className="size-9" />
+              <Skeleton className="hidden h-9 w-36 sm:block" />
+            </div>
+          </div>
+          <Skeleton className="mt-3 h-5 w-full max-w-md" />
+          <Skeleton className="mt-2 h-5 w-2/3 max-w-sm" />
+        </div>
+        <Skeleton className="h-80 w-full rounded-xl" />
+        <Skeleton className="mt-12 h-7 w-36" />
+        <Skeleton className="mt-4 h-28 w-full rounded-xl" />
+      </div>
+      <div className="hidden flex-col gap-3 pt-2 xl:flex" aria-hidden="true">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-3 w-32" />
+        <Skeleton className="h-3 w-28" />
+        <Skeleton className="h-3 w-20" />
+      </div>
     </div>
   )
 }
