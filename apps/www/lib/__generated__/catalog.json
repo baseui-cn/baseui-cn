@@ -468,6 +468,40 @@
       "baseUIPrimitive": "OTPField"
     },
     {
+      "name": "listbox",
+      "type": "component",
+      "section": "Form",
+      "label": "Listbox",
+      "description": "An always-visible list of options for single or multiple selection.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "version": "1.10.0",
+      "exportName": "Listbox",
+      "installedPath": "components/ui/listbox.tsx",
+      "badge": "Preview",
+      "baseUIPrimitive": "Listbox"
+    },
+    {
+      "name": "password-field",
+      "type": "component",
+      "section": "Form",
+      "label": "Password Field",
+      "description": "A password input with a built-in show and hide toggle.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "version": "1.10.0",
+      "exportName": "PasswordField",
+      "installedPath": "components/ui/password-field.tsx",
+      "badge": "Preview",
+      "baseUIPrimitive": "PasswordField"
+    },
+    {
       "name": "date-picker",
       "type": "component",
       "section": "Form",
@@ -1205,6 +1239,16 @@
           "name": "otp-field",
           "label": "Otp Field",
           "badge": "Stable"
+        },
+        {
+          "name": "listbox",
+          "label": "Listbox",
+          "badge": "Preview"
+        },
+        {
+          "name": "password-field",
+          "label": "Password Field",
+          "badge": "Preview"
         },
         {
           "name": "date-picker",

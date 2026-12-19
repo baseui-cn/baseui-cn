@@ -1,5 +1,10 @@
 "use client"
 
+import "@/styles/globals.css"
+import { Button } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/blocks"
+import { TriangleAlertIcon } from "lucide-react"
+
 export default function GlobalError({
   reset,
 }: {
@@ -7,12 +12,15 @@ export default function GlobalError({
   reset: () => void
 }) {
   return (
-    <html>
-      <body>
-        <div style={{ padding: 40, fontFamily: "monospace" }}>
-          <h2>Something went wrong</h2>
-          <button onClick={() => reset()}>Try again</button>
-        </div>
+    <html lang="en">
+      <body className="flex min-h-screen items-center justify-center bg-background text-foreground antialiased">
+        <EmptyState
+          size="lg"
+          icon={<TriangleAlertIcon size={24} aria-hidden="true" />}
+          title="Something went wrong"
+          description="The page hit an unexpected error. Try again, or reload the page."
+          action={<Button onClick={() => reset()}>Try again</Button>}
+        />
       </body>
     </html>
   )

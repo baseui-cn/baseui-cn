@@ -5,7 +5,7 @@
   "section": "Layout",
   "description": "A composable app sidebar that collapses to an icon rail on desktop and opens as a Base UI Drawer on phones.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "sidebar.tsx",

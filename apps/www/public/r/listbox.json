@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "baseui-cn (https://baseui-cn.com)",
+  "name": "listbox",
+  "type": "registry:ui",
+  "title": "Listbox",
+  "description": "An always-visible list of options for single or multiple selection.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://baseui-cn.com/r/utils.json",
+    "https://baseui-cn.com/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/baseui-cn/ui/listbox.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ListboxPreview as ListboxPrimitive } from \"@base-ui/react/listbox\"\nimport { CheckIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype ClassName<State> = string | ((state: State) => string | undefined) | undefined\n\nfunction resolveClassName<State>(className: ClassName<State>, state: State) {\n  return typeof className === \"function\" ? className(state) : className\n}\n\n/** Holds the value and selection mode. Renders no element. */\nconst Listbox = ListboxPrimitive.Root\n\nfunction ListboxLabel({ className, ...props }: ListboxPrimitive.Label.Props) {\n  return (\n    <ListboxPrimitive.Label\n      data-slot=\"listbox-label\"\n      className={(state) =>\n        cn(\"mb-2 text-sm/5 font-medium text-foreground\", resolveClassName(className, state))\n      }\n      {...props}\n    />\n  )\n}\n\nfunction ListboxList({ className, ...props }: ListboxPrimitive.List.Props) {\n  return (\n    <ListboxPrimitive.List\n      data-slot=\"listbox\"\n      className={(state) =>\n        cn(\n          \"box-border flex max-h-72 w-full min-w-0 flex-col gap-px overflow-y-auto overscroll-contain rounded-lg border border-input bg-background p-1 text-foreground scroll-py-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-[[data-highlighted]:focus-visible]:border-ring forced-colors:focus-visible:outline-[Highlight] data-[orientation=horizontal]:max-h-none data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[disabled]:cursor-not-allowed data-[disabled]:bg-muted data-[disabled]:opacity-60\",\n          resolveClassName(className, state)\n        )\n      }\n      {...props}\n    />\n  )\n}\n\nfunction ListboxItem({ className, children, ...props }: ListboxPrimitive.Item.Props) {\n  return (\n    <ListboxPrimitive.Item\n      data-slot=\"listbox-item\"\n      className={(state) =>\n        cn(\n          \"group/option box-border flex min-h-8 w-full min-w-0 cursor-default items-center gap-2 rounded-[max(0px,calc(var(--radius)-2px))] px-2 py-1.5 text-sm/5 wrap-anywhere outline-none select-none pointer-coarse:min-h-11 [&_:where(svg:not([class*='size-']))]:size-4 [&_svg]:shrink-0 [&_svg]:pointer-events-none data-[highlighted]:bg-muted data-[selected]:font-medium data-[disabled]:pointer-events-none data-[disabled]:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:data-[highlighted]:outline-2 forced-colors:data-[highlighted]:outline-[Highlight] [[data-orientation=horizontal]>&]:w-auto [[data-orientation=horizontal]>&]:shrink-0\",\n          resolveClassName(className, state)\n        )\n      }\n      {...props}\n    >\n      <span className=\"flex min-w-0 flex-1 items-center gap-2\">{children}</span>\n      <ListboxPrimitive.ItemIndicator\n        data-slot=\"listbox-item-indicator\"\n        keepMounted\n        className=\"ms-auto flex size-4 shrink-0 items-center justify-center text-primary opacity-0 transition-opacity duration-100 data-[selected]:opacity-100 motion-reduce:transition-none [&_svg]:size-3.5\"\n      >\n        <CheckIcon aria-hidden=\"true\" />\n      </ListboxPrimitive.ItemIndicator>\n    </ListboxPrimitive.Item>\n  )\n}\n\nfunction ListboxGroup({ className, ...props }: ListboxPrimitive.Group.Props) {\n  return (\n    <ListboxPrimitive.Group\n      data-slot=\"listbox-group\"\n      className={(state) => cn(\"[&+&]:mt-1\", resolveClassName(className, state))}\n      {...props}\n    />\n  )\n}\n\nfunction ListboxGroupLabel({ className, ...props }: ListboxPrimitive.GroupLabel.Props) {\n  return (\n    <ListboxPrimitive.GroupLabel\n      data-slot=\"listbox-group-label\"\n      className={(state) =>\n        cn(\"px-2 py-1.5 text-xs/4.5 font-medium text-muted-foreground\", resolveClassName(className, state))\n      }\n      {...props}\n    />\n  )\n}\n\nexport { Listbox, ListboxGroup, ListboxGroupLabel, ListboxItem, ListboxLabel, ListboxList, ListboxPrimitive }\n"
+    }
+  ],
+  "categories": [
+    "form",
+    "form",
+    "primitive",
+    "interactive"
+  ],
+  "meta": {
+    "docs": "https://baseui-cn.com/docs/components/listbox",
+    "baseUIPrimitive": "Listbox"
+  }
+}

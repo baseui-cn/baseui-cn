@@ -5,7 +5,7 @@
   "section": "Overlays",
   "description": "A card that appears on hover to preview linked content.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "preview-card.tsx",

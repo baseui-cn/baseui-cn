@@ -32,7 +32,7 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
       href: "/docs/components/button",
       active: pathname.startsWith("/docs/components") && !isBlock && !isAi,
     },
-    { label: "AI", href: "/#ai", active: isAi },
+    { label: "AI Chat", href: "/#ai", active: isAi },
     ...(firstBlock ? [{ label: "Blocks", href: "/#blocks", active: isBlock && !isAi }] : []),
   ]
 
