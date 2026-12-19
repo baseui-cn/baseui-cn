@@ -43,7 +43,6 @@ const display = Schibsted_Grotesk({
   variable: "--font-display",
 })
 
-export const dynamic = "force-dynamic"
 
 const homeKeywords = [
   "base ui components",
