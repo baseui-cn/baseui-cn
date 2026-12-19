@@ -44,6 +44,7 @@ import { progressPreviewMap } from "@/components/previews/progress-previews"
 import { radioGroupPreviewMap } from "@/components/previews/radio-group-previews"
 import { scrollAreaPreviewMap } from "@/components/previews/scroll-area-previews"
 import { selectPreviewMap } from "@/components/previews/select-previews"
+import { selectFilterPreviewMap } from "@/components/previews/select-filter-previews"
 import { sidebarPreviewMap } from "@/components/previews/sidebar-previews"
 import { separatorPreviewMap } from "@/components/previews/separator-previews"
 import { skeletonPreviewMap } from "@/components/previews/skeleton-previews"
@@ -92,6 +93,7 @@ export const previewMap: Record<string, ComponentType> = {
   ...passwordFieldPreviewMap,
   ...radioGroupPreviewMap,
   ...selectPreviewMap,
+  ...selectFilterPreviewMap,
   ...sliderPreviewMap,
   ...switchPreviewMap,
   ...textareaPreviewMap,
