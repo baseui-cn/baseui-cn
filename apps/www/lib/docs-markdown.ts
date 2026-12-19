@@ -1,9 +1,15 @@
 import { readFile } from "fs/promises"
+import { cacheLife } from "next/cache"
 import { join } from "path"
 
 const GENERATED_DIR = join(process.cwd(), "lib/__generated__")
 
+// These files are generated before the build, so their contents only change
+// with a deploy. Caching the reads lets pages that use them prerender.
 async function readJson(file: string): Promise<Record<string, string>> {
+  "use cache"
+  cacheLife("max")
+
   try {
     return JSON.parse(await readFile(join(GENERATED_DIR, file), "utf-8"))
   } catch {

@@ -3,7 +3,7 @@ import {
   ComponentPaginationButtons,
 } from "@/components/docs/component-pagination"
 import { notFound } from "next/navigation"
-import { Fragment } from "react"
+import { Fragment, Suspense } from "react"
 import type React from "react"
 import { mdxComponents, Callout } from "@/components/docs/mdx-components"
 import { CodeBlock } from "@/components/docs/code-block"
@@ -20,6 +20,7 @@ import { ComponentPreviewMdx } from "@/components/docs/component-preview-mdx"
 import { ComponentSource } from "@/components/docs/component-source"
 import { DocsActionsMenu } from "@/components/docs/docs-actions-menu"
 import type { Metadata } from "next"
+import { cacheLife } from "next/cache"
 import { siteConfig } from "@/lib/site-config"
 import { TrackComponentView } from "@/components/shared/track-page-view"
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -150,11 +151,36 @@ function TabsContentMdx(props: React.ComponentProps<typeof TabsContent>) {
   return <TabsContent {...props} />
 }
 
-export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const page = source.getPage([slug])
+// The slug is read inside Suspense so a client navigation between component
+// pages can show the fallback at once instead of waiting on the server. Every
+// page is listed in generateStaticParams, so direct visits still get the full
+// page as static HTML.
+export default function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<ComponentPageFallback />}>
+      {params.then(({ slug }) => {
+        if (!source.getPage([slug])) notFound()
+        return <ComponentDoc slug={slug} />
+      })}
+    </Suspense>
+  )
+}
 
-  if (!page) notFound()
+function ComponentPageFallback() {
+  return (
+    <div className="mx-auto w-full max-w-[80ch]" aria-busy="true">
+      <div className="h-9 w-48 animate-pulse rounded-md bg-muted" />
+      <div className="mt-3 h-5 w-full max-w-md animate-pulse rounded-md bg-muted" />
+      <div className="mt-8 h-72 w-full animate-pulse rounded-xl bg-muted" />
+    </div>
+  )
+}
+
+async function ComponentDoc({ slug }: { slug: string }) {
+  "use cache"
+  cacheLife("max")
+
+  const page = source.getPage([slug])!
   const docsPage = page as typeof page & { data: DocsPageData }
 
   const comp = getComponent(slug)
