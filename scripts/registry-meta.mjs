@@ -322,6 +322,15 @@ export const componentMeta = {
     deps: ["@base-ui/react", "class-variance-authority"],
     registryDeps: ["utils"],
   }),
+  listbox: defineEntry("listbox", {
+    section: "Form",
+    description: "An always-visible list of options for single or multiple selection.",
+    tags: ["form", "primitive", "interactive"],
+    badge: "Preview",
+    baseUIPrimitive: "Listbox",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils"],
+  }),
   "password-field": defineEntry("password-field", {
     section: "Form",
     description: "A password input with a built-in show and hide toggle.",

@@ -87,6 +87,7 @@ const phaseTwo = [
   "number-field",
   "slider",
   "otp-field",
+  "listbox",
   "password-field",
   "toggle",
   "toggle-group",
