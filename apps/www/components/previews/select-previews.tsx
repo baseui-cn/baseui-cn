@@ -62,8 +62,9 @@ function SelectLabelingPreview() {
         </Select>
         <FieldDescription>Applies to every page.</FieldDescription>
       </Field>
+      {/* mt-6.5 is the label's line height plus the field gap, so both triggers line up. */}
       <Select items={themes}>
-        <SelectTrigger className="w-40" aria-label="Theme">
+        <SelectTrigger className="mt-6.5 w-40" aria-label="Theme">
           <SelectValue placeholder="Theme" />
         </SelectTrigger>
         <SelectContent>
