@@ -448,7 +448,7 @@ function DataGrid<TData extends RowData, TFeature extends string = string>({
 function DataGridFeatureControls<TFeature extends string>({
   features,
   onFeatureChange,
-  label = "Table features",
+  label = "Data Grid features",
   helpText = "Enable or disable features to customize the table.",
   className,
 }: DataGridFeatureControlsConfig<TFeature>) {
@@ -470,7 +470,7 @@ function DataGridFeatureControls<TFeature extends string>({
   const ungroupedFeatures = features.filter((feature) => !groupedIds.has(feature.id))
 
   return (
-    <div className={cn("flex items-center gap-1.5 border-b px-4 py-3", className)}>
+    <div className={cn("flex items-center justify-end gap-1.5 border-b px-4 py-3", className)}>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -481,7 +481,7 @@ function DataGridFeatureControls<TFeature extends string>({
             </Button>
           }
         />
-        <DropdownMenuContent align="start" className="w-64">
+        <DropdownMenuContent align="end" className="w-64">
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2 pb-1">
               <span>{label}</span>
