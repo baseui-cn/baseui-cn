@@ -158,6 +158,57 @@ function MessageAvatarPreview() {
   )
 }
 
+function MessageTailPreview() {
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-4">
+      <Message from="user">
+        <MessageBody className="gap-1">
+          <MessageContent tail="top">We are working on enhanced encryption for chats</MessageContent>
+        </MessageBody>
+      </Message>
+      <Message from="assistant">
+        <MessageAvatar name="Alec Pinzon" />
+        <MessageBody className="gap-1">
+          <MessageContent tail="top" variant="bubble">
+            Great, thank you!
+          </MessageContent>
+          <MessageContent variant="bubble">When can we try it?</MessageContent>
+        </MessageBody>
+      </Message>
+      <Message from="user">
+        <MessageBody className="gap-1">
+          <MessageContent tail="top">It ships to the beta group on Monday.</MessageContent>
+          <MessageContent>I will send you an invite.</MessageContent>
+        </MessageBody>
+      </Message>
+    </div>
+  )
+}
+
+function MessageTailBottomPreview() {
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-4">
+      <Message from="assistant">
+        <MessageBody className="gap-1">
+          <MessageContent variant="bubble">Hey!</MessageContent>
+          <MessageContent variant="bubble">You there?</MessageContent>
+          <MessageContent tail="bottom" variant="bubble">
+            Hello, how is it going?
+          </MessageContent>
+        </MessageBody>
+      </Message>
+      <Message from="user">
+        <MessageBody className="gap-1">
+          <MessageContent className="data-[variant=bubble]:bg-primary data-[variant=bubble]:text-primary-foreground">Great, thanks!</MessageContent>
+          <MessageContent className="data-[variant=bubble]:bg-primary data-[variant=bubble]:text-primary-foreground" tail="bottom">
+            How about you?
+          </MessageContent>
+        </MessageBody>
+      </Message>
+    </div>
+  )
+}
+
 const longConversation = [
   "What changed in the latest release?",
   "The Drawer is now stable, Select and Combobox work inside it, and the CLI can add AI components.",
@@ -731,6 +782,8 @@ export const aiPreviewMap: Record<string, React.ComponentType> = {
   message: MessagePreview,
   "message-demo": MessagePreview,
   "message-avatar": MessageAvatarPreview,
+  "message-tail": MessageTailPreview,
+  "message-tail-bottom": MessageTailBottomPreview,
   "message-scroller": MessageScrollerPreview,
   "message-scroller-demo": MessageScrollerPreview,
   "prompt-input": PromptInputPreview,

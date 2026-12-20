@@ -67,7 +67,7 @@ export function MessageBody({ className, ...props }: React.ComponentProps<"div">
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-1 flex-col gap-1.5 group-data-[from=user]/message:items-end",
+        "flex min-w-0 flex-1 flex-col gap-1.5 group-data-[from=user]/message:items-end has-[>[data-tail]]:ps-2.5 group-data-[from=user]/message:has-[>[data-tail]]:ps-0 group-data-[from=user]/message:has-[>[data-tail]]:pe-2.5",
         className
       )}
       data-slot="message-body"
@@ -82,11 +82,19 @@ export interface MessageContentProps extends React.ComponentProps<"div"> {
    * Defaults to `bubble` for user messages and `plain` for the assistant.
    */
   variant?: "bubble" | "plain"
+  /**
+   * Draws a tail on a bubble, pointing at the sender's side. Put `"top"` on the first
+   * bubble of a group, or `"bottom"` on the last. The tail takes the bubble's background,
+   * so it follows the theme and any color you set.
+   */
+  tail?: "top" | "bottom"
 }
 
-export function MessageContent({ className, variant, ...props }: MessageContentProps) {
+export function MessageContent({ className, variant, tail, ...props }: MessageContentProps) {
   const from = React.useContext(MessageContext)
   const resolvedVariant = variant ?? (from === "user" ? "bubble" : "plain")
+  const tailSide = from === "user" ? "end" : "start"
+  const hasTail = Boolean(tail) && resolvedVariant === "bubble"
   return (
     <div
       className={cn(
@@ -94,9 +102,27 @@ export function MessageContent({ className, variant, ...props }: MessageContentP
         "data-[variant=bubble]:w-fit data-[variant=bubble]:max-w-[min(100%,--spacing(140))] data-[variant=bubble]:rounded-2xl data-[variant=bubble]:bg-secondary data-[variant=bubble]:px-4 data-[variant=bubble]:py-2.5 data-[variant=bubble]:text-secondary-foreground",
         "group-data-[from=user]/message:data-[variant=bubble]:rounded-se-md group-data-[from=assistant]/message:data-[variant=bubble]:rounded-ss-md",
         "group-data-[from=system]/message:text-muted-foreground",
+        hasTail && [
+          "relative before:pointer-events-none before:absolute before:h-5 before:w-2.5 before:[background:inherit] rtl:before:-scale-x-100",
+          tailSide === "start" ? "before:-start-2.5" : "before:-end-2.5",
+          tail === "top" ? "before:top-0" : "before:bottom-0",
+          tailSide === "start" &&
+            tail === "top" &&
+            "rounded-ss-none! before:[mask-image:radial-gradient(100%_100%_at_0_100%,transparent_96%,black_100%)]",
+          tailSide === "end" &&
+            tail === "top" &&
+            "rounded-se-none! before:[mask-image:radial-gradient(100%_100%_at_100%_100%,transparent_96%,black_100%)]",
+          tailSide === "start" &&
+            tail === "bottom" &&
+            "rounded-ss-2xl! rounded-es-none! before:[mask-image:radial-gradient(100%_100%_at_0_0,transparent_96%,black_100%)]",
+          tailSide === "end" &&
+            tail === "bottom" &&
+            "rounded-se-2xl! rounded-ee-none! before:[mask-image:radial-gradient(100%_100%_at_100%_0,transparent_96%,black_100%)]",
+        ],
         className
       )}
       data-slot="message-content"
+      data-tail={hasTail ? tail : undefined}
       data-variant={resolvedVariant}
       {...props}
     />
