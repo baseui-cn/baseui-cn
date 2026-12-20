@@ -80,10 +80,17 @@ export const metadata: Metadata = {
 
 const componentCount = components.filter((c) => c.type === "component").length
 const blockCount = components.filter((c) => c.type === "block").length
-const aiCards = ["reasoning", "tool", "trace", "question-prompt", "prompt-input", "code-block"]
+const aiCardOverrides: Record<string, { preview?: string; description?: string }> = {
+  message: {
+    preview: "message-tail-bottom",
+    description: "Chat bubbles with an optional tail, avatars, actions and a loading state.",
+  },
+}
+
+const aiCards = ["message", "reasoning", "tool", "trace", "question-prompt", "prompt-input"]
   .map((name) => components.find((item) => item.name === name))
   .filter((item) => item !== undefined)
-  .map(({ name, label, description }) => ({ name, label, description }))
+  .map(({ name, label, description }) => ({ name, label, description, ...aiCardOverrides[name] }))
 
 const homeFaqs = [
   {
@@ -210,8 +217,8 @@ export default async function HomePage() {
             <AiComponentGrid items={aiCards} />
             <p className="lp-section-note">
               <span>
-                Plus Message, Message Scroller, Model Selector and Suggestion. All free and open
-                source.
+                Plus Code Block, Message Scroller, Model Selector and Suggestion. All free and
+                open source.
               </span>
             </p>
           </div>

@@ -123,7 +123,7 @@ export function HomeAgentRun({ className }: { className?: string }) {
         >
           <Message from="user">
             <MessageBody>
-              <MessageContent>{prompt}</MessageContent>
+              <MessageContent tail="top">{prompt}</MessageContent>
             </MessageBody>
           </Message>
           {shown >= 0 ? (

@@ -662,17 +662,27 @@ export function AiChatBlock({ className, transport: transportProp }: AiChatBlock
                 return (
                   <Message from="user" key={message.id}>
                     <MessageBody>
-                      {message.parts.map((part, index) =>
-                        part.type === "file" ? (
-                          <MessageContent className="text-xs" key={index}>
-                            📎 {part.filename}
-                          </MessageContent>
-                        ) : part.type === "text" ? (
-                          <MessageContent className="whitespace-pre-wrap" key={index}>
-                            {part.text}
-                          </MessageContent>
-                        ) : null
-                      )}
+                      {message.parts
+                        .filter((part) => part.type === "file" || part.type === "text")
+                        .map((part, index) =>
+                          part.type === "file" ? (
+                            <MessageContent
+                              className="text-xs"
+                              key={index}
+                              tail={index === 0 ? "top" : undefined}
+                            >
+                              📎 {part.filename}
+                            </MessageContent>
+                          ) : (
+                            <MessageContent
+                              className="whitespace-pre-wrap"
+                              key={index}
+                              tail={index === 0 ? "top" : undefined}
+                            >
+                              {part.text}
+                            </MessageContent>
+                          )
+                        )}
                     </MessageBody>
                   </Message>
                 )
