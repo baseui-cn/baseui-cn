@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache"
 import { siteConfig } from "@/lib/site-config"
 
 const repo = new URL(siteConfig.github).pathname.replace(/^\/|\/$/g, "")
@@ -7,10 +8,12 @@ const repo = new URL(siteConfig.github).pathname.replace(/^\/|\/$/g, "")
  * can't be reached, so the header falls back to a plain GitHub link.
  */
 export async function getGitHubStars(): Promise<number | null> {
+  "use cache"
+  cacheLife("hours")
+
   try {
     const response = await fetch(`https://api.github.com/repos/${repo}`, {
       headers: { Accept: "application/vnd.github+json" },
-      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(3000),
     })
     if (!response.ok) return null

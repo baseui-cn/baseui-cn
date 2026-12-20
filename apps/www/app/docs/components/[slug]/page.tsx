@@ -3,7 +3,7 @@ import {
   ComponentPaginationButtons,
 } from "@/components/docs/component-pagination"
 import { notFound } from "next/navigation"
-import { Fragment } from "react"
+import { Fragment, Suspense } from "react"
 import type React from "react"
 import { mdxComponents, Callout } from "@/components/docs/mdx-components"
 import { CodeBlock } from "@/components/docs/code-block"
@@ -20,9 +20,11 @@ import { ComponentPreviewMdx } from "@/components/docs/component-preview-mdx"
 import { ComponentSource } from "@/components/docs/component-source"
 import { DocsActionsMenu } from "@/components/docs/docs-actions-menu"
 import type { Metadata } from "next"
+import { cacheLife } from "next/cache"
 import { siteConfig } from "@/lib/site-config"
 import { TrackComponentView } from "@/components/shared/track-page-view"
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Skeleton } from "@/components/ui/skeleton"
 import { source } from "@/lib/source"
 
 type TocItem = { title: string; url: string; depth: number; items?: TocItem[] }
@@ -150,11 +152,57 @@ function TabsContentMdx(props: React.ComponentProps<typeof TabsContent>) {
   return <TabsContent {...props} />
 }
 
-export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const page = source.getPage([slug])
+// The slug is read inside Suspense so a client navigation between component
+// pages can show the fallback at once instead of waiting on the server. Every
+// page is listed in generateStaticParams, so direct visits still get the full
+// page as static HTML.
+export default function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<ComponentPageFallback />}>
+      {params.then(({ slug }) => {
+        if (!source.getPage([slug])) notFound()
+        return <ComponentDoc slug={slug} />
+      })}
+    </Suspense>
+  )
+}
 
-  if (!page) notFound()
+// Shaped like the page it stands in for: title, actions, description, preview
+// and the Installation section.
+function ComponentPageFallback() {
+  return (
+    <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_13rem] xl:gap-10">
+      <div className="mx-auto w-full max-w-[80ch] min-w-0" aria-busy="true" aria-label="Loading">
+        <div className="mb-8">
+          <div className="flex items-start justify-between gap-3">
+            <Skeleton className="h-9 w-40 sm:h-10" />
+            <div className="flex shrink-0 gap-2 pt-0.5 sm:pt-1">
+              <Skeleton className="size-9" />
+              <Skeleton className="hidden h-9 w-36 sm:block" />
+            </div>
+          </div>
+          <Skeleton className="mt-3 h-5 w-full max-w-md" />
+          <Skeleton className="mt-2 h-5 w-2/3 max-w-sm" />
+        </div>
+        <Skeleton className="h-80 w-full rounded-xl" />
+        <Skeleton className="mt-12 h-7 w-36" />
+        <Skeleton className="mt-4 h-28 w-full rounded-xl" />
+      </div>
+      <div className="hidden flex-col gap-3 pt-2 xl:flex" aria-hidden="true">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-3 w-32" />
+        <Skeleton className="h-3 w-28" />
+        <Skeleton className="h-3 w-20" />
+      </div>
+    </div>
+  )
+}
+
+async function ComponentDoc({ slug }: { slug: string }) {
+  "use cache"
+  cacheLife("max")
+
+  const page = source.getPage([slug])!
   const docsPage = page as typeof page & { data: DocsPageData }
 
   const comp = getComponent(slug)

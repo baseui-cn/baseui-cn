@@ -1,0 +1,107 @@
+---
+title: Listbox
+description: An always-visible list of options for single or multiple selection.
+component: true
+---
+
+<ComponentPreview name="listbox-demo" />
+
+Listbox is a Base UI preview component (added in Base UI 1.10.0). Its API may still change in a minor Base UI release. Use it when the options should stay on screen; use [Select](/docs/components/select) or [Combobox](/docs/components/combobox) when they belong in a popup.
+
+## Installation
+
+<InstallTabs slug="listbox" addCmd="baseui-cn add listbox" />
+
+## Usage
+
+```tsx
+import { Listbox, ListboxItem, ListboxLabel, ListboxList } from "@/components/ui/listbox"
+```
+
+```tsx
+<Listbox defaultValue="us-east">
+  <ListboxLabel>Deploy region</ListboxLabel>
+  <ListboxList>
+    <ListboxItem value="us-east">US East</ListboxItem>
+    <ListboxItem value="eu-central">EU Central</ListboxItem>
+  </ListboxList>
+</Listbox>
+```
+
+Arrow keys move through the options, Home and End jump to the ends, and typing a letter jumps to a matching option. Space or Enter selects.
+
+## Examples
+
+### Multiple selection
+
+With `multiple`, each option toggles on its own.
+
+<ComponentPreview name="listbox-multiple" />
+
+### Opt-in multiple selection
+
+With `multiple="opt-in"`, a click replaces the selection and holding a modifier key adds to it, like a file manager.
+
+<ComponentPreview name="listbox-opt-in" />
+
+### Groups
+
+<ComponentPreview name="listbox-groups" />
+
+### Horizontal
+
+Set `orientation="horizontal"` for a row of options navigated with Left and Right. `activateOnFocus` selects as focus moves.
+
+<ComponentPreview name="listbox-horizontal" />
+
+### Sortable list
+
+Combine Listbox with `@dnd-kit` to reorder items. Only the grip starts a drag, so clicks and the arrow keys keep working as usual, and Alt+Up / Alt+Down moves the highlighted item from the keyboard.
+
+<ComponentPreview name="listbox-sortable" />
+
+### Transfer between two lists
+
+Two opt-in multiple listboxes share one drag context. Drag items across, double-click one, or select several and use the buttons. Handy for column pickers, permissions and playlist builders.
+
+<ComponentPreview name="listbox-transfer" />
+
+### Searchable
+
+Filter the options with an `Input` above the list. The selection is kept while options are hidden.
+
+<ComponentPreview name="listbox-searchable" />
+
+### Rich options
+
+Items can hold any layout. Set `label` so typeahead matches the plan name.
+
+<ComponentPreview name="listbox-rich-options" />
+
+The drag-and-drop examples use [`@dnd-kit/core`](https://dndkit.com) and `@dnd-kit/sortable`, which you install yourself; the `listbox` component does not depend on them.
+
+## API
+
+### Listbox
+
+Base UI's `Listbox.Root`. It renders no element.
+
+| Prop              | Type                           | Default      | Description                                                    |
+| ----------------- | ------------------------------ | ------------ | -------------------------------------------------------------- |
+| `value`           | `Value \| Value[] \| null`     | -            | Controlled selection                                           |
+| `defaultValue`    | `Value \| Value[] \| null`     | -            | Initial selection                                              |
+| `onValueChange`   | `(value, eventDetails) => void`| -            | Called when the selection changes                              |
+| `multiple`        | `boolean \| "opt-in"`          | `false`      | Selection mode                                                 |
+| `activateOnFocus` | `boolean`                      | `false`      | Select the option that receives focus from the keyboard        |
+| `orientation`     | `"vertical" \| "horizontal"`   | `"vertical"` | Arrow-key direction                                            |
+| `disabled`        | `boolean`                      | `false`      | Disables the whole listbox                                     |
+
+### Parts
+
+| Part                | Renders | Notes                                                        |
+| ------------------- | ------- | ------------------------------------------------------------ |
+| `ListboxLabel`      | `<div>` | Linked to the list automatically                             |
+| `ListboxList`       | `<div>` | The bordered, scrollable list (`role="listbox"`)             |
+| `ListboxItem`       | `<div>` | Takes `value`, `disabled` and `label` (typeahead text). Shows a check when selected |
+| `ListboxGroup`      | `<div>` | Groups related options                                       |
+| `ListboxGroupLabel` | `<div>` | Label for a group                                            |

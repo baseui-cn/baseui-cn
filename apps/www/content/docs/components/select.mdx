@@ -8,12 +8,6 @@ links:
 
 <ComponentPreview name="select-demo" />
 
-## System specimen
-
-The selection and search family shares control geometry, popup surfaces and option rows. Select and Combobox keep persistent selection checks while the highlighted row marks transient keyboard navigation. This specimen includes async results, loading, empty states, chips, Command content, and a 500-project list.
-
-<ComponentPreview name="selection-system" />
-
 ## Installation
 
 <CodeTabs>
@@ -56,62 +50,173 @@ npm install @base-ui/react lucide-react
 ```tsx
 import {
   Select,
+  SelectContent,
+  SelectItem,
   SelectTrigger,
   SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectLabel,
-  SelectItem,
-  SelectSeparator,
 } from "@/components/ui/select"
+import { Field, FieldLabel } from "@/components/ui/field"
 ```
 
 ```tsx
-<Select>
-  <SelectTrigger>
-    <SelectValue placeholder="Select a framework" />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectGroup>
-      <SelectLabel>Frameworks</SelectLabel>
-      <SelectItem value="next">Next.js</SelectItem>
-      <SelectItem value="remix">Remix</SelectItem>
-    </SelectGroup>
-  </SelectContent>
-</Select>
+const fonts = [
+  { value: "sans", label: "Sans-serif" },
+  { value: "serif", label: "Serif" },
+]
+
+<Field>
+  <FieldLabel>Font</FieldLabel>
+  <Select items={fonts} defaultValue="sans">
+    <SelectTrigger>
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent>
+      {fonts.map((font) => (
+        <SelectItem key={font.value} value={font.value}>
+          {font.label}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+</Field>
+```
+
+Pass `items` to `Select` so the trigger can show the label of the selected value, even before the popup has opened.
+
+## Usage guidelines
+
+- **Pick from a fixed list.** Use Select when people choose from known options. Use [Combobox](/docs/components/combobox) when typing is the main way in, or when free text is allowed.
+- **Long lists: add filtering.** Past about 10 options, wrap the select in `SelectFilterProvider` and add a search field. See [Filtering](#filtering).
+- **Always give it a name.** Put it in a `Field` with a `FieldLabel`, or set `aria-label` on `SelectTrigger`.
+- **Popup placement.** By default the popup overlaps the trigger so the selected item lines up with it. Set `alignItemWithTrigger={false}` on `SelectContent` to open it below instead. Filterable selects always open below.
+
+## Anatomy
+
+```tsx
+<SelectFilterProvider>        {/* optional, enables filtering */}
+  <Select>
+    <SelectTrigger>
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent search={<SelectSearch />} empty="No results.">
+      <SelectGroup>
+        <SelectLabel />
+        <SelectItem />
+      </SelectGroup>
+      <SelectSeparator />
+    </SelectContent>
+  </Select>
+</SelectFilterProvider>
 ```
 
 ## Examples
 
-### Basic
+### Labeling a select
 
-A simple select.
+Wrap the select in `Field` and use `FieldLabel` for a visible label. When there is no visible label, set `aria-label` on `SelectTrigger`.
 
-<ComponentPreview name="select-basic" />
+<ComponentPreview name="select-labeling" />
 
-### Controlled
+### Controlled value
 
-A controlled select.
+Use `value` and `onValueChange` to control the selection. The value is `null` when nothing is selected, and `SelectValue` shows `placeholder` until there is a value.
 
 <ComponentPreview name="select-controlled" />
 
-### With groups
+### Multiple selection
 
-Group options with `SelectGroup`.
+Add `multiple` to choose several items. The value becomes an array, and the popup stays open while you pick. Pass a function to `SelectValue` to decide how the selection reads in the trigger.
 
-<ComponentPreview name="select-with-groups" />
+<ComponentPreview name="select-multiple" />
+
+### Grouped
+
+Use `SelectGroup` with a `SelectLabel` heading, and `SelectSeparator` between groups.
+
+<ComponentPreview name="select-grouped" />
 
 ### Sizes
 
-default and sm sizes.
+`SelectTrigger` takes `size="sm"`, `"default"` or `"lg"` to line up with inputs and buttons of the same size.
 
 <ComponentPreview name="select-sizes" />
 
 ### Disabled
 
-A disabled select and disabled items.
+Set `disabled` on `Select` to disable the whole control, or on a `SelectItem` to disable one option.
 
 <ComponentPreview name="select-disabled" />
+
+## Filtering
+
+<Callout>Filtering is a Base UI preview feature (added in 1.10.0). Its API may change in a minor release.</Callout>
+
+Wrap `Select` in `SelectFilterProvider`, then pass a `SelectSearch` to the `search` prop of `SelectContent`. The search field sits at the top of the popup and gets focus when it opens. Type to narrow the items, then use the arrow keys and Enter to pick one. Pass `empty` for the message shown when nothing matches.
+
+<ComponentPreview name="select-filter" />
+
+```tsx
+<SelectFilterProvider>
+  <Select items={countries}>
+    <SelectTrigger>
+      <SelectValue placeholder="Select country" />
+    </SelectTrigger>
+    <SelectContent
+      search={<SelectSearch aria-label="Filter countries" placeholder="e.g. Japan" />}
+      empty="No countries found."
+    >
+      {countries.map((country) => (
+        <SelectItem key={country.value} value={country.value}>
+          {country.label}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+</SelectFilterProvider>
+```
+
+Give the search field an `aria-label`. A single select closes when you pick an item. A multiple select stays open and clears the search after each pick.
+
+### Matching items
+
+An item matches on all of its text. When an item holds more than its name, like an avatar or a role, set `label` so filtering and typeahead use only the name.
+
+<ComponentPreview name="select-filter-label" />
+
+```tsx
+<SelectItem value="ava" label="Ava Patel">
+  <Avatar size="xs">...</Avatar>
+  Ava Patel <span>Design</span>
+</SelectItem>
+```
+
+### Custom matching
+
+By default an item matches when its text contains the query, ignoring case and accents. Pass `filter` to `SelectFilterProvider` to change that. It receives each item's text and the query, and keeps the item when it returns `true`. Here digits match the dial code and letters match the start of a word.
+
+<ComponentPreview name="select-filter-custom" />
+
+```tsx
+function matchCountry(text: string, query: string) {
+  const q = query.toLowerCase().replace(/^\+/, "")
+  if (/^\d+$/.test(q)) return text.includes(`+${q}`)
+  return text.toLowerCase().split(/\s+/).some((word) => word.startsWith(q))
+}
+
+<SelectFilterProvider filter={matchCountry}>...</SelectFilterProvider>
+```
+
+### In a form
+
+Give `Select` a `name` and it submits with the form, as an array when `multiple` is set. Filtering never clears a selection, so hidden items still submit. `Field` handles validation and the error message.
+
+<ComponentPreview name="select-filter-form" />
+
+### Other filter options
+
+- `autoHighlight` highlights the first match as you type, so Enter picks it right away.
+- `value`, `defaultValue` and `onValueChange` on `SelectFilterProvider` control the search text (not the selected value). It resets when the popup closes.
+- Groups with no matching items are hidden automatically.
 
 ## API
 
@@ -130,3 +235,13 @@ A disabled select and disabled items.
 | `align`                | `"start" \| "center" \| "end"`           | `"center"` | Alignment relative to the trigger                                       |
 | `alignOffset`          | `number`                                 | `0`        | Offset in px along the alignment axis                                   |
 | `alignItemWithTrigger` | `boolean`                                | `true`     | Visually align the selected item inside the popup with the trigger text |
+| `search`               | `ReactNode`                              | -          | A `SelectSearch` shown above the list. Needs `SelectFilterProvider`     |
+| `empty`                | `ReactNode`                              | -          | Shown when no item matches the search                                   |
+
+### SelectFilterProvider
+
+Wraps `Select` to make it filterable. Accepts Base UI's filter options: `filter`, `autoHighlight`, `locale`, and a controlled query with `value`, `defaultValue` and `onValueChange` (the query, not the selected value).
+
+### SelectSearch
+
+The search input with a search icon and a clear button. Accepts the Base UI `Select.Input` props; `placeholder` defaults to `"Search..."`.

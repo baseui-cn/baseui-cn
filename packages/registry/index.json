@@ -2,7 +2,7 @@
   "version": "1.10.0",
   "homepage": "https://baseui-cn.com",
   "registry": "https://raw.githubusercontent.com/baseui-cn/baseui-cn/main/packages/registry/registry",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "components": [
     {
       "name": "button",
@@ -297,6 +297,28 @@
         "interactive"
       ],
       "badge": "Stable"
+    },
+    {
+      "name": "listbox",
+      "type": "component",
+      "description": "An always-visible list of options for single or multiple selection.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "badge": "Preview"
+    },
+    {
+      "name": "password-field",
+      "type": "component",
+      "description": "A password input with a built-in show and hide toggle.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "badge": "Preview"
     },
     {
       "name": "date-picker",

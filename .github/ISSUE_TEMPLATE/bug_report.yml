@@ -41,7 +41,7 @@ body:
     id: framework
     attributes:
       label: Framework and versions
-      placeholder: Next.js 16, React 19, Tailwind 4, @base-ui/react 1.9.0
+      placeholder: Next.js 16, React 19, Tailwind 4, @base-ui/react 1.10.0
   - type: input
     id: browser
     attributes:
