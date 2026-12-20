@@ -5,7 +5,7 @@
   "section": "Form",
   "description": "A one-time password input composed of individual character slots.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "otp-field.tsx",

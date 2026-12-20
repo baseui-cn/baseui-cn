@@ -5,7 +5,7 @@
   "section": "Navigation & Data",
   "description": "Page navigation with first, last, next, and previous buttons.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "pagination.tsx",

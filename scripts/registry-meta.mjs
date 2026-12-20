@@ -30,7 +30,7 @@ export const SECTION_ORDER = [
 ]
 
 const COMPONENT_BADGE = "New"
-const BASE_UI_VERSION = "1.9.0"
+const BASE_UI_VERSION = "1.10.0"
 
 function slugToLabel(name) {
   return name.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
@@ -320,6 +320,24 @@ export const componentMeta = {
     badge: "Stable",
     baseUIPrimitive: "OTPField",
     deps: ["@base-ui/react", "class-variance-authority"],
+    registryDeps: ["utils"],
+  }),
+  listbox: defineEntry("listbox", {
+    section: "Form",
+    description: "An always-visible list of options for single or multiple selection.",
+    tags: ["form", "primitive", "interactive"],
+    badge: "Preview",
+    baseUIPrimitive: "Listbox",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils"],
+  }),
+  "password-field": defineEntry("password-field", {
+    section: "Form",
+    description: "A password input with a built-in show and hide toggle.",
+    tags: ["form", "primitive", "interactive"],
+    badge: "Preview",
+    baseUIPrimitive: "PasswordField",
+    deps: ["@base-ui/react", "lucide-react"],
     registryDeps: ["utils"],
   }),
   "date-picker": defineEntry("date-picker", {

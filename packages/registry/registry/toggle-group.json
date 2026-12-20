@@ -5,7 +5,7 @@
   "section": "Display",
   "description": "A set of two-state buttons grouped together.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "toggle-group.tsx",

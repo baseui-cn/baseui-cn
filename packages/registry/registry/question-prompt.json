@@ -5,7 +5,7 @@
   "section": "AI",
   "description": "A question from the assistant with single or multiple choice options, a free-text answer and skip.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "question-prompt.tsx",

@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 import "@/styles/landing.css"
 import "@/styles/landing-v3.css"
+import "@/styles/landing-ai.css"
 import Link from "next/link"
 import { SiteHeader } from "@/components/shared/site-header"
 import { getGitHubStars } from "@/lib/github"
 import { SiteFooter } from "@/components/shared/site-footer"
 import { HomeShowcase } from "@/components/shared/home-showcase"
-import { SetupBuilder, QuickInstall, CreateProjectTrigger } from "@/components/shared/setup-builder"
+import { SetupBuilder, CreateProjectTrigger } from "@/components/shared/setup-builder"
 import { HomeThemeProvider } from "@/components/shared/home-theme-provider"
 import { HomeThemePreview } from "@/components/shared/home-theme-preview"
 import { latestChangelogEntry } from "@/lib/changelog"
@@ -14,7 +15,16 @@ import { components } from "@/lib/registry"
 import { siteConfig } from "@/lib/site-config"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/blocks"
-import { HeroStage, HeroThemePicker } from "@/components/shared/home-hero-stage"
+import { HeroThemePicker } from "@/components/shared/home-hero-stage"
+import { HomeDataShowcase } from "@/components/shared/home-data-showcase"
+import { HomeAgentRun } from "@/components/shared/home-agent-run"
+import { AiComponentGrid, HomeAiChat, InstallCards } from "@/components/shared/home-ai-sections"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Schibsted_Grotesk } from "next/font/google"
 import {
   ArrowRightIcon,
@@ -22,9 +32,6 @@ import {
   BracesIcon,
   CodeIcon,
   CommandIcon,
-  FileCodeIcon,
-  FolderIcon,
-  GitBranchIcon,
   KeyboardIcon,
   LayersIcon,
   LayoutTemplateIcon,
@@ -36,7 +43,6 @@ const display = Schibsted_Grotesk({
   variable: "--font-display",
 })
 
-export const dynamic = "force-dynamic"
 
 const homeKeywords = [
   "base ui components",
@@ -74,7 +80,22 @@ export const metadata: Metadata = {
 
 const componentCount = components.filter((c) => c.type === "component").length
 const blockCount = components.filter((c) => c.type === "block").length
+const aiCards = ["reasoning", "tool", "trace", "question-prompt", "prompt-input", "code-block"]
+  .map((name) => components.find((item) => item.name === name))
+  .filter((item) => item !== undefined)
+  .map(({ name, label, description }) => ({ name, label, description }))
+
 const homeFaqs = [
+  {
+    question: "Can my AI coding agent use baseui-cn?",
+    answer:
+      "Yes. Run npx baseui-cn@latest mcp init and pick Claude Code, Cursor, VS Code or Codex. The MCP server lets the agent search the registry, read the docs and source, and get the right add command for your project. There is also llms.txt and a Markdown version of every page.",
+  },
+  {
+    question: "Do the AI components need the Vercel AI SDK?",
+    answer:
+      "No. Message, Prompt Input, Reasoning, Tool, Trace and the rest take plain props, and their states follow the AI SDK's names so they plug straight into useChat. Only the AI Chat block depends on the SDK.",
+  },
   {
     question: "Is baseui-cn a shadcn-style registry for Base UI components?",
     answer:
@@ -138,34 +159,120 @@ export default async function HomePage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
         />
-        <section className="lp-hero" aria-labelledby="lp-hero-title">
-          <div className="lp-wrap lp-hero-grid">
-            <div className="lp-hero-copy">
+        <section className="lp-hero-section" aria-labelledby="lp-hero-title">
+          <div className="lp-wrap">
+            <div className="lp-hero-card">
               <Link href={`/docs/changelog#${latestChangelogEntry.slug}`} className="lp-release">
                 <span className="lp-release-dot" aria-hidden="true" />
                 {latestChangelogEntry.title}
               </Link>
-              <h1 id="lp-hero-title">Components you own, built on Base UI.</h1>
+              <h1 id="lp-hero-title">Base UI components, ready for your agent.</h1>
               <p className="lp-lede">
-                Accessible React components for Tailwind CSS. Pick a look, run one command, and the
-                source lands in your project, ready to edit.
+                {componentCount} React components and {blockCount} blocks on one primitive layer: AI
+                chat, agent traces, date and time pickers, a full data grid and the everyday pieces.
+                Install them with the CLI, or let your agent add them through the MCP server.
               </p>
-              <HeroThemePicker />
               <div className="lp-actions">
-                <CreateProjectTrigger />
-                <Button
-                  size="xl"
-                  variant="outline"
-                  render={<Link href="/docs/components/button" />}
-                >
-                  Browse components
+                <Button size="xl" render={<Link href="/docs/components/button" />}>
+                  Browse components <ArrowRightIcon aria-hidden="true" />
+                </Button>
+                <Button size="xl" variant="outline" render={<Link href="/docs/mcp" />}>
+                  Set up the MCP server
                 </Button>
               </div>
-              <p className="lp-frameworks">
-                Works with Next.js, TanStack Start, React Router, Vite and any React app.
-              </p>
+              <HomeAgentRun className="lp-hero-run" />
             </div>
-            <HeroStage />
+            <div className="lp-clients">
+              <p>
+                Works with <strong>Claude Code</strong>, <strong>Cursor</strong>,{" "}
+                <strong>VS Code</strong> and <strong>Codex</strong>
+              </p>
+              <p>Next.js, Vite, React Router and TanStack Start</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="ai" className="lp-section" aria-labelledby="lp-ai-title">
+          <div className="lp-wrap">
+            <header className="lp-heading">
+              <div>
+                <h2 id="lp-ai-title">The pieces of an AI interface.</h2>
+                <p>
+                  Streaming messages, reasoning, tool calls and questions back to the user. Every
+                  card is the real component, so try them.
+                </p>
+              </div>
+              <Link className="lp-link" href="/docs/components/message">
+                Browse {aiCards.length + 4} AI components{" "}
+                <ArrowUpRightIcon size={15} aria-hidden="true" />
+              </Link>
+            </header>
+            <AiComponentGrid items={aiCards} />
+            <p className="lp-section-note">
+              <span>
+                Plus Message, Message Scroller, Model Selector and Suggestion. All free and open
+                source.
+              </span>
+            </p>
+          </div>
+        </section>
+
+        <section className="lp-section" aria-labelledby="lp-chat-title">
+          <div className="lp-wrap lp-chat-grid">
+            <div>
+              <h2 id="lp-chat-title">A whole chat, wired to the AI SDK.</h2>
+              <p className="mt-4 text-muted-foreground">
+                The AI Chat block puts the components together on the Vercel AI SDK&apos;s{" "}
+                <code className="font-mono text-sm">useChat</code>. This one streams scripted
+                replies, so it runs without an API key. Point it at your route to use a real model.
+              </p>
+              <ul>
+                <li>Streaming text with copy, rating and regenerate</li>
+                <li>Agent traces with commands, errors and sources</li>
+                <li>Questions the agent asks, answered inline</li>
+                <li>Attachments, model and effort pickers</li>
+              </ul>
+              <div className="lp-actions">
+                <Button variant="outline" render={<Link href="/docs/components/ai-chat" />}>
+                  Get the AI Chat block
+                </Button>
+              </div>
+            </div>
+            <HomeAiChat />
+          </div>
+        </section>
+
+        <section id="pickers" className="lp-section" aria-labelledby="lp-data-title">
+          <div className="lp-wrap">
+            <header className="lp-heading">
+              <div>
+                <h2 id="lp-data-title">Pickers and a data grid, done properly.</h2>
+                <p>
+                  The parts most libraries leave to you: date and time pickers and a full data grid,
+                  built on Base UI and ready for real forms and real data.
+                </p>
+              </div>
+              <Link className="lp-link" href="/docs/components/data-grid">
+                Explore the Data Grid <ArrowUpRightIcon size={15} aria-hidden="true" />
+              </Link>
+            </header>
+            <HomeDataShowcase />
+          </div>
+        </section>
+
+        <section className="lp-section" aria-labelledby="lp-install-title">
+          <div className="lp-wrap">
+            <header className="lp-heading">
+              <div>
+                <h2 id="lp-install-title">Install from your terminal or your agent.</h2>
+                <p>
+                  The code lands in your repo as plain TypeScript. There is no baseui-cn runtime to
+                  depend on.
+                </p>
+              </div>
+              <CreateProjectTrigger />
+            </header>
+            <InstallCards />
           </div>
         </section>
 
@@ -173,7 +280,7 @@ export default async function HomePage() {
           <div className="lp-wrap">
             <header className="lp-heading">
               <div>
-                <h2 id="lp-showcase-title">Real components, working together.</h2>
+                <h2 id="lp-showcase-title">And the everyday pieces, finished.</h2>
                 <p>
                   Filter work, pick a date, edit a task. Everything here is the library itself, not
                   a screenshot.
@@ -235,69 +342,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="lp-section" aria-labelledby="lp-own-title">
-          <div className="lp-wrap">
-            <header className="lp-heading">
-              <div>
-                <h2 id="lp-own-title">From one command to code you own.</h2>
-                <p>
-                  The CLI finds your framework, package manager and workspace, then copies plain
-                  TypeScript into your repo. There is no baseui-cn runtime to depend on.
-                </p>
-              </div>
-              <Link className="lp-link" href="/docs/installation">
-                Read the installation guide <ArrowRightIcon size={15} aria-hidden="true" />
-              </Link>
-            </header>
-            <div className="lp-own-grid">
-              <div className="lp-own-step">
-                <p className="lp-step">
-                  <span aria-hidden="true">1</span> Install
-                </p>
-                <QuickInstall />
-              </div>
-              <div className="lp-own-step">
-                <p className="lp-step">
-                  <span aria-hidden="true">2</span> Edit
-                </p>
-                <div className="source-exhibit">
-                  <div className="source-tree">
-                    <span>
-                      <FolderIcon size={14} aria-hidden="true" /> my-app
-                    </span>
-                    <span>
-                      <FolderIcon size={14} aria-hidden="true" /> components / ui
-                    </span>
-                    <span>
-                      <FileCodeIcon size={14} aria-hidden="true" /> button.tsx{" "}
-                      <span>yours to edit</span>
-                    </span>
-                  </div>
-                  <pre tabIndex={0} role="region" aria-label="Editable component source example">
-                    <code>
-                      <span className="source-comment">{"// Your component. Your decisions."}</span>
-                      {"\n"}
-                      <span className="source-keyword">import</span>{" "}
-                      {"{ Button as ButtonPrimitive }"}
-                      {"\n"} <span className="source-keyword">from</span>{" "}
-                      <span className="source-string">{'"@base-ui/react/button"'}</span>
-                      {"\n\n"}
-                      <span className="source-keyword">export function</span> Button(props) {"{"}
-                      {"\n"} <span className="source-keyword">return</span> &lt;ButtonPrimitive{" "}
-                      {"{...props}"} /&gt;{"\n"}
-                      {"}"}
-                    </code>
-                  </pre>
-                  <div className="source-exhibit-footer">
-                    <GitBranchIcon size={14} aria-hidden="true" /> Tracked in your repo. Shipped
-                    with your app.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="lp-section" aria-labelledby="lp-theme-title">
           <div className="lp-wrap">
             <header className="lp-heading">
@@ -307,6 +351,9 @@ export default async function HomePage() {
                   26 familiar variables, light and dark considered together. No proprietary names to
                   learn.
                 </p>
+                <div className="mt-5">
+                  <HeroThemePicker />
+                </div>
               </div>
               <Link href="/docs/theming" className="lp-link">
                 Explore theming <ArrowRightIcon size={15} aria-hidden="true" />
@@ -388,60 +435,44 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="lp-section lp-agents" aria-labelledby="lp-agents-title">
-          <div className="lp-wrap lp-agents-grid">
+        <section className="lp-section" aria-labelledby="lp-faq-title">
+          <div className="lp-wrap lp-faq-split">
             <div>
-              <h2 id="lp-agents-title">Built for AI coding agents.</h2>
-              <p>
-                llms.txt, Markdown docs for every component and rules that keep your agent on Base
-                UI instead of guessing.
-              </p>
-              <Link href="/docs/llms" className="lp-link">
-                Set up your agent <ArrowRightIcon size={15} aria-hidden="true" />
+              <h2 id="lp-faq-title">Questions</h2>
+              <Link className="lp-link mt-5" href="/docs">
+                Read the docs <ArrowRightIcon size={15} aria-hidden="true" />
               </Link>
             </div>
-            <pre
-              className="lp-agents-code"
-              tabIndex={0}
-              role="region"
-              aria-label="Excerpt from llms.txt"
-            >
-              <code>
-                <span className="source-comment">{"## Rules for AI agents"}</span>
-                {"\n\n1. Use the render prop on triggers and close parts. Never asChild."}
-                {"\n2. Install with `npx baseui-cn add <name>` instead of writing a"}
-                {"\n   component from scratch."}
-                {"\n4. Do NOT add Vaul, @radix-ui/*, cmdk or sonner. Drawer, Toast and"}
-                {"\n   Command already cover them."}
-                {"\n5. Overlays share one Base UI portal system: no z-index wrappers"}
-                {"\n   are needed when nesting."}
-              </code>
-            </pre>
-          </div>
-        </section>
-
-        <section className="lp-section" aria-labelledby="lp-faq-title">
-          <div className="lp-wrap lp-faq">
-            <h2 id="lp-faq-title">Questions</h2>
-            <div>
+            <Accordion defaultValue={[homeFaqs[0].question]}>
               {homeFaqs.map((faq) => (
-                <details key={faq.question}>
-                  <summary>{faq.question}</summary>
-                  <p>{faq.answer}</p>
-                </details>
+                <AccordionItem key={faq.question} value={faq.question}>
+                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionContent>
+                    <p className="text-muted-foreground">{faq.answer}</p>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </div>
         </section>
 
-        <section className="lp-final" aria-labelledby="lp-final-title">
+        <section className="lp-section" aria-labelledby="lp-final-title">
           <div className="lp-wrap">
-            <h2 id="lp-final-title">Start with components you actually own.</h2>
-            <div className="lp-actions">
-              <CreateProjectTrigger />
-              <Button size="xl" variant="outline" render={<Link href="/docs/components/button" />}>
-                Browse components
-              </Button>
+            <div className="lp-final-card">
+              <h2 id="lp-final-title" className="mx-auto max-w-[18ch]">
+                Start with one component.
+              </h2>
+              <p>Try it on its page, then add it with one command, or ask your agent to.</p>
+              <div className="lp-actions">
+                <CreateProjectTrigger />
+                <Button
+                  size="xl"
+                  variant="outline"
+                  render={<Link href="/docs/components/button" />}
+                >
+                  Browse components
+                </Button>
+              </div>
             </div>
           </div>
         </section>

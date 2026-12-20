@@ -5,7 +5,7 @@
   "section": "AI",
   "description": "A collapsible panel for model reasoning that opens while thinking and shows how long it took.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "reasoning.tsx",

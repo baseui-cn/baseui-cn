@@ -5,7 +5,7 @@
   "section": "Display",
   "description": "An animated loading spinner indicator.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "spinner.tsx",

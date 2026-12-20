@@ -5,7 +5,7 @@
   "section": "AI",
   "description": "A list of the steps an agent took, such as thinking, commands, errors and sources, each expandable.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "trace.tsx",

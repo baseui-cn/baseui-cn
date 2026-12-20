@@ -5,7 +5,7 @@
   "section": "AI",
   "description": "A compact menu for picking a model, mode or effort level, with grouped options.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "model-selector.tsx",

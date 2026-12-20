@@ -18,6 +18,9 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
   const isBlock = components.some(
     (item) => item.type === "block" && pathname === `/docs/components/${item.name}`
   )
+  const isAi = components.some(
+    (item) => item.section === "AI" && pathname === `/docs/components/${item.name}`
+  )
   const links = [
     {
       label: "Docs",
@@ -27,9 +30,10 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
     {
       label: "Components",
       href: "/docs/components/button",
-      active: pathname.startsWith("/docs/components") && !isBlock,
+      active: pathname.startsWith("/docs/components") && !isBlock && !isAi,
     },
-    ...(firstBlock ? [{ label: "Blocks", href: "/#blocks", active: isBlock }] : []),
+    { label: "AI Chat", href: "/#ai", active: isAi },
+    ...(firstBlock ? [{ label: "Blocks", href: "/#blocks", active: isBlock && !isAi }] : []),
   ]
 
   return (

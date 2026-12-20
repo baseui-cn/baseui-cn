@@ -5,7 +5,7 @@
   "section": "AI",
   "description": "A chat input with an auto-growing textarea, attachments, toolbar buttons and a send or stop button.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "prompt-input.tsx",

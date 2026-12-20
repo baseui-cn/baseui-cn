@@ -5,7 +5,7 @@
   "section": "Display",
   "description": "An image element with a fallback for representing the user.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "avatar.tsx",

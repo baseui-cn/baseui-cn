@@ -5,7 +5,7 @@
   "section": "Blocks",
   "description": "Card-based signup form built with Base UI Form, password rules, alerts, and success toasts.",
   "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "auth.tsx",

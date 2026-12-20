@@ -1324,8 +1324,8 @@ function TimePickerClockFace() {
             data-unit={option}
             style={
               {
-                "--tp-option-x": `${50 + Math.sin(radians) * radius}%`,
-                "--tp-option-y": `${50 - Math.cos(radians) * radius}%`,
+                "--tp-option-x": `${(50 + Math.sin(radians) * radius).toFixed(3)}%`,
+                "--tp-option-y": `${(50 - Math.cos(radians) * radius).toFixed(3)}%`,
               } as React.CSSProperties
             }
             onKeyDown={handleOptionKeyDown}
