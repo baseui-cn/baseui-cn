@@ -449,7 +449,7 @@ function DataGridFeatureControls<TFeature extends string>({
   features,
   onFeatureChange,
   label = "Data Grid features",
-  helpText = "Enable or disable features to customize the table.",
+  helpText = "Enable or disable features to customize the data grid.",
   className,
 }: DataGridFeatureControlsConfig<TFeature>) {
   const featureGroups = [
