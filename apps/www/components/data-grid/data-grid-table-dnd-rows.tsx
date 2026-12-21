@@ -27,6 +27,7 @@ import {
   DataGridTableHeadRow,
   DataGridTableHeadRowCell,
   DataGridTableHeadRowCellResize,
+  DataGridTableRowDragHandle,
   DataGridTableRowSpacer,
   DataGridTableViewport,
   getDataGridTableResolvedRows,
@@ -58,55 +59,27 @@ import type {
   DataGridRow,
 } from "@/components/data-grid/table-features"
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { GripHorizontalIcon } from "lucide-react"
 
 // Context to share sortable listeners from row to handle
 type SortableContextValue = ReturnType<typeof useSortable>
 const SortableRowContext = createContext<Pick<
   SortableContextValue,
   "attributes" | "listeners"
-> & { disabled?: boolean; disabledReason?: string } | null>(null)
+> & { disabled?: boolean; disabledReason?: string; pinned?: boolean } | null>(null)
 
 function DataGridTableDndRowHandle({ className }: { className?: string }) {
   const context = useContext(SortableRowContext)
 
-  if (!context) {
-    // Fallback if context is not available (shouldn't happen in normal usage)
-    return (
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        className={cn(
-          "size-7 cursor-grab opacity-70 hover:bg-transparent hover:opacity-100 active:cursor-grabbing",
-          className
-        )}
-        aria-label="Drag to reorder row"
-        disabled
-      >
-        <GripHorizontalIcon />
-      </Button>
-    )
-  }
-
   return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      className={cn(
-        "size-7 cursor-grab opacity-70 hover:bg-transparent hover:opacity-100 active:cursor-grabbing",
-        className
-      )}
-      aria-label="Drag to reorder row"
-      title={context.disabledReason}
-      aria-description={context.disabledReason}
-      disabled={context.disabled}
-      {...context.attributes}
-      {...context.listeners}
-    >
-      <GripHorizontalIcon />
-    </Button>
+    <DataGridTableRowDragHandle
+      className={className}
+      disabled={!context || context.disabled}
+      disabledReason={
+        context?.disabledReason ?? (context?.pinned ? "Unpin the row to reorder it" : undefined)
+      }
+      {...context?.attributes}
+      {...context?.listeners}
+    />
   )
 }
 
@@ -136,7 +109,13 @@ function DataGridTableDndRow<TData extends RowData>({
   }
 
   return (
-    <SortableRowContext.Provider value={{ attributes, listeners, disabled, disabledReason: getDataGridRowReorderDisabledReason(table) }}>
+    <SortableRowContext.Provider value={{
+        attributes,
+        listeners,
+        disabled,
+        disabledReason: getDataGridRowReorderDisabledReason(table),
+        pinned: Boolean(row.getIsPinned()),
+      }}>
       <DataGridTableBodyRow
         row={row}
         pinnedBoundary={pinnedBoundary}
