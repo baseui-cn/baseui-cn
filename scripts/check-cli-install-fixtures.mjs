@@ -219,7 +219,14 @@ for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
 }
 
 // Phase 4 shares anchored anatomy, with Menubar -> DropdownMenu closure.
-const phaseFour = ["popover", "tooltip", "preview-card", "dropdown-menu", "menubar"]
+const phaseFour = [
+  "popover",
+  "tooltip",
+  "preview-card",
+  "dropdown-menu",
+  "context-menu",
+  "menubar",
+]
 for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
   const dir = path.join(fixtureRoot, "phase4-" + scenario)
   await fs.mkdir(path.join(dir, "bin"), { recursive: true })

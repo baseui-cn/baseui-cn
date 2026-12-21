@@ -445,6 +445,16 @@ export const componentMeta = {
     deps: ["@base-ui/react", "lucide-react"],
     registryDeps: ["utils"],
   }),
+  "context-menu": defineEntry("context-menu", {
+    section: "Overlays",
+    description:
+      "Displays a menu at the pointer when the user right clicks or long presses an area.",
+    tags: ["overlay", "interactive"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "ContextMenu",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "dropdown-menu"],
+  }),
   toast: defineEntry("toast", {
     section: "Overlays",
     description: "A succinct message that is displayed temporarily.",

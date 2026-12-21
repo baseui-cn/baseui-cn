@@ -1,0 +1,145 @@
+---
+title: Context Menu
+description: Displays a menu at the pointer when the user right clicks or long presses an area.
+component: true
+links:
+  doc: https://base-ui.com/react/components/context-menu
+---
+
+<ComponentPreview name="context-menu-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<PackageManagerTabs command="baseui-cn add context-menu" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install dependencies</Step>
+
+```bash
+npm install @base-ui/react lucide-react
+```
+
+<Step>Add the Dropdown Menu component, which supplies the shared item styles.</Step>
+
+<ComponentSource name="dropdown-menu" title="components/ui/dropdown-menu.tsx" />
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="context-menu" title="components/ui/context-menu.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+} from "@/components/ui/context-menu"
+```
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger className="flex h-40 items-center justify-center rounded-xl border border-dashed">
+    Right click here
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>
+      Copy <ContextMenuShortcut>⌘C</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuItem>Rename</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+`ContextMenuTrigger` renders a `<div>` that opens the menu on right click, and on long press for touch devices. Use the `render` prop to turn an existing element into the trigger.
+
+## Examples
+
+### Basic
+
+A short list of actions with a destructive item.
+
+<ComponentPreview name="context-menu-basic" />
+
+### With icons and shortcuts
+
+Place an icon before the label and `ContextMenuShortcut` after it.
+
+<ComponentPreview name="context-menu-icons" />
+
+### Checkboxes
+
+Use `ContextMenuCheckboxItem` for toggleable settings.
+
+<ComponentPreview name="context-menu-checkboxes" />
+
+### Radio group
+
+Use `ContextMenuRadioGroup` for a single choice.
+
+<ComponentPreview name="context-menu-radio-group" />
+
+### Submenu
+
+Nest menus with `ContextMenuSub`.
+
+<ComponentPreview name="context-menu-submenu" />
+
+### File list
+
+Give each row its own menu. The open row is styled with `data-popup-open`.
+
+<ComponentPreview name="context-menu-file-list" />
+
+## API
+
+### ContextMenuContent
+
+The menu opens at the pointer. These props adjust it from there.
+
+| Prop          | Type                                     | Default    | Description                                     |
+| ------------- | ---------------------------------------- | ---------- | ----------------------------------------------- |
+| `side`        | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Side of the pointer the menu appears on         |
+| `sideOffset`  | `number`                                 | `0`        | Distance in px between the menu and the pointer |
+| `align`       | `"start" \| "center" \| "end"`           | `"start"`  | Alignment of the menu relative to the pointer   |
+| `alignOffset` | `number`                                 | `0`        | Offset in px along the alignment axis           |
+
+`positionerProps` forwards native Base UI Positioner options, such as `anchor` and collision padding.
+
+### ContextMenuItem
+
+| Prop      | Type                         | Default     | Description                                      |
+| --------- | ---------------------------- | ----------- | ------------------------------------------------ |
+| `variant` | `"default" \| "destructive"` | `"default"` | Applies destructive red coloring to the item     |
+| `inset`   | `boolean`                    | —           | Adds left padding so text aligns with icon items |
+
+### ContextMenuLabel / ContextMenuSubTrigger / ContextMenuCheckboxItem / ContextMenuRadioItem
+
+Each of these accepts an `inset` (`boolean`) prop. Items share the slots documented on [Dropdown Menu](/docs/components/dropdown-menu), including `menu-item-text` and `menu-item-description`.
