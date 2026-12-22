@@ -562,6 +562,7 @@ export const componentMeta = {
       "dropdown-menu",
       "field",
       "input",
+      "input-group",
       "label",
       "number-field",
       "popover",

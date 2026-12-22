@@ -4,7 +4,7 @@
   "label": "App Shell",
   "section": "Blocks",
   "description": "Application layout with a collapsible sidebar, workspace and user menus, nested navigation and a breadcrumb header.",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {
