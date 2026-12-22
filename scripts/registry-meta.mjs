@@ -151,6 +151,14 @@ export const componentMeta = {
     deps: ["lucide-react"],
     registryDeps: ["utils"],
   }),
+  kbd: defineEntry("kbd", {
+    section: "Display",
+    label: "Kbd",
+    description: "Displays a keyboard key or shortcut.",
+    tags: ["display", "primitive"],
+    badge: COMPONENT_BADGE,
+    registryDeps: ["utils"],
+  }),
   progress: defineEntry("progress", {
     section: "Display",
     description: "Displays an indicator showing the completion progress of a task.",

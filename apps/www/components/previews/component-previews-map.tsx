@@ -52,6 +52,7 @@ import { sidebarPreviewMap } from "@/components/previews/sidebar-previews"
 import { separatorPreviewMap } from "@/components/previews/separator-previews"
 import { skeletonPreviewMap } from "@/components/previews/skeleton-previews"
 import { sliderPreviewMap } from "@/components/previews/slider-previews"
+import { kbdPreviewMap } from "@/components/previews/kbd-previews"
 import { spinnerPreviewMap } from "@/components/previews/spinner-previews"
 import { switchPreviewMap } from "@/components/previews/switch-previews"
 import { tablePreviewMap } from "@/components/previews/table-previews"
@@ -75,6 +76,7 @@ export const previewMap: Record<string, ComponentType> = {
   ...progressPreviewMap,
   ...separatorPreviewMap,
   ...skeletonPreviewMap,
+  ...kbdPreviewMap,
   ...spinnerPreviewMap,
 
   // Form

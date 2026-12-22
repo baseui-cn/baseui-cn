@@ -93,6 +93,16 @@
       ]
     },
     {
+      "name": "kbd",
+      "type": "component",
+      "description": "Displays a keyboard key or shortcut.",
+      "tags": [
+        "display",
+        "primitive"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "progress",
       "type": "component",
       "description": "Displays an indicator showing the completion progress of a task.",

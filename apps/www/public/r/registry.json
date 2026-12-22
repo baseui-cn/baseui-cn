@@ -1345,6 +1345,32 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Displays a keyboard key or shortcut.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/kbd"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
