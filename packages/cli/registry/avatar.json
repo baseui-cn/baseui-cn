@@ -4,7 +4,7 @@
   "label": "Avatar",
   "section": "Display",
   "description": "An image element with a fallback for representing the user.",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

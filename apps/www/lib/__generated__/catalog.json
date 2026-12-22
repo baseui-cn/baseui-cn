@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "components": [
     {
       "name": "button",
@@ -11,7 +11,7 @@
         "form",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Button",
       "installedPath": "components/ui/button.tsx",
       "baseUIPrimitive": "Button"
@@ -26,7 +26,7 @@
         "display",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Badge",
       "installedPath": "components/ui/badge.tsx"
     },
@@ -40,7 +40,7 @@
         "display",
         "feedback"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Alert",
       "installedPath": "components/ui/alert.tsx"
     },
@@ -54,7 +54,7 @@
         "display",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Avatar",
       "installedPath": "components/ui/avatar.tsx",
       "baseUIPrimitive": "Avatar"
@@ -69,7 +69,7 @@
         "display",
         "layout"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Card",
       "installedPath": "components/ui/card.tsx"
     },
@@ -84,7 +84,7 @@
         "layout",
         "list"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Item",
       "installedPath": "components/ui/item.tsx"
     },
@@ -98,7 +98,7 @@
         "display",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Separator",
       "installedPath": "components/ui/separator.tsx",
       "baseUIPrimitive": "Separator"
@@ -113,7 +113,7 @@
         "display",
         "layout"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "ScrollArea",
       "installedPath": "components/ui/scroll-area.tsx",
       "baseUIPrimitive": "ScrollArea"
@@ -128,7 +128,7 @@
         "display",
         "feedback"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Skeleton",
       "installedPath": "components/ui/skeleton.tsx"
     },
@@ -142,7 +142,7 @@
         "display",
         "feedback"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Spinner",
       "installedPath": "components/ui/spinner.tsx"
     },
@@ -156,7 +156,7 @@
         "display",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Kbd",
       "installedPath": "components/ui/kbd.tsx",
       "badge": "New"
@@ -171,7 +171,7 @@
         "display",
         "feedback"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Progress",
       "installedPath": "components/ui/progress.tsx",
       "badge": "New",
@@ -188,7 +188,7 @@
         "primitive",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Toggle",
       "installedPath": "components/ui/toggle.tsx",
       "badge": "New",
@@ -205,7 +205,7 @@
         "primitive",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "ToggleGroup",
       "installedPath": "components/ui/toggle-group.tsx",
       "badge": "New",
@@ -221,7 +221,7 @@
         "form",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Input",
       "installedPath": "components/ui/input.tsx",
       "baseUIPrimitive": "Input"
@@ -236,7 +236,7 @@
         "form",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Textarea",
       "installedPath": "components/ui/textarea.tsx"
     },
@@ -250,7 +250,7 @@
         "form",
         "primitive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Label",
       "installedPath": "components/ui/label.tsx"
     },
@@ -264,7 +264,7 @@
         "form",
         "layout"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Field",
       "installedPath": "components/ui/field.tsx",
       "baseUIPrimitive": "Field"
@@ -280,7 +280,7 @@
         "layout",
         "validation"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Form",
       "installedPath": "components/ui/form.tsx",
       "baseUIPrimitive": "Form"
@@ -296,7 +296,7 @@
         "layout",
         "semantic"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Fieldset",
       "installedPath": "components/ui/fieldset.tsx",
       "badge": "New",
@@ -312,7 +312,7 @@
         "form",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Checkbox",
       "installedPath": "components/ui/checkbox.tsx",
       "baseUIPrimitive": "Checkbox"
@@ -328,7 +328,7 @@
         "interactive",
         "group"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "CheckboxGroup",
       "installedPath": "components/ui/checkbox-group.tsx",
       "badge": "New",
@@ -344,7 +344,7 @@
         "form",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Switch",
       "installedPath": "components/ui/switch.tsx",
       "baseUIPrimitive": "Switch"
@@ -359,7 +359,7 @@
         "form",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "RadioGroup",
       "installedPath": "components/ui/radio-group.tsx",
       "baseUIPrimitive": "RadioGroup + Radio"
@@ -375,7 +375,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Select",
       "installedPath": "components/ui/select.tsx",
       "baseUIPrimitive": "Select"
@@ -391,7 +391,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Combobox",
       "installedPath": "components/ui/combobox.tsx",
       "badge": "New",
@@ -408,7 +408,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Autocomplete",
       "installedPath": "components/ui/autocomplete.tsx",
       "badge": "New",
@@ -426,7 +426,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "ColorPicker",
       "installedPath": "components/ui/color-picker.tsx",
       "badge": "New",
@@ -442,7 +442,7 @@
         "form",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Slider",
       "installedPath": "components/ui/slider.tsx",
       "badge": "New",
@@ -459,7 +459,7 @@
         "primitive",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "NumberField",
       "installedPath": "components/ui/number-field.tsx",
       "badge": "New",
@@ -476,7 +476,7 @@
         "primitive",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "OtpField",
       "installedPath": "components/ui/otp-field.tsx",
       "badge": "Stable",
@@ -493,7 +493,7 @@
         "primitive",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Listbox",
       "installedPath": "components/ui/listbox.tsx",
       "badge": "Preview",
@@ -510,7 +510,7 @@
         "primitive",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "PasswordField",
       "installedPath": "components/ui/password-field.tsx",
       "badge": "Preview",
@@ -528,7 +528,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "DatePicker",
       "installedPath": "components/ui/date-picker.tsx",
       "badge": "New",
@@ -546,7 +546,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "TimePicker",
       "installedPath": "components/ui/time-picker.tsx",
       "badge": "New",
@@ -562,7 +562,7 @@
         "form",
         "composite"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "InputGroup",
       "installedPath": "components/ui/input-group.tsx"
     },
@@ -576,7 +576,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Dialog",
       "installedPath": "components/ui/dialog.tsx",
       "baseUIPrimitive": "Dialog"
@@ -591,7 +591,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "AlertDialog",
       "installedPath": "components/ui/alert-dialog.tsx",
       "baseUIPrimitive": "AlertDialog"
@@ -607,7 +607,7 @@
         "interactive",
         "mobile"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Drawer",
       "installedPath": "components/ui/drawer.tsx",
       "badge": "New",
@@ -623,7 +623,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Popover",
       "installedPath": "components/ui/popover.tsx",
       "baseUIPrimitive": "Popover"
@@ -638,7 +638,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Tooltip",
       "installedPath": "components/ui/tooltip.tsx",
       "baseUIPrimitive": "Tooltip"
@@ -653,7 +653,7 @@
         "overlay",
         "display"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "PreviewCard",
       "installedPath": "components/ui/preview-card.tsx",
       "badge": "New",
@@ -670,7 +670,7 @@
         "interactive",
         "navigation"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "DropdownMenu",
       "installedPath": "components/ui/dropdown-menu.tsx",
       "baseUIPrimitive": "Menu"
@@ -685,7 +685,7 @@
         "overlay",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "ContextMenu",
       "installedPath": "components/ui/context-menu.tsx",
       "badge": "New",
@@ -701,7 +701,7 @@
         "overlay",
         "feedback"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Toast",
       "installedPath": "components/ui/toast.tsx",
       "badge": "New",
@@ -717,7 +717,7 @@
         "overlay",
         "navigation"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Command",
       "installedPath": "components/ui/command.tsx",
       "badge": "New"
@@ -732,7 +732,7 @@
         "disclosure",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Collapsible",
       "installedPath": "components/ui/collapsible.tsx",
       "baseUIPrimitive": "Collapsible"
@@ -747,7 +747,7 @@
         "disclosure",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Accordion",
       "installedPath": "components/ui/accordion.tsx",
       "baseUIPrimitive": "Accordion"
@@ -762,7 +762,7 @@
         "layout",
         "display"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Frame",
       "installedPath": "components/ui/frame.tsx",
       "badge": "New"
@@ -777,7 +777,7 @@
         "layout",
         "navigation"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Sidebar",
       "installedPath": "components/ui/sidebar.tsx",
       "badge": "New"
@@ -792,7 +792,7 @@
         "navigation",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Tabs",
       "installedPath": "components/ui/tabs.tsx",
       "baseUIPrimitive": "Tabs"
@@ -807,7 +807,7 @@
         "data",
         "display"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Table",
       "installedPath": "components/ui/table.tsx"
     },
@@ -822,7 +822,7 @@
         "table",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "DataGrid",
       "installedPath": "components/data-grid/*",
       "badge": "New"
@@ -837,7 +837,7 @@
         "navigation",
         "display"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Breadcrumb",
       "installedPath": "components/ui/breadcrumb.tsx"
     },
@@ -851,7 +851,7 @@
         "navigation",
         "interactive"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Pagination",
       "installedPath": "components/ui/pagination.tsx"
     },
@@ -866,7 +866,7 @@
         "interactive",
         "overlay"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Menubar",
       "installedPath": "components/ui/menubar.tsx",
       "baseUIPrimitive": "Menubar"
@@ -882,7 +882,7 @@
         "interactive",
         "overlay"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "NavigationMenu",
       "installedPath": "components/ui/navigation-menu.tsx",
       "baseUIPrimitive": "NavigationMenu"
@@ -898,7 +898,7 @@
         "chat",
         "display"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Message",
       "installedPath": "components/ui/message.tsx",
       "badge": "New",
@@ -915,7 +915,7 @@
         "chat",
         "layout"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "MessageScroller",
       "installedPath": "components/ui/message-scroller.tsx",
       "badge": "New",
@@ -932,7 +932,7 @@
         "chat",
         "form"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "PromptInput",
       "installedPath": "components/ui/prompt-input.tsx",
       "badge": "New",
@@ -949,7 +949,7 @@
         "chat",
         "overlay"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "ModelSelector",
       "installedPath": "components/ui/model-selector.tsx",
       "badge": "New",
@@ -966,7 +966,7 @@
         "chat",
         "disclosure"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Reasoning",
       "installedPath": "components/ui/reasoning.tsx",
       "badge": "New",
@@ -983,7 +983,7 @@
         "chat",
         "form"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "QuestionPrompt",
       "installedPath": "components/ui/question-prompt.tsx",
       "badge": "New",
@@ -999,7 +999,7 @@
         "ai",
         "chat"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Suggestion",
       "installedPath": "components/ui/suggestion.tsx",
       "badge": "New",
@@ -1016,7 +1016,7 @@
         "chat",
         "disclosure"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Trace",
       "installedPath": "components/ui/trace.tsx",
       "badge": "New",
@@ -1033,7 +1033,7 @@
         "chat",
         "display"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "CodeBlock",
       "installedPath": "components/ui/code-block.tsx",
       "badge": "New"
@@ -1049,7 +1049,7 @@
         "chat",
         "disclosure"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "Tool",
       "installedPath": "components/ui/tool.tsx",
       "badge": "New",
@@ -1065,7 +1065,7 @@
         "block",
         "feedback"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "EmptyState",
       "installedPath": "components/ui/blocks.tsx"
     },
@@ -1080,7 +1080,7 @@
         "ai",
         "chat"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "AiChatBlock",
       "installedPath": "components/ui/ai-chat.tsx",
       "badge": "New"
@@ -1096,7 +1096,7 @@
         "layout",
         "navigation"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "AppShellBlock",
       "installedPath": "components/ui/app-shell.tsx"
     },
@@ -1111,7 +1111,7 @@
         "form",
         "auth"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "LoginBlock",
       "installedPath": "components/ui/auth.tsx"
     },
@@ -1126,7 +1126,7 @@
         "form",
         "auth"
       ],
-      "version": "1.10.0",
+      "version": "1.11.0",
       "exportName": "SignupBlock",
       "installedPath": "components/ui/auth.tsx"
     }

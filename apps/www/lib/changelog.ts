@@ -23,6 +23,30 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-11-0-context-menu-listbox",
+    date: "December 22, 2026",
+    isoDate: "2026-12-22",
+    title: "baseui-cn 1.11.0 — Context Menu, Listbox and Base UI 1.10",
+    badge: "Release",
+    summary:
+      "The CLI bundles Context Menu, Listbox, Password Field and Kbd, moves to Base UI 1.10.0 and fixes the starter CSS in new Next.js apps.",
+    notes: [
+      "New Context Menu opens on right click or long press, with submenus, checkbox and radio items. It shares its item styles with Dropdown Menu.",
+      "New Listbox and Password Field, plus a filterable Select with a search field in the popup. Base UI ships these three as previews, so their APIs may change in a minor release.",
+      "Kbd is now installable on its own with baseui-cn add kbd.",
+      "baseui-cn create removes the create-next-app dark mode media query and Arial body font, so new Next.js apps use the baseui-cn theme and typography from the start.",
+      "MCP search finds Context Menu from right click, Listbox from list, Password Field from password and Kbd from shortcut, keyboard or hotkey.",
+      "Message bubbles can show a tail, and the Data Grid row drag handle is restyled and explains when reordering is disabled.",
+      "baseui-cn add data-grid now also installs Input Group. Without it, projects that did not already have Input Group failed to compile.",
+      "Base UI moves to 1.10.0. Listbox, Password Field and the filterable Select need it, and baseui-cn add updates @base-ui/react in your project when it installs them.",
+    ],
+    links: [
+      { href: "/docs/components/context-menu", label: "View Context Menu docs" },
+      { href: "/docs/components/listbox", label: "View Listbox docs" },
+      { href: "https://www.npmjs.com/package/baseui-cn/v/1.11.0", label: "View 1.11.0 on npm" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-10-0-ai-components",
     date: "December 15, 2026",
     isoDate: "2026-12-15",
