@@ -147,6 +147,21 @@
       "installedPath": "components/ui/spinner.tsx"
     },
     {
+      "name": "kbd",
+      "type": "component",
+      "section": "Display",
+      "label": "Kbd",
+      "description": "Displays a keyboard key or shortcut.",
+      "tags": [
+        "display",
+        "primitive"
+      ],
+      "version": "1.10.0",
+      "exportName": "Kbd",
+      "installedPath": "components/ui/kbd.tsx",
+      "badge": "New"
+    },
+    {
       "name": "progress",
       "type": "component",
       "section": "Display",
@@ -661,6 +676,22 @@
       "baseUIPrimitive": "Menu"
     },
     {
+      "name": "context-menu",
+      "type": "component",
+      "section": "Overlays",
+      "label": "Context Menu",
+      "description": "Displays a menu at the pointer when the user right clicks or long presses an area.",
+      "tags": [
+        "overlay",
+        "interactive"
+      ],
+      "version": "1.10.0",
+      "exportName": "ContextMenu",
+      "installedPath": "components/ui/context-menu.tsx",
+      "badge": "New",
+      "baseUIPrimitive": "ContextMenu"
+    },
+    {
       "name": "toast",
       "type": "component",
       "section": "Overlays",
@@ -1145,6 +1176,11 @@
           "label": "Spinner"
         },
         {
+          "name": "kbd",
+          "label": "Kbd",
+          "badge": "New"
+        },
+        {
           "name": "progress",
           "label": "Progress",
           "badge": "New"
@@ -1298,6 +1334,11 @@
         {
           "name": "dropdown-menu",
           "label": "Dropdown Menu"
+        },
+        {
+          "name": "context-menu",
+          "label": "Context Menu",
+          "badge": "New"
         },
         {
           "name": "toast",

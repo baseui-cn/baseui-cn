@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/tooltip | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -6,7 +7,14 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "@/lib/utils"
 
 function TooltipProvider({ delay = 0, ...props }: TooltipPrimitive.Provider.Props) {
-  return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} {...props} />
+  return (
+    <TooltipPrimitive.Provider
+      data-bcn="tooltip"
+      data-slot="tooltip-provider"
+      delay={delay}
+      {...props}
+    />
+  )
 }
 
 // The installed primitive owns interaction timing. This context only wires the
@@ -23,7 +31,7 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   const description = React.useMemo(() => ({ id, contentId, setContentId }), [id, contentId])
   return (
     <TooltipDescriptionContext.Provider value={description}>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+      <TooltipPrimitive.Root data-bcn="tooltip" data-slot="tooltip" {...props} />
     </TooltipDescriptionContext.Provider>
   )
 }
@@ -36,6 +44,7 @@ function TooltipTrigger({
   const description = React.useContext(TooltipDescriptionContext)
   return (
     <TooltipPrimitive.Trigger
+      data-bcn="tooltip"
       data-slot="tooltip-trigger"
       className={cn(
         "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:inline-flex pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:items-center pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:min-h-11 pointer-coarse:[&:not(.rdp-input-trigger,.tp-input-trigger)]:min-w-11",
@@ -86,6 +95,7 @@ function TooltipContent({
         {...positionerProps}
       >
         <TooltipPrimitive.Popup
+          data-bcn="tooltip"
           data-slot="tooltip-content"
           id={id}
           role="tooltip"

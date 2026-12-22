@@ -22,6 +22,7 @@ import { dataGridPreviewMap } from "@/components/previews/data-grid-previews"
 import { datePickerPreviewMap } from "@/components/previews/date-picker-previews"
 import { dialogPreviewMap } from "@/components/previews/dialog-previews"
 import { drawerPreviewMap } from "@/components/previews/drawer-previews"
+import { contextMenuPreviewMap } from "@/components/previews/context-menu-previews"
 import { dropdownMenuPreviewMap } from "@/components/previews/dropdown-menu-previews"
 import { emptyStatePreviewMap } from "@/components/previews/empty-state-previews"
 import { fieldPreviewMap } from "@/components/previews/field-previews"
@@ -51,6 +52,7 @@ import { sidebarPreviewMap } from "@/components/previews/sidebar-previews"
 import { separatorPreviewMap } from "@/components/previews/separator-previews"
 import { skeletonPreviewMap } from "@/components/previews/skeleton-previews"
 import { sliderPreviewMap } from "@/components/previews/slider-previews"
+import { kbdPreviewMap } from "@/components/previews/kbd-previews"
 import { spinnerPreviewMap } from "@/components/previews/spinner-previews"
 import { switchPreviewMap } from "@/components/previews/switch-previews"
 import { tablePreviewMap } from "@/components/previews/table-previews"
@@ -74,6 +76,7 @@ export const previewMap: Record<string, ComponentType> = {
   ...progressPreviewMap,
   ...separatorPreviewMap,
   ...skeletonPreviewMap,
+  ...kbdPreviewMap,
   ...spinnerPreviewMap,
 
   // Form
@@ -110,6 +113,7 @@ export const previewMap: Record<string, ComponentType> = {
   ...dialogPreviewMap,
   ...drawerPreviewMap,
   ...dropdownMenuPreviewMap,
+  ...contextMenuPreviewMap,
   ...popoverPreviewMap,
   ...toastPreviewMap,
   ...tooltipPreviewMap,

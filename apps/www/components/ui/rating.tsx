@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/rating | https://baseui-cn.com */
 "use client"
 
 import { useState } from "react"
@@ -161,6 +162,7 @@ function Rating({
               }}
             >
               <StarIcon
+                data-bcn="rating"
                 data-slot="rating-star-filled"
                 className={cn(
                   starVariants({ size }),
@@ -177,7 +179,12 @@ function Rating({
   }
 
   return (
-    <div data-slot="rating" className={cn(ratingVariants({ size }), className)} {...props}>
+    <div
+      data-bcn="rating"
+      data-slot="rating"
+      className={cn(ratingVariants({ size }), className)}
+      {...props}
+    >
       <div
         className="flex items-center"
         role={editable ? "group" : "img"}
@@ -186,7 +193,11 @@ function Rating({
         {renderStars()}
       </div>
       {showValue && (
-        <span data-slot="rating-value" className={cn(valueVariants({ size }), starClassName)}>
+        <span
+          data-bcn="rating"
+          data-slot="rating-value"
+          className={cn(valueVariants({ size }), starClassName)}
+        >
           {displayRating.toFixed(1)}
         </span>
       )}

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid | https://baseui-cn.com */
 "use client"
 
 import { createContext, type ReactNode, useContext, useMemo, useRef } from "react"
@@ -438,7 +439,7 @@ function DataGrid<TData extends RowData, TFeature extends string = string>({
   const { featureControls, ...providerProps } = mergedProps
 
   return (
-    <DataGridProvider table={table} {...providerProps}>
+    <DataGridProvider data-bcn="data-grid" table={table} {...providerProps}>
       {featureControls && <DataGridFeatureControls {...featureControls} />}
       {children}
     </DataGridProvider>
@@ -470,7 +471,7 @@ function DataGridFeatureControls<TFeature extends string>({
   const ungroupedFeatures = features.filter((feature) => !groupedIds.has(feature.id))
 
   return (
-    <div className={cn("flex items-center justify-end gap-1.5 border-b px-4 py-3", className)}>
+    <div data-bcn="data-grid" className={cn("flex items-center justify-end gap-1.5 border-b px-4 py-3", className)}>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -553,6 +554,7 @@ function DataGridContainer({
 }) {
   return (
     <div
+      data-bcn="data-grid"
       data-slot="data-grid"
       className={cn(
         "w-full overflow-hidden",

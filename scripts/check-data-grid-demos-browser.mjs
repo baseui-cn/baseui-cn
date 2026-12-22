@@ -94,7 +94,7 @@ for (const engine of (process.env.GRID_BROWSERS ?? "chromium,firefox,webkit").sp
       await page.getByRole("menuitem", { name: "Asc", exact: true }).click()
       const grip = page.getByRole("button", { name: "Drag to reorder row", exact: true }).first()
       assert.equal(await grip.isDisabled(), true)
-      assert.equal(await grip.getAttribute("title"), "Clear column sorting to reorder rows")
+      assert.equal(await grip.getAttribute("aria-description"), "Clear column sorting to reorder rows")
       await page.getByRole("button", { name: title, exact: true }).click()
       await page.getByRole("menuitem", { name: "Asc", exact: true }).click()
       await waitOrder(order)

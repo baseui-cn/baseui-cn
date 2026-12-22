@@ -10,7 +10,7 @@
     {
       "path": "form.tsx",
       "type": "component",
-      "content": "\"use client\"\n\nimport { Form as FormPrimitive } from \"@base-ui/react/form\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Form<TValues extends object = object>({\n  className,\n  ...props\n}: FormPrimitive.Props<TValues>): React.ReactElement {\n  return (\n    <FormPrimitive\n      className={cn(\n        \"flex w-full min-w-0 flex-col gap-4 [&>[data-slot=fieldset]+[data-slot=fieldset]]:mt-2\",\n        className\n      )}\n      data-slot=\"form\"\n      {...props}\n    />\n  )\n}\n\nexport { FormPrimitive }\n"
+      "content": "/*! @license MIT | baseui-cn/form | https://baseui-cn.com */\n\"use client\"\n\nimport { Form as FormPrimitive } from \"@base-ui/react/form\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Form<TValues extends object = object>({\n  className,\n  ...props\n}: FormPrimitive.Props<TValues>): React.ReactElement {\n  return (\n    <FormPrimitive\n      className={cn(\n        \"flex w-full min-w-0 flex-col gap-4 [&>[data-slot=fieldset]+[data-slot=fieldset]]:mt-2\",\n        className\n      )}\n      data-bcn=\"form\"\n      data-slot=\"form\"\n      {...props}\n    />\n  )\n}\n\nexport { FormPrimitive }\n"
     }
   ],
   "dependencies": {

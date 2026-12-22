@@ -149,7 +149,7 @@ Display: `button`, `badge`, `avatar`, `card`, `item`, `separator`, `scroll-area`
 
 Form: `input`, `textarea`, `label`, `field`, `checkbox`, `switch`, `radio-group`, `select`, `combobox`, `autocomplete`, `slider`, `number-field`, `otp-field`, `password-field`, `listbox`, `input-group`
 
-Overlays: `dialog`, `alert-dialog`, `drawer`, `popover`, `tooltip`, `preview-card`, `dropdown-menu`, `toast`, `command`
+Overlays: `dialog`, `alert-dialog`, `drawer`, `popover`, `tooltip`, `preview-card`, `dropdown-menu`, `context-menu`, `toast`, `command`
 
 Layout: `collapsible`, `accordion`, `tabs`
 

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/table | https://baseui-cn.com */
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -19,11 +20,11 @@ export function Table({
     className
   )
   if (disableScrollContainer) {
-    return <table className={tableClass} data-slot="table" {...props} />
+    return <table className={tableClass} data-bcn="table" data-slot="table" {...props} />
   }
   return (
-    <div className="relative w-full overflow-x-auto" data-slot="table-container">
-      <table className={tableClass} data-slot="table" {...props} />
+    <div className="relative w-full overflow-x-auto" data-bcn="table" data-slot="table-container">
+      <table className={tableClass} data-bcn="table" data-slot="table" {...props} />
     </div>
   )
 }
@@ -38,6 +39,7 @@ export function TableHeader({
         "[&_tr]:border-b in-data-[slot=frame]:**:[th]:h-9 in-data-[slot=frame]:*:[tr]:border-none in-data-[slot=frame]:*:[tr]:hover:bg-transparent",
         className
       )}
+      data-bcn="table"
       data-slot="table-header"
       {...props}
     />
@@ -51,6 +53,7 @@ export function TableBody({
   return (
     <tbody
       className={cn("[&_tr:last-child]:border-0", className)}
+      data-bcn="table"
       data-slot="table-body"
       {...props}
     />
@@ -67,6 +70,7 @@ export function TableFooter({
         "border-t border-border bg-muted font-medium [&>tr]:last:border-b-0",
         className
       )}
+      data-bcn="table"
       data-slot="table-footer"
       {...props}
     />
@@ -80,6 +84,7 @@ export function TableRow({ className, ...props }: React.ComponentProps<"tr">): R
         "border-b [@media(hover:hover)]:not-data-[state=selected]:hover:bg-muted forced-colors:data-[state=selected]:bg-[Highlight] forced-colors:data-[state=selected]:text-[HighlightText] border-border transition-colors duration-100 motion-reduce:transition-none data-[state=selected]:bg-muted",
         className
       )}
+      data-bcn="table"
       data-slot="table-row"
       {...props}
     />
@@ -93,6 +98,7 @@ export function TableHead({ className, ...props }: React.ComponentProps<"th">): 
         "h-10 whitespace-nowrap px-2.5 text-left align-middle font-medium text-muted-foreground leading-none has-[[role=checkbox]]:w-px has-[[role=checkbox]]:pe-0",
         className
       )}
+      data-bcn="table"
       data-slot="table-head"
       {...props}
     />
@@ -106,6 +112,7 @@ export function TableCell({ className, ...props }: React.ComponentProps<"td">): 
         "whitespace-nowrap p-2.5 align-middle leading-none in-data-[slot=frame]:first:p-[calc(--spacing(2.5)-1px)] in-data-[slot=frame]:last:p-[calc(--spacing(2.5)-1px)] has-[[role=checkbox]]:pe-0",
         className
       )}
+      data-bcn="table"
       data-slot="table-cell"
       {...props}
     />
@@ -119,6 +126,7 @@ export function TableCaption({
   return (
     <caption
       className={cn("in-data-[slot=frame]:my-4 mt-4 text-muted-foreground text-sm", className)}
+      data-bcn="table"
       data-slot="table-caption"
       {...props}
     />

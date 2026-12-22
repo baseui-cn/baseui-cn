@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-data-source | https://baseui-cn.com */
 import type { RowPinningState } from "@tanstack/react-table"
 import type { DataGridQuery } from "@/components/data-grid/data-grid-filter-server"
 

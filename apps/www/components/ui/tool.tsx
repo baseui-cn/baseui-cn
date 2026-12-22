@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/tool | https://baseui-cn.com */
 "use client"
 
 import type * as React from "react"
@@ -68,6 +69,7 @@ export function Tool({ className, ...props }: CollapsiblePrimitive.Root.Props) {
         "w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground",
         className
       )}
+      data-bcn="tool"
       data-slot="tool"
       {...props}
     />
@@ -98,6 +100,7 @@ export function ToolHeader({
         "group/tool-trigger flex min-h-11 w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-start text-sm/5 outline-none transition-colors duration-100 [@media(hover:hover)]:hover:bg-muted/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
+      data-bcn="tool"
       data-slot="tool-header"
       data-state={state}
       {...props}
@@ -125,6 +128,7 @@ export function ToolContent({ className, children, ...props }: CollapsiblePrimit
         "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-160 ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
         className
       )}
+      data-bcn="tool"
       data-slot="tool-content"
       {...props}
     >
@@ -150,6 +154,7 @@ export function ToolSection({ className, title, children, ...props }: ToolSectio
   return (
     <div
       className={cn("flex min-w-0 flex-col gap-1.5", className)}
+      data-bcn="tool"
       data-slot="tool-section"
       {...props}
     >
@@ -170,6 +175,7 @@ export function ToolCode({ className, children, ...props }: React.ComponentProps
         "max-h-64 overflow-auto rounded-lg bg-muted px-3 py-2 font-mono text-xs/5 whitespace-pre-wrap break-all text-foreground",
         className
       )}
+      data-bcn="tool"
       data-slot="tool-code"
       tabIndex={0}
       {...props}
@@ -185,7 +191,7 @@ export function ToolInput({
   ...props
 }: Omit<ToolSectionProps, "children"> & { input: unknown }) {
   return (
-    <ToolSection title={title} {...props}>
+    <ToolSection data-bcn="tool" title={title} {...props}>
       <ToolCode>{formatValue(input)}</ToolCode>
     </ToolSection>
   )
@@ -200,14 +206,14 @@ export function ToolOutput({
 }: ToolSectionProps & { output?: unknown; errorText?: string }) {
   if (errorText) {
     return (
-      <ToolSection title={title ?? "Error"} {...props}>
+      <ToolSection data-bcn="tool" title={title ?? "Error"} {...props}>
         <ToolCode className="bg-destructive/10 text-destructive">{errorText}</ToolCode>
       </ToolSection>
     )
   }
   if (output === undefined && !children) return null
   return (
-    <ToolSection title={title ?? "Result"} {...props}>
+    <ToolSection data-bcn="tool" title={title ?? "Result"} {...props}>
       {children ?? <ToolCode>{formatValue(output)}</ToolCode>}
     </ToolSection>
   )

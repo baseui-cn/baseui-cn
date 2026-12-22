@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/message | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -25,6 +26,7 @@ export function Message({ className, from = "assistant", ...props }: MessageProp
           className
         )}
         data-from={from}
+        data-bcn="message"
         data-slot="message"
         {...props}
       />
@@ -56,7 +58,13 @@ export function MessageAvatar({
       .map((part) => part[0]?.toUpperCase())
       .join("")
   return (
-    <Avatar className={cn("mt-0.5", className)} data-slot="message-avatar" size={size} {...props}>
+    <Avatar
+      className={cn("mt-0.5", className)}
+      data-bcn="message"
+      data-slot="message-avatar"
+      size={size}
+      {...props}
+    >
       {src ? <AvatarImage alt={name} src={src} /> : null}
       <AvatarFallback aria-label={name}>{initials}</AvatarFallback>
     </Avatar>
@@ -70,6 +78,7 @@ export function MessageBody({ className, ...props }: React.ComponentProps<"div">
         "flex min-w-0 flex-1 flex-col gap-1.5 group-data-[from=user]/message:items-end has-[>[data-tail]]:ps-2.5 group-data-[from=user]/message:has-[>[data-tail]]:ps-0 group-data-[from=user]/message:has-[>[data-tail]]:pe-2.5",
         className
       )}
+      data-bcn="message"
       data-slot="message-body"
       {...props}
     />
@@ -121,6 +130,7 @@ export function MessageContent({ className, variant, tail, ...props }: MessageCo
         ],
         className
       )}
+      data-bcn="message"
       data-slot="message-content"
       data-tail={hasTail ? tail : undefined}
       data-variant={resolvedVariant}
@@ -136,6 +146,7 @@ export function MessageHeader({ className, ...props }: React.ComponentProps<"div
         "flex items-center gap-2 text-xs/4 text-muted-foreground group-data-[from=user]/message:flex-row-reverse [&_[data-slot=message-name]]:font-medium [&_[data-slot=message-name]]:text-foreground",
         className
       )}
+      data-bcn="message"
       data-slot="message-header"
       {...props}
     />
@@ -143,7 +154,7 @@ export function MessageHeader({ className, ...props }: React.ComponentProps<"div
 }
 
 export function MessageName({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={className} data-slot="message-name" {...props} />
+  return <span className={className} data-bcn="message" data-slot="message-name" {...props} />
 }
 
 export function MessageActions({ className, ...props }: React.ComponentProps<"div">) {
@@ -153,6 +164,7 @@ export function MessageActions({ className, ...props }: React.ComponentProps<"di
         "-ms-1.5 flex items-center gap-0.5 group-data-[from=user]/message:-me-1.5 group-data-[from=user]/message:ms-0",
         className
       )}
+      data-bcn="message"
       data-slot="message-actions"
       role="toolbar"
       aria-orientation="horizontal"
@@ -180,6 +192,7 @@ export function MessageAction({
     <Button
       aria-label={label}
       className={cn("text-muted-foreground [@media(hover:hover)]:hover:text-foreground", className)}
+      data-bcn="message"
       data-slot="message-action"
       size={size}
       variant={variant}
@@ -220,6 +233,7 @@ export function MessageCopyAction({
 
   return (
     <MessageAction
+      data-bcn="message"
       label={copied ? copiedLabel : label}
       onClick={async () => {
         const text = typeof value === "function" ? value() : value
@@ -250,6 +264,7 @@ export function MessageLoading({
     <div
       aria-label={label}
       className={cn("flex h-6 items-center gap-1", className)}
+      data-bcn="message"
       data-slot="message-loading"
       role="status"
       {...props}

@@ -151,6 +151,14 @@ export const componentMeta = {
     deps: ["lucide-react"],
     registryDeps: ["utils"],
   }),
+  kbd: defineEntry("kbd", {
+    section: "Display",
+    label: "Kbd",
+    description: "Displays a keyboard key or shortcut.",
+    tags: ["display", "primitive"],
+    badge: COMPONENT_BADGE,
+    registryDeps: ["utils"],
+  }),
   progress: defineEntry("progress", {
     section: "Display",
     description: "Displays an indicator showing the completion progress of a task.",
@@ -444,6 +452,16 @@ export const componentMeta = {
     baseUIPrimitive: "Menu",
     deps: ["@base-ui/react", "lucide-react"],
     registryDeps: ["utils"],
+  }),
+  "context-menu": defineEntry("context-menu", {
+    section: "Overlays",
+    description:
+      "Displays a menu at the pointer when the user right clicks or long presses an area.",
+    tags: ["overlay", "interactive"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "ContextMenu",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "dropdown-menu"],
   }),
   toast: defineEntry("toast", {
     section: "Overlays",

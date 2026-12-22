@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-table-dnd-combined | https://baseui-cn.com */
 "use client"
 
 import { getDataGridRowReorderDisabledReason, getDataGridVisibleColumns } from "./data-grid-utils"
@@ -27,6 +28,7 @@ import {
   DataGridTableHeadRow,
   DataGridTableHeadRowCell,
   DataGridTableHeadRowCellResize,
+  DataGridTableRowDragHandle,
   DataGridTableRowSpacer,
   DataGridTableViewport,
   getDataGridTableResolvedRows,
@@ -60,13 +62,17 @@ import type {
   DataGridHeaderGroup,
   DataGridRow,
 } from "@/components/data-grid/table-features"
-import { GripHorizontalIcon, GripVerticalIcon } from "lucide-react"
+import { GripVerticalIcon } from "lucide-react"
 
 type DragType = "column" | "row"
 type SortableContextValue = ReturnType<typeof useSortable>
 
 const SortableRowContext = createContext<
-  | (Pick<SortableContextValue, "attributes" | "listeners" | "isDragging"> & { disabled: boolean; disabledReason?: string })
+  | (Pick<SortableContextValue, "attributes" | "listeners" | "isDragging"> & {
+      disabled: boolean
+      disabledReason?: string
+      pinned?: boolean
+    })
   | null
 >(null)
 
@@ -78,21 +84,18 @@ export interface DataGridTableDndCombinedProps {
 
 function DataGridTableDndCombinedRowHandle({ disabled = false }: { disabled?: boolean }) {
   const context = useContext(SortableRowContext)
+  const isDisabled = disabled || !context || context.disabled
 
   return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      className="size-7 cursor-grab opacity-70 hover:bg-transparent hover:opacity-100 active:cursor-grabbing"
-      aria-label="Drag to reorder row"
-      disabled={disabled || !context || context.disabled}
-      title={context?.disabledReason}
-      aria-description={context?.disabledReason}
+    <DataGridTableRowDragHandle
+      data-bcn="data-grid-table-dnd-combined"
+      disabled={isDisabled}
+      disabledReason={
+        context?.disabledReason ?? (context?.pinned ? "Unpin the row to reorder it" : undefined)
+      }
       {...context?.attributes}
       {...context?.listeners}
-    >
-      <GripHorizontalIcon />
-    </Button>
+    />
   )
 }
 
@@ -130,7 +133,7 @@ function DataGridTableDndCombinedHeader<TData extends RowData>({
   }
 
   return (
-    <DataGridTableHeadRowCell header={header} dndStyle={style} dndRef={setNodeRef}>
+    <DataGridTableHeadRowCell data-bcn="data-grid-table-dnd-combined" header={header} dndStyle={style} dndRef={setNodeRef}>
       <div className="flex items-center justify-start gap-0.5">
         {canOrder && (
           <Button
@@ -190,6 +193,7 @@ function DataGridTableDndCombinedRow<TData extends RowData>({
         isDragging,
         disabled: !enabled || Boolean(row.getIsPinned()),
         disabledReason: getDataGridRowReorderDisabledReason(table),
+        pinned: Boolean(row.getIsPinned()),
       }}
     >
       <DataGridTableBodyRow
@@ -302,6 +306,7 @@ function DataGridTableDndCombined<TData extends RowData>({
 
   return (
     <DndContext
+      data-bcn="data-grid-table-dnd-combined"
       id={useId()}
       collisionDetection={collisionDetection}
       modifiers={[restrictDragAxis]}

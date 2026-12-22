@@ -93,6 +93,16 @@
       ]
     },
     {
+      "name": "kbd",
+      "type": "component",
+      "description": "Displays a keyboard key or shortcut.",
+      "tags": [
+        "display",
+        "primitive"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "progress",
       "type": "component",
       "description": "Displays an indicator showing the completion progress of a task.",
@@ -416,6 +426,16 @@
         "interactive",
         "navigation"
       ]
+    },
+    {
+      "name": "context-menu",
+      "type": "component",
+      "description": "Displays a menu at the pointer when the user right clicks or long presses an area.",
+      "tags": [
+        "overlay",
+        "interactive"
+      ],
+      "badge": "New"
     },
     {
       "name": "toast",

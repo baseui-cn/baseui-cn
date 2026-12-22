@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/password-field | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -47,6 +48,7 @@ export function PasswordField({
 }: PasswordFieldProps): React.ReactElement {
   return (
     <PasswordFieldRoot
+      data-bcn="password-field"
       id={id}
       revealed={revealed}
       defaultRevealed={defaultRevealed}
@@ -85,6 +87,7 @@ export function PasswordFieldGroup({
 
   return (
     <PasswordFieldPrimitive.Group
+      data-bcn="password-field"
       data-slot="password-field"
       data-size={size}
       className={(state) =>
@@ -104,6 +107,7 @@ export function PasswordFieldInput({
 }: PasswordFieldPrimitive.Input.Props): React.ReactElement {
   return (
     <PasswordFieldPrimitive.Input
+      data-bcn="password-field"
       data-slot="password-field-input"
       className={(state) =>
         cn(
@@ -128,6 +132,7 @@ export function PasswordFieldToggle({
 }: PasswordFieldToggleProps): React.ReactElement {
   return (
     <PasswordFieldPrimitive.Toggle
+      data-bcn="password-field"
       data-slot="password-field-toggle"
       className={(state) =>
         cn(
@@ -141,6 +146,7 @@ export function PasswordFieldToggle({
         <>
           <PasswordFieldPrimitive.ToggleIndicator
             match="off"
+            data-bcn="password-field"
             data-slot="password-field-indicator"
             className="inline-flex"
           >
@@ -148,6 +154,7 @@ export function PasswordFieldToggle({
           </PasswordFieldPrimitive.ToggleIndicator>
           <PasswordFieldPrimitive.ToggleIndicator
             match="on"
+            data-bcn="password-field"
             data-slot="password-field-indicator"
             className="inline-flex"
           >

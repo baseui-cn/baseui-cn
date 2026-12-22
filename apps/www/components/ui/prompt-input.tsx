@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/prompt-input | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -91,8 +92,11 @@ export function PromptInput({
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
   const value = valueProp ?? uncontrolledValue
   const [attachments, setAttachments] = React.useState<PromptInputAttachment[]>([])
+  // Event handlers and the unmount cleanup read the latest list through this ref.
   const attachmentsRef = React.useRef(attachments)
-  attachmentsRef.current = attachments
+  React.useEffect(() => {
+    attachmentsRef.current = attachments
+  }, [attachments])
   const fileInputRef = React.useRef<HTMLInputElement>(null)
   const textareaRef = React.useRef<HTMLTextAreaElement>(null)
   const formRef = React.useRef<HTMLFormElement>(null)
@@ -201,6 +205,7 @@ export function PromptInput({
           className
         )}
         data-disabled={disabled ? "" : undefined}
+        data-bcn="prompt-input"
         data-slot="prompt-input"
         data-status={status}
         noValidate
@@ -278,6 +283,7 @@ export function PromptInputTextarea({
         "field-sizing-content block max-h-48 min-h-12 w-full resize-none overflow-y-auto border-0 bg-transparent px-2 pt-1.5 text-base/6 outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed sm:text-sm/6",
         className
       )}
+      data-bcn="prompt-input"
       data-slot="prompt-input-textarea"
       disabled={disabled}
       name="message"
@@ -314,6 +320,7 @@ export function PromptInputHeader({ className, ...props }: React.ComponentProps<
   return (
     <div
       className={cn("flex flex-wrap items-center gap-1.5 px-0.5", className)}
+      data-bcn="prompt-input"
       data-slot="prompt-input-header"
       {...props}
     />
@@ -324,6 +331,7 @@ export function PromptInputFooter({ className, ...props }: React.ComponentProps<
   return (
     <div
       className={cn("flex items-center justify-between gap-2", className)}
+      data-bcn="prompt-input"
       data-slot="prompt-input-footer"
       {...props}
     />
@@ -334,6 +342,7 @@ export function PromptInputTools({ className, ...props }: React.ComponentProps<"
   return (
     <div
       className={cn("flex min-w-0 items-center gap-1.5", className)}
+      data-bcn="prompt-input"
       data-slot="prompt-input-tools"
       {...props}
     />
@@ -356,6 +365,7 @@ export function PromptInputButton({
         className
       )}
       data-size={size}
+      data-bcn="prompt-input"
       data-slot="prompt-input-button"
       disabled={disabled || disabledProp}
       size={size}
@@ -370,6 +380,7 @@ export function PromptInputButtonLabel({ className, ...props }: React.ComponentP
   return (
     <span
       className={cn("text-muted-foreground", className)}
+      data-bcn="prompt-input"
       data-slot="prompt-input-button-label"
       {...props}
     />
@@ -383,7 +394,7 @@ export function PromptInputAttachButton({
 }: ButtonProps) {
   const { openFileDialog } = usePromptInput()
   return (
-    <Tooltip>
+    <Tooltip data-bcn="prompt-input">
       <TooltipTrigger
         render={
           <PromptInputButton
@@ -430,6 +441,7 @@ export function PromptInputSubmit({
     <Button
       aria-label={label}
       className={cn("rounded-full", className)}
+      data-bcn="prompt-input"
       data-slot="prompt-input-submit"
       data-status={status}
       disabled={disabled || (!streaming && !canSubmit)}
@@ -471,6 +483,7 @@ export function PromptInputAttachments({
     <ul
       aria-label="Attachments"
       className={cn("flex flex-wrap gap-1.5", className)}
+      data-bcn="prompt-input"
       data-slot="prompt-input-attachments"
       {...props}
     >
@@ -496,6 +509,7 @@ export function PromptInputAttachmentChip({
         "flex h-11 max-w-56 items-center gap-2 rounded-lg border border-border bg-muted/50 ps-1.5 pe-1 text-start",
         className
       )}
+      data-bcn="prompt-input"
       data-slot="prompt-input-attachment"
       {...props}
     >

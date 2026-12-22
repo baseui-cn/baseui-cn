@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-table-dnd | https://baseui-cn.com */
 "use client"
 
 import { getDataGridVisibleColumns } from "./data-grid-utils"
@@ -87,7 +88,7 @@ function DataGridTableDndHeader<TData extends RowData>({
   }
 
   return (
-    <DataGridTableHeadRowCell header={header} dndStyle={style} dndRef={setNodeRef}>
+    <DataGridTableHeadRowCell data-bcn="data-grid-table-dnd" header={header} dndStyle={style} dndRef={setNodeRef}>
       <div className="flex items-center justify-start gap-0.5">
         {canOrder && (
           <Button
@@ -138,7 +139,7 @@ function DataGridTableDndCell<TData extends RowData>({
   }
 
   return (
-    <DataGridTableBodyRowCell cell={cell} dndStyle={style} dndRef={setNodeRef}>
+    <DataGridTableBodyRowCell data-bcn="data-grid-table-dnd" cell={cell} dndStyle={style} dndRef={setNodeRef}>
       {flexRender(cell.column.columnDef.cell, cell.getContext())}
     </DataGridTableBodyRowCell>
   )
@@ -199,6 +200,7 @@ function DataGridTableDnd<TData extends RowData>({
 
   return (
     <DndContext
+      data-bcn="data-grid-table-dnd"
       collisionDetection={closestCenter}
       id={useId()}
       modifiers={[restrictToTableBounds]}

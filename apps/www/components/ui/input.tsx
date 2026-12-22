@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/input | https://baseui-cn.com */
 "use client"
 
 import { Input as InputPrimitive } from "@base-ui/react/input"
@@ -34,6 +35,7 @@ export function Input({
         ) || undefined
       }
       data-size={size}
+      data-bcn="input"
       data-slot="input-control"
     >
       {nativeInput ? (
@@ -42,6 +44,7 @@ export function Input({
           return (
             <input
               className={inputClassName}
+              data-bcn="input"
               data-slot="input"
               size={typeof size === "number" ? size : undefined}
               style={typeof style === "function" ? undefined : style}
@@ -52,6 +55,7 @@ export function Input({
       ) : (
         <InputPrimitive
           className={inputClassName}
+          data-bcn="input"
           data-slot="input"
           size={typeof size === "number" ? size : undefined}
           {...props}

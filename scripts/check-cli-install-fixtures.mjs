@@ -55,6 +55,12 @@ for (const order of [
       (await fs.stat(path.join(dir, "components/ui", name + ".tsx"))).isFile(),
       `${name}: source must install despite shared style collision`
     )
+    const installed = await fs.readFile(path.join(dir, "components/ui", name + ".tsx"), "utf8")
+    assert.ok(
+      installed.startsWith(`/*! @license MIT | baseui-cn/${name} | https://baseui-cn.com */\n`) &&
+        new RegExp(`"?data-bcn"?(=|: )"${name}"`).test(installed),
+      `${name}: installed source must carry the baseui-cn watermark`
+    )
     for (const [file, content] of customizedStyles)
       assert.equal(await fs.readFile(file, "utf8"), content, "shared consumer style must be reused")
     await assertNoStylesheets(dir, name)
@@ -219,7 +225,14 @@ for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
 }
 
 // Phase 4 shares anchored anatomy, with Menubar -> DropdownMenu closure.
-const phaseFour = ["popover", "tooltip", "preview-card", "dropdown-menu", "menubar"]
+const phaseFour = [
+  "popover",
+  "tooltip",
+  "preview-card",
+  "dropdown-menu",
+  "context-menu",
+  "menubar",
+]
 for (const scenario of ["phase2", "custom", "partial", "reverse"]) {
   const dir = path.join(fixtureRoot, "phase4-" + scenario)
   await fs.mkdir(path.join(dir, "bin"), { recursive: true })
