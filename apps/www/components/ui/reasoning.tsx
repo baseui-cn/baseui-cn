@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/reasoning | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -83,6 +84,7 @@ export function Reasoning({
     <ReasoningContext.Provider value={value}>
       <CollapsiblePrimitive.Root
         className={cn("w-full text-sm", className)}
+        data-bcn="reasoning"
         data-slot="reasoning"
         data-streaming={isStreaming ? "" : undefined}
         onOpenChange={(next) => {
@@ -120,6 +122,7 @@ export function ReasoningTrigger({
         "group/reasoning-trigger inline-flex min-h-8 cursor-pointer items-center gap-2 rounded-md text-muted-foreground transition-colors duration-100 outline-none [@media(hover:hover)]:hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
+      data-bcn="reasoning"
       data-slot="reasoning-trigger"
       {...props}
     >
@@ -128,6 +131,7 @@ export function ReasoningTrigger({
           <BrainIcon aria-hidden />
           <span
             className={cn(state.isStreaming && "animate-pulse motion-reduce:animate-none")}
+            data-bcn="reasoning"
             data-slot="reasoning-label"
           >
             {getLabel(state)}
@@ -153,6 +157,7 @@ export function ReasoningContent({
         "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-160 ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
         className
       )}
+      data-bcn="reasoning"
       data-slot="reasoning-content"
       {...props}
     >

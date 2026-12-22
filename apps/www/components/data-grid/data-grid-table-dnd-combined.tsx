@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-table-dnd-combined | https://baseui-cn.com */
 "use client"
 
 import { getDataGridRowReorderDisabledReason, getDataGridVisibleColumns } from "./data-grid-utils"
@@ -87,6 +88,7 @@ function DataGridTableDndCombinedRowHandle({ disabled = false }: { disabled?: bo
 
   return (
     <DataGridTableRowDragHandle
+      data-bcn="data-grid-table-dnd-combined"
       disabled={isDisabled}
       disabledReason={
         context?.disabledReason ?? (context?.pinned ? "Unpin the row to reorder it" : undefined)
@@ -131,7 +133,7 @@ function DataGridTableDndCombinedHeader<TData extends RowData>({
   }
 
   return (
-    <DataGridTableHeadRowCell header={header} dndStyle={style} dndRef={setNodeRef}>
+    <DataGridTableHeadRowCell data-bcn="data-grid-table-dnd-combined" header={header} dndStyle={style} dndRef={setNodeRef}>
       <div className="flex items-center justify-start gap-0.5">
         {canOrder && (
           <Button
@@ -304,6 +306,7 @@ function DataGridTableDndCombined<TData extends RowData>({
 
   return (
     <DndContext
+      data-bcn="data-grid-table-dnd-combined"
       id={useId()}
       collisionDetection={collisionDetection}
       modifiers={[restrictDragAxis]}

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/listbox | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -18,6 +19,7 @@ const Listbox = ListboxPrimitive.Root
 function ListboxLabel({ className, ...props }: ListboxPrimitive.Label.Props) {
   return (
     <ListboxPrimitive.Label
+      data-bcn="listbox"
       data-slot="listbox-label"
       className={(state) =>
         cn("mb-2 text-sm/5 font-medium text-foreground", resolveClassName(className, state))
@@ -30,6 +32,7 @@ function ListboxLabel({ className, ...props }: ListboxPrimitive.Label.Props) {
 function ListboxList({ className, ...props }: ListboxPrimitive.List.Props) {
   return (
     <ListboxPrimitive.List
+      data-bcn="listbox"
       data-slot="listbox"
       className={(state) =>
         cn(
@@ -45,6 +48,7 @@ function ListboxList({ className, ...props }: ListboxPrimitive.List.Props) {
 function ListboxItem({ className, children, ...props }: ListboxPrimitive.Item.Props) {
   return (
     <ListboxPrimitive.Item
+      data-bcn="listbox"
       data-slot="listbox-item"
       className={(state) =>
         cn(
@@ -56,6 +60,7 @@ function ListboxItem({ className, children, ...props }: ListboxPrimitive.Item.Pr
     >
       <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
       <ListboxPrimitive.ItemIndicator
+        data-bcn="listbox"
         data-slot="listbox-item-indicator"
         keepMounted
         className="ms-auto flex size-4 shrink-0 items-center justify-center text-primary opacity-0 transition-opacity duration-100 data-[selected]:opacity-100 motion-reduce:transition-none [&_svg]:size-3.5"
@@ -69,6 +74,7 @@ function ListboxItem({ className, children, ...props }: ListboxPrimitive.Item.Pr
 function ListboxGroup({ className, ...props }: ListboxPrimitive.Group.Props) {
   return (
     <ListboxPrimitive.Group
+      data-bcn="listbox"
       data-slot="listbox-group"
       className={(state) => cn("[&+&]:mt-1", resolveClassName(className, state))}
       {...props}
@@ -79,6 +85,7 @@ function ListboxGroup({ className, ...props }: ListboxPrimitive.Group.Props) {
 function ListboxGroupLabel({ className, ...props }: ListboxPrimitive.GroupLabel.Props) {
   return (
     <ListboxPrimitive.GroupLabel
+      data-bcn="listbox"
       data-slot="listbox-group-label"
       className={(state) =>
         cn("px-2 py-1.5 text-xs/4.5 font-medium text-muted-foreground", resolveClassName(className, state))

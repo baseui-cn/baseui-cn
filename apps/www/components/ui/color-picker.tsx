@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/color-picker | https://baseui-cn.com */
 "use client"
 
 // Title: Color Picker
@@ -1270,6 +1271,7 @@ export function ColorPicker({
           onChange={() => {}}
           tabIndex={-1}
           aria-hidden="true"
+          data-bcn="color-picker"
           data-slot="color-picker-field"
           /* A failed `required` check focuses this field; hand that to the control. */
           onFocus={(event) => {
@@ -1328,6 +1330,7 @@ export function ColorPickerSwatch({
     <span
       role={labelled ? "img" : undefined}
       aria-hidden={labelled ? undefined : true}
+      data-bcn="color-picker"
       data-slot="color-picker-swatch"
       data-empty={color ? undefined : ""}
       className={cn(SWATCH_CLASS, shape === "circle" ? "rounded-full" : SWATCH_SQUARE, className)}
@@ -1352,6 +1355,7 @@ export function ColorPickerValue({ placeholder, className, ...props }: ColorPick
   const context = useColorPickerContext("ColorPickerValue")
   return (
     <span
+      data-bcn="color-picker"
       data-slot="color-picker-value"
       data-placeholder={context.color ? undefined : ""}
       className={cn("truncate", className)}
@@ -1399,6 +1403,7 @@ export function ColorPickerTrigger({
       context.registerFocusTarget(node)
       assignRef(ref, node)
     },
+    "data-bcn": "color-picker",
     "data-slot": "color-picker-trigger",
     "data-placeholder": context.color ? undefined : "",
     className: cn(TRIGGER_CLASS, children === undefined && "justify-start", className),
@@ -1464,11 +1469,13 @@ export function ColorPickerInput({
     variant: "ghost" as const,
     disabled: context.disabled,
     "aria-label": context.i18n.labels.openPicker,
+    "data-bcn": "color-picker",
     "data-slot": "color-picker-input-trigger",
   }
 
   return (
     <InputGroup
+      data-bcn="color-picker"
       data-slot="color-picker-input"
       data-disabled={context.disabled ? "" : undefined}
       className={className}
@@ -1545,6 +1552,7 @@ export function ColorPickerContent({
   const context = useColorPickerContext("ColorPickerContent")
   return (
     <PopoverContent
+      data-bcn="color-picker"
       align={align}
       aria-labelledby={context.labelledBy}
       aria-label={
@@ -1609,6 +1617,7 @@ export function ColorPickerPanel({ className, children, ...props }: ColorPickerP
           ? (context.label ?? context.i18n.labels.panelLabel)
           : undefined
       }
+      data-bcn="color-picker"
       data-slot="color-picker-panel"
       data-disabled={context.disabled ? "" : undefined}
       className={cn(PANEL_CLASS, className)}
@@ -1816,6 +1825,7 @@ export function ColorPickerArea({ className, style, onKeyDown, ...props }: Color
       aria-disabled={context.disabled || undefined}
       aria-readonly={context.readOnly || undefined}
       dir="ltr"
+      data-bcn="color-picker"
       data-slot="color-picker-area"
       data-dragging={dragging ? "" : undefined}
       className={cn(CONTROL_CLASS, EDGE_CLASS, AREA_CLASS, className)}
@@ -1839,6 +1849,7 @@ export function ColorPickerArea({ className, style, onKeyDown, ...props }: Color
       {...props}
     >
       <div
+        data-bcn="color-picker"
         data-slot="color-picker-area-thumb"
         className={THUMB_CLASS}
         style={{ left: `${saturation}%`, top: `${100 - brightness}%` }}
@@ -1909,6 +1920,7 @@ export function ColorPickerSlider({
       aria-disabled={context.disabled || undefined}
       aria-readonly={context.readOnly || undefined}
       dir="ltr"
+      data-bcn="color-picker"
       data-slot="color-picker-slider"
       data-channel={channel}
       data-orientation={orientation}
@@ -1933,6 +1945,7 @@ export function ColorPickerSlider({
       {...props}
     >
       <div
+        data-bcn="color-picker"
         data-slot="color-picker-slider-thumb"
         className={THUMB_CLASS}
         style={
@@ -2000,6 +2013,7 @@ export function ColorPickerWheel({
 
   return (
     <div
+      data-bcn="color-picker"
       data-slot="color-picker-wheel"
       className={cn(
         "relative size-48 shrink-0 [--color-picker-wheel-thickness:calc(var(--spacing)*5)]",
@@ -2017,6 +2031,7 @@ export function ColorPickerWheel({
         aria-valuetext={channelValueText(context.display, "hsv", "hue", context.i18n)}
         aria-disabled={context.disabled || undefined}
         aria-readonly={context.readOnly || undefined}
+        data-bcn="color-picker"
         data-slot="color-picker-wheel-track"
         data-dragging={dragging ? "" : undefined}
         className={cn(CONTROL_CLASS, "absolute inset-0 touch-none rounded-full")}
@@ -2036,6 +2051,7 @@ export function ColorPickerWheel({
       >
         <div className={WHEEL_RING_CLASS} />
         <div
+          data-bcn="color-picker"
           data-slot="color-picker-wheel-thumb"
           className={THUMB_CLASS}
           style={{
@@ -2093,6 +2109,7 @@ export function ColorPickerEyeDropper({
       size={size}
       disabled={!context.editable}
       aria-label={context.i18n.labels.eyeDropper}
+      data-bcn="color-picker"
       data-slot="color-picker-eye-dropper"
       onClick={async (event) => {
         onClick?.(event)
@@ -2144,6 +2161,7 @@ export function ColorPickerCopy({
       disabled={context.disabled || !context.color}
       aria-label={copied ? labels.copied : labels.copy}
       aria-keyshortcuts="Control+C Meta+C"
+      data-bcn="color-picker"
       data-slot="color-picker-copy"
       data-copied={copied ? "" : undefined}
       onClick={(event) => {
@@ -2183,6 +2201,7 @@ export function ColorPickerClear({
       variant={variant}
       size={size}
       disabled={!context.editable}
+      data-bcn="color-picker"
       data-slot="color-picker-clear"
       onClick={(event) => {
         onClick?.(event)
@@ -2322,6 +2341,7 @@ export function ColorPickerChannelInput({
 
   return (
     <InputGroupInput
+      data-bcn="color-picker"
       nativeInput
       value={shown}
       inputMode={channel === "hex" ? "text" : "decimal"}
@@ -2456,6 +2476,7 @@ export function ColorPickerFields({
     variant: "ghost" as const,
     disabled: context.disabled,
     "aria-label": `${context.i18n.labels.format}, ${FORMAT_LABELS[shown]}`,
+    "data-bcn": "color-picker",
     "data-slot": "color-picker-format-trigger",
     className: "gap-1 text-xs font-medium",
   }
@@ -2463,6 +2484,7 @@ export function ColorPickerFields({
   return (
     <InputGroup
       dir="ltr"
+      data-bcn="color-picker"
       data-slot="color-picker-fields"
       data-disabled={context.disabled ? "" : undefined}
       className={cn(FIELDS_CLASS, className)}
@@ -2600,6 +2622,7 @@ export function ColorPickerSwatches({
         aria-activedescendant={activeId ?? undefined}
         aria-disabled={context.disabled || undefined}
         aria-readonly={context.readOnly || undefined}
+        data-bcn="color-picker"
         data-slot="color-picker-swatches"
         data-empty={activeId ? undefined : ""}
         className={cn(
@@ -2696,6 +2719,7 @@ export function ColorPickerSwatchItem({
       aria-selected={selected}
       aria-disabled={inactive || undefined}
       aria-label={label ?? (color ? context.i18n.functions.getColorName(color) : value)}
+      data-bcn="color-picker"
       data-slot="color-picker-swatch-item"
       data-active={swatches.activeId === id ? "" : undefined}
       data-selected={selected ? "" : undefined}

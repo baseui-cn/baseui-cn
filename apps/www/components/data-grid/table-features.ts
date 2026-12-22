@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/table-features | https://baseui-cn.com */
 import {
   columnFacetingFeature,
   columnFilteringFeature,

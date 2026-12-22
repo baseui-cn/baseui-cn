@@ -10,7 +10,7 @@
     {
       "path": "skeleton.tsx",
       "type": "component",
-      "content": "import { cn } from \"@/lib/utils\"\n\nfunction Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\n        \"animate-pulse motion-reduce:animate-none rounded-[min(var(--radius,6px),6px)] bg-foreground/10\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n"
+      "content": "/*! @license MIT | baseui-cn/skeleton | https://baseui-cn.com */\nimport { cn } from \"@/lib/utils\"\n\nfunction Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-bcn=\"skeleton\"\n      data-slot=\"skeleton\"\n      className={cn(\n        \"animate-pulse motion-reduce:animate-none rounded-[min(var(--radius,6px),6px)] bg-foreground/10\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n"
     }
   ],
   "dependencies": {

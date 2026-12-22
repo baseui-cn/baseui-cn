@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/toggle-group | https://baseui-cn.com */
 "use client"
 
 import type { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
@@ -35,6 +36,7 @@ export function ToggleGroup({
         className
       )}
       data-size={size}
+      data-bcn="toggle-group"
       data-slot="toggle-group"
       data-variant={variant}
       orientation={orientation}
@@ -61,6 +63,7 @@ export function ToggleGroupItem({
 
   return (
     <ToggleComponent
+      data-bcn="toggle-group"
       className={className}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
@@ -80,7 +83,14 @@ export function ToggleGroupSeparator({
 }: {
   className?: string
 } & React.ComponentProps<typeof Separator>): React.ReactElement {
-  return <Separator className={cn("bg-input", className)} orientation={orientation} {...props} />
+  return (
+    <Separator
+      data-bcn="toggle-group"
+      className={cn("bg-input", className)}
+      orientation={orientation}
+      {...props}
+    />
+  )
 }
 
 export { ToggleGroupPrimitive }

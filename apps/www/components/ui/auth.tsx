@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/auth | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -213,7 +214,7 @@ function useEntryAnimation(animation: AuthBlockAnimation) {
 
 function GoogleIcon() {
   return (
-    <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true">
+    <svg data-bcn="auth" className="size-4" viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
         fill="#4285F4"
@@ -236,7 +237,7 @@ function GoogleIcon() {
 
 function PasswordRules({ password }: { password: string }) {
   return (
-    <div className="rounded-[var(--radius)] border border-border p-3">
+    <div data-bcn="auth" className="rounded-[var(--radius)] border border-border p-3">
       <div className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground">
         <Sparkles className="size-4 text-primary" />
         Password requirements
@@ -271,7 +272,7 @@ function AuthAlert({ error }: { error?: string }) {
   if (!error) return null
 
   return (
-    <Alert variant="destructive">
+    <Alert data-bcn="auth" variant="destructive">
       <AlertTriangle className="size-4" />
       <AlertTitle>Something needs attention</AlertTitle>
       <AlertDescription>{error}</AlertDescription>
@@ -298,7 +299,7 @@ function SocialActions({
   if (!hasProviders) return null
 
   return (
-    <div className="flex flex-col gap-4">
+    <div data-bcn="auth" className="flex flex-col gap-4">
       <div className="grid gap-2 sm:grid-cols-2">
         {onGoogleLogin ? (
           <Button
@@ -360,6 +361,7 @@ function AuthCardShell({
 
   return (
     <div
+      data-bcn="auth"
       className={cn(
         "w-full [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-ring forced-colors:[&_a:focus-visible]:outline-[Highlight]",
         config.width,
@@ -470,6 +472,7 @@ export function LoginBlock({
 
   return (
     <AuthCardShell
+      data-bcn="auth"
       title={title}
       description={description}
       size={size}
@@ -647,6 +650,7 @@ export function SignupBlock({
 
   return (
     <AuthCardShell
+      data-bcn="auth"
       title={title}
       description={description}
       size={size}
