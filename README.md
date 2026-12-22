@@ -89,7 +89,7 @@ Works with Next.js, TanStack Start, React Router, Vite and any React 18+ app. St
 `autocomplete` · `checkbox` · `checkbox-group` · `color-picker` · `combobox` · `date-picker` · `field` · `fieldset` · `form` · `input` · `input-group` · `label` · `listbox` · `number-field` · `otp-field` · `password-field` · `radio-group` · `select` · `slider` · `switch` · `textarea` · `time-picker`
 
 ### Overlays
-`alert-dialog` · `command` · `dialog` · `drawer` · `dropdown-menu` · `popover` · `preview-card` · `toast` · `tooltip`
+`alert-dialog` · `command` · `context-menu` · `dialog` · `drawer` · `dropdown-menu` · `popover` · `preview-card` · `toast` · `tooltip`
 
 ### Layout
 `accordion` · `collapsible` · `frame` · `sidebar` · `tabs`

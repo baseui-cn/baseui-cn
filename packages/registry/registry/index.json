@@ -418,6 +418,16 @@
       ]
     },
     {
+      "name": "context-menu",
+      "type": "component",
+      "description": "Displays a menu at the pointer when the user right clicks or long presses an area.",
+      "tags": [
+        "overlay",
+        "interactive"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "toast",
       "type": "component",
       "description": "A succinct message that is displayed temporarily.",

@@ -22,6 +22,7 @@ import { dataGridPreviewMap } from "@/components/previews/data-grid-previews"
 import { datePickerPreviewMap } from "@/components/previews/date-picker-previews"
 import { dialogPreviewMap } from "@/components/previews/dialog-previews"
 import { drawerPreviewMap } from "@/components/previews/drawer-previews"
+import { contextMenuPreviewMap } from "@/components/previews/context-menu-previews"
 import { dropdownMenuPreviewMap } from "@/components/previews/dropdown-menu-previews"
 import { emptyStatePreviewMap } from "@/components/previews/empty-state-previews"
 import { fieldPreviewMap } from "@/components/previews/field-previews"
@@ -110,6 +111,7 @@ export const previewMap: Record<string, ComponentType> = {
   ...dialogPreviewMap,
   ...drawerPreviewMap,
   ...dropdownMenuPreviewMap,
+  ...contextMenuPreviewMap,
   ...popoverPreviewMap,
   ...toastPreviewMap,
   ...tooltipPreviewMap,
