@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  type ComponentProps,
   type CSSProperties,
   Fragment,
   memo,
@@ -28,7 +29,7 @@ import type {
   DataGridTable as DataGridTableInstance,
 } from "@/components/data-grid/table-features"
 import { cva } from "class-variance-authority"
-import { ArrowDownIcon, ArrowUpIcon, PinIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, GripVerticalIcon, PinIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -40,6 +41,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Spinner } from "@/components/ui/spinner"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
 const headerCellSpacingVariants = cva("", {
   variants: {
@@ -1393,6 +1395,50 @@ function DataGridTable<TData extends RowData>({
   )
 }
 
+/**
+ * Grip button for row drag and drop. Spread the sortable `attributes` and
+ * `listeners` onto it. When dragging is unavailable, pass `disabledReason`
+ * so pointer users see why in a tooltip and assistive tech reads it too.
+ */
+function DataGridTableRowDragHandle({
+  className,
+  disabled,
+  disabledReason,
+  ...props
+}: ComponentProps<typeof Button> & { disabledReason?: string }) {
+  const handle = (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon-sm"
+      aria-label="Drag to reorder row"
+      {...props}
+      aria-description={disabled ? disabledReason : undefined}
+      disabled={disabled}
+      className={cn(
+        "size-7 cursor-grab touch-none text-muted-foreground hover:text-foreground active:cursor-grabbing",
+        "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-transparent disabled:text-muted-foreground/40",
+        "aria-disabled:border-transparent aria-disabled:bg-transparent aria-disabled:text-muted-foreground/40",
+        className
+      )}
+    >
+      <GripVerticalIcon aria-hidden="true" />
+    </Button>
+  )
+
+  if (!disabled || !disabledReason) return handle
+
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        {/* A disabled button gets no pointer events, so a wrapper owns the hover. */}
+        <TooltipTrigger render={<span className="inline-flex" />}>{handle}</TooltipTrigger>
+        <TooltipContent>{disabledReason}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  )
+}
+
 export {
   DataGridTable,
   DataGridTableBase,
@@ -1413,6 +1459,7 @@ export {
   DataGridTableHeadRowCell,
   DataGridTableHeadRowCellResize,
   DataGridTableLoader,
+  DataGridTableRowDragHandle,
   DataGridTableRowPin,
   DataGridTableRowSelect,
   DataGridTableRowSelectAll,
