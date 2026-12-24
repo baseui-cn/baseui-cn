@@ -12,6 +12,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           {[
             ["Docs", "/docs"],
             ["Components", "/docs/components/button"],
+            ["AI", "/ai"],
             ["GitHub", siteConfig.github],
             ["npm", siteConfig.npm],
             ["Changelog", "/docs/changelog"],

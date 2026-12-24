@@ -18,9 +18,9 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
   const isBlock = components.some(
     (item) => item.type === "block" && pathname === `/docs/components/${item.name}`
   )
-  const isAi = components.some(
-    (item) => item.section === "AI" && pathname === `/docs/components/${item.name}`
-  )
+  const isAi =
+    pathname === "/ai" ||
+    components.some((item) => item.section === "AI" && pathname === `/docs/components/${item.name}`)
   const links = [
     {
       label: "Docs",
@@ -32,7 +32,7 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
       href: "/docs/components/button",
       active: pathname.startsWith("/docs/components") && !isBlock && !isAi,
     },
-    { label: "AI Chat", href: "/#ai", active: isAi },
+    { label: "AI Chat", href: "/ai", active: isAi },
     ...(firstBlock ? [{ label: "Blocks", href: "/#blocks", active: isBlock && !isAi }] : []),
   ]
 
@@ -77,7 +77,7 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
             href={siteConfig.npm}
             target="_blank"
             rel="noopener noreferrer"
-            className="site-icon-link hidden sm:flex"
+            className="site-icon-link hidden sm:max-md:flex lg:flex"
             aria-label="View baseui-cn on npm"
             title="View baseui-cn on npm"
             onClick={() => trackExternalLink(siteConfig.npm)}
