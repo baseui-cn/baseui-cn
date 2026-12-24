@@ -37,6 +37,10 @@ component: true
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="card" />
+
 ## Usage
 
 ```tsx
@@ -65,6 +69,17 @@ import {
   </CardFooter>
 </Card>
 ```
+
+## When to use
+
+- To group content and actions about one thing, such as a plan, project or metric.
+- In a grid where each item stands on its own.
+
+## When not to use
+
+- For rows in a list. Use [Item](/docs/components/item), which lines up media, text and actions.
+- To wrap every section of a page. Headings and space are often enough.
+- For panels that share one outer shell. Use [Frame](/docs/components/frame).
 
 ## Examples
 
@@ -98,6 +113,15 @@ Card featuring a cover image.
 
 <ComponentPreview name="card-with-image" />
 
+## Keyboard
+
+Card is a plain container. Only the controls inside it take focus, in the order they appear in the code.
+
+## Accessibility
+
+- `CardTitle` is not a heading element by default. Use `render={<h3 />}` when the card title belongs in the page outline.
+- If the whole card is clickable, put one real link in the title and stretch it over the card. Don't add `onClick` to the card itself.
+
 ## API
 
 ### Card
@@ -106,3 +130,9 @@ Card featuring a cover image.
 | --------- | ------------------------------------------------- | ----------- | ----------------------------------------------- |
 | `variant` | `"default" \| "outline" \| "elevated" \| "ghost"` | `"default"` | Border and shadow treatment of the card surface |
 | `size`    | `"default" \| "sm" \| "lg"`                       | `"default"` | Padding scale of the card                       |
+
+## Notes for AI
+
+- Compose the parts in order: `CardHeader` (with `CardTitle`, `CardDescription`, `CardAction`), `CardContent`, `CardFooter`.
+- The parts set their own padding. Don't add `p-6` to `Card`.
+- `CardContent` and `CardPanel` are the same component.

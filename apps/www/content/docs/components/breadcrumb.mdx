@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="breadcrumb" />
+
 ## Usage
 
 ```tsx
@@ -76,6 +80,16 @@ import {
 </Breadcrumb>
 ```
 
+## When to use
+
+- To show where a page sits, in a site or app three or more levels deep.
+
+## When not to use
+
+- For a flat site. The main navigation is enough.
+- For steps in a flow. Use a stepper.
+- As a history of visited pages. It shows structure, not the path taken.
+
 ## Examples
 
 ### Custom separator
@@ -89,3 +103,23 @@ Swap the separator icon to match your routing style or product tone.
 Use `BreadcrumbEllipsis` when intermediate levels should stay compact.
 
 <ComponentPreview name="breadcrumb-collapsed" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the links. The current page is not a link. |
+| `Enter` | Follows the link. |
+
+## Accessibility
+
+- It is a `nav` named "breadcrumb", with an ordered list inside.
+- `BreadcrumbPage` marks the current page with `aria-current="page"`.
+- Separators are hidden from screen readers.
+
+## Notes for AI
+
+- Use your router's link: `<BreadcrumbLink render={<Link href="/docs" />}>Docs</BreadcrumbLink>`.
+- Put `BreadcrumbSeparator` between items, as its own list item, not inside `BreadcrumbItem`.
+- End with `BreadcrumbPage`, not a link to the page itself.
+- To open the hidden levels, wrap `BreadcrumbEllipsis` in the trigger of a [Dropdown Menu](/docs/components/dropdown-menu).

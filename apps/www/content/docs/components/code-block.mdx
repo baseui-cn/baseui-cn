@@ -10,6 +10,10 @@ component: true
 
 <InstallTabs slug="code-block" addCmd="baseui-cn add code-block" manualDeps="npm install @base-ui/react lucide-react" />
 
+### For agents
+
+<ForAgents name="code-block" />
+
 ## Usage
 
 ```tsx
@@ -21,6 +25,16 @@ import { CodeBlock } from "@/components/ui/code-block"
 ```
 
 The header shows the file name, the language and a copy button. `showLineNumbers` adds line numbers that are not copied or selected. Long lines scroll sideways instead of wrapping, so code keeps its shape.
+
+## When to use
+
+- To show code an assistant wrote, with copying.
+- To show a small diff.
+
+## When not to use
+
+- For a word or short command in a sentence. Use a `code` element.
+- For code people edit. Use an editor.
 
 ## Examples
 
@@ -47,3 +61,22 @@ The block has no highlighter, so it adds no dependencies. To highlight, pass `re
 ```
 
 Only pass HTML from a highlighter you trust, since model output can contain markup.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the copy button, then to the code. |
+| `Arrow keys` | Scroll the code when it has focus. |
+
+## Accessibility
+
+- The copy button's name changes to "Copied" after copying.
+- Line numbers are hidden from screen readers and aren't copied.
+- In a diff, the `+` and `-` stay in the text, so color isn't the only sign.
+
+## Notes for AI
+
+- Pass the source as the `code` prop, a string. Don't pass it as children.
+- It has no highlighter. Add one with `renderCode`, and only use HTML from a highlighter you trust.
+- The copy button is included. Set `hideCopy` to remove it.

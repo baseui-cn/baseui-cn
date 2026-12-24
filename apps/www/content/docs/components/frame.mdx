@@ -37,6 +37,10 @@ component: true
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="frame" />
+
 ## Usage
 
 ```tsx
@@ -59,6 +63,16 @@ import {
 </Frame>
 ```
 
+## When to use
+
+- To put related panels in one shell, such as a table with a header and a footer.
+- For settings pages made of several stacked groups.
+
+## When not to use
+
+- For one standalone box. Use [Card](/docs/components/card).
+- For the layout of the whole app. Use [App Shell](/docs/components/app-shell) or [Sidebar](/docs/components/sidebar).
+
 ## Examples
 
 ### Stacked panels
@@ -66,3 +80,18 @@ import {
 Use multiple `FramePanel` sections when a grouped surface needs clear internal separation without turning into a dense card wall.
 
 <ComponentPreview name="frame-stacked" />
+
+## Keyboard
+
+Frame is a plain container and takes no focus.
+
+## Accessibility
+
+- `FrameTitle` is not a heading element. Put a real heading in it when it titles a section of the page.
+- To announce it as a region, add `role="region"` and an `aria-label`.
+
+## Notes for AI
+
+- Put content in `FramePanel`. `FrameHeader` and `FrameFooter` go next to the panel, not inside it.
+- Stack several `FramePanel`s in one `Frame` instead of nesting frames.
+- [Table](/docs/components/table) adjusts its padding inside a frame, so don't add your own.

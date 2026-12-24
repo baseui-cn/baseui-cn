@@ -19,6 +19,10 @@ component: true
   manualDeps="npm install @tanstack/react-table@^9.2.8 @tanstack/react-virtual @dnd-kit/core @dnd-kit/modifiers @dnd-kit/sortable @dnd-kit/utilities class-variance-authority lucide-react"
 />
 
+### For agents
+
+<ForAgents name="data-grid" />
+
 ## Usage
 
 ```tsx
@@ -31,6 +35,16 @@ import { useEditableDataGrid } from "@/hooks/use-editable-data-grid"
 ```
 
 The installable includes the reusable family files, the editable-grid hook, and the supporting `Rating` primitive used by the generated editors.
+
+## When to use
+
+- For data people sort, filter, resize, reorder or edit in place.
+- For long lists, with `DataGridTableVirtual`.
+
+## When not to use
+
+- For a few static rows. Use [Table](/docs/components/table), which needs no JavaScript.
+- For a list with one main text per row. Use [Item](/docs/components/item).
 
 ## Examples
 
@@ -224,3 +238,28 @@ Virtual tables expose logical row indices, sorting metadata and unknown infinite
 with `aria-rowcount=-1`. Native table semantics are retained. Minimal overrides such as
 `virtualizerOptions={{ enabled: false }}` or `{ overscan: 5 }` use the React adapter's
 default observer and scrolling functions.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the header controls and the controls in the cells. |
+| `Enter` | In an editor, saves the cell. |
+| `Escape` | In an editor, cancels the change. In a filter or column menu, closes it. |
+| `Tab` / `Shift+Tab` | In an editor, saves and moves to the next or previous editable cell. |
+| `Arrow Left` / `Arrow Right` | On a column resizer, changes the width. `Shift` uses larger steps. |
+| `Home` / `End` | On a column resizer, goes to the smallest or largest width. |
+
+## Accessibility
+
+- It keeps real table markup, so screen readers announce rows and columns.
+- Give row checkboxes, drag handles and actions a name that includes the row.
+- Column order can be changed from the column menu, so dragging is never the only way.
+
+## Notes for AI
+
+- It uses TanStack Table v9. Write `useTable({ features: dataGridFeatures, columns, data })`, not `useReactTable`.
+- Type columns with `DataGridColumnDef<TData>` from `table-features`, and keep `columns` and `data` stable between renders.
+- Always set `getRowId`. Editing, dragging and pinning rely on it.
+- For server data, set `manualSorting`, `manualFiltering` and `manualPagination`, and build the request with `serializeDataGridQuery`.
+- Row dragging is off while a sort is active, and isn't available in the virtual table.

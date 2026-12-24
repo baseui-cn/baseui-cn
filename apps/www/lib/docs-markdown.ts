@@ -1,6 +1,7 @@
 import { readFile } from "fs/promises"
 import { cacheLife } from "next/cache"
 import { join } from "path"
+import { agentInstallMarkdown } from "@/lib/agent-install"
 
 const GENERATED_DIR = join(process.cwd(), "lib/__generated__")
 
@@ -27,15 +28,20 @@ export async function listDocsMarkdownSlugs() {
 
 /**
  * The Markdown for a component page, with each `<ComponentPreview name="..." />`
- * replaced by the demo's source so readers and AI tools see real code.
+ * replaced by the demo's source so readers and AI tools see real code, and
+ * `<ForAgents name="..." />` by the calls and commands its panel shows.
  */
 export async function getDocsMarkdown(slug: string): Promise<string | null> {
   const [docs, previews] = await Promise.all([readJson("docs-markdown.json"), loadPreviewSources()])
   const markdown = docs[slug]
   if (!markdown) return null
 
-  return markdown.replace(/<ComponentPreview\s+name="([^"]+)"[^>]*\/>/g, (tag, name: string) => {
-    const code = previews[name]?.trim()
-    return code ? "```tsx\n" + code + "\n```" : tag
-  })
+  return markdown
+    .replace(/<ForAgents\s+name="([^"]+)"\s*\/>/g, (_tag, name: string) =>
+      agentInstallMarkdown(name)
+    )
+    .replace(/<ComponentPreview\s+name="([^"]+)"[^>]*\/>/g, (tag, name: string) => {
+      const code = previews[name]?.trim()
+      return code ? "```tsx\n" + code + "\n```" : tag
+    })
 }

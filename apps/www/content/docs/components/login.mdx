@@ -12,6 +12,10 @@ component: true
 
 Running the install command above adds `components/ui/auth.tsx` and exports `LoginBlock`. Because the block uses success toasts, make sure your app is wrapped once in `ToastProvider`, as shown in the toast docs.
 
+### For agents
+
+<ForAgents name="login" />
+
 ## Usage
 
 ```tsx
@@ -42,6 +46,15 @@ import { LoginBlock } from "@/components/ui/auth"
 />
 ```
 
+## When to use
+
+- For a sign-in page or a sign-in dialog with email, password and social buttons.
+
+## When not to use
+
+- For creating an account. Use [Sign Up](/docs/components/signup).
+- For one-time codes. Use [OTP Field](/docs/components/otp-field) in a [Form](/docs/components/form).
+
 ## Error State
 
 <ComponentPreview name="login-error-demo" />
@@ -53,6 +66,19 @@ Use the returned `AuthSubmitResult` to map server failures into Base UI form err
 <ComponentPreview name="login-dialog-demo" />
 
 This is one of the main `baseui-cn` advantages: the same auth block works inside layered overlays without swapping form or feedback primitives.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the social buttons, the email, the recovery link, the password and the submit button. |
+| `Enter` | In a field, submits the form. |
+| `Enter` or `Space` | On the eye button, shows or hides the password. |
+
+## Accessibility
+
+- Errors from the server appear in an `alert` and next to the field they belong to.
+- The fields are labelled, so password managers can fill them.
 
 ## Props
 
@@ -91,3 +117,11 @@ This is one of the main `baseui-cn` advantages: the same auth block works inside
 </PropsTable>
 
 The existing Card, Input, Form, Button and Alert primitives own sizing, validation and feedback. Block sizes map directly to approved control sizes; copied styles include password-toggle spacing and reduced motion.
+
+## Notes for AI
+
+- Return an `AuthSubmitResult` from `onSubmit`: `{ status: "error", message, fieldErrors }`. Don't throw for wrong credentials.
+- Without `onSubmit` it runs a demo that always finishes. Connect your auth before shipping.
+- Social buttons show only when you pass `onGoogleLogin` or `onGithubLogin`.
+- Use the same message for an unknown email and a wrong password.
+- It shows a success toast, so the app needs a `ToastProvider`.

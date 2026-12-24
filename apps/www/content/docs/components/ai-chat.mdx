@@ -12,6 +12,10 @@ component: true
 
 Running the install command adds `components/ui/ai-chat.tsx`, which exports `AiChatBlock`, along with every AI component it uses: [Message](/docs/components/message), [Message Scroller](/docs/components/message-scroller), [Prompt Input](/docs/components/prompt-input), [Model Selector](/docs/components/model-selector), [Reasoning](/docs/components/reasoning), [Question Prompt](/docs/components/question-prompt), [Suggestion](/docs/components/suggestion), [Tool](/docs/components/tool), [Trace](/docs/components/trace) and [Code Block](/docs/components/code-block).
 
+### For agents
+
+<ForAgents name="ai-chat" />
+
 ## Usage
 
 ```tsx
@@ -25,6 +29,16 @@ export default function AssistantPage() {
 The block runs on the [AI SDK](https://ai-sdk.dev)'s `useChat`. Out of the box it uses a demo transport that streams scripted AI SDK chunks in the browser, so it works without an API key. Try "Write a useDebounce hook" for code generation, "Why is CI failing?" for agent steps with an error and sources, "Plan a product launch" for a question the agent waits on, and "Summarize this week's pipeline" for a tool call.
 
 The AI components themselves have no AI SDK dependency. Only this block imports it.
+
+## When to use
+
+- To start a full assistant page from working code.
+- To see how the AI components fit together.
+
+## When not to use
+
+- For a chat between people. Use [Message](/docs/components/message) and [Message Scroller](/docs/components/message-scroller).
+- For a single question box. Use [Prompt Input](/docs/components/prompt-input).
 
 ## Connect a model
 
@@ -87,3 +101,24 @@ export async function POST(request: Request) {
 | `data-code` | `CodeBlock` |
 
 Rename the tools to match your own, and add a `case` in `AssistantPart` for each new one.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the suggestions, the conversation and its actions, then the input and its toolbar. |
+| `Enter` | In the input, sends the message. |
+| `Shift+Enter` | Adds a new line. |
+| `1` to `9` | Picks an option in a question from the assistant. |
+
+## Accessibility
+
+- The conversation is a `log` region, so replies are announced as they arrive.
+- Errors appear in an `alert`, and are announced at once.
+
+## Notes for AI
+
+- Without a `transport` it plays a scripted demo. Pass a `DefaultChatTransport` with your route before shipping.
+- Edit the copied file. Rename the tools in `AssistantPart` to match yours, and add a `case` for each new one.
+- The model id comes from the browser. Check it against a list on the server.
+- Give it a height, such as `className="h-dvh"`.

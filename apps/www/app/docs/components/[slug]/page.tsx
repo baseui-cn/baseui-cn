@@ -17,6 +17,7 @@ import { getComponent } from "@/lib/registry"
 import { getRegistryFileContent } from "@/lib/registry-server"
 import { getDocsMarkdown, loadPreviewSources } from "@/lib/docs-markdown"
 import { ComponentPreviewMdx } from "@/components/docs/component-preview-mdx"
+import { ForAgents } from "@/components/docs/for-agents"
 import { ComponentSource } from "@/components/docs/component-source"
 import { DocsActionsMenu } from "@/components/docs/docs-actions-menu"
 import type { Metadata } from "next"
@@ -251,6 +252,7 @@ async function ComponentDoc({ slug }: { slug: string }) {
     TabsTrigger: TabsTriggerMdx,
     TabsContent: TabsContentMdx,
     Callout,
+    ForAgents,
   }
 
   return (

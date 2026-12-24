@@ -12,6 +12,10 @@ links:
 
 <InstallTabs slug="trace" addCmd="baseui-cn add trace" manualDeps="npm install @base-ui/react lucide-react" />
 
+### For agents
+
+<ForAgents name="trace" />
+
 ## Usage
 
 ```tsx
@@ -33,6 +37,16 @@ import { Trace, TraceOutput, TraceSource, TraceStep } from "@/components/ui/trac
 Each `TraceStep` is one line with an icon and a title. A step with children becomes a button that expands to show them, such as command output, a diff, or the pages the agent read. A step without children is a plain line.
 
 Use Trace for the work an agent did on the way to an answer, and [Message](/docs/components/message) for the answer itself. [Reasoning](/docs/components/reasoning) and [Tool](/docs/components/tool) suit a single thinking block or tool call; Trace suits a sequence of them.
+
+## When to use
+
+- To show the steps an agent took on the way to an answer.
+
+## When not to use
+
+- For one tool call with its input and output. Use [Tool](/docs/components/tool).
+- For the model's thinking on its own. Use [Reasoning](/docs/components/reasoning).
+- For the answer. Use [Message](/docs/components/message).
 
 ## Examples
 
@@ -76,6 +90,18 @@ Map the parts of an assistant message to steps, and keep the text parts as the r
 </Trace>
 ```
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the next step that has details. Steps without details are skipped. |
+| `Enter` or `Space` | Opens or closes the step. |
+
+## Accessibility
+
+- It is an ordered list, and each step's status is read after its title.
+- Command output takes focus, so it can be scrolled with the keyboard.
+
 ## API
 
 | Export | Purpose |
@@ -84,3 +110,10 @@ Map the parts of an assistant message to steps, and keep the text parts as the r
 | `TraceStep` | `title`, `status`, `description`, `icon`; `open`, `defaultOpen` and `onOpenChange` when it has children. |
 | `TraceOutput` | Scrollable monospace block for logs and command output. |
 | `TraceSource` | Link to a page the agent read, with `site` and `icon`. Opens in a new tab. |
+
+## Notes for AI
+
+- Write titles in the past tense with the subject, such as "Read 3 files". Use the present tense while `status="running"`.
+- Children make a step expandable. Leave them out when there is nothing to show.
+- Update a step in place as its status changes. Don't add a new step for each state.
+- Trim long output before rendering it, and don't show secrets from command output.

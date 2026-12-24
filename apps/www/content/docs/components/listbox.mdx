@@ -12,6 +12,10 @@ Listbox is a Base UI preview component (added in Base UI 1.10.0). Its API may st
 
 <InstallTabs slug="listbox" addCmd="baseui-cn add listbox" />
 
+### For agents
+
+<ForAgents name="listbox" />
+
 ## Usage
 
 ```tsx
@@ -29,6 +33,17 @@ import { Listbox, ListboxItem, ListboxLabel, ListboxList } from "@/components/ui
 ```
 
 Arrow keys move through the options, Home and End jump to the ends, and typing a letter jumps to a matching option. Space or Enter selects.
+
+## When to use
+
+- When the options should always be visible, such as a region list or a column picker.
+- For lists people reorder or move items between.
+
+## When not to use
+
+- In a form that is submitted. Listbox doesn't send a value. Use [Select](/docs/components/select).
+- When space is tight. Use [Select](/docs/components/select).
+- For rows with buttons or links inside. Use [Item](/docs/components/item).
 
 ## Examples
 
@@ -80,6 +95,23 @@ Items can hold any layout. Set `label` so typeahead matches the plan name.
 
 The drag-and-drop examples use [`@dnd-kit/core`](https://dndkit.com) and `@dnd-kit/sortable`, which you install yourself; the `listbox` component does not depend on them.
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the selected option, then out of the list. |
+| `Arrow Up` / `Arrow Down` | Moves through the options. With `orientation="horizontal"`, use `Arrow Left` and `Arrow Right`. |
+| `Home` / `End` | Goes to the first or last option. |
+| Any letter | Jumps to a matching option. |
+| `Space` or `Enter` | Selects the option. |
+| `Shift+Arrow keys` | With `multiple`, extends the selection. |
+| `Ctrl+A` / `Cmd+A` | With `multiple`, selects all. |
+
+## Accessibility
+
+- Name it with `ListboxLabel`, or an `aria-label` on `ListboxList`.
+- Screen readers read an option as plain text, so buttons and links inside it can't be reached.
+
 ## API
 
 ### Listbox
@@ -105,3 +137,9 @@ Base UI's `Listbox.Root`. It renders no element.
 | `ListboxItem`       | `<div>` | Takes `value`, `disabled` and `label` (typeahead text). Shows a check when selected |
 | `ListboxGroup`      | `<div>` | Groups related options                                       |
 | `ListboxGroupLabel` | `<div>` | Label for a group                                            |
+
+## Notes for AI
+
+- Use a stable `value`, such as an id. A new object on every render breaks the selection.
+- Set `label` on `ListboxItem` when it holds more than its name, so typing a letter matches the name.
+- This is a Base UI preview component, so its API may change in a minor release.

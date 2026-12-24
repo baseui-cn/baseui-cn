@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="radio-group" />
+
 ## Usage
 
 ```tsx
@@ -58,6 +62,17 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   <RadioGroupItem value="compact" />
 </RadioGroup>
 ```
+
+## When to use
+
+- To pick exactly one of two to about six options, all visible.
+- When options need a line of explanation each.
+
+## When not to use
+
+- For long lists. Use [Select](/docs/components/select) or [Combobox](/docs/components/combobox).
+- When several can be chosen. Use [Checkbox Group](/docs/components/checkbox-group).
+- For on or off. Use [Switch](/docs/components/switch).
 
 ## Examples
 
@@ -84,3 +99,22 @@ Horizontal layout.
 Disabled items.
 
 <ComponentPreview name="radio-group-disabled" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the selected option, then out of the group. |
+| `Arrow keys` | Move to the next or previous option and select it. |
+| `Space` | Selects the focused option when nothing is selected yet. |
+
+## Accessibility
+
+- Name the group with a [Fieldset](/docs/components/fieldset) legend, `aria-label` or `aria-labelledby`.
+- Give each `RadioGroupItem` a label. Wrapping it in [Label](/docs/components/label) makes the text clickable.
+
+## Notes for AI
+
+- The part is `RadioGroupItem`, and each needs a `value`.
+- Set a `defaultValue` when there is a safe default, so the form can't be sent empty.
+- For cards that act as radios, put the `RadioGroupItem` inside a [Label](/docs/components/label) with the card styles. Don't add `onClick` to a `div`.

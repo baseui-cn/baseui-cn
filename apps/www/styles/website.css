@@ -250,6 +250,12 @@
   min-width: 0;
   padding: 24px;
 }
+.preview-frame-panel {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0 0 9px 9px;
+}
 .preview-specimen {
   display: flex;
   align-items: center;

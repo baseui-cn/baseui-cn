@@ -14,6 +14,10 @@ links:
 
 The registry item installs the component and the Base UI primitives used by the popover and dialog variants.
 
+### For agents
+
+<ForAgents name="time-picker" />
+
 ## Usage
 
 ```tsx
@@ -27,6 +31,16 @@ const [time, setTime] = React.useState<string | null>("09:30")
 
 <TimePickerInput value={time} onValueChange={setTime} />
 ```
+
+## When to use
+
+- To pick a time in fixed steps, such as a meeting or a reminder.
+- `TimePickerDialog` for phones, `TimePickerInput` for desktop forms.
+
+## When not to use
+
+- For a length of time. Use [Number Field](/docs/components/number-field) with a unit.
+- When there are only a few slots. Use [Select](/docs/components/select) or [Toggle Group](/docs/components/toggle-group).
 
 ## Examples
 
@@ -152,6 +166,22 @@ When `showSeconds` is true, `short`, `medium`, and `iso` include seconds as well
 
 The time picker is styled with Tailwind classes and the standard `--popover`, `--foreground`, `--muted`, `--primary`, `--border`, `--ring` and `--radius` tokens. There is no stylesheet to install. Inline pickers own one frame; popover and dialog variants reuse their overlay frame without adding a second border. Use `classNames` for picker internals and `pickerClassName`, `triggerClassName`, `popoverClassName` or `dialogClassName` for the surfaces.
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` or `Space` | Opens the picker, and selects the focused option. |
+| `Tab` | Moves between the hour, the minute, AM and PM, the lists, and Cancel and OK. |
+| `Arrow keys` | Move through the hours or minutes, on the clock and in the lists. |
+| `Home` / `End` | Go to the first or last option. |
+| `Escape` | Closes without saving and returns focus to the input. |
+
+## Accessibility
+
+- Pass `label` or `aria-label`. The trigger's name includes the chosen time.
+- The clock face is a list of options, so it works without dragging.
+- The input can't be typed in. Keep the steps coarse enough to reach a time quickly.
+
 ## API
 
 ### TimePicker
@@ -189,3 +219,9 @@ Accepts the same selection and formatting props plus `label`, `title`, `descript
 ## Typed input
 
 The first release uses an accessible read-only Input trigger. Free-form typing is intentionally deferred until locale, partial-input, validation, and mobile keyboard behavior can be handled without changing the canonical value contract.
+
+## Notes for AI
+
+- The change is a draft until OK. `onValueChange` fires on commit, not on each click, in the popover and dialog versions.
+- Set the steps with `minuteStep`, and 24-hour time with `format="24h"`. Don't format the value yourself.
+- Use `parseTimeValue` and `formatTimeValue` from the same file to read and show values.

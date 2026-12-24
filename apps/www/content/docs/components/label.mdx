@@ -44,6 +44,29 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="label" />
+
+## When to use
+
+- To name a control when you don't need a full field.
+- Around a checkbox or switch, so the text is clickable too.
+
+## When not to use
+
+- When the control also has a description or an error. Use [Field](/docs/components/field) with `FieldLabel`.
+- To title a group of controls. Use the `FieldsetLegend` of [Fieldset](/docs/components/fieldset).
+
+## Keyboard
+
+Label takes no focus. Clicking it focuses or toggles the control it belongs to.
+
+## Accessibility
+
+- Connect it with `htmlFor` and the control's `id`, or wrap the control in the label.
+- Keep links and buttons out of the label text. They compete with clicking the label.
+
 ## Props
 
 <PropsTable>
@@ -51,3 +74,8 @@ npm install @base-ui/react
     Shows a red asterisk
   </PropRow>
 </PropsTable>
+
+## Notes for AI
+
+- In React the attribute is `htmlFor`, not `for`.
+- Inside `Field`, use `FieldLabel`. It connects itself and needs no `htmlFor`.

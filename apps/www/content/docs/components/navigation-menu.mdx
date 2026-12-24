@@ -45,6 +45,10 @@ npm install @base-ui/react class-variance-authority lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="navigation-menu" />
+
 ## Usage
 
 ```tsx
@@ -72,6 +76,32 @@ import {
 </NavigationMenu>
 ```
 
+## When to use
+
+- For the main navigation of a site, with panels of links.
+
+## When not to use
+
+- For actions. Use [Dropdown Menu](/docs/components/dropdown-menu).
+- For an app with many destinations. Use [Sidebar](/docs/components/sidebar).
+- On phones. Put the links in a [Drawer](/docs/components/drawer).
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the first trigger, and into the panel when one is open. |
+| `Arrow Left` / `Arrow Right` | Moves between the top-level items. |
+| `Enter`, `Space` or `Arrow Down` | Opens the panel. |
+| `Arrow keys` | Move between the links in the panel. |
+| `Escape` | Closes the panel and returns focus to its trigger. |
+
+## Accessibility
+
+- It is a `nav` with links, not an ARIA menu, so screen readers list it with the page's navigation.
+- Panels open on hover and on click, so touch and keyboard users get the same links.
+- Mark the current page with `aria-current="page"`.
+
 ## API
 
 ### NavigationMenu
@@ -79,3 +109,9 @@ import {
 | Prop    | Type                           | Default   | Description                                                                 |
 | ------- | ------------------------------ | --------- | --------------------------------------------------------------------------- |
 | `align` | `"start" \| "center" \| "end"` | `"start"` | Horizontal alignment of the popup positioner relative to the active trigger |
+
+## Notes for AI
+
+- Use your router's link: `<NavigationMenuLink render={<Link href="/docs" />}>Docs</NavigationMenuLink>`.
+- Style a plain top-level link with `navigationMenuTriggerStyle()`, so it matches the triggers.
+- `NavigationMenu` already renders the positioner and popup. Add only the list and items.

@@ -12,6 +12,10 @@ component: true
 
 The model and effort pickers in the demo are the [Model Selector](/docs/components/model-selector), installed separately.
 
+### For agents
+
+<ForAgents name="prompt-input" />
+
 ## Usage
 
 ```tsx
@@ -43,6 +47,15 @@ Enter sends and Shift+Enter adds a new line. The textarea grows with its content
 
 `status` takes the same values as the AI SDK's `useChat`: `ready`, `submitted`, `streaming` and `error`. While a reply streams, the submit button becomes a stop button that calls `onStop`.
 
+## When to use
+
+- For writing to an assistant, with sending, stopping and attachments.
+
+## When not to use
+
+- For comments or long form text. Use [Textarea](/docs/components/textarea).
+- For search. Use [Autocomplete](/docs/components/autocomplete) or [Input Group](/docs/components/input-group).
+
 ## Examples
 
 ### Attachments and toolbar buttons
@@ -65,6 +78,21 @@ const { sendMessage, status, stop } = useChat()
 </PromptInput>
 ```
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` | Sends the message. It does nothing while an input method editor is composing text. |
+| `Shift+Enter` | Adds a new line. |
+| `Tab` | Moves to the toolbar buttons. |
+| `Ctrl+V` / `Cmd+V` | Adds files from the clipboard as attachments. |
+
+## Accessibility
+
+- The textarea takes its name from the placeholder. Pass `aria-label` when the placeholder is only an example.
+- Attachments are listed, and each remove button names its file.
+- Give toolbar toggles `aria-pressed`, such as a web search button.
+
 ## API
 
 | Prop | Type | Description |
@@ -78,3 +106,10 @@ const { sendMessage, status, stop } = useChat()
 | `disabled` | `boolean` | Disables the whole input. |
 
 `usePromptInput()` exposes the text, attachments, `addFiles`, `submit` and `openFileDialog` to custom toolbar buttons.
+
+## Notes for AI
+
+- `onSubmit` receives `{ text, files }`, not a form event first. The input clears itself after it runs.
+- Pass the `status` from the AI SDK's `useChat` and `onStop={stop}`. The send button then turns into a stop button.
+- Set `submitOnEnter={false}` on `PromptInputTextarea` when Enter should add a line.
+- Limit files with `accept`, `maxFiles` and `maxFileSize`, handle `onError`, and check them again on the server.

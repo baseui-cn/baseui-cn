@@ -8,8 +8,7 @@ component: true
 
 <Callout variant="info">
   `command` stays a single installable. The richer workspace and AI-assisted demos below are both
-  built from the same exported primitives in
-  [`components/ui/command.tsx`](/d:/Projects/baseui-cn-main/baseui-cn/apps/www/components/ui/command.tsx).
+  built from the same exported primitives in `components/ui/command.tsx`.
 </Callout>
 
 ## Installation
@@ -21,6 +20,10 @@ component: true
 />
 
 The modal shell shares its scrim and boundary with Dialog; search and results remain one integrated palette.
+
+### For agents
+
+<ForAgents name="command" />
 
 ## Usage
 
@@ -64,6 +67,17 @@ import {
 </CommandDialog>
 ```
 
+## When to use
+
+- For a palette that finds pages and actions, opened with a shortcut such as ⌘K.
+- For a searchable list of actions inside a page.
+
+## When not to use
+
+- To pick a form value. Use [Combobox](/docs/components/combobox) or [Select](/docs/components/select).
+- For a handful of actions. Use [Dropdown Menu](/docs/components/dropdown-menu).
+- As the only way to reach something. Keep it in the navigation too.
+
 ## Examples
 
 ### Workspace Palette
@@ -77,6 +91,21 @@ This is the main polished command palette surface: grouped actions, shortcuts, f
 <ComponentPreview name="command-ai-demo" />
 
 This variant shows how far the same primitives can stretch: inline search, an AI mode, loading states, and empty-state handling without switching away from the Base UI-first command structure.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| Typing | Filters the list and highlights the first match. |
+| `Arrow Down` / `Arrow Up` | Moves through the results. |
+| `Enter` | Runs the highlighted item. |
+| `Escape` | Closes the dialog and returns focus to where it was. |
+
+## Accessibility
+
+- Focus stays in the input while the highlighted item is announced.
+- Add an `aria-label` to `CommandDialogPopup` and to `CommandInput`. A placeholder isn't a reliable name.
+- `CommandShortcut` only shows the keys. It doesn't listen for them.
 
 ## Exports
 
@@ -93,3 +122,9 @@ This variant shows how far the same primitives can stretch: inline search, an AI
 | --------------- | --------------------------------- | ---------- | ------------------------------------------------------------ |
 | `autoHighlight` | `"always" \| "whenOpen" \| false` | `"always"` | When to automatically highlight the first matching item      |
 | `keepHighlight` | `boolean`                         | `true`     | Keep the highlighted item highlighted after the list updates |
+
+## Notes for AI
+
+- It is built on Base UI Autocomplete and Dialog. Don't install `cmdk`, and don't use its props, such as `onSelect`. Use `onClick` on `CommandItem`.
+- Pass groups as `items` to `Command`: `[{ value: "Pages", items: [...] }]`, and render them with a function child in `CommandList`.
+- Add the ⌘K listener yourself, set `open` on `CommandDialog`, and close it in the item's `onClick`.
