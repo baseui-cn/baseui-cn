@@ -49,7 +49,7 @@ export function BreadcrumbLink({
 }: useRender.ComponentProps<"a">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "rounded-[max(0px,calc(var(--radius)-2px))] transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:inline-flex pointer-coarse:items-center [@media(hover:hover)]:hover:text-foreground",
+      "inline-flex items-center rounded-[max(0px,calc(var(--radius)-2px))] transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:min-h-11 pointer-coarse:min-w-11 [@media(hover:hover)]:hover:text-foreground",
       className
     ),
     "data-bcn": "breadcrumb",
