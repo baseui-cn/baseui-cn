@@ -4,7 +4,7 @@
   "label": "Model Selector",
   "section": "AI",
   "description": "A compact menu for picking a model, mode or effort level, with grouped options.",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

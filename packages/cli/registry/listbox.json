@@ -4,7 +4,7 @@
   "label": "Listbox",
   "section": "Form",
   "description": "An always-visible list of options for single or multiple selection.",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

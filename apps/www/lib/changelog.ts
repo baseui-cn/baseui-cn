@@ -23,6 +23,28 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-12-0-markdown-tool-approval",
+    date: "December 25, 2026",
+    isoDate: "2026-12-25",
+    title: "baseui-cn 1.12.0 — Markdown and tool approval",
+    badge: "Release",
+    summary:
+      "The CLI bundles a Markdown renderer for streaming replies and approval buttons for tool calls, and fixes attachments and contrast in the AI components.",
+    notes: [
+      "New Markdown renders model output as it streams, with code blocks, tables, task lists and safe links. HTML is shown as text, and images are links unless you render them yourself. It installs marked and remend.",
+      "Tool has a new ToolApproval part with Approve and Deny buttons. Pass approved to ToolHeader so a denied call reads Denied. Without it, an answered call now reads Answered instead of Approved.",
+      "AI Chat sends attachments as data URLs that a server can read, renders replies with Markdown and handles tools that need approval.",
+      "Prompt Input exports readFileAsDataURL for sending attachments.",
+      "Trace, Reasoning and Code Block no longer fade text below 4.5:1 contrast.",
+      "The hidden class now works on Breadcrumb, Dropdown Menu, Popover, Preview Card and Tooltip triggers on touch screens.",
+    ],
+    links: [
+      { href: "/docs/components/markdown", label: "View Markdown docs" },
+      { href: "/docs/components/tool", label: "View Tool docs" },
+      { href: "https://www.npmjs.com/package/baseui-cn/v/1.12.0", label: "View 1.12.0 on npm" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-11-0-context-menu-listbox",
     date: "December 22, 2026",
     isoDate: "2026-12-22",

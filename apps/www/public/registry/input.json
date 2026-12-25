@@ -4,7 +4,7 @@
   "label": "Input",
   "section": "Form",
   "description": "A text input field.",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {
