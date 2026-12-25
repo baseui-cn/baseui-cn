@@ -17,6 +17,7 @@ import { getComponent } from "@/lib/registry"
 import { getRegistryFileContent } from "@/lib/registry-server"
 import { getDocsMarkdown, loadPreviewSources } from "@/lib/docs-markdown"
 import { ComponentPreviewMdx } from "@/components/docs/component-preview-mdx"
+import { ForAgents } from "@/components/docs/for-agents"
 import { ComponentSource } from "@/components/docs/component-source"
 import { DocsActionsMenu } from "@/components/docs/docs-actions-menu"
 import type { Metadata } from "next"
@@ -251,6 +252,7 @@ async function ComponentDoc({ slug }: { slug: string }) {
     TabsTrigger: TabsTriggerMdx,
     TabsContent: TabsContentMdx,
     Callout,
+    ForAgents,
   }
 
   return (
@@ -259,12 +261,12 @@ async function ComponentDoc({ slug }: { slug: string }) {
         <TrackComponentView component={slug} />
 
         <div className="mb-8">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start justify-between gap-3 max-[359px]:flex-wrap">
             <h1 className="min-w-0 text-[28px] leading-[36px] font-semibold tracking-tight sm:text-[32px] sm:leading-[40px]">
               {title}
             </h1>
             <div className="flex shrink-0 items-center gap-2 pt-0.5 sm:pt-1">
-              {toc.length > 0 && <DocsTocDropdown toc={toc} className="xl:hidden" />}
+              {toc.length > 0 && <DocsTocDropdown toc={toc} className="xl:hidden!" />}
               <DocsActionsMenu markdown={markdown} pageUrl={pageUrl} title={title} />
               <ComponentPaginationButtons slug={slug} className="sm:hidden" />
             </div>

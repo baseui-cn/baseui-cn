@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="accordion" />
+
 ## Usage
 
 ```tsx
@@ -67,6 +71,17 @@ import {
 </Accordion>
 ```
 
+## When to use
+
+- For a list of sections people read one or two at a time, such as an FAQ.
+- On small screens, to shorten a long page.
+
+## When not to use
+
+- For a single section. Use [Collapsible](/docs/components/collapsible).
+- For views people switch between. Use [Tabs](/docs/components/tabs).
+- When most people read everything. Show it.
+
 ## Examples
 
 ### Basic
@@ -86,3 +101,21 @@ Use the `multiple` prop to allow multiple items open at once.
 Use the `disabled` prop on `AccordionItem` to disable individual items.
 
 <ComponentPreview name="accordion-disabled" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the next trigger. Each one is its own stop. |
+| `Enter` or `Space` | Opens or closes the section. |
+
+## Accessibility
+
+- Each trigger is a button inside a heading, and reports whether it is expanded.
+- The heading is an `h3`. Change `AccordionTrigger` in your copy if the page needs another level.
+
+## Notes for AI
+
+- `defaultValue` and `value` are arrays: `defaultValue={["item-1"]}`.
+- Allow several open sections with `multiple`. There is no `type` or `collapsible` prop, and one open section can always be closed.
+- Arrow keys don't move between triggers. Base UI dropped that in line with the ARIA guidance, so don't add it back.

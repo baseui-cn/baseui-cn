@@ -62,6 +62,14 @@ apps/www/components/previews/             ← update component-previews.tsx
 apps/www/lib/registry.ts                  ← add to components array + navSections
 ```
 
+### Docs page
+Every page in `apps/www/content/docs/components` has these parts, and a test checks them:
+
+- `### For agents` with `<ForAgents name="<name>" />`, at the end of Installation
+- `## When to use` and `## When not to use`, after Usage. Link to the component to use instead.
+- `## Keyboard` and `## Accessibility`, before the API reference. Try the keys in a browser before you list them.
+- `## Notes for AI`, last. Name the real props, and the mistakes people bring from other libraries.
+
 ### Watermark
 Every component file carries a license header and a `data-bcn` attribute:
 

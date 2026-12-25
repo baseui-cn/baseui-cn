@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="autocomplete" />
+
 ## Usage
 
 ```tsx
@@ -73,6 +77,16 @@ import {
 
 > **Note:** Autocomplete differs from Combobox: the input is always editable and typing filters the list. Built on Base UI's Autocomplete primitive.
 
+## When to use
+
+- For free text with suggestions, such as search, tags or a city.
+- When a value that isn't on the list is fine.
+
+## When not to use
+
+- When the value must come from the list. Use [Combobox](/docs/components/combobox).
+- For a palette of actions. Use [Command](/docs/components/command), which is built on this.
+
 ## Examples
 
 ### Basic
@@ -92,6 +106,20 @@ Combine `showClear` and `startAddon` to add a search icon and clear action to th
 Debounce input changes, clear the list while fetching, and populate results when the search resolves.
 
 <ComponentPreview name="autocomplete-async" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| Typing | Filters the suggestions and opens the list. |
+| `Arrow Down` / `Arrow Up` | Moves through the suggestions. |
+| `Enter` | Puts the highlighted suggestion in the input. With none highlighted, keeps your text and closes the list. |
+| `Escape` | Closes the list. When it is already closed, clears the input. |
+
+## Accessibility
+
+- Label the input with a `FieldLabel` or an `aria-label`.
+- For async results, put the count or a loading message in `AutocompleteStatus`. It is announced politely.
 
 ## API
 
@@ -113,3 +141,9 @@ Debounce input changes, clear the list while fetching, and populate results when
 | `align`       | `"start" \| "center" \| "end"`           | `"start"`  | Alignment relative to the anchor                |
 | `alignOffset` | `number`                                 | —          | Offset in px along the alignment axis           |
 | `anchor`      | `React.RefObject`                        | —          | Custom anchor element to position against       |
+
+## Notes for AI
+
+- The value is the text in the input: a string, from `value` and `onValueChange`. There is no separate selected item.
+- For server results, pass the fetched `items` and `filter={null}` so they aren't filtered twice.
+- Keep `AutocompleteStatus` and `AutocompleteEmpty` mounted and change what is inside them. Mounting them late can stop the announcement.

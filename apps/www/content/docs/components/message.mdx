@@ -12,6 +12,10 @@ component: true
 
 The CLI also installs [Avatar](/docs/components/avatar), [Button](/docs/components/button) and [Tooltip](/docs/components/tooltip).
 
+### For agents
+
+<ForAgents name="message" />
+
 ## Usage
 
 ```tsx
@@ -38,6 +42,16 @@ import {
 `from="user"` aligns the message to the end and draws a bubble. Assistant messages render as plain flowing text, so long answers, lists and code read like a document. Set `variant="bubble"` or `variant="plain"` on `MessageContent` to override either default.
 
 `MessageContent` styles paragraphs, lists, links and code blocks inside it, so you can pass the output of your Markdown renderer straight in.
+
+## When to use
+
+- For one turn in a chat, from a person or an assistant.
+
+## When not to use
+
+- For the scrolling conversation. Wrap messages in [Message Scroller](/docs/components/message-scroller).
+- For the steps an agent took. Use [Trace](/docs/components/trace) or [Tool](/docs/components/tool).
+- For notices outside a chat. Use [Alert](/docs/components/alert) or [Toast](/docs/components/toast).
 
 ## Examples
 
@@ -79,6 +93,19 @@ const { messages } = useChat()
 ))}
 ```
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the message actions. Each one is its own stop. |
+| `Enter` or `Space` | Runs the action. |
+
+## Accessibility
+
+- Give `MessageActions` an `aria-label`. Each `MessageAction` needs a `label`, which is also its tooltip.
+- `MessageLoading` is announced as "Assistant is typing". Change it with `label`.
+- Side and color show who wrote a message. Keep a `MessageName` or avatar for people who can't see that.
+
 ## API
 
 | Export | Purpose |
@@ -92,3 +119,10 @@ const { messages } = useChat()
 | `MessageAction` | Icon button with a tooltip. `label` is required and is the accessible name. |
 | `MessageCopyAction` | Copies `value` and shows a check for two seconds. |
 | `MessageLoading` | Typing dots with a `label` for screen readers. |
+
+## Notes for AI
+
+- Set `from="user"` or `from="assistant"` on `Message`. The alignment and bubble follow.
+- `MessageContent` doesn't parse Markdown. Render it with the project's Markdown component and pass the result as children.
+- Use `MessageCopyAction value={text}` for copying. It handles the copied state.
+- Show actions on an assistant message only after it has finished streaming.

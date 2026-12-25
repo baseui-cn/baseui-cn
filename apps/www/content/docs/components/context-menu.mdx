@@ -49,6 +49,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="context-menu" />
+
 ## Usage
 
 ```tsx
@@ -79,6 +83,15 @@ import {
 ```
 
 `ContextMenuTrigger` renders a `<div>` that opens the menu on right click, and on long press for touch devices. Use the `render` prop to turn an existing element into the trigger.
+
+## When to use
+
+- As a shortcut to actions on an object, such as a file, row or canvas.
+
+## When not to use
+
+- As the only way to an action. Many people never find it. Offer the same actions in a [Dropdown Menu](/docs/components/dropdown-menu) or in buttons.
+- Over text or links, where people expect the browser's own menu.
 
 ## Examples
 
@@ -118,6 +131,21 @@ Give each row its own menu. The open row is styled with `data-popup-open`.
 
 <ComponentPreview name="context-menu-file-list" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Shift+F10` or the `Menu` key | Opens the menu when focus is on something inside the trigger area. |
+| `Arrow Up` / `Arrow Down` | Moves through the items. |
+| `Arrow Right` / `Arrow Left` | Opens or closes a submenu. |
+| `Enter` or `Space` | Runs the item. Checkbox and radio items keep the menu open. |
+| `Escape` | Closes the menu. |
+
+## Accessibility
+
+- The trigger area takes no focus on its own. Put a button or link inside it, or keyboard users can't open the menu.
+- On touch screens it opens with a long press.
+
 ## API
 
 ### ContextMenuContent
@@ -143,3 +171,9 @@ The menu opens at the pointer. These props adjust it from there.
 ### ContextMenuLabel / ContextMenuSubTrigger / ContextMenuCheckboxItem / ContextMenuRadioItem
 
 Each of these accepts an `inset` (`boolean`) prop. Items share the slots documented on [Dropdown Menu](/docs/components/dropdown-menu), including `menu-item-text` and `menu-item-description`.
+
+## Notes for AI
+
+- `ContextMenuTrigger` renders a `div`. Use `render` to turn an existing row or card into the trigger.
+- The parts match [Dropdown Menu](/docs/components/dropdown-menu). Share the items between both when you offer the same actions twice.
+- `ContextMenuLabel` must be inside `ContextMenuGroup`, or it throws an error.

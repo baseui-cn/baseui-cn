@@ -12,6 +12,10 @@ component: true
 
 Running the install command above also adds `components/ui/auth.tsx` and exports `SignupBlock`. The success state uses `ToastProvider`, so keep the toast provider mounted once in your root layout.
 
+### For agents
+
+<ForAgents name="signup" />
+
 ## Usage
 
 ```tsx
@@ -39,11 +43,33 @@ import { SignupBlock } from "@/components/ui/auth"
 />
 ```
 
+## When to use
+
+- For creating an account with a name, email and password.
+
+## When not to use
+
+- For signing in. Use [Login](/docs/components/login).
+- When you need many details. Ask for them after the account exists.
+
 ## Success Toast
 
 <ComponentPreview name="signup-success-demo" />
 
 The default demo submit is intentionally production-shaped: it behaves asynchronously and dispatches a toast while keeping all validation inside Base UI primitives.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the social buttons, the fields, the terms checkbox and the submit button. |
+| `Enter` | In a field, submits the form. |
+| `Enter` or `Space` | On an eye button, shows or hides that password. |
+
+## Accessibility
+
+- Password rules are checked in the form and shown next to the field.
+- Errors from the server appear in an `alert`.
 
 ## Props
 
@@ -85,3 +111,10 @@ The default demo submit is intentionally production-shaped: it behaves asynchron
 </PropsTable>
 
 The existing Card, Input, Form, Checkbox, Button and Alert primitives own sizing, validation and feedback. Block sizes map directly to approved control sizes; copied styles include password-toggle spacing and reduced motion.
+
+## Notes for AI
+
+- Return an `AuthSubmitResult` from `onSubmit`, with `fieldErrors` for problems such as an email already in use.
+- Check the password rules again on the server. The ones in the form are only for feedback.
+- Without `onSubmit` it runs a demo. Connect your auth before shipping.
+- It shows a success toast, so the app needs a `ToastProvider`.

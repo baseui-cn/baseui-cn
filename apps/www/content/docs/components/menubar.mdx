@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="menubar" />
+
 ## Usage
 
 ```tsx
@@ -81,6 +85,32 @@ import {
 </Menubar>
 ```
 
+## When to use
+
+- For apps with many commands, such as an editor or design tool.
+
+## When not to use
+
+- For site navigation. Use [Navigation Menu](/docs/components/navigation-menu).
+- For one group of actions. Use [Dropdown Menu](/docs/components/dropdown-menu).
+- On phones. A row of menus doesn't fit well.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the menubar, then out of it. It is one stop. |
+| `Arrow Left` / `Arrow Right` | Moves between the menus, also while one is open. |
+| `Enter`, `Space` or `Arrow Down` | Opens the menu. |
+| `Arrow Up` / `Arrow Down` | Moves through the items. |
+| `Home` / `End` | Goes to the first or last menu or item. |
+| `Escape` | Closes the menu and returns focus to its trigger. |
+
+## Accessibility
+
+- It has `role="menubar"`. Add an `aria-label` when a page has more than one.
+- `MenubarShortcut` only shows the keys. Add the key handler yourself.
+
 ## API
 
 ### MenubarContent
@@ -101,3 +131,9 @@ import {
 ### MenubarLabel / MenubarSubTrigger / MenubarCheckboxItem / MenubarRadioItem
 
 Each of these accepts an `inset` (`boolean`) prop that adds left padding to align content with icon-bearing menu items.
+
+## Notes for AI
+
+- Each menu is a `MenubarMenu` with a `MenubarTrigger` and a `MenubarContent`.
+- Handle clicks with `onClick` on `MenubarItem`. There is no `onSelect`.
+- `MenubarLabel` must be inside `MenubarGroup`, or it throws an error.

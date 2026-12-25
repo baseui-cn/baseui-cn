@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="avatar" />
+
 ## Usage
 
 ```tsx
@@ -65,6 +69,16 @@ import {
   <AvatarBadge className="bg-success" />
 </Avatar>
 ```
+
+## When to use
+
+- To show a person, team or workspace next to their name or content.
+- In a stack with `AvatarGroup` when several people share something.
+
+## When not to use
+
+- For a product photo or illustration. Use an image.
+- For a file or feature icon. Use the `ItemMedia` of [Item](/docs/components/item).
 
 ## Examples
 
@@ -110,6 +124,16 @@ The grouped pattern also works with uploaded images and mixed fallbacks.
 
 <ComponentPreview name="avatar-image-group" />
 
+## Keyboard
+
+Avatar is not interactive. If it opens a menu or profile, wrap it in a button or link and that element takes the focus.
+
+## Accessibility
+
+- Give `AvatarImage` an `alt` with the person's name. Use `alt=""` when the name is already written beside it.
+- Initials in `AvatarFallback` are read letter by letter. Add an `aria-label` with the full name when the name isn't shown nearby.
+- `AvatarBadge` shows a status by color only. Write the status somewhere as text too.
+
 ## API
 
 ### Avatar
@@ -135,3 +159,9 @@ Use `AvatarBadge` directly for fine-grained control over the badge separately fr
 | Prop   | Type                           | Default | Description                                    |
 | ------ | ------------------------------ | ------- | ---------------------------------------------- |
 | `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"`  | Diameter to match the rest of the avatar group |
+
+## Notes for AI
+
+- Always include `AvatarFallback`. It shows while the image loads and when it fails.
+- Use the `size` prop (`xs`, `sm`, `md`, `lg`) instead of width and height classes.
+- For a menu trigger, write `<DropdownMenuTrigger render={<button aria-label="Account" />}>` and put the avatar inside.

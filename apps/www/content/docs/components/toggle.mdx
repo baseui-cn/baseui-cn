@@ -45,6 +45,10 @@ npm install @base-ui/react class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="toggle" />
+
 ## Usage
 
 ```tsx
@@ -56,6 +60,17 @@ import { Toggle } from "@/components/ui/toggle"
   <Bold className="size-4" />
 </Toggle>
 ```
+
+## When to use
+
+- For one on/off state on a button, such as bold, mute or pin.
+- In toolbars, where an icon that stays pressed is easy to read.
+
+## When not to use
+
+- For a setting that takes effect at once. [Switch](/docs/components/switch) is clearer in settings.
+- For a choice in a form. Use [Checkbox](/docs/components/checkbox).
+- For several related toggles. Use [Toggle Group](/docs/components/toggle-group).
 
 ## Examples
 
@@ -81,6 +96,18 @@ Available in `sm`, `default`, and `lg` sizes.
 
 <ComponentPreview name="toggle-disabled" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the toggle. A disabled toggle is skipped. |
+| `Enter` or `Space` | Turns it on or off. |
+
+## Accessibility
+
+- It is a button with `aria-pressed`, so screen readers announce whether it is pressed.
+- An icon-only toggle needs an `aria-label`. Keep the label the same in both states, since the state is announced separately.
+
 ## API
 
 ### Toggle
@@ -89,3 +116,8 @@ Available in `sm`, `default`, and `lg` sizes.
 | --------- | --------------------------- | ----------- | ------------------------------------------------------------------- |
 | `variant` | `"default" \| "outline"`    | `"default"` | Border and background treatment — transparent (default) or outlined |
 | `size`    | `"sm" \| "default" \| "lg"` | `"default"` | Height, min-width, and padding scale                                |
+
+## Notes for AI
+
+- The state is `pressed`, with `defaultPressed` and `onPressedChange`. It is not `checked`.
+- Style the on state with `data-[pressed]:`, not `data-[state=on]:`.

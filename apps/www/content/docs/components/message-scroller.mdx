@@ -12,6 +12,10 @@ links:
 
 <InstallTabs slug="message-scroller" addCmd="baseui-cn add message-scroller" manualDeps="npm install @base-ui/react lucide-react" />
 
+### For agents
+
+<ForAgents name="message-scroller" />
+
 ## Usage
 
 ```tsx
@@ -34,9 +38,37 @@ Give the scroller a height, for example with `flex-1` inside a column layout. It
 
 The viewport is a `log` region, so screen readers know new messages are appended at the end.
 
+## When to use
+
+- For a chat or log that grows at the bottom while people read.
+
+## When not to use
+
+- For a fixed list. Use [Scroll Area](/docs/components/scroll-area).
+- For a feed with the newest item on top.
+
 ## Customizing
 
 - `scrollButton={false}` hides the jump button. Pass your own `<MessageScrollerButton />` to change its label or icon.
 - `threshold` sets how close to the bottom, in pixels, still counts as at the bottom. The default is 48.
 - `useMessageScroller()` returns `isAtBottom` and `scrollToBottom()`, for example to scroll down after the user sends a message.
 - `MessageScrollerEmpty` centers an empty state while there are no messages.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the conversation, then to the controls inside and the jump button. |
+| `Arrow Up` / `Arrow Down`, `Page Up` / `Page Down`, `Home` / `End` | Scroll the conversation when it has focus. |
+
+## Accessibility
+
+- The conversation is a `log` region named "Messages", so new messages are announced without moving focus.
+- It stops following new text as soon as someone scrolls up.
+- The jump button is out of the tab order while the latest message is in view.
+
+## Notes for AI
+
+- Give the parent a height, such as `h-dvh` or `flex-1 min-h-0`. Without one, the page scrolls instead.
+- Put messages in `MessageScrollerContent`, and the input after the scroller, not inside it.
+- Don't call `scrollIntoView` on new messages. Use `useMessageScroller()` when you need to scroll from code.

@@ -43,6 +43,10 @@ npm install class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="badge" />
+
 ## Usage
 
 ```tsx
@@ -52,6 +56,16 @@ import { Badge } from "@/components/ui/badge"
 ```tsx
 <Badge variant="success">Active</Badge>
 ```
+
+## When to use
+
+- To label an item with a short status, category or count.
+- Next to a title or in a table cell, where one or two words are enough.
+
+## When not to use
+
+- For something people click. Use [Button](/docs/components/button) or [Toggle](/docs/components/toggle).
+- For a message that needs a sentence. Use [Alert](/docs/components/alert).
 
 ## Examples
 
@@ -73,6 +87,15 @@ Use `shape="pill"` for fully rounded badges.
 
 <ComponentPreview name="badge-pill" />
 
+## Keyboard
+
+Badge is not interactive, so it takes no focus and handles no keys.
+
+## Accessibility
+
+- Say the status in words. "Failed" in red works for everyone, a red dot doesn't.
+- A badge that shows only a number needs context. Add hidden text, such as `<span className="sr-only">unread messages</span>`.
+
 ## API
 
 ### Badge
@@ -82,3 +105,9 @@ Use `shape="pill"` for fully rounded badges.
 | `variant` | `"default" \| "primary" \| "primary-outline" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "success" \| "success-outline" \| "warning" \| "warning-outline" \| "info" \| "info-outline"` | `"default"` | Color and fill style of the badge                                      |
 | `size`    | `"sm" \| "default" \| "lg"`                                                                                                                                                                           | `"default"` | Height and font-size of the badge                                      |
 | `shape`   | `"default" \| "pill"`                                                                                                                                                                                 | `"default"` | Border-radius — `"default"` is `rounded-md`, `"pill"` is fully rounded |
+
+## Notes for AI
+
+- Use a status variant (`success`, `warning`, `info`, `destructive`) instead of color classes, so the badge follows the theme.
+- Set `shape="pill"` for round ends. Don't override the radius with a class.
+- `variant` defaults to `"default"`, which is filled with the primary color. Use `"secondary"` or `"outline"` for quiet labels.
