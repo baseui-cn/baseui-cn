@@ -799,15 +799,24 @@ export const componentMeta = {
     deps: ["@base-ui/react", "lucide-react"],
     registryDeps: ["utils", "button"],
   }),
+  markdown: defineEntry("markdown", {
+    section: "AI",
+    description:
+      "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
+    tags: ["ai", "chat", "display"],
+    badge: COMPONENT_BADGE,
+    deps: ["@base-ui/react", "lucide-react", "marked", "remend"],
+    registryDeps: ["utils", "code-block"],
+  }),
   tool: defineEntry("tool", {
     section: "AI",
     description:
-      "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "A collapsible card for an agent tool call with its status, parameters, approval, result or error.",
     tags: ["ai", "chat", "disclosure"],
     badge: COMPONENT_BADGE,
-    baseUIPrimitive: "Collapsible",
+    baseUIPrimitive: "Collapsible, Button",
     deps: ["@base-ui/react", "lucide-react"],
-    registryDeps: ["utils", "spinner"],
+    registryDeps: ["utils", "button", "spinner"],
   }),
 
   // Blocks
@@ -826,7 +835,7 @@ export const componentMeta = {
     type: "block",
     label: "AI Chat",
     description:
-      "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "A complete chat with streaming replies, reasoning, agent steps, generated code, tool approvals, questions and a model picker.",
     tags: ["block", "ai", "chat"],
     badge: COMPONENT_BADGE,
     deps: ["@base-ui/react", "lucide-react", "ai", "@ai-sdk/react"],
@@ -844,6 +853,7 @@ export const componentMeta = {
       "tool",
       "trace",
       "code-block",
+      "markdown",
     ],
   }),
   "app-shell": defineEntry("app-shell", {

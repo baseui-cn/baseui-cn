@@ -98,7 +98,7 @@ Works with Next.js, TanStack Start, React Router, Vite and any React 18+ app. St
 `breadcrumb` · `data-grid` · `menubar` · `navigation-menu` · `pagination` · `table`
 
 ### AI
-`code-block` · `message` · `message-scroller` · `model-selector` · `prompt-input` · `question-prompt` · `reasoning` · `suggestion` · `tool` · `trace`
+`code-block` · `markdown` · `message` · `message-scroller` · `model-selector` · `prompt-input` · `question-prompt` · `reasoning` · `suggestion` · `tool` · `trace`
 
 ### Blocks
 `ai-chat` · `app-shell` · `empty-state` · `login` · `signup`

@@ -13,6 +13,7 @@ import {
 import { AiChatBlock } from "@/components/ui/ai-chat"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
+import { Markdown } from "@/components/ui/markdown"
 import {
   Message,
   MessageAction,
@@ -52,7 +53,15 @@ import {
 } from "@/components/ui/question-prompt"
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ui/reasoning"
 import { Suggestion, Suggestions } from "@/components/ui/suggestion"
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/components/ui/tool"
+import {
+  Tool,
+  ToolApproval,
+  ToolContent,
+  ToolHeader,
+  ToolInput,
+  ToolOutput,
+  type ToolState,
+} from "@/components/ui/tool"
 import { Trace, TraceOutput, TraceSource, TraceStep, type TraceStatus } from "@/components/ui/trace"
 
 const models: ModelGroup[] = [
@@ -536,6 +545,121 @@ function ToolPreview() {
   )
 }
 
+function ToolApprovalPreview() {
+  const [state, setState] = React.useState<ToolState>("approval-requested")
+  const [approved, setApproved] = React.useState<boolean>()
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  React.useEffect(() => () => clearTimeout(timer.current), [])
+
+  const respond = (answer: boolean) => {
+    setApproved(answer)
+    setState("approval-responded")
+    timer.current = setTimeout(() => setState(answer ? "output-available" : "output-denied"), 1200)
+  }
+  const reset = () => {
+    clearTimeout(timer.current)
+    setApproved(undefined)
+    setState("approval-requested")
+  }
+
+  return (
+    <div className="flex w-full max-w-2xl flex-col items-start gap-3">
+      <Tool>
+        <ToolHeader approved={approved} name="delete_branch" state={state} />
+        <ToolApproval onApprove={() => respond(true)} onDeny={() => respond(false)} state={state}>
+          Delete the branch <code className="font-mono text-[0.8125rem]">fix/old-login</code>?
+        </ToolApproval>
+        <ToolContent>
+          <ToolInput input={{ branch: "fix/old-login", remote: true }} />
+          <ToolOutput output={state === "output-available" ? { deleted: true } : undefined} />
+        </ToolContent>
+      </Tool>
+      <Button
+        disabled={state === "approval-requested"}
+        onClick={reset}
+        size="sm"
+        variant="outline"
+      >
+        Reset
+      </Button>
+    </div>
+  )
+}
+
+const markdownReply = `# Why the build is slow
+
+The build spends **most of its time** type checking, not bundling. I compared the last three runs:
+
+| Step | Before | After |
+| --- | ---: | ---: |
+| Type check | 48s | 11s |
+| Bundle | 9s | 9s |
+
+Turn on incremental checks in \`tsconfig.json\`:
+
+\`\`\`json
+{
+  "compilerOptions": { "incremental": true }
+}
+\`\`\`
+
+- [x] Measure each step
+- [x] Cache the type check
+- [ ] Split the test job
+
+See the [TypeScript docs](https://www.typescriptlang.org/tsconfig/#incremental) for where the cache is stored.`
+
+function MarkdownPreview() {
+  const [length, setLength] = React.useState(markdownReply.length)
+  const timer = React.useRef<ReturnType<typeof setInterval>>(undefined)
+  React.useEffect(() => () => clearInterval(timer.current), [])
+  const streaming = length < markdownReply.length
+
+  const replay = () => {
+    clearInterval(timer.current)
+    let next = 0
+    setLength(0)
+    timer.current = setInterval(() => {
+      next = Math.min(next + 4, markdownReply.length)
+      setLength(next)
+      if (next === markdownReply.length) clearInterval(timer.current)
+    }, 30)
+  }
+
+  return (
+    <div className="flex w-full max-w-2xl flex-col items-start gap-4">
+      <Markdown isStreaming={streaming}>{markdownReply.slice(0, length)}</Markdown>
+      <Button disabled={streaming} onClick={replay} size="sm" variant="outline">
+        Replay streaming
+      </Button>
+    </div>
+  )
+}
+
+const markdownElements = `# Release notes
+
+Text can be **bold**, *italic*, ~~removed~~ or \`code\`, and URLs such as https://base-ui.com become links.
+
+## Upgrade steps
+
+1. Update the package.
+2. Run the codemod:
+   - It edits imports.
+   - It leaves your styles alone.
+3. Check the diff.
+
+> Commit your work first, so the changes are easy to review.
+
+---
+
+![Architecture diagram](https://example.com/diagram.png)
+
+HTML such as <b>this</b> is shown as text.`
+
+function MarkdownElementsPreview() {
+  return <Markdown className="max-w-2xl">{markdownElements}</Markdown>
+}
+
 interface DemoStep {
   title: string
   icon?: React.ReactNode
@@ -809,4 +933,8 @@ export const aiPreviewMap: Record<string, React.ComponentType> = {
   "question-prompt-answered": QuestionPromptAnsweredPreview,
   tool: ToolPreview,
   "tool-demo": ToolPreview,
+  "tool-approval": ToolApprovalPreview,
+  markdown: MarkdownPreview,
+  "markdown-demo": MarkdownPreview,
+  "markdown-elements": MarkdownElementsPreview,
 }

@@ -13,7 +13,7 @@ import {
 import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
 
-/** `done` is the default. `running` shows a spinner and a pulsing title. */
+/** `done` is the default. `running` shows a spinner, or pulses a custom icon. */
 export type TraceStatus = "done" | "running" | "error" | "pending"
 
 /**
@@ -83,7 +83,9 @@ export function TraceStep({
         aria-hidden
         className={cn(
           "flex size-5 shrink-0 items-center justify-center [&_svg]:size-4",
-          status === "error" ? "text-destructive" : "text-muted-foreground"
+          status === "error" ? "text-destructive" : "text-muted-foreground",
+          // Pulse the icon, not the title: fading text drops below 4.5:1 contrast.
+          status === "running" && icon && "animate-pulse motion-reduce:animate-none"
         )}
         data-bcn="trace"
         data-slot="trace-icon"
@@ -94,8 +96,7 @@ export function TraceStep({
         className={cn(
           "min-w-0 truncate",
           status === "error" ? "text-destructive" : "text-muted-foreground",
-          status === "running" && "animate-pulse text-foreground motion-reduce:animate-none",
-          status === "pending" && "opacity-70"
+          status === "running" && "text-foreground"
         )}
         data-bcn="trace"
         data-slot="trace-title"

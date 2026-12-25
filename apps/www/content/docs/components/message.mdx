@@ -41,7 +41,7 @@ import {
 
 `from="user"` aligns the message to the end and draws a bubble. Assistant messages render as plain flowing text, so long answers, lists and code read like a document. Set `variant="bubble"` or `variant="plain"` on `MessageContent` to override either default.
 
-`MessageContent` styles paragraphs, lists, links and code blocks inside it, so you can pass the output of your Markdown renderer straight in.
+`MessageContent` styles paragraphs, lists, links and code blocks inside it, so you can pass the output of a Markdown renderer straight in. [Markdown](/docs/components/markdown) is made for model replies and streams cleanly.
 
 ## When to use
 
@@ -86,7 +86,11 @@ const { messages } = useChat()
   <Message from={message.role} key={message.id}>
     <MessageBody>
       {message.parts.map((part, index) =>
-        part.type === "text" ? <MessageContent key={index}>{part.text}</MessageContent> : null
+        part.type === "text" ? (
+          <MessageContent key={index}>
+            <Markdown isStreaming={part.state === "streaming"}>{part.text}</Markdown>
+          </MessageContent>
+        ) : null
       )}
     </MessageBody>
   </Message>
@@ -123,6 +127,6 @@ const { messages } = useChat()
 ## Notes for AI
 
 - Set `from="user"` or `from="assistant"` on `Message`. The alignment and bubble follow.
-- `MessageContent` doesn't parse Markdown. Render it with the project's Markdown component and pass the result as children.
+- `MessageContent` doesn't parse Markdown. Put [Markdown](/docs/components/markdown) inside it for assistant text, and keep user text plain.
 - Use `MessageCopyAction value={text}` for copying. It handles the copied state.
 - Show actions on an assistant message only after it has finished streaming.
