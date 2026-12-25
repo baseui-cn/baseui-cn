@@ -4,7 +4,7 @@
   "label": "Scroll Area",
   "section": "Display",
   "description": "Augments native scroll functionality for custom, cross-browser styling.",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

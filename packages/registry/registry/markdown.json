@@ -4,7 +4,7 @@
   "label": "Markdown",
   "section": "AI",
   "description": "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {
