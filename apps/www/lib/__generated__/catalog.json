@@ -1039,11 +1039,27 @@
       "badge": "New"
     },
     {
+      "name": "markdown",
+      "type": "component",
+      "section": "AI",
+      "label": "Markdown",
+      "description": "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
+      "tags": [
+        "ai",
+        "chat",
+        "display"
+      ],
+      "version": "1.11.0",
+      "exportName": "Markdown",
+      "installedPath": "components/ui/markdown.tsx",
+      "badge": "New"
+    },
+    {
       "name": "tool",
       "type": "component",
       "section": "AI",
       "label": "Tool",
-      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "description": "A collapsible card for an agent tool call with its status, parameters, approval, result or error.",
       "tags": [
         "ai",
         "chat",
@@ -1053,7 +1069,7 @@
       "exportName": "Tool",
       "installedPath": "components/ui/tool.tsx",
       "badge": "New",
-      "baseUIPrimitive": "Collapsible"
+      "baseUIPrimitive": "Collapsible, Button"
     },
     {
       "name": "empty-state",
@@ -1074,7 +1090,7 @@
       "type": "block",
       "section": "Blocks",
       "label": "AI Chat",
-      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool approvals, questions and a model picker.",
       "tags": [
         "block",
         "ai",
@@ -1455,6 +1471,11 @@
         {
           "name": "code-block",
           "label": "Code Block",
+          "badge": "New"
+        },
+        {
+          "name": "markdown",
+          "label": "Markdown",
           "badge": "New"
         },
         {

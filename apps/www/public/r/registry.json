@@ -3211,10 +3211,43 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "marked",
+        "remend"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/code-block.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/markdown"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/markdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "tool",
       "type": "registry:ui",
       "title": "Tool",
-      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "description": "A collapsible card for an agent tool call with its status, parameters, approval, result or error.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -3222,6 +3255,7 @@
       "registryDependencies": [
         "https://baseui-cn.com/r/utils.json",
         "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
         "https://baseui-cn.com/r/spinner.json"
       ],
       "categories": [
@@ -3232,7 +3266,7 @@
       ],
       "meta": {
         "docs": "https://baseui-cn.com/docs/components/tool",
-        "baseUIPrimitive": "Collapsible"
+        "baseUIPrimitive": "Collapsible, Button"
       },
       "files": [
         {
@@ -3272,7 +3306,7 @@
       "name": "ai-chat",
       "type": "registry:block",
       "title": "AI Chat",
-      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool approvals, questions and a model picker.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react",
@@ -3292,7 +3326,8 @@
         "https://baseui-cn.com/r/suggestion.json",
         "https://baseui-cn.com/r/tool.json",
         "https://baseui-cn.com/r/trace.json",
-        "https://baseui-cn.com/r/code-block.json"
+        "https://baseui-cn.com/r/code-block.json",
+        "https://baseui-cn.com/r/markdown.json"
       ],
       "categories": [
         "blocks",

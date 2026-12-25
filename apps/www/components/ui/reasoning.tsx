@@ -128,9 +128,11 @@ export function ReasoningTrigger({
     >
       {children ?? (
         <>
-          <BrainIcon aria-hidden />
-          <span
+          <BrainIcon
+            aria-hidden
             className={cn(state.isStreaming && "animate-pulse motion-reduce:animate-none")}
+          />
+          <span
             data-bcn="reasoning"
             data-slot="reasoning-label"
           >

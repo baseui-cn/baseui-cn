@@ -1,6 +1,6 @@
 ---
 title: Tool
-description: A collapsible card for an agent tool call with its status, parameters, result or error.
+description: A collapsible card for an agent tool call with its status, parameters, approval, result or error.
 component: true
 links:
   doc: https://base-ui.com/react/components/collapsible
@@ -19,7 +19,14 @@ links:
 ## Usage
 
 ```tsx
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/components/ui/tool"
+import {
+  Tool,
+  ToolApproval,
+  ToolContent,
+  ToolHeader,
+  ToolInput,
+  ToolOutput,
+} from "@/components/ui/tool"
 ```
 
 ```tsx
@@ -39,19 +46,45 @@ import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/componen
 ## When to use
 
 - To show one tool call with its status, input and result.
+- To let people approve or deny a call before it runs.
 
 ## When not to use
 
 - For many small steps. Use [Trace](/docs/components/trace).
 - When the result deserves its own view, such as a chart. Render that instead.
 
+## Examples
+
+### Approve or deny
+
+<ComponentPreview name="tool-approval" />
+
+`ToolApproval` shows Approve and Deny while `state` is `approval-requested`, and nothing in any other state. Put it between `ToolHeader` and `ToolContent`, so people see the question while the details are closed. Its children replace the question; name what will happen, such as "Delete the branch fix/old-login?".
+
+Pass the answer to `ToolHeader` as `approved`. The `approval-responded` state covers both answers, so the header needs it to read "Approved" or "Denied". Without it, the header reads "Answered".
+
 ## With the AI SDK
 
 ```tsx
+const { messages, addToolApprovalResponse } = useChat({
+  sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+})
+
 {message.parts.map((part) =>
-  part.type.startsWith("tool-") ? (
+  isStaticToolUIPart(part) ? (
     <Tool key={part.toolCallId}>
-      <ToolHeader name={part.type.slice(5)} state={part.state} />
+      <ToolHeader
+        name={part.type.slice(5)}
+        state={part.state}
+        approved={part.approval?.approved}
+      />
+      {part.approval && !part.approval.isAutomatic ? (
+        <ToolApproval
+          state={part.state}
+          onApprove={() => addToolApprovalResponse({ id: part.approval.id, approved: true })}
+          onDeny={() => addToolApprovalResponse({ id: part.approval.id, approved: false })}
+        />
+      ) : null}
       <ToolContent>
         <ToolInput input={part.input} />
         <ToolOutput output={part.output} errorText={part.errorText} />
@@ -61,21 +94,25 @@ import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/componen
 )}
 ```
 
+On the server, list the tools that need a person's answer in `toolApproval`, for example `toolApproval: { delete_branch: "user-approval" }`. The buttons are not a security check: the server decides what runs. For sensitive tools, also set the AI SDK's `experimental_toolApprovalSecret`, so a changed client can't make up an approval.
+
 ## Keyboard
 
 | Key | Action |
 | --- | --- |
-| `Tab` | Moves focus to the header. |
-| `Enter` or `Space` | Opens or closes the details. |
+| `Tab` | Moves focus to the header, then to Deny and Approve while the call needs approval. |
+| `Enter` or `Space` | Opens or closes the details, or presses the focused button. |
 
 ## Accessibility
 
 - The header is a button that reads the tool name and the status, and reports whether it is expanded.
 - The input and output take focus, so they can be scrolled with the keyboard.
+- The approval buttons are a group named by the question. After an answer, focus moves to the header, because the buttons go away.
 
 ## Notes for AI
 
 - Pass the AI SDK part's `state` to `ToolHeader` as it is. Don't map it to your own names.
 - Pass objects to `ToolInput` and `ToolOutput`. They format the JSON.
 - Pass `errorText` to `ToolOutput` when a call fails, and set `defaultOpen` on `Tool` so it can be seen.
-- For `approval-requested`, add your own Approve and Deny buttons in `ToolContent`.
+- For `approval-requested`, use `ToolApproval` outside `ToolContent`. Pass `approved={part.approval?.approved}` to `ToolHeader`, or a denied call reads "Answered".
+- Enforce the approval on the server too. The buttons only collect the answer.

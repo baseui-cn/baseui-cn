@@ -661,9 +661,20 @@
       "badge": "New"
     },
     {
+      "name": "markdown",
+      "type": "component",
+      "description": "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
+      "tags": [
+        "ai",
+        "chat",
+        "display"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "tool",
       "type": "component",
-      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "description": "A collapsible card for an agent tool call with its status, parameters, approval, result or error.",
       "tags": [
         "ai",
         "chat",
@@ -683,7 +694,7 @@
     {
       "name": "ai-chat",
       "type": "block",
-      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool approvals, questions and a model picker.",
       "tags": [
         "block",
         "ai",

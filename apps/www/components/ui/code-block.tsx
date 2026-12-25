@@ -77,7 +77,7 @@ export function CodeBlock({
             </>
           ) : null}
           {language ? (
-            <span className={cn("font-mono", filename && "ms-1 opacity-70")}>{language}</span>
+            <span className={cn("font-mono", filename && "ms-1")}>{language}</span>
           ) : null}
           <span className="ms-auto flex items-center gap-1">
             {actions}
@@ -126,7 +126,7 @@ export function CodeBlock({
                   {showLineNumbers ? (
                     <span
                       aria-hidden
-                      className="me-4 inline-block w-6 shrink-0 text-end text-muted-foreground/70 select-none"
+                      className="me-4 inline-block w-6 shrink-0 text-end text-muted-foreground select-none"
                     >
                       {index + 1}
                     </span>

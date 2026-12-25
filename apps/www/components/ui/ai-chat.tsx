@@ -4,6 +4,7 @@
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import {
+  lastAssistantMessageIsCompleteWithApprovalResponses,
   lastAssistantMessageIsCompleteWithToolCalls,
   type ChatTransport,
   type UIMessage,
@@ -23,6 +24,7 @@ import {
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
+import { Markdown } from "@/components/ui/markdown"
 import {
   Message,
   MessageAction,
@@ -46,6 +48,7 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
+  readFileAsDataURL,
 } from "@/components/ui/prompt-input"
 import {
   QuestionPrompt,
@@ -61,7 +64,14 @@ import {
 } from "@/components/ui/question-prompt"
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ui/reasoning"
 import { Suggestion, Suggestions } from "@/components/ui/suggestion"
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/components/ui/tool"
+import {
+  Tool,
+  ToolApproval,
+  ToolContent,
+  ToolHeader,
+  ToolInput,
+  ToolOutput,
+} from "@/components/ui/tool"
 import {
   Trace,
   TraceOutput,
@@ -91,6 +101,11 @@ type ChatTools = {
   search_deals: {
     input: { stage: string; updatedSince: string }
     output: { count: number; value: string; movedForward: number; stalled: number }
+  }
+  /** Runs on the server once the user approves it. Listed in `toolApproval` there. */
+  send_email: {
+    input: { to: string[]; subject: string; body: string }
+    output: { sent: number }
   }
   search_code: { input: { query: string }; output: { matches: number } }
   read_file: { input: { path: string }; output: { content: string } }
@@ -185,8 +200,40 @@ export function useDebouncedValue<T>(value: T, delay = 300): T {
 async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSignal) {
   const last = messages.at(-1)
 
-  // The user answered a question: the SDK resends with the tool output, so continue.
+  // The user approved or denied a tool, or answered a question. The SDK resends the
+  // conversation with the answer, so continue the same turn.
   if (last?.role === "assistant") {
+    const approval = last.parts.findLast(
+      (part): part is Extract<ChatPart, { type: "tool-send_email" }> =>
+        part.type === "tool-send_email" && part.state === "approval-responded"
+    )
+    if (approval) {
+      await sleep(700, signal)
+      if (approval.approval?.approved) {
+        emit({
+          type: "tool-output-available",
+          toolCallId: approval.toolCallId,
+          output: { sent: 2 },
+        })
+        emit({ type: "finish-step" })
+        emit({ type: "start-step" })
+        await streamText(
+          emit,
+          "Sent. **Northwind** and **Initech** both have the follow-up, and I'll flag any reply here.",
+          signal
+        )
+      } else {
+        emit({ type: "tool-output-denied", toolCallId: approval.toolCallId })
+        emit({ type: "finish-step" })
+        emit({ type: "start-step" })
+        await streamText(
+          emit,
+          "No problem, nothing was sent. Tell me what to change and I'll write a new draft.",
+          signal
+        )
+      }
+      return
+    }
     const answered = last.parts.findLast(
       (part): part is Extract<ChatPart, { type: "tool-ask_question" }> =>
         part.type === "tool-ask_question" && part.state === "output-available"
@@ -194,7 +241,11 @@ async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSign
     const answer = answered?.output?.answer ?? "your team"
     await streamText(
       emit,
-      `Here is a three-week launch plan for ${answer.toLowerCase()}. Week one: announce the change and share a short walkthrough. Week two: run a live session and collect questions. Week three: follow up with the people who have not tried it yet, and share what changed based on their feedback.`,
+      `Here is a three-week launch plan for **${answer.toLowerCase()}**:
+
+1. **Week one:** announce the change and share a short walkthrough.
+2. **Week two:** run a live session and collect questions.
+3. **Week three:** follow up with the people who have not tried it yet, and share what changed based on their feedback.`,
       signal
     )
     return
@@ -262,7 +313,7 @@ async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSign
     )
     await streamText(
       emit,
-      "I added a typed hook that returns the value once it has stopped changing for the given delay:",
+      "I added `useDebouncedValue`, a typed hook that returns the value once it has stopped changing for the given delay:",
       signal
     )
     emit({
@@ -271,7 +322,7 @@ async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSign
     })
     await streamText(
       emit,
-      "It is exported from src/hooks/index.ts. Use it to wait until the user stops typing before you search.",
+      "It is exported from `src/hooks/index.ts`. Use it to wait until the user stops typing before you search.",
       signal
     )
     return
@@ -313,9 +364,32 @@ async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSign
     })
     await streamText(
       emit,
-      "The last commit changed a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the updated lockfile.",
+      "The last commit changed a version in `package.json` without updating `pnpm-lock.yaml`, so the frozen install fails. Update the lockfile and commit it:\n\n```bash\npnpm install\ngit commit pnpm-lock.yaml -m \"Update lockfile\"\n```",
       signal
     )
+    return
+  }
+
+  if (prompt.includes("email") || prompt.includes("follow up")) {
+    await streamReasoning(
+      emit,
+      "Two deals have stalled. Draft one short follow-up. Sending email needs the user's approval.",
+      signal
+    )
+    await streamText(emit, "I drafted a follow-up for the two stalled deals:", signal)
+    const toolCallId = nextChunkId("call")
+    emit({
+      type: "tool-input-available",
+      toolCallId,
+      toolName: "send_email",
+      input: {
+        to: ["sam@northwind.example", "lee@initech.example"],
+        subject: "Checking in on your proposal",
+        body: "Is there anything you need from us before Friday?",
+      } satisfies ChatTools["send_email"]["input"],
+    })
+    // The tool has not run. The turn ends here until the user approves or denies it.
+    emit({ type: "tool-approval-request", toolCallId, approvalId: nextChunkId("approval") })
     return
   }
 
@@ -335,7 +409,7 @@ async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSign
     )
     await streamText(
       emit,
-      "This week 12 deals are open, worth $184,000 in total. Five moved forward a stage and two have had no activity for more than ten days. The stalled ones are worth a quick follow-up before Friday.",
+      "**12 deals** are open this week, worth **$184,000** in total.\n\n| Change | Deals |\n| --- | ---: |\n| Moved forward a stage | 5 |\n| No activity for ten days | 2 |\n| Unchanged | 5 |\n\nThe two stalled deals are worth a quick follow-up before Friday.",
       signal
     )
     return
@@ -344,7 +418,7 @@ async function respond(messages: AiChatMessage[], emit: Emit, signal?: AbortSign
   await streamReasoning(emit, "Answer briefly, then offer to expand.", signal)
   await streamText(
     emit,
-    "This demo streams scripted replies through the AI SDK's useChat, so nothing leaves your browser. Swap the demo transport for DefaultChatTransport and a route handler to talk to a real model. Every part you see is a separate component you can install.",
+    "This demo streams scripted replies through the AI SDK's `useChat`, so nothing leaves your browser. Swap the demo transport for `DefaultChatTransport` and a route handler to talk to a real model. Every part you see is a separate component you can install.",
     signal
   )
 }
@@ -407,28 +481,38 @@ const starterPrompts = [
   "Why is CI failing?",
   "Plan a product launch",
   "Summarize this week's pipeline",
+  "Email the stalled deals",
 ]
 
+/** Attachments are sent inside the request. Upload larger files and send their URL instead. */
+const maxAttachmentSize = 3 * 1024 * 1024
+
 const traceTools = new Set(["search_code", "read_file", "write_file", "run_command"])
+const isTracePart = (part: ChatPart): part is TracePart =>
+  part.type.startsWith("tool-") && traceTools.has(part.type.slice(5))
 
 type TracePart = Extract<
   ChatPart,
   { type: "tool-search_code" | "tool-read_file" | "tool-write_file" | "tool-run_command" }
 >
 type SourcePart = Extract<ChatPart, { type: "source-url" }>
+type ToolCallPart = TracePart | Extract<ChatPart, { type: "tool-search_deals" | "tool-send_email" }>
 type Block =
   | { kind: "part"; part: ChatPart; index: number }
   | { kind: "trace"; steps: TracePart[]; index: number }
   | { kind: "sources"; sources: SourcePart[]; index: number }
 
-/** Groups consecutive agent steps and sources so they render as one trace. */
+/**
+ * Groups consecutive agent steps and sources so they render as one trace. A step that
+ * needs approval stays on its own, so it renders as a tool call with buttons.
+ */
 function toBlocks(parts: ChatPart[]): Block[] {
   const blocks: Block[] = []
   parts.forEach((part, index) => {
     const previous = blocks.at(-1)
-    if (part.type.startsWith("tool-") && traceTools.has(part.type.slice(5))) {
-      if (previous?.kind === "trace") previous.steps.push(part as TracePart)
-      else blocks.push({ kind: "trace", steps: [part as TracePart], index })
+    if (isTracePart(part) && part.state !== "approval-requested") {
+      if (previous?.kind === "trace") previous.steps.push(part)
+      else blocks.push({ kind: "trace", steps: [part], index })
     } else if (part.type === "source-url") {
       if (previous?.kind === "sources") previous.sources.push(part)
       else blocks.push({ kind: "sources", sources: [part], index })
@@ -439,14 +523,15 @@ function toBlocks(parts: ChatPart[]): Block[] {
   return blocks
 }
 
-function stepStatus(state: TracePart["state"]): TraceStatus {
+function stepStatus({ state, approval }: TracePart): TraceStatus {
   if (state === "output-available") return "done"
   if (state === "output-error" || state === "output-denied") return "error"
+  if (state === "approval-responded" && !approval.approved) return "error"
   return "running"
 }
 
 function TraceStepView({ part }: { part: TracePart }) {
-  const status = stepStatus(part.state)
+  const status = stepStatus(part)
   const errorText = part.state === "output-error" ? part.errorText : undefined
   switch (part.type) {
     case "tool-run_command":
@@ -487,16 +572,60 @@ function hostname(url: string) {
   }
 }
 
+function ToolCall({
+  part,
+  question,
+  onApproval,
+}: {
+  part: ToolCallPart
+  /** Replaces the default approval question. */
+  question?: React.ReactNode
+  onApproval: (approvalId: string, approved: boolean) => void
+}) {
+  const approval = part.approval
+  const [userOpen, setUserOpen] = React.useState<boolean>()
+  // Show what will run while the user decides, unless they toggle it themselves.
+  const open = userOpen ?? part.state === "approval-requested"
+  return (
+    <Tool data-bcn="ai-chat" onOpenChange={setUserOpen} open={open}>
+      <ToolHeader approved={approval?.approved} name={part.type.slice(5)} state={part.state} />
+      {/* The server settles automatic approvals itself, so those need no buttons. */}
+      {approval && !approval.isAutomatic ? (
+        <ToolApproval
+          onApprove={() => onApproval(approval.id, true)}
+          onDeny={() => onApproval(approval.id, false)}
+          state={part.state}
+        >
+          {approval.requestReason ?? question}
+        </ToolApproval>
+      ) : null}
+      <ToolContent>
+        <ToolInput input={part.input} />
+        <ToolOutput
+          errorText={part.state === "output-error" ? part.errorText : undefined}
+          output={part.output}
+        />
+      </ToolContent>
+    </Tool>
+  )
+}
+
 function AssistantPart({
   part,
   onAnswer,
+  onApproval,
 }: {
   part: ChatPart
   onAnswer: (toolCallId: string, answer: string) => void
+  onApproval: (approvalId: string, approved: boolean) => void
 }) {
   switch (part.type) {
     case "text":
-      return <MessageContent data-bcn="ai-chat" className="whitespace-pre-wrap">{part.text}</MessageContent>
+      return (
+        <MessageContent data-bcn="ai-chat">
+          <Markdown isStreaming={part.state === "streaming"}>{part.text}</Markdown>
+        </MessageContent>
+      )
     case "reasoning":
       return (
         <Reasoning data-bcn="ai-chat" isStreaming={part.state === "streaming"}>
@@ -513,19 +642,21 @@ function AssistantPart({
           language={part.data.language}
         />
       )
-    case "tool-search_deals":
+    case "tool-send_email":
       return (
-        <Tool data-bcn="ai-chat">
-          <ToolHeader name="search_deals" state={part.state} />
-          <ToolContent>
-            <ToolInput input={part.input} />
-            <ToolOutput
-              errorText={part.state === "output-error" ? part.errorText : undefined}
-              output={part.output}
-            />
-          </ToolContent>
-        </Tool>
+        <ToolCall
+          data-bcn="ai-chat"
+          onApproval={onApproval}
+          part={part}
+          question={`Send this email to ${part.input?.to?.join(" and ") ?? "the recipients"}?`}
+        />
       )
+    case "tool-search_deals":
+    case "tool-search_code":
+    case "tool-read_file":
+    case "tool-write_file":
+    case "tool-run_command":
+      return <ToolCall data-bcn="ai-chat" onApproval={onApproval} part={part} />
     case "tool-ask_question": {
       // Input is partial while it streams; render once the whole question is in.
       if (part.state === "input-streaming") return null
@@ -587,32 +718,66 @@ export function AiChatBlock({ className, transport: transportProp }: AiChatBlock
   const [model, setModel] = React.useState("openai/gpt-5")
   const [effort, setEffort] = React.useState("medium")
   const [transport] = React.useState(() => transportProp ?? createDemoTransport())
-  const { messages, sendMessage, status, stop, regenerate, setMessages, addToolOutput, error } =
+  const { messages, sendMessage, status, stop, regenerate, setMessages, addToolOutput, addToolApprovalResponse, error } =
     useChat<AiChatMessage>({
       transport,
-      // Send again once every tool call, including questions, has an output.
-      sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
+      // Send again once every question is answered and every approval is given or denied.
+      sendAutomaticallyWhen: (options) =>
+        lastAssistantMessageIsCompleteWithToolCalls(options) ||
+        lastAssistantMessageIsCompleteWithApprovalResponses(options),
     })
+  const [input, setInput] = React.useState("")
+  const [attachmentError, setAttachmentError] = React.useState<string>()
+  const [reading, setReading] = React.useState(false)
+  // Changes when a send is stopped or replaced, so files still being read are not sent.
+  const sendId = React.useRef(0)
 
   const busy = status === "submitted" || status === "streaming"
   const lastMessage = messages.at(-1)
   const body = { model, effort }
 
-  const send = (text: string, files: File[] = []) => {
-    if (!text.trim() && !files.length) return
-    void sendMessage(
-      {
-        text,
-        files: files.map((file) => ({
-          type: "file" as const,
-          mediaType: file.type || "application/octet-stream",
-          filename: file.name,
-          url: URL.createObjectURL(file),
-        })),
-      },
-      { body }
-    )
+  const cancelSend = () => {
+    sendId.current++
+    setReading(false)
+    void stop()
   }
+
+  const send = async (text: string, files: File[] = []) => {
+    if (!text.trim() && !files.length) return
+    setAttachmentError(undefined)
+    if (!files.length) {
+      void sendMessage({ text }, { body })
+      return
+    }
+    const id = ++sendId.current
+    setReading(true)
+    try {
+      // Data URLs travel in the request, so the server can read them. Blob URLs can't.
+      const urls = await Promise.all(files.map(readFileAsDataURL))
+      if (id !== sendId.current) return
+      void sendMessage(
+        {
+          text,
+          files: files.map((file, index) => ({
+            type: "file" as const,
+            mediaType: file.type || "application/octet-stream",
+            filename: file.name,
+            url: urls[index],
+          })),
+        },
+        { body }
+      )
+    } catch {
+      if (id !== sendId.current) return
+      setInput(text)
+      setAttachmentError("Couldn't read the attached files. Attach them again and resend.")
+    } finally {
+      if (id === sendId.current) setReading(false)
+    }
+  }
+
+  const respondToApproval = (id: string, approved: boolean) =>
+    addToolApprovalResponse({ id, approved, options: { body } })
 
   const answer = (toolCallId: string, text: string) => {
     void addToolOutput({
@@ -637,7 +802,7 @@ export function AiChatBlock({ className, transport: transportProp }: AiChatBlock
         <Button
           disabled={!messages.length}
           onClick={() => {
-            void stop()
+            cancelSend()
             setMessages([])
           }}
           size="sm"
@@ -727,7 +892,14 @@ export function AiChatBlock({ className, transport: transportProp }: AiChatBlock
                           </Trace>
                         )
                       }
-                      return <AssistantPart key={block.index} onAnswer={answer} part={block.part} />
+                      return (
+                        <AssistantPart
+                          key={block.index}
+                          onAnswer={answer}
+                          onApproval={respondToApproval}
+                          part={block.part}
+                        />
+                      )
                     })}
                     {text && !isLive ? (
                       <MessageActions aria-label="Message actions">
@@ -778,16 +950,26 @@ export function AiChatBlock({ className, transport: transportProp }: AiChatBlock
         {messages.length === 0 ? (
           <Suggestions aria-label="Suggested prompts">
             {starterPrompts.map((prompt) => (
-              <Suggestion key={prompt} onSelect={(text) => send(text)}>
+              <Suggestion key={prompt} onSelect={(text) => void send(text)}>
                 {prompt}
               </Suggestion>
             ))}
           </Suggestions>
         ) : null}
+        {attachmentError ? (
+          <p className="text-sm/5 text-destructive" role="alert">
+            {attachmentError}
+          </p>
+        ) : null}
         <PromptInput
-          onStop={() => void stop()}
-          onSubmit={(message) => send(message.text, message.files)}
-          status={status}
+          maxFiles={4}
+          maxFileSize={maxAttachmentSize}
+          onError={({ message }) => setAttachmentError(message)}
+          onStop={cancelSend}
+          onSubmit={(message) => void send(message.text, message.files)}
+          onValueChange={setInput}
+          status={reading ? "submitted" : status}
+          value={input}
         >
           <PromptInputAttachments />
           <PromptInputTextarea placeholder="Ask the agent anything..." />

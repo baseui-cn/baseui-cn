@@ -14,13 +14,26 @@ export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error"
 export interface PromptInputAttachment {
   id: string
   file: File
-  /** Object URL for previews. Revoked when the attachment is removed. */
+  /** Object URL for previews. Revoked when the attachment is removed. Servers cannot read it. */
   url: string
 }
 
 export interface PromptInputMessage {
   text: string
   files: File[]
+}
+
+/**
+ * Reads an attached file as a `data:` URL, which can be sent to a server. The `url`
+ * of a `PromptInputAttachment` is a `blob:` URL that only works in this browser tab.
+ */
+export function readFileAsDataURL(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
 }
 
 export type PromptInputErrorCode = "max-files" | "max-file-size" | "accept"

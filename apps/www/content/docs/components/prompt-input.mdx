@@ -64,6 +64,18 @@ Enter sends and Shift+Enter adds a new line. The textarea grows with its content
 
 Files can be added with the button, by pasting, or by dropping them on the input. `accept`, `maxFiles` and `maxFileSize` limit what is accepted, and `onError` reports rejected files. `PromptInputButton` is a toolbar button that matches the input; use `aria-pressed` for toggles such as web search.
 
+### Sending attachments to a server
+
+`onSubmit` gives you `File` objects. `readFileAsDataURL` turns one into a `data:` URL that can travel in a JSON request. Don't send the `url` of an attachment from `usePromptInput()`: it is a `blob:` URL that only this browser tab can read.
+
+```tsx
+import { readFileAsDataURL } from "@/components/ui/prompt-input"
+
+const url = await readFileAsDataURL(file)
+```
+
+A data URL is about a third larger than the file, and chat requests often resend earlier messages, so set `maxFileSize`. For large files, upload to storage and send the link.
+
 ## With the AI SDK
 
 ```tsx
@@ -72,7 +84,19 @@ const { sendMessage, status, stop } = useChat()
 <PromptInput
   status={status}
   onStop={stop}
-  onSubmit={({ text }) => sendMessage({ text })}
+  onSubmit={async ({ text, files }) =>
+    sendMessage({
+      text,
+      files: await Promise.all(
+        files.map(async (file) => ({
+          type: "file" as const,
+          filename: file.name,
+          mediaType: file.type,
+          url: await readFileAsDataURL(file),
+        }))
+      ),
+    })
+  }
 >
   …
 </PromptInput>
@@ -111,5 +135,6 @@ const { sendMessage, status, stop } = useChat()
 
 - `onSubmit` receives `{ text, files }`, not a form event first. The input clears itself after it runs.
 - Pass the `status` from the AI SDK's `useChat` and `onStop={stop}`. The send button then turns into a stop button.
+- Send files with `readFileAsDataURL(file)`, or upload them first. Never send a `blob:` URL to a server.
 - Set `submitOnEnter={false}` on `PromptInputTextarea` when Enter should add a line.
 - Limit files with `accept`, `maxFiles` and `maxFileSize`, handle `onError`, and check them again on the server.
