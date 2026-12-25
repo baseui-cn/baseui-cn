@@ -12,6 +12,10 @@ links:
 
 <InstallTabs slug="question-prompt" addCmd="baseui-cn add question-prompt" manualDeps="npm install @base-ui/react lucide-react" />
 
+### For agents
+
+<ForAgents name="question-prompt" />
+
 ## Usage
 
 ```tsx
@@ -50,6 +54,17 @@ Use it when an agent needs the user to choose before it continues, for example a
 
 After Submit or Skip the prompt locks and collapses into one line with the question and the answer. The reader can expand it to see the options again. Pass `submitted` with `defaultValue` to render an answered prompt when you replay a conversation, and `collapseOnSubmit={false}` to keep the full card.
 
+## When to use
+
+- When the assistant needs an answer before it can go on.
+- When a few likely answers can be offered.
+
+## When not to use
+
+- For ideas on what to ask next. Use [Suggestion](/docs/components/suggestion).
+- For a long form. Use [Form](/docs/components/form).
+- To approve something risky. Use [Alert Dialog](/docs/components/alert-dialog), or show what will run.
+
 ## Examples
 
 ### Multiple choice
@@ -62,6 +77,22 @@ After Submit or Skip the prompt locks and collapses into one line with the quest
 
 ## Keyboard
 
-- Tab moves into the options, and arrow keys move between radio options.
-- Number keys 1 to 9 pick an option when focus is inside the prompt. Show the hint with `shortcut`.
-- Enter in the free-text field submits.
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves into the options, the free-text field and the buttons. |
+| `Arrow keys` | Move between single-choice options and select them. With several choices, use `Tab`. |
+| `1` to `9` | Picks the option with that number, when focus is in the question but not in its text field. |
+| `Space` | Picks the focused option. |
+| `Enter` | In the free-text field, submits the answer. |
+
+## Accessibility
+
+- The question is a group named by its title, and the options are real radio buttons or checkboxes.
+- After submitting, "Answer sent" is announced.
+
+## Notes for AI
+
+- Give each `QuestionPromptOption` a `value`. `onSubmit` receives the chosen values and any free text.
+- Offer `QuestionPromptOther` and `QuestionPromptSkip` unless an answer from the list is required.
+- With the AI SDK, make it a tool without `execute` and send the answer back with `addToolOutput`.
+- Set `shortcut` on an option to show its number key.

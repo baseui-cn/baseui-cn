@@ -178,3 +178,47 @@
 .lp-data-card-stage {
   background: var(--lp-soft);
 }
+
+/* AI showroom page: the run gets the full width, over the hero card's tint and dots. */
+.lp-showroom {
+  position: relative;
+  isolation: isolate;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(28px, 3vw, 44px) clamp(12px, 2.5vw, 40px) 0;
+}
+.lp-showroom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+      color-mix(in srgb, var(--foreground) 12%, transparent) 1px,
+      transparent 1.2px
+    )
+    0 0 / 22px 22px;
+  mask-image: linear-gradient(to bottom, transparent, black 30%, transparent);
+}
+.lp-showroom-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(20px, 2.2vw, 32px);
+  padding-inline: 4px;
+}
+.lp-showroom-head h1 {
+  max-width: none;
+  font-size: clamp(36px, 3.4vw, 52px);
+}
+.lp-showroom-head .lp-lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+@media (max-width: 767px) {
+  .lp-showroom-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

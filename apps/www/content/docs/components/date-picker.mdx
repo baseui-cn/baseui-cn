@@ -14,6 +14,10 @@ links:
 
 The registry item installs the component and the required DayPicker and date-fns dependencies.
 
+### For agents
+
+<ForAgents name="date-picker" />
+
 ## Usage
 
 ```tsx
@@ -32,6 +36,16 @@ const [date, setDate] = React.useState<Date>()
 
 <DatePickerInput value={date} onValueChange={setDate} />
 ```
+
+## When to use
+
+- To pick a date or a range near today, such as a booking or a report period.
+- With presets, when most people want "Last 7 days".
+
+## When not to use
+
+- For dates far away, such as a birthday. Typing in an [Input](/docs/components/input) is faster.
+- For a time of day. Use [Time Picker](/docs/components/time-picker).
 
 ## Examples
 
@@ -149,6 +163,23 @@ The module exports `getDateFormat`, `formatDateValue`, `formatDateRangeValue`, `
 
 The date picker is styled with Tailwind classes and the standard baseui-cn tokens, including `--popover`, `--primary`, `--secondary`, `--muted`, `--border`, `--ring` and `--radius`. There is no stylesheet to install. Override DayPicker internals with `classNames` (merged with the defaults), the outer calendar with `className`, or the input surfaces with `triggerClassName`, `popoverClassName` and `calendarClassName`. Month and view transitions use keyframes from the baseui-cn theme, which `baseui-cn add date-picker` adds to your global CSS if they are missing.
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` or `Space` | Opens the calendar from the input, and selects the focused day. |
+| `Arrow keys` | Move by a day or a week. |
+| `Home` / `End` | Go to the start or end of the week. |
+| `Page Up` / `Page Down` | Move by a month. With `Shift`, by a year. |
+| `Arrow keys`, then `Enter` | In the year and month views, move and pick. |
+| `Escape` | Leaves the year or month view, or closes the calendar and returns focus to the input. |
+
+## Accessibility
+
+- Pass `label` or `aria-label`. The trigger's name includes the chosen date.
+- Every day is announced in full, such as "Monday, July 13th, 2026".
+- Don't use color alone for dates that are taken. Disable them with `disabledDates`.
+
 ## API
 
 ### DatePicker
@@ -185,3 +216,10 @@ Accepts the DatePicker props plus `label`, `placeholder`, `formatPreset`, `displ
 ### DateRangePickerInput
 
 Accepts the range picker props plus `label`, `startLabel`, `endLabel`, `placeholder`, `startPlaceholder`, `endPlaceholder`, `rangeSeparator`, `formatPreset`, and `displayFormat`. Presets and the footer default to visible, and the control displays draft changes immediately until they are applied or canceled.
+
+## Notes for AI
+
+- Values are `Date` objects. A range is `{ from?: Date; to?: Date }`, and either end can be missing.
+- Use `DatePickerInput` and `DateRangePickerInput` in forms, and `DatePicker` and `DateRangePicker` for a calendar that stays on the page.
+- `DateRangePickerInput` commits on Apply. Read `onValueChange`, not the visible draft.
+- For a server, send `format(date, "yyyy-MM-dd")`. `toISOString()` can shift the day by time zone.

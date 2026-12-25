@@ -30,6 +30,7 @@
   min-height: 44px;
   padding-inline: 12px;
   font-size: 14px;
+  white-space: nowrap;
   color: var(--muted-foreground);
   text-decoration: none;
 }
@@ -249,6 +250,12 @@
   margin: 0;
   min-width: 0;
   padding: 24px;
+}
+.preview-frame-panel {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0 0 9px 9px;
 }
 .preview-specimen {
   display: flex;
@@ -498,6 +505,19 @@
     border-color: var(--border);
     background: var(--muted);
     font-weight: 400;
+  }
+}
+/* Tablets: tighten the header so the links, search and star button fit on one line. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site-header-inner {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .site-nav-link {
+    padding-inline: 8px;
+  }
+  .site-search-trigger {
+    width: 140px;
   }
 }
 @media (min-width: 1024px) {

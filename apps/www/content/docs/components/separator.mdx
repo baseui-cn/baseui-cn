@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="separator" />
+
 ## Usage
 
 ```tsx
@@ -54,6 +58,16 @@ import { Separator } from "@/components/ui/separator"
 ```tsx
 <Separator />
 ```
+
+## When to use
+
+- To divide groups of content that space alone doesn't separate clearly.
+- Vertically, between items in a toolbar or a row of links.
+
+## When not to use
+
+- Between every row of a list. Use the borders or variants of the list itself.
+- Inside a menu or select. Use the separator part of that component, such as `DropdownMenuSeparator`.
 
 ## Examples
 
@@ -68,3 +82,17 @@ A horizontal separator.
 Use `orientation="vertical"`.
 
 <ComponentPreview name="separator-vertical" />
+
+## Keyboard
+
+Separator is not interactive.
+
+## Accessibility
+
+- It has `role="separator"` and announces its orientation.
+- When the line is only decoration, add `aria-hidden="true"` so screen readers skip it.
+
+## Notes for AI
+
+- A vertical separator needs a parent with a height. In a flex row, set a height such as `className="h-4"` or let it stretch.
+- Set the direction with `orientation="vertical"`, not by swapping width and height classes.

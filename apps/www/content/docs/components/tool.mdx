@@ -12,6 +12,10 @@ links:
 
 <InstallTabs slug="tool" addCmd="baseui-cn add tool" manualDeps="npm install @base-ui/react lucide-react" />
 
+### For agents
+
+<ForAgents name="tool" />
+
 ## Usage
 
 ```tsx
@@ -32,6 +36,15 @@ import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/componen
 
 `ToolInput` and `ToolOutput` print objects as formatted JSON. Pass `errorText` to `ToolOutput` for a failed call, or children to render the result yourself, for example as a table.
 
+## When to use
+
+- To show one tool call with its status, input and result.
+
+## When not to use
+
+- For many small steps. Use [Trace](/docs/components/trace).
+- When the result deserves its own view, such as a chart. Render that instead.
+
 ## With the AI SDK
 
 ```tsx
@@ -47,3 +60,22 @@ import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/componen
   ) : null
 )}
 ```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the header. |
+| `Enter` or `Space` | Opens or closes the details. |
+
+## Accessibility
+
+- The header is a button that reads the tool name and the status, and reports whether it is expanded.
+- The input and output take focus, so they can be scrolled with the keyboard.
+
+## Notes for AI
+
+- Pass the AI SDK part's `state` to `ToolHeader` as it is. Don't map it to your own names.
+- Pass objects to `ToolInput` and `ToolOutput`. They format the JSON.
+- Pass `errorText` to `ToolOutput` when a call fails, and set `defaultOpen` on `Tool` so it can be seen.
+- For `approval-requested`, add your own Approve and Deny buttons in `ToolContent`.

@@ -48,6 +48,31 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="table" />
+
+## When to use
+
+- To show a small set of rows with columns to compare.
+- On the server, since it needs no state.
+
+## When not to use
+
+- For sorting, filtering, editing or thousands of rows. Use [Data Grid](/docs/components/data-grid).
+- For layout. Use CSS grid.
+- For rows with one main text and an action. Use [Item](/docs/components/item).
+
+## Keyboard
+
+Table is plain HTML. Only links and controls in the cells take focus.
+
+## Accessibility
+
+- Use `TableHead` for column headers, and `TableCaption` or an `aria-label` to name the table.
+- Header cells for rows should be `<TableHead scope="row">`.
+- Give a header with no text, such as an actions column, hidden text with `sr-only`.
+
 ## API
 
 ### Table
@@ -57,3 +82,9 @@ npm install @base-ui/react
 | `disableScrollContainer` | `boolean` | —       | Render only `<table>` without the overflow wrapper — use when the parent already handles scrolling |
 
 Table uses one row hierarchy with structural separators and restrained hover/selected surfaces. A surrounding Frame supplies the outer composition; Table does not add another card.
+
+## Notes for AI
+
+- Use the parts in order: `Table`, `TableHeader`, `TableBody`, `TableRow`, then `TableHead` or `TableCell`.
+- Align numbers with `className="text-end tabular-nums"` on both the header and the cells.
+- `Table` scrolls sideways on its own. Don't wrap it in another scroll container.

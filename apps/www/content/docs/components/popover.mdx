@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="popover" />
+
 ## Usage
 
 ```tsx
@@ -69,6 +73,16 @@ import {
   </PopoverContent>
 </Popover>
 ```
+
+## When to use
+
+- For a few controls or details tied to a button, such as filters or a share link.
+
+## When not to use
+
+- For a list of actions. Use [Dropdown Menu](/docs/components/dropdown-menu).
+- For a short hint. Use [Tooltip](/docs/components/tooltip).
+- For a task that needs full attention. Use [Dialog](/docs/components/dialog).
 
 ## System specimen
 
@@ -96,6 +110,19 @@ Popover positioned on different sides.
 
 <ComponentPreview name="popover-placement" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` or `Space` | On the trigger, opens or closes the popover. Focus moves to the first control inside. |
+| `Tab` | Moves through the controls in the popover. |
+| `Escape` | Closes it and returns focus to the trigger. |
+
+## Accessibility
+
+- `PopoverTitle` names the popover. Without one, add an `aria-label` to `PopoverContent`.
+- An icon-only trigger needs an `aria-label`.
+
 ## API
 
 ### PopoverContent
@@ -108,3 +135,9 @@ Popover positioned on different sides.
 | `alignOffset` | `number`                                 | `0`        | Offset in px along the alignment axis              |
 
 `positionerProps` forwards native Base UI Positioner options, including `anchor`, collision boundaries/padding, positioning method and refs. Options supplied there override the convenience positioning props above.
+
+## Notes for AI
+
+- Write `<PopoverTrigger render={<Button variant="outline" />}>Filters</PopoverTrigger>`.
+- Place it with `side`, `align` and `sideOffset` on `PopoverContent`. It flips by itself when there is no room.
+- For a picker that filters as people type, use [Combobox](/docs/components/combobox). Don't put a list in a popover.

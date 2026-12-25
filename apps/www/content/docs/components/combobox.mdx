@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="combobox" />
+
 ## Usage
 
 ```tsx
@@ -70,6 +74,18 @@ import {
   </ComboboxContent>
 </Combobox>
 ```
+
+## When to use
+
+- To pick from a long list by typing, such as countries, people or repositories.
+- To pick several values shown as chips.
+- For results that load from a server while typing.
+
+## When not to use
+
+- When any text is allowed. Use [Autocomplete](/docs/components/autocomplete).
+- For short lists. Use [Select](/docs/components/select).
+- For running commands. Use [Command](/docs/components/command).
 
 ## Examples
 
@@ -102,6 +118,23 @@ When many items are selected, show only the first few chips and collapse the res
 Debounce input changes and load matching options on each keystroke. Shows a live result count while the request is in flight.
 
 <ComponentPreview name="combobox-async" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| Typing | Filters the list and opens it. |
+| `Arrow Down` / `Arrow Up` | Opens the list, then moves through the options. |
+| `Enter` | Selects the highlighted option and closes a single combobox. |
+| `Escape` | Closes the list. When it is already closed, clears the value. |
+| `Arrow Left` | With chips, moves from the start of the input to the last chip. |
+| `Backspace` or `Delete` | Removes the focused chip. |
+
+## Accessibility
+
+- Label the input with a `FieldLabel` or an `aria-label`.
+- Focus stays in the input while the highlighted option is announced.
+- With chips, give each remove button a name, such as "Remove React".
 
 ## API
 
@@ -186,3 +219,10 @@ const anchor = useComboboxAnchor()
 ### useComboboxFilter
 
 Re-export of `ComboboxPrimitive.useFilter`. Returns a `contains` function for client-side filtering.
+
+## Notes for AI
+
+- Pass `items` to `Combobox` and render them with a function child in `ComboboxList`, so filtering works.
+- For objects, use `{ value, label }` or pass `itemToStringLabel`, so the input shows the label.
+- With chips, get a ref from `useComboboxAnchor()`, put it on `ComboboxChips` and pass it as `anchor` to `ComboboxContent`.
+- Don't build this from Popover and Command. That is the pattern for libraries without a combobox.

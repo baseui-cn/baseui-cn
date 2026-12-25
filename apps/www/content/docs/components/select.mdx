@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="select" />
+
 ## Usage
 
 ```tsx
@@ -83,12 +87,17 @@ const fonts = [
 
 Pass `items` to `Select` so the trigger can show the label of the selected value, even before the popup has opened.
 
-## Usage guidelines
+## When to use
 
-- **Pick from a fixed list.** Use Select when people choose from known options. Use [Combobox](/docs/components/combobox) when typing is the main way in, or when free text is allowed.
-- **Long lists: add filtering.** Past about 10 options, wrap the select in `SelectFilterProvider` and add a search field. See [Filtering](#filtering).
-- **Always give it a name.** Put it in a `Field` with a `FieldLabel`, or set `aria-label` on `SelectTrigger`.
-- **Popup placement.** By default the popup overlaps the trigger so the selected item lines up with it. Set `alignItemWithTrigger={false}` on `SelectContent` to open it below instead. Filterable selects always open below.
+- To pick from a known list when space is tight.
+- With `multiple` to pick several values from a known list.
+- With a search field for lists of more than about 10 options. Wrap it in `SelectFilterProvider`. See [Filtering](#filtering).
+
+## When not to use
+
+- When people type to find or enter a value. Use [Combobox](/docs/components/combobox) or [Autocomplete](/docs/components/autocomplete).
+- For two to five options that fit on screen. [Radio Group](/docs/components/radio-group) shows them all.
+- For actions. Use [Dropdown Menu](/docs/components/dropdown-menu).
 
 ## Anatomy
 
@@ -218,6 +227,23 @@ Give `Select` a `name` and it submits with the form, as an array when `multiple`
 - `value`, `defaultValue` and `onValueChange` on `SelectFilterProvider` control the search text (not the selected value). It resets when the popup closes.
 - Groups with no matching items are hidden automatically.
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the trigger. |
+| `Enter`, `Space`, `Arrow Down` or `Arrow Up` | Opens the list on the selected option. |
+| `Arrow keys`, `Home`, `End` | Move through the options. |
+| Any letter | Jumps to a matching option. On a closed single select it changes the value. |
+| `Enter` | Selects the option. A single select closes, a multiple select stays open. |
+| `Escape` or `Tab` | Closes the list and returns focus to the trigger. |
+
+## Accessibility
+
+- Name the trigger with a `FieldLabel`, or with `aria-label` when there is no visible label.
+- The trigger reports the selected label, not only the placeholder, when `items` is passed.
+- With filtering, give `SelectSearch` its own `aria-label`.
+
 ## API
 
 ### SelectTrigger
@@ -245,3 +271,10 @@ Wraps `Select` to make it filterable. Accepts Base UI's filter options: `filter`
 ### SelectSearch
 
 The search input with a search icon and a clear button. Accepts the Base UI `Select.Input` props; `placeholder` defaults to `"Search..."`.
+
+## Notes for AI
+
+- Always pass `items` to `Select`. Without it the trigger can show the raw value instead of the label.
+- Empty is `null`, not `""`. `onValueChange` receives `null` when the value is cleared.
+- The popup covers the trigger by default. Set `alignItemWithTrigger={false}` on `SelectContent` to open it below. A select with a search field always opens below.
+- It works inside [Dialog](/docs/components/dialog) and [Drawer](/docs/components/drawer) as it is. Don't add a z-index or a portal container.

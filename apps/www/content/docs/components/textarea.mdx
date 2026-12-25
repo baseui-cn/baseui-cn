@@ -41,6 +41,10 @@ _No additional dependencies required._
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="textarea" />
+
 ## Usage
 
 ```tsx
@@ -50,6 +54,16 @@ import { Textarea } from "@/components/ui/textarea"
 ```tsx
 <Textarea placeholder="Write something..." />
 ```
+
+## When to use
+
+- For text longer than one line, such as a comment, bio or description.
+
+## When not to use
+
+- For one line. Use [Input](/docs/components/input).
+- For a chat box with a send button. Use [Prompt Input](/docs/components/prompt-input).
+- For formatted text. Use a rich text editor.
 
 ## Examples
 
@@ -89,6 +103,18 @@ Pair textarea with actions, menus, and metadata for chat-style or composer-style
 
 <ComponentPreview name="textarea-with-input-group" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus into the textarea, and out again. It does not insert a tab. |
+| `Enter` | Adds a new line. It does not submit the form. |
+
+## Accessibility
+
+- Give it a label with [Field](/docs/components/field) and `FieldLabel`, or an `aria-label`.
+- If there is a character limit, state it in `FieldDescription` so it is read with the field.
+
 ## API
 
 ### Textarea
@@ -97,3 +123,8 @@ Pair textarea with actions, menus, and metadata for chat-style or composer-style
 | ---------- | --------------------------- | ----------- | ------------------------------------------------------------------ |
 | `size`     | `"sm" \| "default" \| "lg"` | `"default"` | Padding and min-height scale of the textarea                       |
 | `unstyled` | `boolean`                   | `false`     | Strip the outer wrapper styles for composition inside `InputGroup` |
+
+## Notes for AI
+
+- For an auto-growing textarea, use `field-sizing-content` with a `max-h-*` class rather than a resize script.
+- To add buttons or text around it, use `InputGroupTextarea` inside [Input Group](/docs/components/input-group).

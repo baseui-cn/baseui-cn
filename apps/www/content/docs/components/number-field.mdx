@@ -45,6 +45,10 @@ npm install @base-ui/react class-variance-authority lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="number-field" />
+
 ## Usage
 
 ```tsx
@@ -68,6 +72,16 @@ import {
   </NumberFieldGroup>
 </NumberField>
 ```
+
+## When to use
+
+- For amounts people type or nudge, such as quantity, price or seats.
+- When the number should be formatted as currency, percent or a unit.
+
+## When not to use
+
+- For digits that aren't an amount, such as phone numbers or postcodes. Use [Input](/docs/components/input) with `inputMode="numeric"`.
+- For a rough value in a range. Use [Slider](/docs/components/slider).
 
 ## Examples
 
@@ -111,6 +125,20 @@ A compact variant with stacked chevron up/down buttons on the right side.
 
 <ComponentPreview name="number-field-disabled" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Arrow Up` / `Arrow Down` | Changes the value by `step`. |
+| `Shift+Arrow Up` / `Shift+Arrow Down` | Changes it by `largeStep`, 10 by default. |
+| `Alt+Arrow Up` / `Alt+Arrow Down` | Changes it by `smallStep`, 0.1 by default. |
+| `Home` / `End` | Goes to `min` or `max`, when they are set. |
+
+## Accessibility
+
+- Label it with [Field](/docs/components/field) and `FieldLabel`, or with `NumberFieldScrubArea`, which renders a label you can drag.
+- The plus and minus buttons are named "Increase" and "Decrease".
+
 ## API
 
 ### NumberField
@@ -126,3 +154,9 @@ A compact variant with stacked chevron up/down buttons on the right side.
 | Prop    | Type     | Default  | Description                                       |
 | ------- | -------- | -------- | ------------------------------------------------- |
 | `label` | `string` | required | Accessible label text for the scrub cursor region |
+
+## Notes for AI
+
+- `value` is a number or `null`, never a string. Handle `null` for an empty field.
+- Format with `format={{ style: "currency", currency: "USD" }}`. Don't add a "$" by hand, because the input parses its own format.
+- Keep `NumberFieldInput`, `NumberFieldDecrement` and `NumberFieldIncrement` inside `NumberFieldGroup`.
