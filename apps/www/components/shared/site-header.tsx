@@ -39,7 +39,7 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
       label: "Registries",
       href: "/registries",
       active: pathname === "/registries",
-      className: "hidden xl:flex",
+      className: "max-xl:hidden!",
     },
   ]
 
