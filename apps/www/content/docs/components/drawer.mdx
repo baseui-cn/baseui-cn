@@ -45,6 +45,8 @@ npm install @base-ui/react
 
 Set `side` on `Drawer` to choose the edge: `right` (default), `left`, `bottom` or `top`. The swipe-to-dismiss direction follows automatically, so you never set `swipeDirection` by hand. Passing `side` to `DrawerContent` still works and is picked up by `Drawer`. The popup owns scrolling; long content and footer actions remain reachable inside it. The wrapper includes Base UI’s gesture viewport.
 
+On touch screens, people can swipe the drawer away from anywhere inside it. With a mouse, pressing on the content clicks controls and selects text, and only the handle on `bottom` and `top` drawers drags.
+
 ### For agents
 
 <ForAgents name="drawer" />

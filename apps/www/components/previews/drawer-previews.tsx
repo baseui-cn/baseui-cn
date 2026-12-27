@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -43,6 +44,10 @@ function DrawerPreview() {
             <Label>Email notifications</Label>
             <Switch defaultChecked />
           </div>
+          <Label className="flex items-center gap-2">
+            <Checkbox />
+            Send a weekly summary
+          </Label>
           <div className="flex flex-col gap-1.5">
             <Label>Theme</Label>
             <Select>
