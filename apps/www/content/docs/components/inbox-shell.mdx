@@ -1,0 +1,110 @@
+---
+title: Inbox Shell
+description: Three-pane layout for mail, support and messaging, with an icon rail, a filterable list and a detail pane that takes over on phones.
+component: true
+---
+
+<ComponentPreview name="inbox-shell-demo" />
+
+## Installation
+
+<InstallTabs slug="inbox-shell" addCmd="baseui-cn add inbox-shell" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/inbox-shell.tsx`, which exports `InboxShellBlock`, along with the [Sidebar](/docs/components/sidebar) and the components it uses.
+
+### For agents
+
+<ForAgents name="inbox-shell" />
+
+## Usage
+
+```tsx
+import { InboxShellBlock } from "@/components/ui/inbox-shell"
+
+export function SupportInbox({ tickets }) {
+  return (
+    <InboxShellBlock items={tickets} onSelect={(id) => markAsRead(id)}>
+      {(ticket) => <TicketThread id={ticket.id} />}
+    </InboxShellBlock>
+  )
+}
+```
+
+`children` can be a function that receives the selected item, or plain content when your router renders the detail page.
+
+## When to use
+
+- For mail, support tickets, messages, reviews or any list that people work through one item at a time.
+
+## When not to use
+
+- For records with many columns to compare. Use [Data Grid](/docs/components/data-grid).
+- For AI chat history. Use [Chat Shell](/docs/components/chat-shell).
+
+## Phones show one pane
+
+Below 768px the list fills the screen. Choosing an item shows it with a back button, and focus moves with the pane. The rail becomes a drawer with labels. Set `defaultDetailOpen` on an item's own URL, so a shared link opens the item and not the list.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the rail, the list and the open item. |
+| `Enter` or `Space` | Opens the item or folder. |
+| `Left` / `Right` | Moves between All and Unread. |
+| `Escape` | On phones, closes the folder drawer. |
+
+## Accessibility
+
+- The open item and folder have `aria-current="true"`.
+- Rail icons have an `aria-label` that includes the unread count, and a tooltip.
+- Unread items say "Unread" to screen readers, as well as showing a dot.
+- On phones, the back button returns focus to the item you came from.
+
+## Props
+
+<PropsTable>
+  <PropRow name="folders" type="InboxShellFolder[]">
+    Rail icons. Each has `id`, `title`, `icon` and an optional `count`.
+  </PropRow>
+  <PropRow name="items" type="InboxShellItem[]">
+    List rows. Each has `id`, `from`, `subject`, `preview`, `time`, and an optional `unread` and `folder`.
+  </PropRow>
+  <PropRow name="activeFolder" type="string">
+    The open folder. The first folder by default.
+  </PropRow>
+  <PropRow name="onFolderChange" type="(id: string) => void">
+    Called when a folder is chosen.
+  </PropRow>
+  <PropRow name="selectedId" type="string | null">
+    The open item.
+  </PropRow>
+  <PropRow name="defaultSelectedId" type="string | null" defaultValue="null">
+    The open item on first render when `selectedId` is not set.
+  </PropRow>
+  <PropRow name="onSelect" type="(id: string) => void">
+    Called when an item is chosen.
+  </PropRow>
+  <PropRow name="defaultDetailOpen" type="boolean" defaultValue="false">
+    On phones, starts on the open item instead of the list.
+  </PropRow>
+  <PropRow name="onSettings" type="() => void">
+    Called by the Settings button in the rail.
+  </PropRow>
+  <PropRow name="logo" type="ReactNode">
+    Logo at the top of the rail, sized for a 32px square.
+  </PropRow>
+  <PropRow name="actions" type="ReactNode">
+    Controls at the end of the item header.
+  </PropRow>
+  <PropRow name="children" type="ReactNode | (item: InboxShellItem) => ReactNode">
+    The open item.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Items are filtered by `folder` in the browser. If your server filters them, leave `folder` out and pass only the current folder's items.
+- Opening an item does not mark it as read. Do that in `onSelect`.
+- `time` is a formatted string. Format it on the server.
+- The list renders every item. For thousands of rows, load pages or add virtualization.

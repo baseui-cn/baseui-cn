@@ -1,0 +1,106 @@
+---
+title: Settings Shell
+description: Settings layout with grouped pages, keyword search, a back link and a centered form column.
+component: true
+---
+
+<ComponentPreview name="settings-shell-demo" />
+
+## Installation
+
+<InstallTabs slug="settings-shell" addCmd="baseui-cn add settings-shell" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/settings-shell.tsx`, which exports `SettingsShellBlock`, along with the [Sidebar](/docs/components/sidebar) and the components it uses.
+
+### For agents
+
+<ForAgents name="settings-shell" />
+
+## Usage
+
+```tsx
+"use client"
+
+import { usePathname, useRouter } from "next/navigation"
+import { SettingsShellBlock } from "@/components/ui/settings-shell"
+
+export default function SettingsLayout({ children }: { children: React.ReactNode }) {
+  const router = useRouter()
+
+  return (
+    <SettingsShellBlock
+      activeHref={usePathname()}
+      onNavigate={(href) => router.push(href)}
+      backHref="/dashboard"
+    >
+      {children}
+    </SettingsShellBlock>
+  )
+}
+```
+
+Replace the sample groups at the top of the file, or pass `groups`. The block shows the title and description of the current page above `children`.
+
+## When to use
+
+- For account and workspace settings with more than about four pages.
+
+## When not to use
+
+- For a few settings on one page. Use [Tabs](/docs/components/tabs) or [Card](/docs/components/card).
+- For settings that open over the current page. Use [Dialog](/docs/components/dialog).
+
+## Search
+
+The search matches page titles and `keywords`, so "2fa" finds Security.
+
+```tsx
+{ title: "Security", href: "/settings/security", icon: ShieldCheckIcon, keywords: ["2fa", "password"] }
+```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the back link, search and pages, then the form. |
+| `Enter` | Follows the link. |
+| `Escape` | On phones, closes the settings menu. |
+
+## Accessibility
+
+- The current page has `aria-current="page"`.
+- The page list is a `nav` named "Settings".
+- The block renders the page's `h1`. Start headings in `children` at `h2`.
+- The search announces when nothing matches.
+
+## Props
+
+<PropsTable>
+  <PropRow name="groups" type="SettingsShellGroup[]">
+    Groups with a `label` and `pages`. Each page has `title`, `href`, `icon`, and an optional `description` and `keywords`.
+  </PropRow>
+  <PropRow name="activeHref" type="string">
+    Current page. Pass your router's pathname.
+  </PropRow>
+  <PropRow name="defaultActiveHref" type="string">
+    Current page on first render when `activeHref` is not set. The first page by default.
+  </PropRow>
+  <PropRow name="onNavigate" type="(href: string) => void">
+    Called when a link is chosen. Pass your router's navigate function. Cmd, Ctrl and Shift clicks open a new tab or window instead.
+  </PropRow>
+  <PropRow name="backHref" type="string" defaultValue="'/'">
+    Where the back link goes.
+  </PropRow>
+  <PropRow name="backLabel" type="string" defaultValue="'Back to app'">
+    Text of the back link.
+  </PropRow>
+  <PropRow name="children" type="ReactNode">
+    The settings form.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Render it in the settings layout, in place of the main app shell and not inside it.
+- Do not add an `h1` to the pages. The block renders one.
+- The sidebar stays open on desktop, so there is no toggle or keyboard shortcut.

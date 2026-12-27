@@ -71,7 +71,7 @@ import {
 
 - For a marketing site. Use [Navigation Menu](/docs/components/navigation-menu).
 - For a panel opened for one task. Use [Drawer](/docs/components/drawer).
-- To start from a finished layout. Use [App Shell](/docs/components/app-shell), which includes this.
+- To start from a finished layout. Use one of the [shells](#shells), which include this.
 
 ## Phones use the Drawer
 
@@ -84,6 +84,44 @@ Below 768px the sidebar renders inside the baseui-cn [Drawer](/docs/components/d
 With `collapsible="offcanvas"` the sidebar slides fully away on desktop. Press <kbd>⌘</kbd> <kbd>B</kbd> or <kbd>Ctrl</kbd> <kbd>B</kbd> to toggle it, or set `keyboardShortcut={false}` to turn the shortcut off.
 
 <ComponentPreview name="sidebar-offcanvas-demo" />
+
+### Floating and inset
+
+`variant="floating"` raises the sidebar as a card. `variant="inset"` keeps the sidebar flat and raises the page instead, which needs `SidebarInset` to be a direct child of `SidebarProvider`. Both look the same as the default on phones. See them in [App Shell](/docs/components/app-shell#variants).
+
+```tsx
+<Sidebar variant="inset" collapsible="icon">
+```
+
+### Row and group actions
+
+`SidebarMenuAction` adds a second button to a row, such as a menu with Rename and Delete. `showOnHover` hides it until the row is hovered or focused. Touch screens always show it. `SidebarGroupAction` goes beside a group label.
+
+```tsx
+<SidebarGroup>
+  <SidebarGroupLabel>Projects</SidebarGroupLabel>
+  <SidebarGroupAction aria-label="New project">
+    <PlusIcon />
+  </SidebarGroupAction>
+  <SidebarMenu>
+    <SidebarMenuItem>
+      <SidebarMenuButton render={<a href="/projects/atlas" />}>
+        <span>Atlas</span>
+      </SidebarMenuButton>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <SidebarMenuAction showOnHover aria-label="Options for Atlas">
+              <MoreHorizontalIcon />
+            </SidebarMenuAction>
+          }
+        />
+        <DropdownMenuContent>...</DropdownMenuContent>
+      </DropdownMenu>
+    </SidebarMenuItem>
+  </SidebarMenu>
+</SidebarGroup>
+```
 
 ### Links and nested menus
 
@@ -100,6 +138,19 @@ const [open, setOpen] = React.useState(true)
 ```
 
 Read the state anywhere inside the provider with `useSidebar()`, which returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
+
+## Shells
+
+These blocks are complete layouts built on the sidebar. Each one installs with a single command.
+
+| Block | Use it for |
+| --- | --- |
+| [App Shell](/docs/components/app-shell) | SaaS apps and dashboards |
+| [Chat Shell](/docs/components/chat-shell) | AI assistants with chat history |
+| [Inbox Shell](/docs/components/inbox-shell) | Mail, support and messaging |
+| [Editor Shell](/docs/components/editor-shell) | Query tools, builders and editors |
+| [Settings Shell](/docs/components/settings-shell) | Account and workspace settings |
+| [Portal Shell](/docs/components/portal-shell) | Internal hubs and client portals |
 
 ## Keyboard
 
@@ -144,6 +195,9 @@ Read the state anywhere inside the provider with `useSidebar()`, which returns `
   <PropRow name="collapsible" type="'offcanvas' | 'icon' | 'none'" defaultValue="'offcanvas'">
     How the desktop sidebar collapses.
   </PropRow>
+  <PropRow name="variant" type="'sidebar' | 'floating' | 'inset'" defaultValue="'sidebar'">
+    Desktop look: flush with the edge, a raised card, or flat behind a raised page.
+  </PropRow>
   <PropRow name="mobileLabel" type="string" defaultValue="'Navigation'">
     Accessible name of the mobile drawer.
   </PropRow>
@@ -166,9 +220,22 @@ Read the state anywhere inside the provider with `useSidebar()`, which returns `
   </PropRow>
 </PropsTable>
 
+### SidebarMenuAction
+
+<PropsTable>
+  <PropRow name="showOnHover" type="boolean" defaultValue="false">
+    Hides the action until the row is hovered or focused. Touch screens always show it.
+  </PropRow>
+  <PropRow name="render" type="ReactElement | function">
+    Replaces the default `button`.
+  </PropRow>
+</PropsTable>
+
 ## Notes for AI
 
 - Put `SidebarProvider` in the root layout, with `Sidebar` and `SidebarInset` inside it. The state then survives navigation.
 - Use your router's link: `<SidebarMenuButton render={<Link href="/inbox" />}>`.
 - Below 768px it becomes a [Drawer](/docs/components/drawer) by itself. Don't build a second mobile menu.
 - Read the state with `useSidebar()`, only inside the provider.
+- Give every `SidebarMenuAction` and `SidebarGroupAction` an `aria-label`.
+- Check the [shells](#shells) before you build a layout from the parts.

@@ -101,7 +101,7 @@ Works with Next.js, TanStack Start, React Router, Vite and any React 18+ app. St
 `code-block` · `markdown` · `message` · `message-scroller` · `model-selector` · `prompt-input` · `question-prompt` · `reasoning` · `suggestion` · `tool` · `trace`
 
 ### Blocks
-`ai-chat` · `app-shell` · `empty-state` · `login` · `signup`
+`ai-chat` · `app-shell` · `chat-shell` · `editor-shell` · `empty-state` · `inbox-shell` · `login` · `portal-shell` · `settings-shell` · `signup`
 
 <!-- components:end -->
 

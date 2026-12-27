@@ -1,0 +1,135 @@
+---
+title: Portal Shell
+description: Layout for internal and customer portals, with a full-width header, organization switcher, notifications and links filtered by role.
+component: true
+---
+
+<ComponentPreview name="portal-shell-demo" />
+
+## Installation
+
+<InstallTabs slug="portal-shell" addCmd="baseui-cn add portal-shell" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/portal-shell.tsx`, which exports `PortalShellBlock`, along with the [Sidebar](/docs/components/sidebar) and the components it uses.
+
+### For agents
+
+<ForAgents name="portal-shell" />
+
+## Usage
+
+```tsx
+"use client"
+
+import { usePathname, useRouter } from "next/navigation"
+import { PortalShellBlock } from "@/components/ui/portal-shell"
+
+export function PortalLayout({ session, children }) {
+  const router = useRouter()
+
+  return (
+    <PortalShellBlock
+      role={session.role}
+      user={session.user}
+      organizations={session.organizations}
+      organizationId={session.organizationId}
+      onOrganizationChange={(id) => switchOrganization(id)}
+      activeHref={usePathname()}
+      onNavigate={(href) => router.push(href)}
+    >
+      {children}
+    </PortalShellBlock>
+  )
+}
+```
+
+`switchOrganization` is your own function. Replace the sample links at the top of the file, or pass `groups`.
+
+## When to use
+
+- For an internal hub, partner portal or client portal where people switch between organizations or have different roles.
+
+## When not to use
+
+- For a product with one workspace menu and no roles. Use [App Shell](/docs/components/app-shell).
+- For a public site. Use [Navigation Menu](/docs/components/navigation-menu).
+
+## Roles
+
+<ComponentPreview name="portal-shell-role-demo" />
+
+Give a link `roles` to show it only to those roles. Groups with no links left are hidden. This only hides links, so also check the role on the server for every page and request.
+
+```tsx
+{ title: "Invoices", href: "/invoices", icon: WalletIcon, roles: ["Admin", "Finance"] }
+```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+B` / `Cmd+B` | Opens or closes the sidebar. Ignored while typing in a field. |
+| `Tab` | Moves through the header, the sidebar and the page. |
+| `Enter` or `Space` | Opens a menu or the notifications. |
+| `Up` / `Down` | Moves through an open menu. |
+| `Escape` | Closes an open menu or popover, or the sidebar drawer on phones. |
+
+## Accessibility
+
+- The current link has `aria-current="page"`.
+- The notifications button includes the unread count in its name.
+- The organization menu uses radio items, so the current organization is announced as checked.
+- Add a skip link before the shell, so keyboard users can jump past the header and sidebar.
+
+## Props
+
+<PropsTable>
+  <PropRow name="groups" type="PortalShellGroup[]">
+    Groups with a `label` and `links`. Each link has `title`, `href`, `icon`, and an optional `badge` and `roles`.
+  </PropRow>
+  <PropRow name="role" type="string" defaultValue="'Admin'">
+    Role of the signed-in person.
+  </PropRow>
+  <PropRow name="organizations" type="PortalShellOrganization[]">
+    Organizations in the switcher, with `id` and `name`.
+  </PropRow>
+  <PropRow name="organizationId" type="string">
+    The open organization. The first one by default.
+  </PropRow>
+  <PropRow name="onOrganizationChange" type="(id: string) => void">
+    Called when another organization is chosen.
+  </PropRow>
+  <PropRow name="notifications" type="PortalShellNotification[]">
+    Items with `id`, `title`, `time` and an optional `unread`.
+  </PropRow>
+  <PropRow name="user" type="PortalShellUser">
+    `name`, `email` and `initials`.
+  </PropRow>
+  <PropRow name="activeHref" type="string">
+    Current page. Pass your router's pathname.
+  </PropRow>
+  <PropRow name="defaultActiveHref" type="string">
+    Current page on first render when `activeHref` is not set. The first page by default.
+  </PropRow>
+  <PropRow name="onNavigate" type="(href: string) => void">
+    Called when a link is chosen. Pass your router's navigate function. Cmd, Ctrl and Shift clicks open a new tab or window instead.
+  </PropRow>
+  <PropRow name="onLogOut" type="() => void">
+    Called from the account menu.
+  </PropRow>
+  <PropRow name="helpHref" type="string" defaultValue="'/help'">
+    Help link at the bottom of the sidebar.
+  </PropRow>
+  <PropRow name="brand" type="ReactNode" defaultValue="'Acme Portal'">
+    Product name in the header.
+  </PropRow>
+  <PropRow name="children" type="ReactNode">
+    Page content.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- `role` only hides links. Enforce access on the server.
+- Pass `role` from the session. The default is `Admin`, which shows every sample link.
+- The provider stacks the header above a row that holds `Sidebar` and `SidebarInset`. Keep that row's `min-h-0`, or the page stops scrolling on its own.

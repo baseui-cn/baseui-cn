@@ -446,6 +446,11 @@ const phaseSeven = [
   "signup",
   "sidebar",
   "app-shell",
+  "chat-shell",
+  "editor-shell",
+  "inbox-shell",
+  "portal-shell",
+  "settings-shell",
 ]
 const { componentMeta } = await import("./registry-meta.mjs")
 const phaseSevenSource = (name) =>

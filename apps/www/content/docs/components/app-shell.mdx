@@ -26,7 +26,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-The block is meant to be edited. Replace the `workspaces`, `mainNav`, `workspaceNav` and `user` data at the top of the file, and swap the `<a>` links for your router's `Link`.
+The block is meant to be edited. Replace the `workspaces`, `mainNav`, `workspaceNav` and `user` data at the top of the file, and pass your router's pathname and navigate function:
+
+```tsx
+<AppShellBlock activeHref={pathname} onNavigate={(href) => router.push(href)}>
+```
 
 ## When to use
 
@@ -34,8 +38,19 @@ The block is meant to be edited. Replace the `workspaces`, `mainNav`, `workspace
 
 ## When not to use
 
+- For chat, mail, editors, settings or portals. The [Sidebar](/docs/components/sidebar#shells) page lists a shell for each.
 - For a marketing or docs site. Use [Navigation Menu](/docs/components/navigation-menu).
 - When you only need the sidebar. Use [Sidebar](/docs/components/sidebar).
+
+## Variants
+
+With `variant="inset"` the page becomes a raised card on the sidebar's background.
+
+<ComponentPreview name="app-shell-inset-demo" />
+
+With `variant="floating"` the sidebar is the raised card.
+
+<ComponentPreview name="app-shell-floating-demo" />
 
 ## Off-canvas
 
@@ -65,13 +80,19 @@ Pass `collapsible="offcanvas"` to slide the sidebar fully away instead of collap
     Page content. Without it, the block shows placeholder panels.
   </PropRow>
   <PropRow name="defaultActiveHref" type="string" defaultValue="'/dashboard'">
-    Route marked as current on first render.
+    Route marked as current on first render when `activeHref` is not set.
+  </PropRow>
+  <PropRow name="activeHref" type="string">
+    Current route. Pass your router's pathname.
   </PropRow>
   <PropRow name="onNavigate" type="(href: string) => void">
-    Called when a sidebar link is chosen.
+    Called when a sidebar link is chosen. Pass your router's navigate function.
   </PropRow>
   <PropRow name="collapsible" type="'icon' | 'offcanvas'" defaultValue="'icon'">
     How the desktop sidebar collapses.
+  </PropRow>
+  <PropRow name="variant" type="'sidebar' | 'floating' | 'inset'" defaultValue="'sidebar'">
+    Desktop look of the sidebar.
   </PropRow>
   <PropRow name="defaultOpen" type="boolean" defaultValue="true">
     Initial desktop state.
@@ -81,6 +102,6 @@ Pass `collapsible="offcanvas"` to slide the sidebar fully away instead of collap
 ## Notes for AI
 
 - Replace the `workspaces`, `mainNav`, `workspaceNav` and `user` data at the top of the file with your own.
-- Swap the `<a>` links for your router's link. Until then, each click reloads the page.
+- Pass `onNavigate`. Without it, a click only changes which link is marked as current.
 - Render it once in the root layout and pass pages as `children`.
-- Set `defaultActiveHref` from the current path, or the wrong item is marked after a reload.
+- Set `activeHref` from the current path, or the wrong item is marked after a reload or the back button.
