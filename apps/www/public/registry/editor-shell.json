@@ -4,7 +4,7 @@
   "label": "Editor Shell",
   "section": "Blocks",
   "description": "Workspace layout for editors and query tools, with a filterable tree on the left, an inspector on the right and a toolbar.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

@@ -2,7 +2,7 @@
 import { createProgram } from "./program"
 
 createProgram()
-  .version("1.12.0")
+  .version("1.13.0")
   .parseAsync()
   .catch((error: Error) => {
     console.error(`\n${error.message}\n`)

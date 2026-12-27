@@ -4,7 +4,7 @@
   "label": "KPI Dashboard",
   "section": "Blocks",
   "description": "Headline figures against the previous period, a trend chart, breakdowns and a forecast, with no chart library.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

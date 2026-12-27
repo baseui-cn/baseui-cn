@@ -23,6 +23,26 @@ export interface ChangelogRelease {
 
 export const changelogEntries: ChangelogRelease[] = [
   {
+    slug: "baseui-cn-1-13-0-saas-blocks-pro-installs",
+    date: "December 27, 2026",
+    isoDate: "2026-12-27",
+    title: "baseui-cn 1.13.0 — SaaS blocks, app shells and Pro installs",
+    badge: "Release",
+    summary:
+      "The CLI bundles 11 SaaS blocks and five app shells, and installs baseui-cn Pro blocks with a personal token.",
+    notes: [
+      "New SaaS blocks: Activity Log, AI Insight Card, Billing Settings, Import Wizard, KPI Dashboard, List and Detail, Pipeline Board, Record Detail, Record Form, Resource Table and Settings Pages.",
+      "New app shells for chat, editor, inbox, portal and settings layouts. Sidebar adds floating and inset variants.",
+      "Pro blocks install like free ones with an @pro/ prefix: npx baseui-cn add @pro/<name>. Run npx baseui-cn login once to save your token, or set BASEUI_CN_PRO_TOKEN in CI. logout removes the saved token.",
+      "list and the MCP server show Pro items next to the free ones, and the MCP server tells agents how to set up a token when one is missing. The shadcn CLI can install Pro items through the @baseui-cn-pro registry.",
+      "Mouse clicks on controls inside a Drawer work again.",
+    ],
+    links: [
+      { href: "/pro", label: "baseui-cn Pro" },
+      { href: "/docs/mcp", label: "MCP server" },
+    ],
+  },
+  {
     slug: "baseui-cn-1-12-0-markdown-tool-approval",
     date: "December 25, 2026",
     isoDate: "2026-12-25",

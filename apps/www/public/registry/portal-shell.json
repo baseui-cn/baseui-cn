@@ -4,7 +4,7 @@
   "label": "Portal Shell",
   "section": "Blocks",
   "description": "Layout for internal and customer portals, with a full-width header, organization switcher, notifications and links filtered by role.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

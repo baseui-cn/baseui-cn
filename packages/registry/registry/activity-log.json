@@ -4,7 +4,7 @@
   "label": "Activity Log",
   "section": "Blocks",
   "description": "Filterable history of who did what and what changed, as a timeline or an audit table, with CSV export.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

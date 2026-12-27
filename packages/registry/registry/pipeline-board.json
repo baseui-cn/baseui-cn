@@ -4,7 +4,7 @@
   "label": "Pipeline Board",
   "section": "Blocks",
   "description": "Deals in stages with counts and totals. Drag, use the keyboard or a menu, with undo on a failed save.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {
