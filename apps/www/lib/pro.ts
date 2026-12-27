@@ -6,8 +6,9 @@
 /** The Pro product page on the White Leaf store. The page has no Buy button until this is set. */
 export const proStoreUrl: string | null = null
 
-/** Where the built demos are hosted. Without it, the page shows pictures only. */
-export const proDemosUrl = process.env.NEXT_PUBLIC_PRO_DEMOS_URL?.replace(/\/$/, "") || null
+/** Where the built demos are hosted. Set the variable to try demos from your own machine. */
+export const proDemosUrl =
+  process.env.NEXT_PUBLIC_PRO_DEMOS_URL ?? "https://baseui-cn-pro-demos.vercel.app"
 
 export interface ProBlock {
   name: string

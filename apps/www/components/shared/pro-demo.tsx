@@ -21,7 +21,7 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
   const { resolvedTheme } = useTheme()
   const [state, setState] = React.useState<"picture" | "loading" | "running">("picture")
   const frame = React.useRef<HTMLIFrameElement>(null)
-  const demoUrl = proDemosUrl && `${proDemosUrl}/${name}.html`
+  const demoUrl = `${proDemosUrl}/${name}.html`
   const running = state === "running"
   const theme = resolvedTheme === "light" ? "light" : "dark"
   // Fixed when the demo starts: a new address would reload it and lose the visitor's work.
@@ -35,7 +35,7 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
   }, [running])
 
   React.useEffect(() => {
-    if (!running || !demoUrl) return
+    if (!running) return
     frame.current?.contentWindow?.postMessage(
       { type: "pro-demo-theme", theme },
       new URL(demoUrl).origin
@@ -89,7 +89,7 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
             </React.Fragment>
           ))}
         </div>
-        {demoUrl && state !== "picture" && (
+        {state !== "picture" && (
           <iframe
             allow="clipboard-write"
             className={cn(
@@ -104,7 +104,7 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
             title={`${label} demo`}
           />
         )}
-        {demoUrl && !running && (
+        {!running && (
           <div className="absolute inset-0 grid place-items-center pe-[29%] max-lg:hidden">
             <Button
               className="shadow-lg"
@@ -123,16 +123,14 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
           </div>
         )}
       </div>
-      {demoUrl && (
-        <Button
-          className="mt-4 w-full lg:hidden"
-          onClick={track}
-          render={<a href={demoUrl} target="_blank" rel="noopener noreferrer" />}
-          size="xl"
-        >
-          Open the {label} demo <ArrowUpRightIcon aria-hidden="true" />
-        </Button>
-      )}
+      <Button
+        className="mt-4 w-full lg:hidden"
+        onClick={track}
+        render={<a href={demoUrl} target="_blank" rel="noopener noreferrer" />}
+        size="xl"
+      >
+        Open the {label} demo <ArrowUpRightIcon aria-hidden="true" />
+      </Button>
     </div>
   )
 }
