@@ -36,6 +36,12 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
     { label: "AI Chat", href: "/ai", active: isAi },
     ...(firstBlock ? [{ label: "Blocks", href: "/#blocks", active: isBlock && !isAi }] : []),
     {
+      label: "Pro",
+      href: "/pro",
+      active: pathname === "/pro",
+      className: "max-lg:hidden!",
+    },
+    {
       label: "Registries",
       href: "/registries",
       active: pathname === "/registries",
