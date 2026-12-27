@@ -48,6 +48,7 @@ const buyingFacts: [string, string][] = [
     "Sold by White Leaf",
     "You pay on the White Leaf store, so the site changes when you go to buy.",
   ],
+  ["One product", "One purchase covers all the Pro blocks."],
   ["Delivery", "An access token for the baseui-cn CLI, which copies the source into your project."],
   ["Price and license", "Both will be on the store's product page before anything goes on sale."],
   ["The free library", "Stays free and open source under the MIT license."],
