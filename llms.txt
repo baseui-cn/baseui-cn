@@ -240,5 +240,6 @@ selected option, and give every trigger an accessible name (a visible label or a
 
 Registry index: https://baseui-cn.com/registry/index.json
 Component JSON: https://baseui-cn.com/registry/<name>.json
+Community registries built on Base UI: https://baseui-cn.com/registries.json
 Docs: https://baseui-cn.com
 GitHub: https://github.com/baseui-cn/baseui-cn

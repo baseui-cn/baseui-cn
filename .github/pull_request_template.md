@@ -8,6 +8,8 @@
 
 ## Checklist
 
+<!-- Adding a community registry? Delete this list and follow "Listing your registry" in CONTRIBUTING.md. -->
+
 - [ ] Uses `@base-ui/react` only, with the `render` prop on triggers (no `asChild`)
 - [ ] Tailwind classes through `cn()`, colors from CSS variables
 - [ ] Works in light and dark mode, and with the keyboard

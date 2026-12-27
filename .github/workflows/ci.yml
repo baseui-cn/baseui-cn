@@ -38,6 +38,7 @@ jobs:
       - name: Component unit and accessibility tests
         run: pnpm test
       - run: pnpm run registry:check
+      - run: pnpm run registries:check
       - run: pnpm run theme:check
       - run: pnpm run theme:fixtures
       - run: pnpm run llms:check

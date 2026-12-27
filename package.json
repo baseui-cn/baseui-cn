@@ -19,6 +19,7 @@
     "watermark": "node scripts/watermark.mjs",
     "watermark:check": "node scripts/watermark.mjs --check",
     "registry:check": "node scripts/check-registry-consistency.mjs",
+    "registries:check": "node scripts/check-registries.mjs",
     "cli:fixtures": "node scripts/check-cli-install-fixtures.mjs",
     "cli:onboarding": "node scripts/check-cli-onboarding.mjs",
     "cli:setup-contract": "node scripts/check-setup-contract.mjs",

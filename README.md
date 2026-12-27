@@ -113,6 +113,10 @@ baseui-cn ships an [llms.txt](https://baseui-cn.com/llms.txt) so Cursor, Claude 
 
 The CLI also runs an [MCP server](https://baseui-cn.com/docs/mcp), so Claude Code, Cursor, VS Code and Codex can search, read and install components. Set it up with `npx baseui-cn@latest mcp init`.
 
+## Community registries
+
+[baseui-cn.com/registries](https://baseui-cn.com/registries) lists other open source registries built on Base UI. To add yours, see [Listing your registry](CONTRIBUTING.md#listing-your-registry).
+
 ## Contributing
 
 New here? Look for issues labeled [good first issue](https://github.com/baseui-cn/baseui-cn/labels/good%20first%20issue), or ask in [Discussions](https://github.com/baseui-cn/baseui-cn/discussions). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).

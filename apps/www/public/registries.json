@@ -1,0 +1,11 @@
+[
+  {
+    "name": "@baseui-cn",
+    "title": "baseui-cn",
+    "description": "Components, AI chat parts and blocks built only on Base UI, including Toast, Command and a Data Grid.",
+    "homepage": "https://baseui-cn.com",
+    "url": "https://baseui-cn.com/r/{name}.json",
+    "repository": "https://github.com/baseui-cn/baseui-cn",
+    "license": "MIT"
+  }
+]

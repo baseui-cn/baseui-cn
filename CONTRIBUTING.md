@@ -162,6 +162,41 @@ In `apps/www/lib/registry.ts`, add your component to:
 
 ---
 
+## Listing your registry
+
+[baseui-cn.com/registries](https://baseui-cn.com/registries) lists registries built on Base UI. You keep hosting your own code, and we link to it.
+
+Add an entry to [`apps/www/public/registries.json`](apps/www/public/registries.json), in alphabetical order by name, and open a pull request:
+
+```json
+{
+  "name": "@acme",
+  "title": "Acme UI",
+  "description": "What it's for, in 160 characters or fewer.",
+  "homepage": "https://acme.dev",
+  "url": "https://acme.dev/r/{name}.json",
+  "repository": "https://github.com/acme/ui",
+  "license": "MIT"
+}
+```
+
+To be listed, a registry must:
+
+- Build its interactive components on `@base-ui/react`. No Radix UI, Vaul, cmdk or other primitive library.
+- Style with Tailwind CSS.
+- Be open source in a public GitHub repository, under MIT, Apache-2.0, BSD, ISC, 0BSD or Unlicense.
+- Use the [shadcn registry format](https://ui.shadcn.com/docs/registry), with an index at `registry.json` and every item it lists available at `url`.
+
+Check your entry before you open the pull request:
+
+```bash
+node scripts/check-registries.mjs --live @acme
+```
+
+The same check runs on the pull request. It reads your registry's files but doesn't install them, so a maintainer also installs an item before merging. Every listing is checked again each week, and we remove listings that stay broken or stop meeting the rules.
+
+---
+
 ## Branches and commits
 
 Name branches `{type}/{topic}`:
