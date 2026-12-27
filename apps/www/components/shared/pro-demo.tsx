@@ -23,6 +23,10 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
   const frame = React.useRef<HTMLIFrameElement>(null)
   const demoUrl = proDemosUrl && `${proDemosUrl}/${name}.html`
   const running = state === "running"
+  const theme = resolvedTheme === "light" ? "light" : "dark"
+  // Fixed when the demo starts: a new address would reload it and lose the visitor's work.
+  const [startTheme, setStartTheme] = React.useState(theme)
+  const [frameHeight, setFrameHeight] = React.useState(demoHeight)
   const track = () => trackEvent("pro_demo_open", { block: name })
 
   // The start button goes away, so focus moves to the demo that replaces it.
@@ -30,35 +34,56 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
     if (running) frame.current?.focus({ preventScroll: true })
   }, [running])
 
+  React.useEffect(() => {
+    if (!running || !demoUrl) return
+    frame.current?.contentWindow?.postMessage(
+      { type: "pro-demo-theme", theme },
+      new URL(demoUrl).origin
+    )
+  }, [demoUrl, running, theme])
+
+  // The demo grows when it has more to show, such as a message after an order.
+  React.useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (!frame.current || event.source !== frame.current.contentWindow) return
+      const { type, height } = event.data ?? {}
+      if (type === "pro-demo-height" && Number.isFinite(height)) {
+        setFrameHeight(Math.min(Math.max(height, demoHeight), 2000))
+      }
+    }
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [demoHeight])
+
   return (
     <div>
       <div
         className="relative"
-        style={{ "--demo-height": `${demoHeight}px` } as React.CSSProperties}
+        style={{ "--demo-height": `${frameHeight}px` } as React.CSSProperties}
       >
         <div className={cn(running && "lg:invisible lg:absolute lg:inset-0 lg:overflow-hidden")}>
-          {(["light", "dark"] as const).map((theme) => (
-            <React.Fragment key={theme}>
+          {(["light", "dark"] as const).map((variant) => (
+            <React.Fragment key={variant}>
               <Image
                 alt={alt}
                 className={cn(
                   "h-auto w-full max-md:hidden",
-                  theme === "light" ? "dark:hidden" : "not-dark:hidden"
+                  variant === "light" ? "dark:hidden" : "not-dark:hidden"
                 )}
                 height={demoHeight * 2}
                 sizes="(min-width: 1320px) 1240px, 95vw"
-                src={`/pro/${name}-wide-${theme}.webp`}
+                src={`/pro/${name}-wide-${variant}.webp`}
                 width={2480}
               />
               <Image
                 alt={alt}
                 className={cn(
                   "h-auto w-full rounded-2xl border border-border md:hidden",
-                  theme === "light" ? "dark:hidden" : "not-dark:hidden"
+                  variant === "light" ? "dark:hidden" : "not-dark:hidden"
                 )}
                 height={phoneHeight}
                 sizes="95vw"
-                src={`/pro/${name}-phone-${theme}.webp`}
+                src={`/pro/${name}-phone-${variant}.webp`}
                 width={956}
               />
             </React.Fragment>
@@ -74,8 +99,8 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
             onLoad={() => setState("running")}
             ref={frame}
             sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups"
-            src={`${demoUrl}?theme=${resolvedTheme === "light" ? "light" : "dark"}`}
-            style={{ colorScheme: resolvedTheme === "light" ? "light" : "dark" }}
+            src={`${demoUrl}?theme=${startTheme}`}
+            style={{ colorScheme: theme }}
             title={`${label} demo`}
           />
         )}
@@ -86,6 +111,7 @@ export function ProDemo({ name, label, alt, demoHeight, phoneHeight }: ProDemoPr
               aria-disabled={state === "loading"}
               onClick={() => {
                 if (state === "loading") return
+                setStartTheme(theme)
                 setState("loading")
                 track()
               }}
