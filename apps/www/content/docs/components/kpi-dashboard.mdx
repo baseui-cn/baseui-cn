@@ -1,0 +1,218 @@
+---
+title: KPI Dashboard
+description: Headline figures against the previous period, a trend chart, breakdowns and a forecast, with no chart library.
+component: true
+---
+
+<ComponentPreview name="kpi-dashboard-demo" />
+
+## Installation
+
+<InstallTabs slug="kpi-dashboard" addCmd="baseui-cn add kpi-dashboard" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/kpi-dashboard.tsx`, which exports `KpiDashboard`, `BreakdownCard` and `ForecastCard`, along with the components they use.
+
+### For agents
+
+<ForAgents name="kpi-dashboard" />
+
+## Usage
+
+```tsx
+import { BreakdownCard, KpiDashboard } from "@/components/ui/kpi-dashboard"
+
+export function Overview({ metrics, stages, range, setRange, loading }) {
+  return (
+    <KpiDashboard metrics={metrics} range={range} onRangeChange={setRange} loading={loading}>
+      <BreakdownCard title="Pipeline by stage" items={stages} format="compact" />
+    </KpiDashboard>
+  )
+}
+```
+
+Choosing a figure shows its trend. When the range changes, load the new period and pass new `metrics`.
+
+## When to use
+
+- For the overview page of an app, with three to six figures people check often.
+- When a figure only makes sense next to the previous period.
+
+## When not to use
+
+- For charts people explore, zoom or combine. Use a chart library.
+- For one number in a page. Use [Card](/docs/components/card).
+
+## Charts
+
+The charts are plain SVG and CSS. They use your theme's `--primary` color, and each one can be read as a table.
+
+## Numbers
+
+`format` takes `"number"`, `"compact"`, `"percent"` or any `Intl.NumberFormatOptions`. Percentages are fractions, so 0.42 shows as 42%. Set `goodWhen="down"` for figures where lower is better, such as churn.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves from the date range to the figures, then to the chart. |
+| `Left` / `Right` | On a figure, shows the trend of the next one. On the chart, moves to the previous or next day. |
+| `Home` / `End` | On the chart, moves to the first or last day. |
+| `Escape` | On the chart, clears the chosen day. |
+
+## Accessibility
+
+- The day chosen on the chart is announced with its value.
+- A table of the same numbers is one button away.
+- A change is written as text and an arrow, not only shown in color.
+
+## Props
+
+### KpiDashboard
+
+<PropsTable>
+  <PropRow name="metrics" type="KpiMetric[]" required>
+    The headline figures. Choosing one shows its trend.
+  </PropRow>
+  <PropRow name="title" type="string" defaultValue="'Overview'">
+    Heading text.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Text under the title.
+  </PropRow>
+  <PropRow name="range" type="DateRangeValue">
+    The chosen date range.
+  </PropRow>
+  <PropRow name="onRangeChange" type="(range: DateRangeValue) => void">
+    Shows the date range picker.
+  </PropRow>
+  <PropRow name="rangePresets" type="DateRangePreset[]">
+    Shortcuts in the date range picker.
+  </PropRow>
+  <PropRow name="defaultMetric" type="string">
+    Id of the figure chosen at the start. The first one by default.
+  </PropRow>
+  <PropRow name="defaultCompare" type="boolean" defaultValue="true">
+    Shows the previous period on the chart at the start.
+  </PropRow>
+  <PropRow name="loading" type="boolean" defaultValue="false">
+    Keeps the current figures on screen, dimmed, while the next ones load.
+  </PropRow>
+  <PropRow name="actions" type="React.ReactNode">
+    Extra controls, next to the date range.
+  </PropRow>
+  <PropRow name="locale" type="string" defaultValue="'en-US'">
+    Locale for numbers and dates.
+  </PropRow>
+</PropsTable>
+
+### BreakdownCard
+
+<PropsTable>
+  <PropRow name="items" type="BreakdownItem[]" required>
+    Shown in this order: sort by value, or keep a natural order such as pipeline stages.
+  </PropRow>
+  <PropRow name="format" type="KpiFormat">
+    How to show the numbers.
+  </PropRow>
+</PropsTable>
+
+### ForecastCard
+
+<PropsTable>
+  <PropRow name="periods" type="ForecastPeriod[]" required>
+    The periods, in order.
+  </PropRow>
+  <PropRow name="format" type="KpiFormat">
+    How to show the numbers.
+  </PropRow>
+  <PropRow name="committedLabel" type="string" defaultValue="'Committed'">
+    Name of the committed amount.
+  </PropRow>
+  <PropRow name="bestLabel" type="string" defaultValue="'Best case'">
+    Name of the best case.
+  </PropRow>
+</PropsTable>
+
+### KpiPoint
+
+<PropsTable>
+  <PropRow name="date" type="string">
+    `YYYY-MM-DD`.
+  </PropRow>
+  <PropRow name="value" type="number">
+    The figure for that day.
+  </PropRow>
+  <PropRow name="previous" type="number">
+    The same day of the previous period.
+  </PropRow>
+</PropsTable>
+
+### KpiMetric
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the figure.
+  </PropRow>
+  <PropRow name="value" type="number">
+    The figure for the whole period.
+  </PropRow>
+  <PropRow name="previous" type="number">
+    The same figure for the previous period.
+  </PropRow>
+  <PropRow name="format" type="KpiFormat">
+    Percentages are fractions: 0.42 shows as 42%.
+  </PropRow>
+  <PropRow name="goodWhen" type="'up' | 'down'">
+    Set to "down" when a lower figure is better, such as churn or response time.
+  </PropRow>
+  <PropRow name="caption" type="string">
+    Shown when there's nothing to compare with, such as "4 deals won".
+  </PropRow>
+  <PropRow name="series" type="KpiPoint[]">
+    The points of the trend, in order.
+  </PropRow>
+</PropsTable>
+
+### BreakdownItem
+
+<PropsTable>
+  <PropRow name="label" type="string">
+    Name of the row.
+  </PropRow>
+  <PropRow name="value" type="number">
+    Sets the length of the bar.
+  </PropRow>
+  <PropRow name="detail" type="string">
+    A second fact, such as "12 deals".
+  </PropRow>
+  <PropRow name="href" type="string">
+    Makes the row a link.
+  </PropRow>
+</PropsTable>
+
+### ForecastPeriod
+
+<PropsTable>
+  <PropRow name="label" type="string">
+    Name of the period, such as "Jan".
+  </PropRow>
+  <PropRow name="committed" type="number">
+    What you expect, such as won deals plus weighted open ones.
+  </PropRow>
+  <PropRow name="best" type="number">
+    Everything that could close. Includes `committed`.
+  </PropRow>
+  <PropRow name="current" type="boolean">
+    Marks the period we're in.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Calculate the figures on the server. The block only shows them.
+- `date` is a `YYYY-MM-DD` string, so a time zone can't move a day.
+- Pass `previous` in every point to draw the comparison line.
+- Keep the old `metrics` and set `loading` while new ones load. The page then doesn't jump.

@@ -1,0 +1,186 @@
+---
+title: Pipeline Board
+description: Deals in stages with counts and totals. Drag, use the keyboard or a menu, with undo on a failed save.
+component: true
+---
+
+<ComponentPreview name="pipeline-board-demo" />
+
+## Installation
+
+<InstallTabs slug="pipeline-board" addCmd="baseui-cn add pipeline-board" manualDeps="npm install @base-ui/react @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities lucide-react" />
+
+Running the install command adds `components/ui/pipeline-board.tsx`, which exports `PipelineBoard` and its types, along with the components it uses.
+
+### For agents
+
+<ForAgents name="pipeline-board" />
+
+## Usage
+
+```tsx
+import { PipelineBoard } from "@/components/ui/pipeline-board"
+
+const stages = [
+  { id: "qualified", name: "Qualified", probability: 0.2 },
+  { id: "proposal", name: "Proposal", probability: 0.6 },
+  { id: "won", name: "Won", kind: "won" as const },
+  { id: "lost", name: "Lost", kind: "lost" as const },
+]
+
+export function SalesPipeline({ deals }) {
+  return <PipelineBoard stages={stages} deals={deals} onMove={(move) => saveMove(move)} />
+}
+```
+
+A move shows at once. If the promise from `onMove` rejects, the deal goes back to where it was and your error message is shown.
+
+## When to use
+
+- For deals, applicants, tickets or orders that move through a fixed set of stages.
+- When people need the total value of each stage at a glance.
+
+## When not to use
+
+- For long lists that people sort and filter. Use [Resource Table](/docs/components/resource-table).
+- For more than a few hundred cards. The board renders every deal.
+
+## Save a move
+
+`onMove` gives you the new neighbours, `beforeId` (the deal below) and `afterId` (the deal above), and not an index. Store the order from those, so two people who move deals at the same time don't undo each other's work.
+
+A stage with `kind: "lost"` asks for a reason before the move is made. It arrives as `move.lostReason`.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the search box, the deals, their menus and their drag handles. |
+| `Space` or `Enter` | On a drag handle, picks up the deal, then drops it. |
+| Arrow keys | While a deal is picked up, moves it within the stage or to the next one. |
+| `Escape` | Puts a picked up deal back. |
+
+## Accessibility
+
+- Each deal has a "Move to" menu that does the same as dragging.
+- Pick up, moves, drops and failed saves are announced to screen readers.
+- After a move, focus stays on the deal, also when it changes stage.
+
+## Props
+
+### PipelineBoard
+
+<PropsTable>
+  <PropRow name="stages" type="PipelineStage[]" required>
+    The stages, in order.
+  </PropRow>
+  <PropRow name="deals" type="PipelineDeal[]" required>
+    Every deal, in display order.
+  </PropRow>
+  <PropRow name="onMove" type="(move: PipelineMove) => void | Promise<unknown>" required>
+    Saves a move. If the promise rejects, the deal goes back.
+  </PropRow>
+  <PropRow name="title" type="string" defaultValue="'Pipeline'">
+    Name of the board.
+  </PropRow>
+  <PropRow name="onAddDeal" type="(stage: PipelineStage) => void">
+    Adds an "Add deal" button to each open stage.
+  </PropRow>
+  <PropRow name="onOpenDeal" type="(deal: PipelineDeal) => void">
+    Makes the name a button that calls this.
+  </PropRow>
+  <PropRow name="canMove" type="boolean" defaultValue="true">
+    Turn off for people who can't edit deals.
+  </PropRow>
+  <PropRow name="lostReasons" type="string[]">
+    Reasons to choose from in a lost stage. Has a default list.
+  </PropRow>
+  <PropRow name="currency" type="string" defaultValue="'USD'">
+    ISO 4217 code. Defaults to USD.
+  </PropRow>
+  <PropRow name="locale" type="string" defaultValue="'en-US'">
+    Locale for numbers and dates.
+  </PropRow>
+  <PropRow name="today" type="string">
+    Today, as `YYYY-MM-DD`, for overdue dates. Without it, no date is marked overdue.
+  </PropRow>
+</PropsTable>
+
+### PipelineStage
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id. Deals point to it with `stageId`.
+  </PropRow>
+  <PropRow name="name" type="string">
+    Heading of the column.
+  </PropRow>
+  <PropRow name="kind" type="'open' | 'won' | 'lost'">
+    Defaults to "open". Moving a deal to a "lost" stage asks why.
+  </PropRow>
+  <PropRow name="probability" type="number">
+    Chance of winning a deal in this stage, 0 to 1. Adds a weighted total.
+  </PropRow>
+</PropsTable>
+
+### PipelineDeal
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="name" type="string">
+    Name of the deal.
+  </PropRow>
+  <PropRow name="stageId" type="string">
+    The id of one of `stages`.
+  </PropRow>
+  <PropRow name="value" type="number">
+    Amount, in whole currency units.
+  </PropRow>
+  <PropRow name="company" type="string">
+    Shown under the name.
+  </PropRow>
+  <PropRow name="owner" type="{ name: string; image?: string }">
+    Who it belongs to.
+  </PropRow>
+  <PropRow name="closeDate" type="string">
+    Expected close date, as `YYYY-MM-DD`.
+  </PropRow>
+  <PropRow name="staleDays" type="number">
+    Days without activity. Set it only once a deal has been quiet for too long.
+  </PropRow>
+  <PropRow name="href" type="string">
+    Makes the name a link. Use `onOpenDeal` to open a drawer instead.
+  </PropRow>
+</PropsTable>
+
+### PipelineMove
+
+<PropsTable>
+  <PropRow name="dealId" type="string">
+    The deal that moved.
+  </PropRow>
+  <PropRow name="fromStageId" type="string">
+    The stage it came from.
+  </PropRow>
+  <PropRow name="toStageId" type="string">
+    The stage it is in now.
+  </PropRow>
+  <PropRow name="beforeId" type="string | null">
+    The deal now directly below this one, or null at the end of the stage.
+  </PropRow>
+  <PropRow name="afterId" type="string | null">
+    The deal now directly above this one, or null at the start of the stage.
+  </PropRow>
+  <PropRow name="lostReason" type="{ reason: string; note?: string }">
+    The reason, for a move to a lost stage.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Check on the server that the person may move the deal. `canMove` only hides the controls.
+- Pass `today` from the server to mark overdue dates. Without it nothing is marked.
+- `value` is in whole currency units, not cents.
+- Set `staleDays` only for deals that have been quiet for too long.

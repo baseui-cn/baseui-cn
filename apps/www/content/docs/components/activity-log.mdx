@@ -1,0 +1,208 @@
+---
+title: Activity Log
+description: Filterable history of who did what and what changed, as a timeline or an audit table, with CSV export.
+component: true
+---
+
+<ComponentPreview name="activity-log-demo" />
+
+## Installation
+
+<InstallTabs slug="activity-log" addCmd="baseui-cn add activity-log" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/activity-log.tsx`, which exports `ActivityLog` and its types, along with the components it uses.
+
+### For agents
+
+<ForAgents name="activity-log" />
+
+## Usage
+
+```tsx
+import { ActivityLog } from "@/components/ui/activity-log"
+
+const categories = [
+  { id: "access", label: "Access" },
+  { id: "billing", label: "Billing" },
+]
+
+export function AuditLog({ events }) {
+  return <ActivityLog title="Audit log" variant="table" events={events} categories={categories} />
+}
+```
+
+`variant="timeline"` suits the feed of a record or team. `variant="table"` suits an audit log.
+
+## When to use
+
+- For an audit log that shows who changed what, with the old and new values.
+- For the history of a record or a team.
+
+## When not to use
+
+- For a timeline that people add notes to. Use `RecordTimeline` from [Record Detail](/docs/components/record-detail).
+- For messages that need an answer. Use [Toast](/docs/components/toast) or a notification list.
+
+## Filter on the server
+
+Filters run in the browser by default. For a long history, pass `onFiltersChange`, query your server with the filters and pass the matching `events` back. Typing waits 300 ms.
+
+Pass `actors` as well, so the person filter lists everyone and not only the people on screen, and `onExport` to export every match.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the search, filters, export and entries. |
+| `Enter` or `Space` | Opens an entry to show what changed. |
+| Arrow keys | Choose an option in an open filter. |
+
+## Accessibility
+
+- An entry that opens says whether it is expanded.
+- The number of matching entries is announced when a filter changes.
+- Old and new values are labelled in text, not only shown in color.
+
+## Props
+
+### ActivityLog
+
+<PropsTable>
+  <PropRow name="events" type="ActivityEvent[]" required>
+    The entries, in any order. The newest shows first.
+  </PropRow>
+  <PropRow name="categories" type="ActivityCategory[]" required>
+    The kinds of entry, for the filter.
+  </PropRow>
+  <PropRow name="variant" type="'timeline' | 'table'" defaultValue="'timeline'">
+    A feed or an audit table.
+  </PropRow>
+  <PropRow name="title" type="string" defaultValue="'Activity'">
+    Heading text.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Text under the title.
+  </PropRow>
+  <PropRow name="actors" type="string[]">
+    Names in the person filter. Defaults to everyone in `events`.
+  </PropRow>
+  <PropRow name="defaultFilters" type="Partial<ActivityFilters>">
+    Filters that are on at the start.
+  </PropRow>
+  <PropRow name="onFiltersChange" type="(filters: ActivityFilters) => void">
+    Turns off filtering in the browser. Called on every change; typing waits 300 ms.
+  </PropRow>
+  <PropRow name="loading" type="boolean" defaultValue="false">
+    Dims the list while filtered events load.
+  </PropRow>
+  <PropRow name="onLoadMore" type="() => void | Promise<unknown>">
+    Shows "Load more". Return a promise to show progress.
+  </PropRow>
+  <PropRow name="onExport" type="(filters: ActivityFilters) => void | Promise<unknown>">
+    Replaces the built-in CSV of the events on screen. Use it to export every match from a server.
+  </PropRow>
+  <PropRow name="locale" type="string" defaultValue="'en-US'">
+    Locale for numbers and dates.
+  </PropRow>
+  <PropRow name="timeZone" type="string">
+    IANA name such as "Europe/Berlin". Defaults to the reader's own time zone.
+  </PropRow>
+</PropsTable>
+
+### ActivityActor
+
+<PropsTable>
+  <PropRow name="name" type="string">
+    Name of the person or automation.
+  </PropRow>
+  <PropRow name="image" type="string">
+    Photo URL.
+  </PropRow>
+  <PropRow name="icon" type="React.ReactNode">
+    Shown instead of an avatar for things nobody did by hand, such as an automation.
+  </PropRow>
+</PropsTable>
+
+### ActivityChange
+
+<PropsTable>
+  <PropRow name="field" type="string">
+    Name of the field.
+  </PropRow>
+  <PropRow name="from" type="string">
+    Leave out when the field was empty.
+  </PropRow>
+  <PropRow name="to" type="string">
+    The new value.
+  </PropRow>
+</PropsTable>
+
+### ActivityEvent
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="at" type="Date | number | string">
+    When it happened: a Date, a timestamp or an ISO string with a time zone.
+  </PropRow>
+  <PropRow name="actor" type="ActivityActor">
+    Who did it.
+  </PropRow>
+  <PropRow name="action" type="string">
+    What happened, written to follow the actor's name: "changed the plan of".
+  </PropRow>
+  <PropRow name="target" type="{ label: string; href?: string }">
+    What it happened to.
+  </PropRow>
+  <PropRow name="category" type="string">
+    The id of one of `categories`.
+  </PropRow>
+  <PropRow name="tone" type="'default' | 'success' | 'warning' | 'destructive'">
+    Marks the entries worth noticing, such as deletions and access changes.
+  </PropRow>
+  <PropRow name="changes" type="ActivityChange[]">
+    What changed, with the old and new values.
+  </PropRow>
+  <PropRow name="details" type="Record<string, string>">
+    Extra facts, such as `{ "IP address": "203.0.113.24" }`.
+  </PropRow>
+</PropsTable>
+
+### ActivityCategory
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name in the filter.
+  </PropRow>
+  <PropRow name="icon" type="React.ReactNode">
+    Shown on the timeline.
+  </PropRow>
+</PropsTable>
+
+### ActivityFilters
+
+<PropsTable>
+  <PropRow name="search" type="string">
+    Text in the search box.
+  </PropRow>
+  <PropRow name="category" type="string | null">
+    A category id, or null for all.
+  </PropRow>
+  <PropRow name="actor" type="string | null">
+    An actor's name, or null for everyone.
+  </PropRow>
+  <PropRow name="days" type="number | null">
+    Days back from now, or null for all time.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Record events on the server. The browser must not be able to write or skip them.
+- `action` follows the actor's name, such as "changed the plan of", and `target` follows that.
+- Never put secrets or full card numbers in `changes` or `details`.
+- Times show in the reader's time zone unless you pass `timeZone`.

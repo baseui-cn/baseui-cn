@@ -44,6 +44,9 @@ class IntersectionObserverStub {
 globalThis.IntersectionObserver ??=
   IntersectionObserverStub as unknown as typeof IntersectionObserver
 
+// Base UI turns a checkbox press into a click with the same modifier keys.
+window.PointerEvent ??= window.MouseEvent as unknown as typeof PointerEvent
+
 Element.prototype.scrollIntoView ??= function scrollIntoView() {}
 Element.prototype.hasPointerCapture ??= () => false
 Element.prototype.releasePointerCapture ??= () => {}
