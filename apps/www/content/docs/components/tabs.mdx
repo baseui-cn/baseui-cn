@@ -45,6 +45,10 @@ npm install @base-ui/react class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="tabs" />
+
 ## Usage
 
 ```tsx
@@ -61,6 +65,17 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
   <TabsContent value="password">Password settings.</TabsContent>
 </Tabs>
 ```
+
+## When to use
+
+- To switch between views of the same thing, such as Overview and Activity.
+
+## When not to use
+
+- For steps that must be done in order. Use separate pages or a stepper.
+- To change a value or filter. Use [Toggle Group](/docs/components/toggle-group).
+- When people compare the content. Show it side by side.
+- For moving between pages of a site. Use [Navigation Menu](/docs/components/navigation-menu) or links.
 
 ## System specimen
 
@@ -112,6 +127,21 @@ Individual tabs can be disabled.
 
 <ComponentPreview name="tabs-disabled" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the active tab, then to the panel. |
+| `Arrow Left` / `Arrow Right` | Moves between tabs. With `orientation="vertical"`, use `Arrow Up` and `Arrow Down`. |
+| `Home` / `End` | Goes to the first or last tab. |
+| `Enter` or `Space` | Shows the focused tab. |
+
+## Accessibility
+
+- Give `TabsList` an `aria-label` that says what the tabs switch.
+- Arrow keys move focus without switching. Set `activateOnFocus` on `TabsList` to switch right away when panels are quick to show.
+- An icon-only tab needs an `aria-label`.
+
 ## API
 
 ### TabsList
@@ -119,3 +149,10 @@ Individual tabs can be disabled.
 | Prop      | Type                                 | Default     | Description                                                               |
 | --------- | ------------------------------------ | ----------- | ------------------------------------------------------------------------- |
 | `variant` | `"default" \| "underline" \| "line"` | `"default"` | Visual style of the tab list — neutral (default) or underline indicator |
+
+## Notes for AI
+
+- Every `TabsTrigger` and its `TabsContent` need the same `value`.
+- Set `variant="underline"` on `TabsList`, not on `Tabs`.
+- Hidden panels are removed from the page. Set `keepMounted` on `TabsContent` to keep form input.
+- To keep the tab in the URL, control `value` and `onValueChange` with a search param.

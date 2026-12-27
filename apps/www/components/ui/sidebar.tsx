@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/sidebar | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -138,6 +139,7 @@ function SidebarProvider({
     <SidebarContext.Provider value={contextValue}>
       <TooltipProvider delay={0}>
         <div
+          data-bcn="sidebar"
           data-slot="sidebar-wrapper"
           style={
             {
@@ -185,6 +187,7 @@ function Sidebar({
   if (collapsible === "none") {
     return (
       <div
+        data-bcn="sidebar"
         data-slot="sidebar"
         data-side={side}
         className={cn(
@@ -204,6 +207,7 @@ function Sidebar({
     return (
       <Drawer open={openMobile} onOpenChange={setOpenMobile} side={side}>
         <DrawerContent
+          data-bcn="sidebar"
           data-slot="sidebar-mobile"
           className={cn(
             // The drawer is portaled outside the provider, so its width is set here.
@@ -215,6 +219,7 @@ function Sidebar({
         >
           <DrawerTitle className="sr-only">{mobileLabel}</DrawerTitle>
           <div
+            data-bcn="sidebar"
             data-slot="sidebar"
             data-mobile="true"
             data-side={side}
@@ -236,6 +241,7 @@ function Sidebar({
 
   return (
     <div
+      data-bcn="sidebar"
       data-slot="sidebar"
       data-state={state}
       data-collapsible={collapsed ? collapsible : ""}
@@ -254,6 +260,7 @@ function Sidebar({
       {...props}
     >
       <div
+        data-bcn="sidebar"
         data-slot="sidebar-inner"
         className="flex h-full w-(--sidebar-width) flex-col group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon)"
       >
@@ -273,6 +280,7 @@ function SidebarTrigger({
 
   return (
     <Button
+      data-bcn="sidebar"
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
@@ -293,6 +301,7 @@ function SidebarTrigger({
 function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
+      data-bcn="sidebar"
       data-slot="sidebar-inset"
       className={cn(
         "relative flex min-w-0 flex-1 flex-col overflow-y-auto bg-background",
@@ -306,6 +315,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      data-bcn="sidebar"
       data-slot="sidebar-header"
       className={cn("flex flex-col gap-2 p-2", className)}
       {...props}
@@ -316,6 +326,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
 function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      data-bcn="sidebar"
       data-slot="sidebar-footer"
       className={cn("mt-auto flex flex-col gap-2 p-2", className)}
       {...props}
@@ -326,6 +337,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
 function SidebarSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
   return (
     <Separator
+      data-bcn="sidebar"
       data-slot="sidebar-separator"
       className={cn("mx-2 data-[orientation=horizontal]:w-auto", className)}
       {...props}
@@ -336,6 +348,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<typeof S
 function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      data-bcn="sidebar"
       data-slot="sidebar-content"
       className={cn(
         "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain group-data-[collapsible=icon]/sidebar:overflow-hidden",
@@ -349,6 +362,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
 function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      data-bcn="sidebar"
       data-slot="sidebar-group"
       className={cn("relative flex w-full min-w-0 flex-col p-2", className)}
       {...props}
@@ -378,13 +392,19 @@ function SidebarGroupLabel({ className, render, ...props }: useRender.ComponentP
 
 function SidebarGroupContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="sidebar-group-content" className={cn("w-full text-sm", className)} {...props} />
+    <div
+      data-bcn="sidebar"
+      data-slot="sidebar-group-content"
+      className={cn("w-full text-sm", className)}
+      {...props}
+    />
   )
 }
 
 function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
+      data-bcn="sidebar"
       data-slot="sidebar-menu"
       className={cn("flex w-full min-w-0 list-none flex-col gap-0.5 p-0", className)}
       {...props}
@@ -395,6 +415,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
+      data-bcn="sidebar"
       data-slot="sidebar-menu-item"
       className={cn("group/menu-item relative", className)}
       {...props}
@@ -459,7 +480,7 @@ function SidebarMenuButton({
   if (!tooltip || isMobile || state !== "collapsed") return button
 
   return (
-    <Tooltip>
+    <Tooltip data-bcn="sidebar">
       <TooltipTrigger render={button} />
       <TooltipContent side="right" align="center">
         {tooltip}
@@ -471,6 +492,7 @@ function SidebarMenuButton({
 function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
+      data-bcn="sidebar"
       data-slot="sidebar-menu-badge"
       className={cn(
         "pointer-events-none absolute top-1/2 right-1.5 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md px-1 text-xs/4 font-medium text-muted-foreground tabular-nums select-none",
@@ -486,6 +508,7 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">)
 function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
+      data-bcn="sidebar"
       data-slot="sidebar-menu-sub"
       className={cn(
         "mx-3.5 flex min-w-0 list-none flex-col gap-0.5 border-l border-border px-2.5 py-0.5",
@@ -500,6 +523,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
 function SidebarMenuSubItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
+      data-bcn="sidebar"
       data-slot="sidebar-menu-sub-item"
       className={cn("group/menu-sub-item relative", className)}
       {...props}

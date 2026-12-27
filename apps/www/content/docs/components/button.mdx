@@ -45,6 +45,10 @@ npm install @base-ui/react class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="button" />
+
 ## Usage
 
 ```tsx
@@ -58,6 +62,17 @@ import { Button } from "@/components/ui/button"
 ```tsx
 <Button loading>Saving changes</Button>
 ```
+
+## When to use
+
+- To run an action: save, submit, open a dialog, delete.
+- With `loading` while the action it started is still running.
+
+## When not to use
+
+- To go to another page. Use a link, styled with `buttonVariants` if it should look like a button.
+- For an on/off state. Use [Toggle](/docs/components/toggle) or [Switch](/docs/components/switch).
+- For a list of choices. Use [Toggle Group](/docs/components/toggle-group) or [Radio Group](/docs/components/radio-group).
 
 ## Examples
 
@@ -85,6 +100,19 @@ Combine icons with button text.
 
 <ComponentPreview name="button-with-icon" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the button. A button with `disabled` is skipped, one with `loading` is not. |
+| `Enter` or `Space` | Presses the button. |
+
+## Accessibility
+
+- An icon-only button needs an `aria-label`.
+- `loading` sets `aria-busy` and `aria-disabled` and ignores clicks, but keeps focus, so keyboard users don't lose their place.
+- Color alone doesn't explain a destructive action. Say it in the label, for example "Delete project".
+
 ## API
 
 ### Button
@@ -94,3 +122,10 @@ Combine icons with button text.
 | `variant` | `"default" \| "destructive" \| "destructive-outline" \| "ghost" \| "info" \| "info-outline" \| "link" \| "outline" \| "secondary" \| "success" \| "success-outline" \| "warning" \| "warning-outline"` | `"default"` | Visual style and color role                                                   |
 | `size`    | `"xs" \| "sm" \| "default" \| "md" \| "lg" \| "xl" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "icon-xl"`   | `"default"` | Height, padding, and icon-size                                                |
 | `loading` | `boolean`                                                                                                           | `false`     | Show a spinner overlay and set `aria-disabled` while an action is in progress |
+
+## Notes for AI
+
+- The default `type` is `"button"`. Set `type="submit"` for the button that submits a form.
+- There is no `asChild`. To open an overlay, pass the button to the trigger: `<DialogTrigger render={<Button />}>Open</DialogTrigger>`.
+- For a link that looks like a button, write `<Link className={buttonVariants({ variant: "outline" })} href="/pricing">` instead of nesting a link in a button.
+- Use the `loading` prop rather than adding a spinner and `disabled` by hand.

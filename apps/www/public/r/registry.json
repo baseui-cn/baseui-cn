@@ -1345,6 +1345,32 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Displays a keyboard key or shortcut.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "display",
+        "display",
+        "primitive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/kbd"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -1955,6 +1981,68 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "An always-visible list of options for single or multiple selection.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/listbox",
+        "baseUIPrimitive": "Listbox"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "A password input with a built-in show and hide toggle.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json"
+      ],
+      "categories": [
+        "form",
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/password-field",
+        "baseUIPrimitive": "PasswordField"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
@@ -2271,6 +2359,37 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Displays a menu at the pointer when the user right clicks or long presses an area.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "overlays",
+        "overlay",
+        "interactive"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/context-menu",
+        "baseUIPrimitive": "ContextMenu"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -2530,6 +2649,7 @@
         "https://baseui-cn.com/r/dropdown-menu.json",
         "https://baseui-cn.com/r/field.json",
         "https://baseui-cn.com/r/input.json",
+        "https://baseui-cn.com/r/input-group.json",
         "https://baseui-cn.com/r/label.json",
         "https://baseui-cn.com/r/number-field.json",
         "https://baseui-cn.com/r/popover.json",
@@ -3091,10 +3211,43 @@
     },
     {
       "author": "baseui-cn (https://baseui-cn.com)",
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "marked",
+        "remend"
+      ],
+      "registryDependencies": [
+        "https://baseui-cn.com/r/utils.json",
+        "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/code-block.json"
+      ],
+      "categories": [
+        "ai",
+        "ai",
+        "chat",
+        "display"
+      ],
+      "meta": {
+        "docs": "https://baseui-cn.com/docs/components/markdown"
+      },
+      "files": [
+        {
+          "path": "registry/baseui-cn/ui/markdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "author": "baseui-cn (https://baseui-cn.com)",
       "name": "tool",
       "type": "registry:ui",
       "title": "Tool",
-      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "description": "A collapsible card for an agent tool call with its status, parameters, approval, result or error.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -3102,6 +3255,7 @@
       "registryDependencies": [
         "https://baseui-cn.com/r/utils.json",
         "https://baseui-cn.com/r/foundation.json",
+        "https://baseui-cn.com/r/button.json",
         "https://baseui-cn.com/r/spinner.json"
       ],
       "categories": [
@@ -3112,7 +3266,7 @@
       ],
       "meta": {
         "docs": "https://baseui-cn.com/docs/components/tool",
-        "baseUIPrimitive": "Collapsible"
+        "baseUIPrimitive": "Collapsible, Button"
       },
       "files": [
         {
@@ -3152,7 +3306,7 @@
       "name": "ai-chat",
       "type": "registry:block",
       "title": "AI Chat",
-      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool approvals, questions and a model picker.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react",
@@ -3172,7 +3326,8 @@
         "https://baseui-cn.com/r/suggestion.json",
         "https://baseui-cn.com/r/tool.json",
         "https://baseui-cn.com/r/trace.json",
-        "https://baseui-cn.com/r/code-block.json"
+        "https://baseui-cn.com/r/code-block.json",
+        "https://baseui-cn.com/r/markdown.json"
       ],
       "categories": [
         "blocks",

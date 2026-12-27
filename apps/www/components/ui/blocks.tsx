@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/blocks | https://baseui-cn.com */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -37,6 +38,7 @@ function EmptyState({ icon, title, description, action, className, size = "md" }
 
   return (
     <div
+      data-bcn="blocks"
       data-slot="empty-state"
       data-size={size}
       className={cn(

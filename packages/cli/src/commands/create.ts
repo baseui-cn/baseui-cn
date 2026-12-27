@@ -218,6 +218,27 @@ export async function resolveCreatePlan(
   }
 }
 
+// create-next-app's starter stylesheet switches colors with prefers-color-scheme
+// and sets an Arial body font. baseui-cn themes with the .dark class and its own
+// typography, so drop those starter rules before init merges the theme. Only
+// the exact starter rules are removed; anything else in the file is kept.
+export function stripNextStarterCss(css: string) {
+  return css
+    .replace(
+      /\n*@media \(prefers-color-scheme: dark\) \{\s*:root \{\s*--background:[^;]*;\s*--foreground:[^;]*;\s*\}\s*\}\n?/,
+      "\n"
+    )
+    .replace(/\n[ \t]*font-family: Arial, Helvetica, sans-serif;/, "")
+    .replace(/\n{3,}/g, "\n\n")
+}
+async function cleanNextStarterCss(app: string, source: string) {
+  const file = path.join(app, source, "app", "globals.css")
+  if (!(await fs.pathExists(file))) return
+  const css = await fs.readFile(file, "utf8")
+  const cleaned = stripNextStarterCss(css)
+  if (cleaned !== css) await fs.writeFile(file, cleaned)
+}
+
 // Configure only freshly generated official scaffolds. Existing/custom apps keep
 // their own build pipeline; init never replaces a user's Vite or TS config.
 export async function configureScaffold(app: string, framework: CreateFramework) {
@@ -238,6 +259,7 @@ export async function configureScaffold(app: string, framework: CreateFramework)
     }
     await fs.writeFile(file, text)
   }
+  if (framework === "next") await cleanNextStarterCss(app, source)
   if (framework !== "vite") return
   const file = path.join(app, "vite.config.ts")
   const text = await fs.readFile(file, "utf8")

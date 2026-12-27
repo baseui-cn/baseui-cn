@@ -1,0 +1,129 @@
+---
+title: Markdown
+description: Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.
+component: true
+links:
+  doc: https://marked.js.org
+---
+
+<ComponentPreview name="markdown-demo" />
+
+## Installation
+
+<InstallTabs slug="markdown" addCmd="baseui-cn add markdown" manualDeps="npm install @base-ui/react lucide-react marked remend" />
+
+The CLI also installs [Code Block](/docs/components/code-block).
+
+### For agents
+
+<ForAgents name="markdown" />
+
+## Usage
+
+```tsx
+import { Markdown } from "@/components/ui/markdown"
+```
+
+```tsx
+<Markdown isStreaming={isStreaming}>{text}</Markdown>
+```
+
+It renders GitHub-flavored Markdown: headings, lists, task lists, tables, quotes, links and fenced code, which uses [Code Block](/docs/components/code-block).
+
+Set `isStreaming` while text is arriving. Unclosed bold, inline code and links are completed, and the first row of a table is held back until it is known to be a table, so raw markers don't flash. Finished blocks don't render again as new text comes in.
+
+## When to use
+
+- For an assistant's reply, streaming or finished.
+- For other Markdown you don't fully trust, such as comments.
+
+## When not to use
+
+- For text a person typed in a chat. Show it as written in [Message](/docs/components/message).
+- For code on its own. Use [Code Block](/docs/components/code-block).
+- For documentation pages with custom components. Use MDX.
+
+## Examples
+
+### Elements
+
+<ComponentPreview name="markdown-elements" />
+
+`#` becomes an `h3` by default, because a chat usually sits under the page's own headings. Change it with `headingLevel`.
+
+### In a message
+
+```tsx
+<Message from="assistant">
+  <MessageBody>
+    <MessageContent>
+      <Markdown isStreaming={part.state === "streaming"}>{part.text}</Markdown>
+    </MessageContent>
+  </MessageBody>
+</Message>
+```
+
+## Safety
+
+Model output can be steered by the pages and files the model reads, so treat it as untrusted:
+
+- The Markdown becomes React elements. HTML in it is shown as text and never runs.
+- Links work only with `http`, `https`, `mailto`, `tel` and relative URLs. Others keep their text and lose the link.
+- Images are shown as links. Loading one would send its URL to another site, which is a known way to leak a conversation.
+
+To show images, check the host in `renderImage`:
+
+```tsx
+const renderImage = ({ src, alt }) =>
+  new URL(src, location.href).hostname === "images.example.com" ? (
+    <img src={src} alt={alt} className="rounded-lg" />
+  ) : (
+    alt
+  )
+
+<Markdown renderImage={renderImage}>{text}</Markdown>
+```
+
+## Syntax highlighting
+
+`renderCode` receives the code and its language, and returns the highlighted contents:
+
+```tsx
+const renderCode = (code, language) => <Highlight code={code} language={language} />
+
+<Markdown renderCode={renderCode}>{text}</Markdown>
+```
+
+Define `renderCode` and `renderImage` outside your component, or wrap them in `useCallback`. A new function on each render makes every block render again.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through links, tables, copy buttons and code. |
+| `Arrow keys` | Scroll a table or code when it has focus. |
+
+## Accessibility
+
+- Headings, lists, tables and quotes use their native elements.
+- Links to other sites say that they open in a new tab.
+- Task list checkboxes are disabled and read as "Done" or "Not done".
+- It doesn't announce new text. Put it in [Message Scroller](/docs/components/message-scroller), which is a `log` region.
+
+## API
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `string` | Markdown source. |
+| `isStreaming` | `boolean` | Completes half-written Markdown while text arrives. |
+| `headingLevel` | `1` to `6` | Level used for `#`. Defaults to `3`. |
+| `renderCode` | `(code, language) => ReactNode` | Highlights fenced code. |
+| `renderImage` | `({ src, alt, title }) => ReactNode` | Renders an image instead of a link. |
+
+## Notes for AI
+
+- Pass the Markdown as one string child. Don't pass elements.
+- Pass the whole text so far on each update, not only the new chunk.
+- Set `isStreaming={part.state === "streaming"}` with the AI SDK, and make sure it becomes `false` at the end.
+- Don't add `dangerouslySetInnerHTML` or a raw HTML plugin for model output.
+- Don't return an `<img>` from `renderImage` without checking the host.

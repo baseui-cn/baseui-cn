@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="tooltip" />
+
 ## Usage
 
 ```tsx
@@ -61,6 +65,17 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/comp
 ```
 
 > **Note:** Wrap multiple tooltips in one `TooltipProvider` for instant switching between them with no delay gap.
+
+## When to use
+
+- To name an icon button, with its shortcut if it has one.
+- For a short hint that is nice to have.
+
+## When not to use
+
+- For anything people need to know. Touch users never see a tooltip. Write it on the page.
+- For links, buttons or rich content. Use [Popover](/docs/components/popover).
+- To preview a link. Use [Preview Card](/docs/components/preview-card).
 
 ## Examples
 
@@ -88,6 +103,19 @@ Multiple tooltips sharing one provider.
 
 <ComponentPreview name="tooltip-delay-group" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Focusing the trigger opens the tooltip. |
+| `Escape` | Closes it. Focus stays on the trigger. |
+
+## Accessibility
+
+- The tooltip describes the trigger, it doesn't name it. An icon-only trigger still needs its own `aria-label`.
+- Touch screens don't show tooltips.
+- A disabled button gets no focus or hover, so its tooltip can't open. Explain it in text instead.
+
 ## API
 
 ### TooltipContent
@@ -100,3 +128,9 @@ Multiple tooltips sharing one provider.
 | `alignOffset` | `number`                                 | `0`        | Offset in px along the alignment axis              |
 
 `positionerProps` forwards native Base UI Positioner options, including `anchor`, collision boundaries/padding, positioning method and refs. Options supplied there override the convenience positioning props above.
+
+## Notes for AI
+
+- Write `<TooltipTrigger render={<Button size="icon" aria-label="Save" />}><SaveIcon /></TooltipTrigger>`.
+- Put one `TooltipProvider` near the root of the app, not one per tooltip.
+- The provider opens tooltips with no delay. Set `delay={300}` for dense toolbars.

@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="switch" />
+
 ## Usage
 
 ```tsx
@@ -54,6 +58,16 @@ import { Switch } from "@/components/ui/switch"
 ```tsx
 <Switch label="Email notifications" />
 ```
+
+## When to use
+
+- For a setting that turns on or off and takes effect right away.
+
+## When not to use
+
+- When the change applies only after Save. Use [Checkbox](/docs/components/checkbox).
+- For a pressed state in a toolbar. Use [Toggle](/docs/components/toggle).
+- For a choice between two named options. Use [Radio Group](/docs/components/radio-group) or [Toggle Group](/docs/components/toggle-group).
 
 ## Examples
 
@@ -80,3 +94,20 @@ A disabled switch.
 A controlled switch.
 
 <ComponentPreview name="switch-controlled" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the switch. A disabled switch still takes focus, so its state can be read. |
+| `Space` or `Enter` | Turns it on or off. |
+
+## Accessibility
+
+- Give it a visible label with [Field](/docs/components/field) or [Label](/docs/components/label). Describe what is on, such as "Email alerts".
+- Don't change the label with the state. The state is announced as on or off.
+
+## Notes for AI
+
+- Use `checked`, `defaultChecked` and `onCheckedChange(checked)`.
+- Save in `onCheckedChange`, and set it back if the request fails.

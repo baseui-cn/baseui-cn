@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/navigation-menu | https://baseui-cn.com */
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -14,6 +15,7 @@ function NavigationMenu({
 }: NavigationMenuPrimitive.Root.Props & Pick<NavigationMenuPrimitive.Positioner.Props, "align">) {
   return (
     <NavigationMenuPrimitive.Root
+      data-bcn="navigation-menu"
       data-slot="navigation-menu"
       className={cn(
         "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
@@ -33,6 +35,7 @@ function NavigationMenuList({
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>) {
   return (
     <NavigationMenuPrimitive.List
+      data-bcn="navigation-menu"
       data-slot="navigation-menu-list"
       className={cn(
         "gap-1 group flex flex-1 flex-wrap list-none items-center justify-center",
@@ -49,6 +52,7 @@ function NavigationMenuItem({
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>) {
   return (
     <NavigationMenuPrimitive.Item
+      data-bcn="navigation-menu"
       data-slot="navigation-menu-item"
       className={cn("relative", className)}
       {...props}
@@ -67,6 +71,7 @@ function NavigationMenuTrigger({
 }: NavigationMenuPrimitive.Trigger.Props) {
   return (
     <NavigationMenuPrimitive.Trigger
+      data-bcn="navigation-menu"
       data-slot="navigation-menu-trigger"
       className={cn(navigationMenuTriggerStyle(), "group", className)}
       {...props}
@@ -83,6 +88,7 @@ function NavigationMenuTrigger({
 function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.Content.Props) {
   return (
     <NavigationMenuPrimitive.Content
+      data-bcn="navigation-menu"
       data-slot="navigation-menu-content"
       className={cn(
         "box-border max-w-(--available-width) transition-[opacity,translate] duration-160 motion-reduce:transition-none *:max-w-full data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-1 data-ending-style:opacity-0 data-starting-style:opacity-0",
@@ -102,7 +108,7 @@ function NavigationMenuPositioner({
   ...props
 }: NavigationMenuPrimitive.Positioner.Props) {
   return (
-    <NavigationMenuPrimitive.Portal>
+    <NavigationMenuPrimitive.Portal data-bcn="navigation-menu">
       <NavigationMenuPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
@@ -125,6 +131,7 @@ function NavigationMenuPositioner({
 function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Link.Props) {
   return (
     <NavigationMenuPrimitive.Link
+      data-bcn="navigation-menu"
       data-slot="navigation-menu-link"
       className={cn(
         "box-border min-h-8 rounded-[max(0px,calc(var(--radius)-2px))] px-2 py-1.5 text-sm/5 font-normal wrap-anywhere transition-[color,background-color] duration-100 motion-reduce:transition-none data-[active]:font-medium [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='size-'])]:shrink-0 focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] pointer-coarse:min-h-11 pointer-coarse:min-w-11 forced-colors:data-[active]:outline-1 forced-colors:data-[active]:-outline-offset-1 forced-colors:data-[active]:outline-[CanvasText] flex items-center gap-2 text-foreground [@media(hover:hover)]:hover:bg-muted data-active:bg-muted",
@@ -141,6 +148,7 @@ function NavigationMenuIndicator({
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>) {
   return (
     <NavigationMenuPrimitive.Icon
+      data-bcn="navigation-menu"
       data-slot="navigation-menu-indicator"
       className={cn("top-full z-1 flex h-1.5 items-end justify-center overflow-hidden", className)}
       {...props}

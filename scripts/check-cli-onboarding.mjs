@@ -473,6 +473,56 @@ await check(
   }
 )
 
+await check(
+  "fresh Next scaffold drops starter prefers-color-scheme colors and Arial font",
+  async () => {
+    const app = await fixture("next-starter-css")
+    await fs.mkdir(path.join(app, "src", "app"), { recursive: true })
+    const starter = `@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+`
+    const css = path.join(app, "src", "app", "globals.css")
+    await fs.writeFile(css, starter)
+    await creator.configureScaffold(app, "next")
+    const cleaned = await fs.readFile(css, "utf8")
+    assert.doesNotMatch(cleaned, /prefers-color-scheme/)
+    assert.doesNotMatch(cleaned, /Arial/)
+    assert.match(cleaned, /:root \{\n  --background: #ffffff;/)
+    assert.match(
+      cleaned,
+      /body \{\n  background: var\(--background\);\n  color: var\(--foreground\);\n\}/
+    )
+    assert.doesNotMatch(cleaned, /\n\n\n/)
+    // A customised stylesheet is left alone.
+    const custom = "@media (prefers-color-scheme: dark) {\n  :root { --brand: red; }\n}\n"
+    assert.equal(creator.stripNextStarterCss(custom), custom)
+  }
+)
+
 const themeOptions = require(path.join(compiled, "utils/theme-options.js"))
 const generatedTheme = require(path.join(compiled, "utils/theme.generated.js"))
 const { themePresets: presets } = generatedTheme

@@ -42,3 +42,32 @@ npm install @base-ui/react
 </TabsContent>
 
 </CodeTabs>
+
+### For agents
+
+<ForAgents name="skeleton" />
+
+## When to use
+
+- While content loads and you know its shape, such as cards, rows or a profile.
+- When loading takes long enough to notice, roughly more than 300 ms.
+
+## When not to use
+
+- For an action in progress. Use the `loading` prop of [Button](/docs/components/button), or [Spinner](/docs/components/spinner).
+- For progress you can measure. Use [Progress](/docs/components/progress).
+
+## Keyboard
+
+Skeleton is not interactive.
+
+## Accessibility
+
+- Skeletons say nothing to screen readers. Set `aria-busy="true"` on the region that is loading, and give it an `aria-label`.
+- The pulse stops when the reader asks for reduced motion.
+
+## Notes for AI
+
+- Match the size and spacing of the real content, so nothing jumps when it arrives.
+- Shape it with classes: `<Skeleton className="h-4 w-40" />` for a line of text, `rounded-full` for an avatar.
+- Render skeletons in the `Suspense` fallback or `loading.tsx`, not next to the loaded content.

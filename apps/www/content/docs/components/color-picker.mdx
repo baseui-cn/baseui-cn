@@ -12,6 +12,10 @@ component: true
 
 The CLI installs the component plus Button, Input Group, Dropdown Menu, Popover, Separator, and their dependencies. It is styled with Tailwind classes only, so there is no stylesheet to copy. Colors, focus indicators, spacing, and corner radii follow your theme. Manual installations need `@base-ui/react`, `lucide-react`, `class-variance-authority`, `clsx`, and `tailwind-merge`, alongside React and React DOM 19.
 
+### For agents
+
+<ForAgents name="color-picker" />
+
 ## Usage
 
 ```tsx
@@ -23,6 +27,16 @@ import { ColorPicker } from "@/components/ui/color-picker"
 ```
 
 Use `value` and `onValueChange` for controlled state, or `defaultValue` for an uncontrolled field. `null` represents no color. Changes emit immediately; `onValueCommit` fires after an interaction ends. Set `name` to submit the serialized value with a native form; `required`, `form`, and form reset are supported.
+
+## When to use
+
+- When people choose a brand, theme or label color.
+- With presets when a few good answers cover most cases.
+
+## When not to use
+
+- For a fixed set of colors. Use [Radio Group](/docs/components/radio-group) or [Toggle Group](/docs/components/toggle-group) with swatches.
+- For a color nobody needs to fine-tune. A native `input type="color"` may do.
 
 ## Examples
 
@@ -94,16 +108,33 @@ The parser accepts hex (including alpha), named colors, RGB, HSL, HSB/HSV, OKLCH
 
 `getForegroundColor` uses a heuristic with a 3:1 minimum for light text; use `getContrastRatio` to verify normal text at 4.5:1, as in the color-pair example above. Clipboard actions depend on browser permissions and a secure context. EyeDropper support is optional.
 
-## Keyboard and accessibility
+## Keyboard
 
-- Enter or Space opens a focused trigger. Escape closes the popup and returns focus to the trigger.
-- Tab and Shift+Tab cycle through the popup controls. The format menu uses the standard Base UI menu keyboard behavior.
-- In the area, Left/Right adjusts saturation and Up/Down adjusts brightness; Shift steps by ten. PageUp/PageDown adjusts brightness by ten. Home/End sets saturation to its bounds.
-- Sliders and the hue wheel support arrows, Shift, PageUp/PageDown, Home, and End. Numeric channel fields support Up/Down and PageUp/PageDown; hue wraps around.
-- Presets have one tab stop. Arrow keys move the active preset, Home/End moves to the ends, and Enter/Space selects. Horizontal navigation follows text direction.
-- Escape in an edited input first restores its current value. Ctrl+C or Cmd+C copies the displayed color when no text is selected.
-- `disabled` removes controls from the tab order. `readOnly` permits inspection and copying while preventing value changes. Set `aria-label` or connect `aria-labelledby`, and use `aria-describedby` for instructions.
+| Key | Action |
+| --- | --- |
+| `Enter` or `Space` | Opens the picker from the trigger. |
+| `Tab` / `Shift+Tab` | Cycles through the controls in the popup. |
+| `Arrow Left` / `Arrow Right` | In the color area, changes saturation. `Shift` steps by ten, `Home` and `End` go to the ends. |
+| `Arrow Up` / `Arrow Down` | In the color area, changes brightness. `Page Up` and `Page Down` step by ten. |
+| `Arrow keys`, `Page Up`, `Page Down`, `Home`, `End` | Change sliders and the hue wheel. In number fields, `Arrow Up`, `Arrow Down`, `Page Up` and `Page Down` change the value. |
+| `Arrow keys`, `Home`, `End`, then `Enter` or `Space` | Move through the presets and select one. Presets are one tab stop. |
+| `Alt+Arrow Down` | Opens the popup from `ColorPickerInput`. |
+| `Ctrl+C` / `Cmd+C` | Copies the color when no text is selected. |
+| `Escape` | Restores an edited input first, then closes the popup and returns focus to the trigger. |
 
-Use `i18n={{ labels: { ... }, functions: { getColorName: ... } }}` to localize control names and spoken color descriptions.
+## Accessibility
+
+- Set `aria-label`, or connect `aria-labelledby` to a visible label. The trigger's name includes the current color.
+- Give each preset a readable label, such as "Ocean blue".
+- `readOnly` still allows looking and copying. `disabled` removes the controls from the tab order.
+- Check the result with `getContrastRatio` when the color is used behind or for text.
+- Use `i18n={{ labels: { ... }, functions: { getColorName: ... } }}` to translate control names and spoken colors.
+
+## Notes for AI
+
+- `<ColorPicker aria-label="Accent color" />` is complete on its own. Add children only to change the layout.
+- The value is a CSS color string, or `null` for no color. `format` sets which notation is emitted.
+- Use `onValueCommit` to save. `onValueChange` fires on every drag step.
+- Resolve `var(...)` and `currentColor` before passing them in. They can't be parsed.
 
 Credits go to [reui](https://reui.io/) for the Color Picker examples.

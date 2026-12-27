@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/dialog | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -40,24 +41,25 @@ const dialogContentVariants = cva(
 )
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+  return <DialogPrimitive.Root data-bcn="dialog" data-slot="dialog" {...props} />
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+  return <DialogPrimitive.Trigger data-bcn="dialog" data-slot="dialog-trigger" {...props} />
 }
 
 function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+  return <DialogPrimitive.Portal data-bcn="dialog" data-slot="dialog-portal" {...props} />
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+  return <DialogPrimitive.Close data-bcn="dialog" data-slot="dialog-close" {...props} />
 }
 
 function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) {
   return (
     <DialogPrimitive.Backdrop
+      data-bcn="dialog"
       data-slot="dialog-overlay"
       className={cn(
         "fixed inset-0 z-50 bg-black/32 supports-backdrop-filter:backdrop-blur-xs transition-opacity duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-160 data-ending-style:ease-[cubic-bezier(0.4,0,1,1)] motion-reduce:transition-none dark:bg-black/60",
@@ -86,6 +88,7 @@ function DialogContent({
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
+        data-bcn="dialog"
         data-slot="dialog-content"
         data-padding={noPadding ? "none" : "default"}
         className={cn(
@@ -98,6 +101,7 @@ function DialogContent({
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close
+            data-bcn="dialog"
             data-slot="dialog-close"
             render={<Button variant="ghost" className="absolute top-2 right-2" size="icon-sm" />}
           >
@@ -113,6 +117,7 @@ function DialogContent({
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      data-bcn="dialog"
       data-slot="dialog-header"
       className={cn(
         "flex flex-[0_0_auto] flex-col gap-1.5 px-[var(--dialog-inset,--spacing(6))] pt-[var(--dialog-inset,--spacing(6))] [&:has(~[data-slot=dialog-close])]:pe-[calc(var(--dialog-inset,--spacing(6))+--spacing(9))]",
@@ -133,6 +138,7 @@ function DialogFooter({
 }) {
   return (
     <div
+      data-bcn="dialog"
       data-slot="dialog-footer"
       className={cn(
         "flex flex-[0_0_auto] flex-col-reverse gap-3 sm:flex-row sm:justify-end px-[var(--dialog-inset,--spacing(6))] pb-[var(--dialog-inset,--spacing(6))]",
@@ -151,6 +157,7 @@ function DialogFooter({
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
+      data-bcn="dialog"
       data-slot="dialog-title"
       className={cn("text-lg/6 font-semibold", className)}
       {...props}
@@ -161,6 +168,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
 function DialogBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
+      data-bcn="dialog"
       data-slot="dialog-body"
       className={cn(
         "min-h-0 flex-1 overflow-y-auto overscroll-contain px-[var(--dialog-inset,--spacing(6))]",
@@ -174,6 +182,7 @@ function DialogBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement
 function DialogDescription({ className, ...props }: DialogPrimitive.Description.Props) {
   return (
     <DialogPrimitive.Description
+      data-bcn="dialog"
       data-slot="dialog-description"
       className={cn(
         "text-sm/5 text-muted-foreground *:[a]:hover:text-foreground *:[a]:underline *:[a]:underline-offset-3",

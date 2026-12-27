@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="slider" />
+
 ## Usage
 
 ```tsx
@@ -54,6 +58,16 @@ import { Slider } from "@/components/ui/slider"
 ```tsx
 <Slider defaultValue={[50]} max={100} step={1} />
 ```
+
+## When to use
+
+- To set a rough value in a range, such as volume or opacity.
+- With two values for a range, such as a price filter.
+
+## When not to use
+
+- When the exact number matters. Use [Number Field](/docs/components/number-field), or show both.
+- To show progress. Use [Progress](/docs/components/progress).
 
 ## Examples
 
@@ -86,3 +100,24 @@ A vertical slider.
 A disabled slider.
 
 <ComponentPreview name="slider-disabled" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the thumb, and to the second thumb in a range. |
+| `Arrow keys` | Change the value by one step. |
+| `Shift+Arrow keys`, `Page Up`, `Page Down` | Change it by a large step, 10 by default. |
+| `Home` / `End` | Go to the minimum or maximum. |
+
+## Accessibility
+
+- Set an `aria-label` on `Slider`. In a range it is numbered for each thumb.
+- Show the current value as text. The position alone is hard to read.
+- Each thumb is a native range input, so it works with screen reader gestures.
+
+## Notes for AI
+
+- Pass `value` or `defaultValue` as an array: `[50]` for one thumb, `[20, 80]` for two.
+- Use `onValueCommitted` for requests. `onValueChange` fires on every move.
+- Set `step` and `largeStep` to match the unit. A 0 to 1 opacity needs `step={0.01}`.

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-table-virtual | https://baseui-cn.com */
 "use client"
 
 import {
@@ -105,7 +106,7 @@ function DataGridTableVirtualSpacer({
   if (height <= 0) return null
 
   return (
-    <tr aria-hidden="true">
+    <tr data-bcn="data-grid-table-virtual" aria-hidden="true">
       <td colSpan={columnCount} style={{ height, padding: 0 }} />
     </tr>
   )
@@ -123,7 +124,7 @@ function DataGridTableVirtualStatusRow({
   rowIndex: number
 }) {
   return (
-    <tr aria-rowindex={rowIndex}>
+    <tr data-bcn="data-grid-table-virtual" aria-rowindex={rowIndex}>
       <td
         colSpan={columnCount}
         className={cn(
@@ -157,7 +158,7 @@ function DataGridTableVirtualBody<TData extends RowData>({
 }: VirtualBodyProps<TData>) {
   const totalRows = topRows.length + centerRows.length + bottomRows.length
 
-  if (!totalRows) return <DataGridTableEmpty rowIndex={statusRowIndex} />
+  if (!totalRows) return <DataGridTableEmpty data-bcn="data-grid-table-virtual" rowIndex={statusRowIndex} />
 
   const hasCenterRows = centerRows.length > 0
   const showFetchingRow = isInfiniteMode && isFetchingMore
@@ -286,7 +287,7 @@ function DataGridTableVirtualBody<TData extends RowData>({
  * so the browser handles width changes without React re-renders.
  */
 function DataGridTableVirtualBodySnapshot<TData extends RowData>(props: VirtualBodyProps<TData>) {
-  return <DataGridBodySnapshot value={props.grid}><DataGridTableVirtualBody {...props} /></DataGridBodySnapshot>
+  return <DataGridBodySnapshot data-bcn="data-grid-table-virtual" value={props.grid}><DataGridTableVirtualBody {...props} /></DataGridBodySnapshot>
 }
 
 const MemoizedVirtualBody = memo(DataGridTableVirtualBodySnapshot,
@@ -298,7 +299,7 @@ const MemoizedVirtualBody = memo(DataGridTableVirtualBodySnapshot,
 
 function DataGridTableVirtualBodyAdapter<TData extends RowData>(props: Omit<VirtualBodyProps<TData>, "grid">) {
   const grid = useDataGrid<TData>()
-  return <MemoizedVirtualBody {...props} grid={grid} />
+  return <MemoizedVirtualBody data-bcn="data-grid-table-virtual" {...props} grid={grid} />
 }
 
 function DataGridTableVirtual<TData extends RowData>({
@@ -483,6 +484,7 @@ function DataGridTableVirtual<TData extends RowData>({
 
   return (
     <DataGridTableViewport
+      data-bcn="data-grid-table-virtual"
       viewportRef={handleViewportRef}
       className={!usesExternalScrollArea ? "block" : undefined}
       style={

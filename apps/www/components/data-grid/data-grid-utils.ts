@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-utils | https://baseui-cn.com */
 import type { RowData } from "@tanstack/react-table"
 import type { DataGridRow, DataGridTable } from "./table-features"
 

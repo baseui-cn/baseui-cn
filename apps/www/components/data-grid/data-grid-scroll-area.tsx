@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-scroll-area | https://baseui-cn.com */
 "use client"
 
 import { type PointerEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react"
@@ -298,28 +299,35 @@ function DataGridScrollArea({
   return (
     <div ref={containerRef} className="relative">
       <ScrollAreaPrimitive.Root
+        data-bcn="data-grid-scroll-area"
         data-slot="data-grid-scroll-area"
         className={cn("relative", className)}
         {...props}
       >
         <ScrollAreaPrimitive.Viewport
           ref={viewportRef}
+          data-bcn="data-grid-scroll-area"
           data-slot="scroll-area-viewport"
           className="size-full outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         >
-          <ScrollAreaPrimitive.Content data-slot="scroll-area-content">
+          <ScrollAreaPrimitive.Content
+            data-bcn="data-grid-scroll-area"
+            data-slot="scroll-area-content"
+          >
             {children}
           </ScrollAreaPrimitive.Content>
         </ScrollAreaPrimitive.Viewport>
 
         {showHorizontal && (
           <ScrollAreaPrimitive.Scrollbar
+            data-bcn="data-grid-scroll-area"
             data-slot="data-grid-scrollbar"
             data-orientation="horizontal"
             orientation="horizontal"
             className="flex touch-none p-px transition-colors select-none data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:border-t data-[orientation=horizontal]:border-t-transparent data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2 data-[orientation=vertical]:border-s data-[orientation=vertical]:border-s-transparent"
           >
             <ScrollAreaPrimitive.Thumb
+              data-bcn="data-grid-scroll-area"
               data-slot="data-grid-thumb"
               className="relative flex-1 rounded-full bg-border"
             />
@@ -328,12 +336,14 @@ function DataGridScrollArea({
 
         {showVertical && !usesCustomVerticalScrollbar && (
           <ScrollAreaPrimitive.Scrollbar
+            data-bcn="data-grid-scroll-area"
             data-slot="data-grid-scrollbar"
             data-orientation="vertical"
             orientation="vertical"
             className="flex touch-none p-px transition-colors select-none data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:border-t data-[orientation=horizontal]:border-t-transparent data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2 data-[orientation=vertical]:border-s data-[orientation=vertical]:border-s-transparent"
           >
             <ScrollAreaPrimitive.Thumb
+              data-bcn="data-grid-scroll-area"
               data-slot="data-grid-thumb"
               className="relative flex-1 rounded-full bg-border"
             />

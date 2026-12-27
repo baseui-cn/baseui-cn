@@ -43,6 +43,10 @@ npm install @base-ui/react class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="item" />
+
 ## Usage
 
 ```tsx
@@ -73,6 +77,16 @@ import {
   </Item>
 </ItemGroup>
 ```
+
+## When to use
+
+- For rows with an icon or image, a title, a description and actions, such as files, members or integrations.
+- For settings rows with a control at the end.
+
+## When not to use
+
+- For data with columns people compare or sort. Use [Table](/docs/components/table) or [Data Grid](/docs/components/data-grid).
+- For options people pick from. Use [Listbox](/docs/components/listbox), [Radio Group](/docs/components/radio-group) or [Select](/docs/components/select).
 
 ## Examples
 
@@ -112,6 +126,19 @@ Items in default, sm, and xs sizes.
 
 <ComponentPreview name="item-sizes" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the next link or button inside the items. A row takes focus only when it is itself a link or button. |
+| `Enter` | Follows the link, or presses the button, that has focus. |
+
+## Accessibility
+
+- `ItemGroup` is a `list` and each `Item` inside it is a `listitem`, so screen readers announce how many there are.
+- An `Item` with a `render` element keeps the role of that element.
+- Give icon-only buttons in `ItemActions` an `aria-label` that names the row, such as "Remove Ava Patel".
+
 ## API
 
 ### Item
@@ -128,3 +155,9 @@ Items in default, sm, and xs sizes.
 | `variant` | `"default" \| "icon" \| "image"` | `"default"` | `"icon"` sizes the SVG; `"image"` adds fixed dimensions and `overflow-hidden` for thumbnails |
 
 Interactive Item compositions use one solid 2px keyboard outline. Keep a meaningful link or button in `render` when the whole row performs an action.
+
+## Notes for AI
+
+- To make the whole row a link, write `<Item render={<a href="/files/1" />}>`. Then don't put other buttons or links inside it.
+- Set `variant="icon"` or `variant="image"` on `ItemMedia` so the media gets the right size.
+- Wrap rows in `ItemGroup`, and use `ItemSeparator` between them instead of borders.

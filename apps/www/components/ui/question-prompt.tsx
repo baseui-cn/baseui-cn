@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/question-prompt | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -174,6 +175,7 @@ export function QuestionPrompt({
           className
         )}
         data-collapsible={collapsed ? "" : undefined}
+        data-bcn="question-prompt"
         data-slot="question-prompt"
         data-submitted={submitted ? "" : undefined}
         ref={rootRef}
@@ -198,6 +200,7 @@ export function QuestionPrompt({
           <CollapsiblePrimitive.Root onOpenChange={setExpanded} open={expanded}>
             <CollapsiblePrimitive.Trigger
               className="group/question-summary flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-2xl px-4 py-2.5 text-start text-sm/5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(hover:hover)]:hover:bg-muted/50"
+              data-bcn="question-prompt"
               data-slot="question-prompt-summary"
               id={summaryId}
             >
@@ -215,6 +218,7 @@ export function QuestionPrompt({
             </CollapsiblePrimitive.Trigger>
             <CollapsiblePrimitive.Panel
               className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-160 ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
+              data-bcn="question-prompt"
               data-slot="question-prompt-details"
               keepMounted
             >
@@ -235,6 +239,7 @@ export function QuestionPromptHeader({ className, ...props }: React.ComponentPro
   return (
     <div
       className={cn("flex flex-col gap-1", className)}
+      data-bcn="question-prompt"
       data-slot="question-prompt-header"
       {...props}
     />
@@ -246,6 +251,7 @@ export function QuestionPromptTitle({ className, ...props }: React.ComponentProp
   return (
     <p
       className={cn("text-sm/5 font-semibold text-foreground", className)}
+      data-bcn="question-prompt"
       data-slot="question-prompt-title"
       id={titleId}
       {...props}
@@ -258,6 +264,7 @@ export function QuestionPromptDescription({ className, ...props }: React.Compone
   return (
     <p
       className={cn("text-sm/5 text-muted-foreground", className)}
+      data-bcn="question-prompt"
       data-slot="question-prompt-description"
       id={descriptionId}
       {...props}
@@ -277,6 +284,7 @@ export function QuestionPromptOptions({
       <CheckboxGroupPrimitive
         aria-labelledby={titleId}
         className={classes}
+        data-bcn="question-prompt"
         data-slot="question-prompt-options"
         disabled={disabled}
         onValueChange={(next) => setValue(next)}
@@ -291,6 +299,7 @@ export function QuestionPromptOptions({
     <RadioGroupPrimitive
       aria-labelledby={titleId}
       className={classes}
+      data-bcn="question-prompt"
       data-slot="question-prompt-options"
       disabled={disabled}
       onValueChange={(next) => setValue(next == null ? [] : [String(next)])}
@@ -318,6 +327,7 @@ function OptionControl({
   const shared = {
     "aria-describedby": descriptionId,
     "aria-labelledby": labelId,
+    "data-bcn": "question-prompt",
     "data-slot": "question-prompt-option-control",
     "data-other": value === OTHER_VALUE ? "" : undefined,
     value,
@@ -363,7 +373,12 @@ export function QuestionPromptOption({
   const labelId = React.useId()
   const descriptionId = React.useId()
   return (
-    <label className={cn(optionClassName, className)} data-slot="question-prompt-option" {...props}>
+    <label
+      className={cn(optionClassName, className)}
+      data-bcn="question-prompt"
+      data-slot="question-prompt-option"
+      {...props}
+    >
       <OptionControl
         descriptionId={description ? descriptionId : undefined}
         labelId={labelId}
@@ -415,6 +430,7 @@ export function QuestionPromptOther({
   return (
     <div
       className={cn(optionClassName, "cursor-default", className)}
+      data-bcn="question-prompt"
       data-slot="question-prompt-option"
       {...props}
     >
@@ -455,6 +471,7 @@ export function QuestionPromptFooter({
   return (
     <div
       className={cn("flex items-center justify-end gap-2", className)}
+      data-bcn="question-prompt"
       data-slot="question-prompt-footer"
       {...props}
     >
@@ -477,6 +494,7 @@ export function QuestionPromptSubmit({ children = "Submit", onClick, ...props }:
   const { canSubmit, submit } = useQuestionPrompt()
   return (
     <Button
+      data-bcn="question-prompt"
       data-slot="question-prompt-submit"
       disabled={!canSubmit}
       onClick={(event) => {
@@ -496,6 +514,7 @@ export function QuestionPromptSkip({ children = "Skip", onClick, ...props }: But
   if (!skip) return null
   return (
     <Button
+      data-bcn="question-prompt"
       data-slot="question-prompt-skip"
       disabled={disabled}
       onClick={(event) => {

@@ -10,6 +10,10 @@ component: true
 
 <InstallTabs slug="suggestion" addCmd="baseui-cn add suggestion" manualDeps="npm install @base-ui/react" />
 
+### For agents
+
+<ForAgents name="suggestion" />
+
 ## Usage
 
 ```tsx
@@ -24,3 +28,30 @@ import { Suggestion, Suggestions } from "@/components/ui/suggestion"
 ```
 
 `onSelect` receives the button text, or `suggestion` when the visible label differs from the prompt. The row scrolls sideways on small screens; add `data-wrap` to wrap it onto several lines instead.
+
+## When to use
+
+- To offer first prompts in an empty chat, or follow-ups after a reply.
+
+## When not to use
+
+- When the assistant needs an answer. Use [Question Prompt](/docs/components/question-prompt).
+- For filters or tags. Use [Toggle Group](/docs/components/toggle-group).
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the next suggestion. Each one is its own stop. |
+| `Enter` or `Space` | Uses the suggestion. |
+
+## Accessibility
+
+- Give `Suggestions` an `aria-label`, such as "Suggested prompts".
+- Keep it to about four. Each one is a tab stop before the input.
+
+## Notes for AI
+
+- `onSelect` receives the text. Pass `suggestion` when the prompt is longer than the label.
+- Send it right away with `sendMessage`, or fill the input so people can edit it first. Pick one and keep it the same everywhere.
+- Hide suggestions while a reply is streaming.

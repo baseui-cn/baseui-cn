@@ -1,0 +1,96 @@
+---
+title: Kbd
+description: Displays a keyboard key or shortcut.
+component: true
+---
+
+<ComponentPreview name="kbd-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<PackageManagerTabs command="baseui-cn add kbd" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="kbd" title="components/ui/kbd.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+### For agents
+
+<ForAgents name="kbd" />
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+```
+
+```tsx
+<KbdGroup>
+  <Kbd>⌘</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+Use `Kbd` for one key and `KbdGroup` to keep the keys of a shortcut together. Icons from `lucide-react` are sized to fit.
+
+## When to use
+
+- To show a key or shortcut in help text, tooltips and menus.
+
+## When not to use
+
+- For inline code or commands. Use a `code` element.
+- For the shortcut at the end of a menu item. Use `DropdownMenuShortcut`, `ContextMenuShortcut` or `MenubarShortcut`.
+
+## Examples
+
+### Hints
+
+Show the keys a list or palette responds to, as in the [Command](/docs/components/command) footer.
+
+<ComponentPreview name="kbd-group" />
+
+### In a button or tooltip
+
+<ComponentPreview name="kbd-button" />
+
+## Keyboard
+
+Kbd only shows a key. It does not listen for it, so add the key handler yourself.
+
+## Accessibility
+
+- It renders a `kbd` element. Symbols such as ⌘ and ⇧ may be read oddly or skipped, so add an `aria-label` like "Command K" when the shortcut matters.
+- Put `aria-keyshortcuts` on the control that the shortcut triggers.
+
+## Props
+
+`Kbd` and `KbdGroup` render a native `kbd` element and accept all of its props.
+
+## Notes for AI
+
+- Use one `Kbd` per key and wrap them in `KbdGroup`: `<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>`.
+- Show Ctrl on Windows and Linux and ⌘ on macOS. Detect the platform after mount to avoid a hydration mismatch.

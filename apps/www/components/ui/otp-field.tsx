@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/otp-field | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -142,6 +143,7 @@ export function OTPField({
         ref={rootRef}
         className={cn(otpFieldRootVariants(), className)}
         data-size={size}
+        data-bcn="otp-field"
         data-slot="otp-field"
         autoSubmit={false}
         length={length}
@@ -163,6 +165,7 @@ export function OTPFieldInput({
   return (
     <OTPFieldPrimitive.Input
       className={cn(otpFieldInputVariants({ size: size ?? inheritedSize }), className)}
+      data-bcn="otp-field"
       data-slot="otp-field-input"
       {...props}
     />
@@ -179,6 +182,7 @@ export function OTPFieldSeparator({
   return (
     <OTPFieldPrimitive.Separator
       className={cn(otpFieldSeparatorVariants({ size: size ?? inheritedSize }), className)}
+      data-bcn="otp-field"
       data-slot="otp-field-separator"
       {...props}
     />

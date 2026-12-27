@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="input" />
+
 ## Usage
 
 ```tsx
@@ -54,6 +58,17 @@ import { Input } from "@/components/ui/input"
 ```tsx
 <Input placeholder="Enter text..." />
 ```
+
+## When to use
+
+- For one line of free text, such as a name, email or search term.
+
+## When not to use
+
+- For several lines. Use [Textarea](/docs/components/textarea).
+- For numbers with steps. Use [Number Field](/docs/components/number-field).
+- For passwords and one-time codes. Use [Password Field](/docs/components/password-field) and [OTP Field](/docs/components/otp-field).
+- For a text field with an icon, prefix or button. Use [Input Group](/docs/components/input-group).
 
 ## Examples
 
@@ -87,6 +102,19 @@ A realistic workspace form with ten text-entry controls, labels and helpers, val
 
 <ComponentPreview name="input-system" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the input. |
+| `Enter` | Submits the form the input is in. |
+
+## Accessibility
+
+- Every input needs a name. Put it in a [Field](/docs/components/field) with a `FieldLabel`, or set `aria-label`.
+- A placeholder is not a label. It disappears as soon as someone types.
+- Inside `Field`, the description and error are linked to the input and announced with it.
+
 ## API
 
 ### Input
@@ -96,3 +124,9 @@ A realistic workspace form with ten text-entry controls, labels and helpers, val
 | `size`        | `"sm" \| "default" \| "md" \| "lg"` | `"md"`  | Height and padding scale of the input                              |
 | `unstyled`    | `boolean`                           | `false` | Strip the outer wrapper styles for composition inside `InputGroup` |
 | `nativeInput` | `boolean`                           | `false` | Render a plain `<input>` element instead of the Base UI primitive  |
+
+## Notes for AI
+
+- Set the right `type` (`email`, `tel`, `url`, `search`) and `autoComplete`, so phones show the right keyboard and browsers can fill it in.
+- `size` is a style (`sm`, `md`, `lg`), not the HTML `size` attribute.
+- Don't set `aria-invalid` by hand inside `Field`. Validation sets it.

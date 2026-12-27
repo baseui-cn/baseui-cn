@@ -4,13 +4,13 @@
   "label": "Checkbox Group",
   "section": "Form",
   "description": "A semantic group for managing multiple related checkboxes with shared state.",
-  "version": "1.10.0",
-  "baseUIVersion": "1.9.0",
+  "version": "1.12.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "checkbox-group.tsx",
       "type": "component",
-      "content": "\"use client\"\n\nimport { CheckboxGroup as CheckboxGroupPrimitive } from \"@base-ui/react/checkbox-group\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function CheckboxGroup({\n  className,\n  ...props\n}: CheckboxGroupPrimitive.Props): React.ReactElement {\n  return (\n    <CheckboxGroupPrimitive\n      className={cn(\"flex min-w-0 flex-col items-start gap-2\", className)}\n      data-slot=\"checkbox-group\"\n      {...props}\n    />\n  )\n}\n\nexport { CheckboxGroupPrimitive }\n"
+      "content": "/*! @license MIT | baseui-cn/checkbox-group | https://baseui-cn.com */\n\"use client\"\n\nimport { CheckboxGroup as CheckboxGroupPrimitive } from \"@base-ui/react/checkbox-group\"\nimport type React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function CheckboxGroup({\n  className,\n  ...props\n}: CheckboxGroupPrimitive.Props): React.ReactElement {\n  return (\n    <CheckboxGroupPrimitive\n      className={cn(\"flex min-w-0 flex-col items-start gap-2\", className)}\n      data-bcn=\"checkbox-group\"\n      data-slot=\"checkbox-group\"\n      {...props}\n    />\n  )\n}\n\nexport { CheckboxGroupPrimitive }\n"
     }
   ],
   "dependencies": {

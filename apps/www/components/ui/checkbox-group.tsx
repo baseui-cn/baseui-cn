@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/checkbox-group | https://baseui-cn.com */
 "use client"
 
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group"
@@ -11,6 +12,7 @@ export function CheckboxGroup({
   return (
     <CheckboxGroupPrimitive
       className={cn("flex min-w-0 flex-col items-start gap-2", className)}
+      data-bcn="checkbox-group"
       data-slot="checkbox-group"
       {...props}
     />

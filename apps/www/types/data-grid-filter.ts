@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-filter | https://baseui-cn.com */
 export type TextOperator =
   | "contains"
   | "notContains"

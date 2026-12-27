@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.12.0",
   "components": [
     {
       "name": "button",
@@ -91,6 +91,16 @@
         "display",
         "feedback"
       ]
+    },
+    {
+      "name": "kbd",
+      "type": "component",
+      "description": "Displays a keyboard key or shortcut.",
+      "tags": [
+        "display",
+        "primitive"
+      ],
+      "badge": "New"
     },
     {
       "name": "progress",
@@ -296,6 +306,28 @@
       "badge": "Stable"
     },
     {
+      "name": "listbox",
+      "type": "component",
+      "description": "An always-visible list of options for single or multiple selection.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "badge": "Preview"
+    },
+    {
+      "name": "password-field",
+      "type": "component",
+      "description": "A password input with a built-in show and hide toggle.",
+      "tags": [
+        "form",
+        "primitive",
+        "interactive"
+      ],
+      "badge": "Preview"
+    },
+    {
       "name": "date-picker",
       "type": "component",
       "description": "Single-date and date-range calendars with popover inputs, presets, and formatting.",
@@ -394,6 +426,16 @@
         "interactive",
         "navigation"
       ]
+    },
+    {
+      "name": "context-menu",
+      "type": "component",
+      "description": "Displays a menu at the pointer when the user right clicks or long presses an area.",
+      "tags": [
+        "overlay",
+        "interactive"
+      ],
+      "badge": "New"
     },
     {
       "name": "toast",
@@ -619,9 +661,20 @@
       "badge": "New"
     },
     {
+      "name": "markdown",
+      "type": "component",
+      "description": "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
+      "tags": [
+        "ai",
+        "chat",
+        "display"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "tool",
       "type": "component",
-      "description": "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "description": "A collapsible card for an agent tool call with its status, parameters, approval, result or error.",
       "tags": [
         "ai",
         "chat",
@@ -641,7 +694,7 @@
     {
       "name": "ai-chat",
       "type": "block",
-      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "description": "A complete chat with streaming replies, reasoning, agent steps, generated code, tool approvals, questions and a model picker.",
       "tags": [
         "block",
         "ai",

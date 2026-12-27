@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="preview-card" />
+
 ## Usage
 
 ```tsx
@@ -60,6 +64,16 @@ import { PreviewCard, PreviewCardTrigger, PreviewCardContent } from "@/component
 </PreviewCard>
 ```
 
+## When to use
+
+- To preview the page behind a link, such as a profile or a repository.
+
+## When not to use
+
+- For anything people must read or click. Only people who hover with a mouse see it.
+- For controls. Use [Popover](/docs/components/popover).
+- For a short label. Use [Tooltip](/docs/components/tooltip).
+
 ## Examples
 
 ### Basic
@@ -74,6 +88,18 @@ Use the `side` prop on `PreviewCardContent` to control placement: `top`, `right`
 
 <ComponentPreview name="preview-card-sides" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Focuses the link. The card opens on hover, not on focus. |
+| `Enter` | Follows the link. |
+
+## Accessibility
+
+- Keyboard, touch and screen reader users get only the link. Everything in the card must also be on the page it links to.
+- Don't put buttons or links in the card. They can't be reached with the keyboard.
+
 ## API
 
 ### PreviewCardContent
@@ -86,3 +112,9 @@ Use the `side` prop on `PreviewCardContent` to control placement: `top`, `right`
 | `alignOffset` | `number`                                 | `4`        | Offset in px along the alignment axis           |
 
 `positionerProps` forwards native Base UI Positioner options, including `anchor`, collision boundaries/padding, positioning method and refs. Options supplied there override the convenience positioning props above.
+
+## Notes for AI
+
+- `PreviewCardTrigger` renders a link, so give it an `href`. Don't use a button.
+- This is the Base UI name for what other libraries call Hover Card.
+- Place it with `side` and `align` on `PreviewCardContent`.

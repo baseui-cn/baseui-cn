@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="checkbox" />
+
 ## Usage
 
 ```tsx
@@ -54,6 +58,16 @@ import { Checkbox } from "@/components/ui/checkbox"
 ```tsx
 <Checkbox />
 ```
+
+## When to use
+
+- To accept or decline one thing, such as terms.
+- To pick any number of items from a list.
+
+## When not to use
+
+- For a setting that applies at once. Use [Switch](/docs/components/switch).
+- For one choice out of several. Use [Radio Group](/docs/components/radio-group).
 
 ## Examples
 
@@ -80,3 +94,21 @@ Use the indeterminate state for partial selections.
 A disabled checkbox.
 
 <ComponentPreview name="checkbox-disabled" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the checkbox. |
+| `Space` | Checks or unchecks it. `Enter` does not. |
+
+## Accessibility
+
+- Give it a visible label with [Field](/docs/components/field) or [Label](/docs/components/label), so the text can be clicked too.
+- `indeterminate` is announced as "mixed". Use it for a parent whose children are partly checked.
+
+## Notes for AI
+
+- Use `checked`, `defaultChecked` and `onCheckedChange(checked)`. The value is a boolean.
+- Mixed is a separate prop, `indeterminate`. It is not `checked="indeterminate"`.
+- Style states with `data-[checked]:` and `data-[indeterminate]:`.

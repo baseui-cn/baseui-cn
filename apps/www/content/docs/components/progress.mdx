@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="progress" />
+
 ## Usage
 
 ```tsx
@@ -63,6 +67,16 @@ import {
   <ProgressValue />
 </Progress>
 ```
+
+## When to use
+
+- For a task you can measure, such as an upload, import or setup checklist.
+- Without a value for a task that is running but can't be measured yet.
+
+## When not to use
+
+- For a short wait. Use [Spinner](/docs/components/spinner).
+- For a value people set. Use [Slider](/docs/components/slider).
 
 ## Examples
 
@@ -85,3 +99,19 @@ Omit `value` for an indeterminate state.
 <ComponentPreview name="progress-indeterminate" />
 
 Determinate progress uses Base UI values and a width transition. Indeterminate progress remains labelled through Base UI; reduced motion renders its indicator without movement.
+
+## Keyboard
+
+Progress is not interactive.
+
+## Accessibility
+
+- It has `role="progressbar"` and reports its value. `ProgressLabel` gives it a name.
+- Without a `ProgressLabel`, set an `aria-label`.
+- The bar moves without animation when the reader asks for reduced motion.
+
+## Notes for AI
+
+- Pass `value={null}` for an unknown amount. `value={0}` means nothing is done yet.
+- `Progress` already renders the track and indicator. Its children are only `ProgressLabel` and `ProgressValue`.
+- `value` runs from `min` to `max`, 0 to 100 by default. Convert fractions first.

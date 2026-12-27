@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-mutations | https://baseui-cn.com */
 /** Run mutations in invocation order, continuing after a failed operation. */
 export function createDataGridMutationQueue<T>(save: (value: T) => Promise<void>) {
   let tail = Promise.resolve()

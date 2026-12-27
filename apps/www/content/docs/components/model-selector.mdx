@@ -12,6 +12,10 @@ links:
 
 <InstallTabs slug="model-selector" addCmd="baseui-cn add model-selector" manualDeps="npm install @base-ui/react lucide-react" />
 
+### For agents
+
+<ForAgents name="model-selector" />
+
 ## Usage
 
 ```tsx
@@ -32,3 +36,32 @@ import { ModelSelector } from "@/components/ui/model-selector"
 `options` is either a flat list or a list of groups with a heading. Each option can have a `description` and an `icon`. Use `label` for a muted prefix such as "Effort". The popup opens above the trigger by default, which suits a toolbar under a chat input; pass `contentProps={{ side: "bottom" }}` to open it below.
 
 It is built on Base UI Menu radio items, so arrow keys, type-ahead and Escape work as in any menu, and it layers correctly inside a Dialog or Drawer.
+
+## When to use
+
+- To choose a model, mode or effort level from inside a chat input.
+
+## When not to use
+
+- For a long list that needs search. Use [Combobox](/docs/components/combobox).
+- For a labelled form field. Use [Select](/docs/components/select).
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter`, `Space` or `Arrow Down` | Opens the menu. |
+| `Arrow Up` / `Arrow Down` | Moves through the options. |
+| Any letter | Jumps to an option that starts with it. |
+| `Enter` or `Space` | Picks the option. The menu stays open. |
+| `Escape` | Closes the menu and returns focus to the trigger. |
+
+## Accessibility
+
+- With a text `label`, the trigger's name includes the current choice, such as "Effort: High". Without one it starts with "Model".
+- Each option is a radio item, so the current one is announced as checked.
+
+## Notes for AI
+
+- Set `label` to tell two selectors apart, such as `label="Effort"`. An `aria-label` replaces the whole name, so include the current choice in it.
+- Keep the model list on the server, or check the choice there. Don't trust the id the browser sends.

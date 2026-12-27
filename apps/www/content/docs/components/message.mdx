@@ -12,6 +12,10 @@ component: true
 
 The CLI also installs [Avatar](/docs/components/avatar), [Button](/docs/components/button) and [Tooltip](/docs/components/tooltip).
 
+### For agents
+
+<ForAgents name="message" />
+
 ## Usage
 
 ```tsx
@@ -37,7 +41,17 @@ import {
 
 `from="user"` aligns the message to the end and draws a bubble. Assistant messages render as plain flowing text, so long answers, lists and code read like a document. Set `variant="bubble"` or `variant="plain"` on `MessageContent` to override either default.
 
-`MessageContent` styles paragraphs, lists, links and code blocks inside it, so you can pass the output of your Markdown renderer straight in.
+`MessageContent` styles paragraphs, lists, links and code blocks inside it, so you can pass the output of a Markdown renderer straight in. [Markdown](/docs/components/markdown) is made for model replies and streams cleanly.
+
+## When to use
+
+- For one turn in a chat, from a person or an assistant.
+
+## When not to use
+
+- For the scrolling conversation. Wrap messages in [Message Scroller](/docs/components/message-scroller).
+- For the steps an agent took. Use [Trace](/docs/components/trace) or [Tool](/docs/components/tool).
+- For notices outside a chat. Use [Alert](/docs/components/alert) or [Toast](/docs/components/toast).
 
 ## Examples
 
@@ -46,6 +60,16 @@ import {
 <ComponentPreview name="message-avatar" />
 
 `MessageAvatar` shows initials when there is no image. `MessageLoading` is a status indicator for a turn that has not produced text yet.
+
+### Bubble tail
+
+<ComponentPreview name="message-tail" />
+
+Set `tail` on a bubble to point it at the sender. Use `tail="top"` on the first bubble of a group of messages from the same sender. The tail sits on the start side for assistant and system messages and on the end side for user messages, and it flips in right-to-left layouts.
+
+<ComponentPreview name="message-tail-bottom" />
+
+Use `tail="bottom"` on the last bubble of a group instead. The tail takes the bubble's own background, so it follows light and dark themes and any bubble color you set, such as `data-[variant=bubble]:bg-primary`. It is cut out with a mask rather than painted over with the page color, so it works on any background.
 
 ### Code generation
 
@@ -62,12 +86,29 @@ const { messages } = useChat()
   <Message from={message.role} key={message.id}>
     <MessageBody>
       {message.parts.map((part, index) =>
-        part.type === "text" ? <MessageContent key={index}>{part.text}</MessageContent> : null
+        part.type === "text" ? (
+          <MessageContent key={index}>
+            <Markdown isStreaming={part.state === "streaming"}>{part.text}</Markdown>
+          </MessageContent>
+        ) : null
       )}
     </MessageBody>
   </Message>
 ))}
 ```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the message actions. Each one is its own stop. |
+| `Enter` or `Space` | Runs the action. |
+
+## Accessibility
+
+- Give `MessageActions` an `aria-label`. Each `MessageAction` needs a `label`, which is also its tooltip.
+- `MessageLoading` is announced as "Assistant is typing". Change it with `label`.
+- Side and color show who wrote a message. Keep a `MessageName` or avatar for people who can't see that.
 
 ## API
 
@@ -77,8 +118,15 @@ const { messages } = useChat()
 | `MessageAvatar` | Avatar with `name`, optional `src` and `fallback`. |
 | `MessageBody` | Column that holds the header, content and actions. |
 | `MessageHeader`, `MessageName` | Name and metadata such as a timestamp. |
-| `MessageContent` | Text of the message. `variant` is `"bubble"` or `"plain"`. |
+| `MessageContent` | Text of the message. `variant` is `"bubble"` or `"plain"`. `tail` is `"top"` or `"bottom"` and draws a tail on a bubble. |
 | `MessageActions` | Toolbar under the message. Give it an `aria-label`. |
 | `MessageAction` | Icon button with a tooltip. `label` is required and is the accessible name. |
 | `MessageCopyAction` | Copies `value` and shows a check for two seconds. |
 | `MessageLoading` | Typing dots with a `label` for screen readers. |
+
+## Notes for AI
+
+- Set `from="user"` or `from="assistant"` on `Message`. The alignment and bubble follow.
+- `MessageContent` doesn't parse Markdown. Put [Markdown](/docs/components/markdown) inside it for assistant text, and keep user text plain.
+- Use `MessageCopyAction value={text}` for copying. It handles the copied state.
+- Show actions on an assistant message only after it has finished streaming.

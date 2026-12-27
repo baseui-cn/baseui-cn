@@ -74,7 +74,7 @@ export function DocsActionsMenu({ title, markdown, pageUrl }: DocsActionsMenuPro
           <Button
             aria-live="polite"
             className={cn(
-              "group hidden h-9 min-w-[11rem] justify-center gap-2 px-3 transition-[background-color,border-color,color,box-shadow,transform] sm:inline-flex",
+              "group h-9 min-w-[11rem] justify-center gap-2 px-3 transition-[background-color,border-color,color,box-shadow,transform] max-sm:hidden!",
               state === "copied" &&
                 "border-success/30 bg-success/8 text-success hover:bg-success/10"
             )}

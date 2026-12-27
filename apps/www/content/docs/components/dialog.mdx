@@ -43,6 +43,10 @@ npm install @base-ui/react lucide-react class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="dialog" />
+
 ## Usage
 
 ```tsx
@@ -74,6 +78,18 @@ import {
   </DialogContent>
 </Dialog>
 ```
+
+## When to use
+
+- For a short task that needs full attention, such as editing a record or confirming details.
+- For content that has to sit above the page, on desktop and phone.
+
+## When not to use
+
+- To confirm something that can't be undone. Use [Alert Dialog](/docs/components/alert-dialog).
+- For a panel people swipe away, or a bottom sheet on phones. Use [Drawer](/docs/components/drawer).
+- For a small form next to a button. Use [Popover](/docs/components/popover).
+- For long flows. Use a page, so people can link to it and go back.
 
 ## System specimen
 
@@ -119,6 +135,20 @@ Confirm an action in the dialog and show a toast notification. The dialog and to
 
 <ComponentPreview name="dialog-with-toast" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` or `Space` | On the trigger, opens the dialog and moves focus inside. |
+| `Tab` / `Shift+Tab` | Cycles through the controls in the dialog. |
+| `Escape` | Closes it and returns focus to the trigger. |
+
+## Accessibility
+
+- `DialogTitle` names the dialog and `DialogDescription` describes it. Include a title in every dialog.
+- If the design has no visible title, keep `DialogTitle` and add `className="sr-only"`.
+- The page behind can't be reached or scrolled while the dialog is open.
+
 ## API
 
 ### DialogContent
@@ -135,3 +165,10 @@ Confirm an action in the dialog and show a toast notification. The dialog and to
 | Prop              | Type      | Default | Description                                           |
 | ----------------- | --------- | ------- | ----------------------------------------------------- |
 | `showCloseButton` | `boolean` | `false` | Append a Close button (outline variant) to the footer |
+
+## Notes for AI
+
+- Write `<DialogTrigger render={<Button />}>Edit</DialogTrigger>`. There is no `asChild`.
+- To open it from code, such as a menu item, control it with `open` and `onOpenChange` and leave the trigger out.
+- Put long content in `DialogBody`, so the header and footer stay in view.
+- [Select](/docs/components/select), [Combobox](/docs/components/combobox), [Popover](/docs/components/popover) and [Toast](/docs/components/toast) work inside it without z-index or portal changes.

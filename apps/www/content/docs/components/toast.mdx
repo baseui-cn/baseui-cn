@@ -63,6 +63,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="toast" />
+
 ## Usage
 
 ```tsx
@@ -88,6 +92,18 @@ function MyComponent() {
   )
 }
 ```
+
+## When to use
+
+- To confirm that something worked, such as "Changes saved".
+- To offer Undo after an action.
+- To follow a background task with `promise`.
+
+## When not to use
+
+- For errors people must fix. Use [Alert](/docs/components/alert) or `FieldError`, which stay on the page.
+- When an answer is required. Use [Alert Dialog](/docs/components/alert-dialog).
+- For information people need later. It disappears.
 
 ## Examples
 
@@ -131,6 +147,20 @@ Control where toasts appear on screen using the `position` prop on `ToastProvide
 <ToastProvider position="top-center">{children}</ToastProvider>
 ```
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `F6` | Moves focus to the toasts. |
+| `Tab` | Moves through the toasts and their buttons, then back to where you were. |
+| `Escape` | Closes the focused toast and returns focus. |
+
+## Accessibility
+
+- Toasts are announced politely and don't take focus.
+- The timer pauses while a toast is hovered or focused.
+- Toasts close after 5 seconds. Give one with an action more time, or `timeout: 0`, and keep the action available elsewhere.
+
 ## API
 
 ### ToastProvider
@@ -168,7 +198,7 @@ toastManager.add({ title: "Done", type: "success" })
 | `title`       | `string`                                                   | Toast heading                                                                 |
 | `description` | `string`                                                   | Supporting text shown below the title                                         |
 | `type`        | `"success" \| "error" \| "warning" \| "info" \| "loading"` | Icon and border color variant                                                 |
-| `timeout`     | `number`                                                   | Auto-dismiss timeout in ms. Omit for a persistent toast                       |
+| `timeout`     | `number`                                                   | Auto-dismiss time in ms. Defaults to `5000`, `0` keeps the toast open |
 | `actionProps` | `object`                                                   | Props forwarded to `<ToastAction>` (e.g. `{ children: "Undo", onClick: fn }`) |
 | `data`        | `object`                                                   | Arbitrary custom data attached to the toast object                            |
 
@@ -199,3 +229,11 @@ All primitive sub-components are exported for advanced custom layouts:
 | `typeIcon`         | `Record<string, React.ReactNode>` — icon map for `success`, `error`, `warning`, `info`, `loading`                  |
 
 Toast uses the existing semantic status colors on a neutral popup surface. The close action remains visible on touch devices; reduced motion preserves timers and dismissal.
+
+## Notes for AI
+
+- Wrap the app once in `ToastProvider`, for example in `layout.tsx`. Don't nest providers.
+- Call `const { add, promise, close } = useToast()` and then `add({ title, description, type })`. There is no `toast()` function.
+- `type` is `"success"`, `"error"`, `"warning"`, `"info"` or `"loading"`.
+- To show a toast from outside React, pass a manager from `createToastManager()` to `ToastProvider`.
+- Don't install `sonner`. A Base UI toast over a [Dialog](/docs/components/dialog) or [Drawer](/docs/components/drawer) doesn't close it.

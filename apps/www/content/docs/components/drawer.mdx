@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 Set `side` on `Drawer` to choose the edge: `right` (default), `left`, `bottom` or `top`. The swipe-to-dismiss direction follows automatically, so you never set `swipeDirection` by hand. Passing `side` to `DrawerContent` still works and is picked up by `Drawer`. The popup owns scrolling; long content and footer actions remain reachable inside it. The wrapper includes Base UI’s gesture viewport.
 
+### For agents
+
+<ForAgents name="drawer" />
+
 ## Usage
 
 ```tsx
@@ -77,6 +81,17 @@ import {
 ```
 
 > **Note:** Built on Base UI Drawer (stable v1.3.0, March 2026). All other Base UI overlays — Select, Combobox, Tooltip — work correctly inside it, sharing the same portal system.
+
+## When to use
+
+- For a panel from the edge of the screen, such as filters, a cart or settings.
+- For a bottom sheet on phones that people can swipe away.
+
+## When not to use
+
+- For a short confirmation. Use [Alert Dialog](/docs/components/alert-dialog).
+- For content that doesn't need gestures or an edge. Use [Dialog](/docs/components/dialog).
+- For navigation that stays on screen. Use [Sidebar](/docs/components/sidebar).
 
 ## Examples
 
@@ -116,6 +131,20 @@ Perform an action inside the drawer and show a toast. Because Base UI uses a sha
 
 <ComponentPreview name="drawer-with-toast" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` or `Space` | On the trigger, opens the drawer and moves focus inside. |
+| `Tab` / `Shift+Tab` | Cycles through the controls in the drawer. |
+| `Escape` | Closes it and returns focus to the trigger. |
+
+## Accessibility
+
+- `DrawerTitle` names the drawer. Include it, with `className="sr-only"` if it shouldn't show.
+- Swiping is extra. Always include a `DrawerClose` button for people who can't swipe.
+- The page behind can't be reached or scrolled while it is open.
+
 ## API
 
 ### Drawer
@@ -132,3 +161,10 @@ Accepts every Base UI `Drawer.Root` prop, plus:
 | Prop   | Type                                     | Default   | Description                                    |
 | ------ | ---------------------------------------- | --------- | ---------------------------------------------- |
 | `side` | `"top" \| "bottom" \| "left" \| "right"` | Inherited | Overrides the side set on `Drawer` |
+
+## Notes for AI
+
+- Set `side` on `Drawer`. The swipe direction follows, so leave `swipeDirection` out.
+- This is Base UI's Drawer. Don't install `vaul`, and don't use its props, such as `direction`.
+- [Select](/docs/components/select), [Combobox](/docs/components/combobox) and [Date Picker](/docs/components/date-picker) work inside it without z-index or portal changes.
+- For a dialog on desktop and a drawer on phones, share the form component and choose the wrapper with a media query.

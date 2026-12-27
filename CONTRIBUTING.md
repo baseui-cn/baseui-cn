@@ -62,6 +62,24 @@ apps/www/components/previews/             ← update component-previews.tsx
 apps/www/lib/registry.ts                  ← add to components array + navSections
 ```
 
+### Docs page
+Every page in `apps/www/content/docs/components` has these parts, and a test checks them:
+
+- `### For agents` with `<ForAgents name="<name>" />`, at the end of Installation
+- `## When to use` and `## When not to use`, after Usage. Link to the component to use instead.
+- `## Keyboard` and `## Accessibility`, before the API reference. Try the keys in a browser before you list them.
+- `## Notes for AI`, last. Name the real props, and the mistakes people bring from other libraries.
+
+### Watermark
+Every component file carries a license header and a `data-bcn` attribute:
+
+```tsx
+/*! @license MIT | baseui-cn/button | https://baseui-cn.com */
+<div data-bcn="card" data-slot="card-header" ... />
+```
+
+You don't add these by hand. `pnpm run watermark` finds every registry source file and every file in `apps/www/components/ui`, and adds the header plus `data-bcn` next to each `data-slot` (or on the outer element of components without one). It's safe to re-run, and `pnpm run build:all` runs it first. CI runs `pnpm run watermark:check` and fails if a file is missing its mark.
+
 ### Component file template
 
 ```tsx
@@ -101,7 +119,7 @@ export { ComponentName }
   "type": "component",
   "description": "One sentence description.",
   "version": "0.1.0",
-  "baseUIVersion": "1.9.0",
+  "baseUIVersion": "1.10.0",
   "files": [
     {
       "path": "component-name.tsx",
@@ -178,6 +196,7 @@ Before submitting:
 - [ ] `pnpm --filter @baseui-cn/www build` succeeds
 - [ ] Preview renders the real component (not fake HTML)
 - [ ] Registry JSON `"content"` matches the component source
+- [ ] `pnpm run watermark:check` passes
 - [ ] Added to `lib/registry.ts` components array and navSections
 - [ ] `grep -r "asChild" apps/www/components/ui/` returns zero results
 - [ ] `grep -r "@base-ui-components/react" .` returns zero results

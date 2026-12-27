@@ -1,142 +1,230 @@
 "use client"
 
+import * as React from "react"
+
 import { Phase3SystemPreview } from "@/components/previews/phase3-system-preview"
 
-import * as React from "react"
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import {
   Select,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
 
-function SelectPreview() {
-  return (
-    <Select>
-      <SelectTrigger className="w-64" aria-label="Select a framework">
-        <SelectValue placeholder="Select a framework..." />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Frameworks</SelectLabel>
-          <SelectItem value="next">Next.js</SelectItem>
-          <SelectItem value="remix">Remix</SelectItem>
-          <SelectItem value="astro">Astro</SelectItem>
-          <SelectItem value="nuxt">Nuxt</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  )
-}
-
-function SelectBasicPreview() {
-  return (
-    <Select>
-      <SelectTrigger className="w-48" aria-label="Pick one">
-        <SelectValue placeholder="Pick one..." />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a">Option A</SelectItem>
-        <SelectItem value="b">Option B</SelectItem>
-        <SelectItem value="c">Option C</SelectItem>
-      </SelectContent>
-    </Select>
-  )
-}
-
-function SelectWithGroupsPreview() {
-  return (
-    <Select>
-      <SelectTrigger className="w-56" aria-label="Select framework">
-        <SelectValue placeholder="Select framework..." />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>React</SelectLabel>
-          <SelectItem value="next">Next.js</SelectItem>
-          <SelectItem value="remix">Remix</SelectItem>
-        </SelectGroup>
-        <SelectGroup>
-          <SelectLabel>Vue</SelectLabel>
-          <SelectItem value="nuxt">Nuxt</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  )
-}
-
-function SelectDisabledPreview() {
-  return (
-    <Select disabled>
-      <SelectTrigger className="w-48" aria-label="Disabled select">
-        <SelectValue placeholder="Disabled select" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="x">Item</SelectItem>
-      </SelectContent>
-    </Select>
-  )
-}
-
-const frameworkItems = [
-  { value: "next", label: "Next.js" },
-  { value: "remix", label: "Remix" },
-  { value: "astro", label: "Astro" },
+const fonts = [
+  { value: "sans", label: "Sans-serif" },
+  { value: "serif", label: "Serif" },
+  { value: "mono", label: "Monospace" },
+  { value: "cursive", label: "Cursive" },
 ]
 
-function SelectControlledPreview() {
-  const [val, setVal] = React.useState("next")
+function SelectDemoPreview() {
   return (
-    <div className="flex flex-col gap-2">
-      <Select items={frameworkItems} value={val} onValueChange={(v) => v && setVal(v)}>
-        <SelectTrigger className="w-48" aria-label="Select an option">
+    <Field className="w-56">
+      <FieldLabel>Font</FieldLabel>
+      <Select items={fonts} defaultValue="sans">
+        <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="next">Next.js</SelectItem>
-          <SelectItem value="remix">Remix</SelectItem>
-          <SelectItem value="astro">Astro</SelectItem>
+          {fonts.map((font) => (
+            <SelectItem key={font.value} value={font.value}>
+              {font.label}
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
-      <p className="text-xs text-muted-foreground">Selected: {val}</p>
+    </Field>
+  )
+}
+
+function SelectLabelingPreview() {
+  return (
+    <div className="flex flex-wrap items-start gap-6">
+      <Field className="w-56">
+        <FieldLabel>Theme</FieldLabel>
+        <Select items={themes}>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Select theme" />
+          </SelectTrigger>
+          <SelectContent>
+            {themes.map((theme) => (
+              <SelectItem key={theme.value} value={theme.value}>
+                {theme.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <FieldDescription>Applies to every page.</FieldDescription>
+      </Field>
+      {/* mt-6.5 is the label's line height plus the field gap, so both triggers line up. */}
+      <Select items={themes}>
+        <SelectTrigger className="mt-6.5 w-40" aria-label="Theme">
+          <SelectValue placeholder="Theme" />
+        </SelectTrigger>
+        <SelectContent>
+          {themes.map((theme) => (
+            <SelectItem key={theme.value} value={theme.value}>
+              {theme.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
+  )
+}
+
+const themes = [
+  { value: "system", label: "System" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+]
+
+const frameworks = [
+  { value: "next", label: "Next.js" },
+  { value: "remix", label: "Remix" },
+  { value: "astro", label: "Astro" },
+  { value: "nuxt", label: "Nuxt" },
+]
+
+function SelectControlledPreview() {
+  const [value, setValue] = React.useState<string | null>("next")
+
+  return (
+    <div className="flex flex-col gap-2">
+      <Select items={frameworks} value={value} onValueChange={setValue}>
+        <SelectTrigger className="w-48" aria-label="Framework">
+          <SelectValue placeholder="Select framework" />
+        </SelectTrigger>
+        <SelectContent>
+          {frameworks.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <p className="text-xs text-muted-foreground">
+        value: <code className="font-mono">{JSON.stringify(value)}</code>
+      </p>
+    </div>
+  )
+}
+
+const channels = [
+  { value: "email", label: "Email" },
+  { value: "push", label: "Push" },
+  { value: "sms", label: "SMS" },
+  { value: "slack", label: "Slack" },
+]
+
+function renderChannels(value: string[]) {
+  if (value.length === 0) return "Select channels"
+  const first = channels.find((channel) => channel.value === value[0])?.label
+  return value.length > 1 ? `${first} (+${value.length - 1} more)` : first
+}
+
+function SelectMultiplePreview() {
+  return (
+    <Field className="w-56">
+      <FieldLabel>Notify me by</FieldLabel>
+      <Select multiple items={channels} defaultValue={["email"]}>
+        <SelectTrigger className="w-full">
+          <SelectValue>{renderChannels}</SelectValue>
+        </SelectTrigger>
+        <SelectContent alignItemWithTrigger={false}>
+          {channels.map((channel) => (
+            <SelectItem key={channel.value} value={channel.value}>
+              {channel.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
+  )
+}
+
+const produce = {
+  Fruits: ["Apple", "Banana", "Mango"],
+  Vegetables: ["Carrot", "Broccoli", "Spinach"],
+}
+
+function SelectGroupedPreview() {
+  return (
+    <Select>
+      <SelectTrigger className="w-48" aria-label="Produce">
+        <SelectValue placeholder="Select produce" />
+      </SelectTrigger>
+      <SelectContent>
+        {Object.entries(produce).map(([group, items], index) => (
+          <React.Fragment key={group}>
+            {index > 0 ? <SelectSeparator /> : null}
+            <SelectGroup>
+              <SelectLabel>{group}</SelectLabel>
+              {items.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {item}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </React.Fragment>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 
 function SelectSizesPreview() {
   return (
-    <div className="flex flex-col gap-2">
-      <Select>
-        <SelectTrigger size="sm" className="w-48" aria-label="Small">
-          <SelectValue placeholder="Small" />
+    <div className="flex flex-wrap items-center gap-3">
+      {(["sm", "default", "lg"] as const).map((size) => (
+        <Select key={size} items={frameworks} defaultValue="next">
+          <SelectTrigger size={size} className="w-36" aria-label={`Framework (${size})`}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {frameworks.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      ))}
+    </div>
+  )
+}
+
+function SelectDisabledPreview() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Select disabled items={frameworks} defaultValue="next">
+        <SelectTrigger className="w-44" aria-label="Disabled select">
+          <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="a">Option A</SelectItem>
-          <SelectItem value="b">Option B</SelectItem>
-          <SelectItem value="c">Option C</SelectItem>
+          {frameworks.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
-      <Select>
-        <SelectTrigger className="w-48" aria-label="Default">
-          <SelectValue placeholder="Default" />
+      <Select items={frameworks}>
+        <SelectTrigger className="w-44" aria-label="Select with a disabled item">
+          <SelectValue placeholder="One item disabled" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="a">Option A</SelectItem>
-          <SelectItem value="b">Option B</SelectItem>
-          <SelectItem value="c">Option C</SelectItem>
-        </SelectContent>
-      </Select>
-      <Select>
-        <SelectTrigger size="lg" className="w-48" aria-label="Large">
-          <SelectValue placeholder="Large" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="a">Option A</SelectItem>
-          <SelectItem value="b">Option B</SelectItem>
-          <SelectItem value="c">Option C</SelectItem>
+          {frameworks.map((item) => (
+            <SelectItem key={item.value} value={item.value} disabled={item.value === "remix"}>
+              {item.label}
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
     </div>
@@ -144,12 +232,13 @@ function SelectSizesPreview() {
 }
 
 export const selectPreviewMap: Record<string, React.ComponentType> = {
-  select: SelectPreview,
+  select: SelectDemoPreview,
   "selection-system": Phase3SystemPreview,
-  "select-demo": SelectPreview,
-  "select-basic": SelectBasicPreview,
-  "select-with-groups": SelectWithGroupsPreview,
+  "select-demo": SelectDemoPreview,
+  "select-labeling": SelectLabelingPreview,
+  "select-controlled": SelectControlledPreview,
+  "select-multiple": SelectMultiplePreview,
+  "select-grouped": SelectGroupedPreview,
   "select-sizes": SelectSizesPreview,
   "select-disabled": SelectDisabledPreview,
-  "select-controlled": SelectControlledPreview,
 }

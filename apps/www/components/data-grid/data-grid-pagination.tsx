@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-pagination | https://baseui-cn.com */
 "use client"
 
 import React, { type ReactNode } from "react"
@@ -140,6 +141,7 @@ function DataGridPagination(props: DataGridPaginationProps): React.JSX.Element {
 
   return (
     <div
+      data-bcn="data-grid-pagination"
       data-slot="data-grid-pagination"
       className={cn(
         "flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-border px-4 py-3",

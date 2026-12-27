@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/model-selector | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -87,6 +88,7 @@ export function ModelSelector({
               "rounded-lg data-popup-open:bg-muted [&_svg]:text-muted-foreground",
               className
             )}
+            data-bcn="model-selector"
             data-slot="model-selector-trigger"
             size={size}
             variant={variant}
@@ -95,7 +97,11 @@ export function ModelSelector({
         }
       >
         {label ? (
-          <span className="text-muted-foreground" data-slot="model-selector-label">
+          <span
+            className="text-muted-foreground"
+            data-bcn="model-selector"
+            data-slot="model-selector-label"
+          >
             {label}
           </span>
         ) : null}
@@ -130,10 +136,16 @@ export function ModelSelector({
                     value={option.value}
                   >
                     {option.icon}
-                    <span className="flex min-w-0 flex-col" data-slot="menu-item-text">
+                    <span
+                      className="flex min-w-0 flex-col"
+                      data-bcn="model-selector"
+                      data-slot="menu-item-text"
+                    >
                       <span>{option.label}</span>
                       {option.description ? (
-                        <span data-slot="menu-item-description">{option.description}</span>
+                        <span data-bcn="model-selector" data-slot="menu-item-description">
+                          {option.description}
+                        </span>
                       ) : null}
                     </span>
                   </DropdownMenuRadioItem>

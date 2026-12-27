@@ -10,6 +10,10 @@ component: true
 
 <InstallTabs slug="form" addCmd="baseui-cn add form" />
 
+### For agents
+
+<ForAgents name="form" />
+
 ## Usage
 
 ```tsx
@@ -36,6 +40,33 @@ Build an entire Base UI form out of `Field` parts and keep validation, submissio
 
 <ComponentPreview name="field-form-built-with-field" />
 
+## When to use
+
+- For anything people fill in and submit.
+- When errors come back from a server and should show on the right field.
+
+## When not to use
+
+- For settings that save as they change. Use the controls on their own.
+
 ## Why Use This Wrapper
 
 This keeps the Base UI `Form` primitive on a project-local import path, gives the form a consistent layout shell, and makes dependent blocks like `login` and `signup` install everything they need through the registry.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` | In a text input, submits the form. |
+| `Tab` | Moves through the controls in the order they appear. |
+
+## Accessibility
+
+- When a submit fails validation, focus moves to the first invalid field.
+- Keep the submit button enabled. A disabled one doesn't tell people what is missing.
+
+## Notes for AI
+
+- Use `onFormSubmit` to get the values as an object. With plain `onSubmit` you have to call `preventDefault()` yourself.
+- Pass server errors through `errors={{ email: "Already in use" }}`. The keys match the `name` of each `Field`.
+- Add `type="submit"` to the submit button. [Button](/docs/components/button) defaults to `type="button"`.

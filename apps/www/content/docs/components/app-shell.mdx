@@ -12,6 +12,10 @@ component: true
 
 Running the install command adds `components/ui/app-shell.tsx`, which exports `AppShellBlock`, along with the [Sidebar](/docs/components/sidebar) and the components it uses.
 
+### For agents
+
+<ForAgents name="app-shell" />
+
 ## Usage
 
 ```tsx
@@ -24,11 +28,35 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
 The block is meant to be edited. Replace the `workspaces`, `mainNav`, `workspaceNav` and `user` data at the top of the file, and swap the `<a>` links for your router's `Link`.
 
+## When to use
+
+- To start an app with a sidebar, workspace menu, user menu and breadcrumbs.
+
+## When not to use
+
+- For a marketing or docs site. Use [Navigation Menu](/docs/components/navigation-menu).
+- When you only need the sidebar. Use [Sidebar](/docs/components/sidebar).
+
 ## Off-canvas
 
 <ComponentPreview name="app-shell-offcanvas-demo" />
 
 Pass `collapsible="offcanvas"` to slide the sidebar fully away instead of collapsing it to icons. On phones both variants open the sidebar in a Base UI Drawer, and the workspace and account menus open above it.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+B` / `Cmd+B` | Opens or closes the sidebar. Ignored while typing in a field. |
+| `Tab` | Moves through the sidebar, then the header and page. |
+| `Enter` or `Space` | Opens a nested group or a menu. |
+| `Escape` | Closes an open menu, or the sidebar drawer on phones. |
+
+## Accessibility
+
+- The current link has `aria-current="page"`.
+- Nested groups are buttons that report whether they are expanded.
+- Add a skip link before the shell, so keyboard users can jump past the sidebar.
 
 ## Props
 
@@ -49,3 +77,10 @@ Pass `collapsible="offcanvas"` to slide the sidebar fully away instead of collap
     Initial desktop state.
   </PropRow>
 </PropsTable>
+
+## Notes for AI
+
+- Replace the `workspaces`, `mainNav`, `workspaceNav` and `user` data at the top of the file with your own.
+- Swap the `<a>` links for your router's link. Until then, each click reloads the page.
+- Render it once in the root layout and pass pages as `children`.
+- Set `defaultActiveHref` from the current path, or the wrong item is marked after a reload.

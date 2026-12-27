@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/toast | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -51,6 +52,7 @@ function ToastViewport({
   const { position } = React.useContext(ToastContext)
   return (
     <ToastPrimitive.Viewport
+      data-bcn="toast"
       className={cn(
         "fixed w-[min(--spacing(96),calc(100vw-32px))] max-w-[calc(100vw-32px)] z-100 flex flex-col outline-none",
         viewportPositionStyles[position],
@@ -122,6 +124,7 @@ function ToastRoot({ toast, className, ...props }: ToastPrimitive.Root.Props) {
 
   return (
     <ToastPrimitive.Root
+      data-bcn="toast"
       toast={toast}
       className={cn(isTop ? topClasses : bottomClasses, className)}
       {...props}
@@ -135,6 +138,7 @@ function ToastContent({
 }: React.ComponentProps<typeof ToastPrimitive.Content>) {
   return (
     <ToastPrimitive.Content
+      data-bcn="toast"
       className={cn(
         "overflow-hidden transition-opacity duration-160 motion-reduce:transition-none",
         "data-[behind]:pointer-events-none data-[behind]:opacity-0",
@@ -149,6 +153,7 @@ function ToastContent({
 function ToastTitle({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Title>) {
   return (
     <ToastPrimitive.Title
+      data-bcn="toast"
       className={cn("text-sm/5 font-semibold wrap-anywhere", className)}
       {...props}
     />
@@ -161,6 +166,7 @@ function ToastDescription({
 }: React.ComponentProps<typeof ToastPrimitive.Description>) {
   return (
     <ToastPrimitive.Description
+      data-bcn="toast"
       className={cn("text-sm/5 wrap-anywhere text-muted-foreground", className)}
       {...props}
     />
@@ -170,6 +176,7 @@ function ToastDescription({
 function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Action>) {
   return (
     <ToastPrimitive.Action
+      data-bcn="toast"
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-[max(0px,calc(var(--radius)-4px))] outline-none transition-[background-color,color] duration-100 motion-reduce:transition-none focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] disabled:cursor-not-allowed disabled:text-muted-foreground [@media(hover:hover)]:enabled:hover:bg-muted [@media(hover:hover)]:enabled:hover:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11 min-h-8 border border-input bg-transparent px-3 py-1 text-sm/5 font-medium text-foreground",
         className
@@ -186,6 +193,7 @@ function ToastClose({
 }: React.ComponentProps<typeof ToastPrimitive.Close>) {
   return (
     <ToastPrimitive.Close
+      data-bcn="toast"
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-[max(0px,calc(var(--radius)-4px))] outline-none transition-[background-color,color] duration-100 motion-reduce:transition-none focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight] disabled:cursor-not-allowed disabled:text-muted-foreground [@media(hover:hover)]:enabled:hover:bg-muted [@media(hover:hover)]:enabled:hover:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11 absolute end-2 top-2 size-7 text-muted-foreground",
         className

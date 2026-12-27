@@ -2,7 +2,6 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { siteConfig } from "@/lib/site-config"
 import type { Metadata } from "next"
 
-export const dynamic = "force-dynamic"
 export const metadata: Metadata = { title: "LLM Usage" }
 
 export default function LLMsPage() {

@@ -2,7 +2,6 @@ import { CodeBlock } from "@/components/docs/code-block"
 import theme from "@/lib/__generated__/theme.json"
 import type { Metadata } from "next"
 
-export const dynamic = "force-dynamic"
 export const metadata: Metadata = { title: "Theming" }
 
 export default function ThemingPage() {

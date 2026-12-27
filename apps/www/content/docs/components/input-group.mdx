@@ -41,6 +41,10 @@ _No additional dependencies required._
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="input-group" />
+
 ## Usage
 
 ```tsx
@@ -62,6 +66,16 @@ import {
   <InputGroupInput placeholder="example.com" />
 </InputGroup>
 ```
+
+## When to use
+
+- To add a prefix, suffix, icon or button to a text field.
+- For a textarea with a row of actions.
+
+## When not to use
+
+- For a plain field. Use [Input](/docs/components/input) or [Textarea](/docs/components/textarea).
+- For a chat box. [Prompt Input](/docs/components/prompt-input) handles sending and attachments.
 
 ## Examples
 
@@ -89,6 +103,19 @@ Use `InputGroupTextarea` for multiline input.
 
 <ComponentPreview name="input-group-textarea" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the input and any buttons, in order. |
+| `Enter` | In the input, submits the form. |
+
+## Accessibility
+
+- The group doesn't name the input. Add a `FieldLabel`, or an `aria-label` on `InputGroupInput`.
+- A prefix such as "https://" isn't part of the input's name. Mention it in the label or description if it matters.
+- Icon buttons in an addon need an `aria-label`.
+
 ## API
 
 ### InputGroupAddon
@@ -96,3 +123,8 @@ Use `InputGroupTextarea` for multiline input.
 | Prop    | Type                                                             | Default          | Description                                                                                    |
 | ------- | ---------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------- |
 | `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Position of the addon relative to the input — inline (leading/trailing) or block (above/below) |
+
+## Notes for AI
+
+- Use `InputGroupInput` and `InputGroupTextarea` inside the group. `Input` and `Textarea` draw a second border.
+- Place addons with `align`, such as `"inline-start"` or `"inline-end"`. Don't position them by hand.

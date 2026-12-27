@@ -45,6 +45,33 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="scroll-area" />
+
+## When to use
+
+- When a fixed-height region needs a scrollbar that looks the same in every browser.
+- For long lists in panels, sidebars and popovers.
+
+## When not to use
+
+- For the page itself. Let the browser scroll it.
+- When the native scrollbar is fine. `overflow-auto` is lighter.
+- For thousands of rows. Use a virtualized list, such as the one in [Data Grid](/docs/components/data-grid).
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the scroll region when its content overflows. |
+| `Arrow keys`, `Page Up`, `Page Down`, `Home`, `End` | Scroll the region once it has focus. |
+
+## Accessibility
+
+- The region scrolls natively, so touch, wheel and keyboard scrolling keep working.
+- The scrollbars are for pointers only. Don't hide important content behind a scroll without a visible cut-off or a heading.
+
 ## API
 
 ### ScrollArea
@@ -53,3 +80,9 @@ npm install @base-ui/react
 | ----------------- | --------- | ------- | ----------------------------------------------------------------------------------- |
 | `scrollFade`      | `boolean` | `false` | Apply CSS mask fade edges to indicate scrollable overflow                           |
 | `scrollbarGutter` | `boolean` | `false` | Add padding on the overflow axis to prevent layout shift when the scrollbar appears |
+
+## Notes for AI
+
+- `ScrollArea` needs a height limit, such as `className="h-72"`. Without one it grows with its content and never scrolls.
+- The vertical scrollbar is built in. Add `<ScrollBar orientation="horizontal" />` for sideways scrolling.
+- Put padding on the content, not on `ScrollArea`, so the scrollbar stays at the edge.

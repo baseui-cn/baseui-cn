@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/switch | https://baseui-cn.com */
 "use client"
 
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
@@ -12,6 +13,7 @@ export function Switch({ className, ...props }: SwitchPrimitive.Root.Props): Rea
         "group/switch bg-input data-[checked]:bg-accent-foreground focus-visible:outline-ring",
         className
       )}
+      data-bcn="switch"
       data-slot="switch"
       {...props}
     >
@@ -19,6 +21,7 @@ export function Switch({ className, ...props }: SwitchPrimitive.Root.Props): Rea
         className={cn(
           "pointer-events-none size-4 rounded-full group-data-[checked]/switch:ms-4 bg-background group-data-[checked]/switch:bg-background"
         )}
+        data-bcn="switch"
         data-slot="switch-thumb"
       />
     </SwitchPrimitive.Root>

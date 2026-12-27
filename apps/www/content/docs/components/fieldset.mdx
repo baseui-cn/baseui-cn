@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="fieldset" />
+
 ## Usage
 
 ```tsx
@@ -57,6 +61,17 @@ import { Fieldset, FieldsetLegend } from "@/components/ui/fieldset"
   {/* related fields */}
 </Fieldset>
 ```
+
+## When to use
+
+- To group fields that answer one question, such as an address or a card.
+- To name a [Radio Group](/docs/components/radio-group) or [Checkbox Group](/docs/components/checkbox-group).
+- To disable a set of controls together with `disabled`.
+
+## When not to use
+
+- For a single control. Use [Field](/docs/components/field).
+- As a visual box around unrelated content. Use [Card](/docs/components/card) or [Frame](/docs/components/frame).
 
 ## Examples
 
@@ -78,6 +93,15 @@ Use `Fieldset` to group larger sets of related fields, such as an address or che
 
 <ComponentPreview name="fieldset-address" />
 
+## Keyboard
+
+Fieldset takes no focus. With `disabled`, every control inside is skipped by `Tab`.
+
+## Accessibility
+
+- `FieldsetLegend` names the group, and screen readers read it when focus enters.
+- Keep the legend short, because it can be repeated for each field.
+
 ## API
 
 ### Fieldset
@@ -98,3 +122,8 @@ Renders a native `<fieldset>` element via Base UI's `Fieldset.Root`.
 | `size`      | `"sm" \| "md" \| "lg"`  | `"md"`      | Controls font-size and vertical padding of the legend |
 | `className` | `string`                | —           | Additional classes merged onto the legend element     |
 | `children`  | `React.ReactNode`       | —           | Legend text or content                                |
+
+## Notes for AI
+
+- Render `FieldsetLegend` as the first child, and use it instead of a heading.
+- To label a radio group, write `<Fieldset render={<RadioGroup />}>` so the legend names the group itself.

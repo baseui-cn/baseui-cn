@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/badge | https://baseui-cn.com */
 import { mergeProps } from "@base-ui/react"
 import { useRender } from "@base-ui/react/use-render"
 

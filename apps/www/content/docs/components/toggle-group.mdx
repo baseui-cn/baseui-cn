@@ -45,6 +45,10 @@ npm install @base-ui/react class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="toggle-group" />
+
 ## Usage
 
 ```tsx
@@ -61,6 +65,17 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
   </ToggleGroupItem>
 </ToggleGroup>
 ```
+
+## When to use
+
+- For a small set of related options shown side by side, such as alignment or view mode.
+- With `multiple` when more than one can be on, such as bold and italic.
+
+## When not to use
+
+- For more than about five options. Use [Select](/docs/components/select).
+- For switching between panels of content. Use [Tabs](/docs/components/tabs).
+- For a labelled choice in a form. Use [Radio Group](/docs/components/radio-group).
 
 ## Examples
 
@@ -94,6 +109,20 @@ Combine icons and text directly inside each item for richer segmented controls.
 
 <ComponentPreview name="toggle-group-with-text" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus into the group, then out of it. The group is one stop. |
+| `Arrow keys` | Move between the items. Focus wraps at the ends. |
+| `Home` / `End` | Move to the first or last item. |
+| `Enter` or `Space` | Turns the focused item on or off. |
+
+## Accessibility
+
+- Give the group an `aria-label`, and every icon-only item its own.
+- Each item reports `aria-pressed`.
+
 ## API
 
 ### ToggleGroup
@@ -110,3 +139,9 @@ Combine icons and text directly inside each item for richer segmented controls.
 | --------- | --------------------------- | --------- | ------------------------------------------------------- |
 | `variant` | `"default" \| "outline"`    | inherited | Override the visual style from the parent `ToggleGroup` |
 | `size`    | `"sm" \| "default" \| "lg"` | inherited | Override the button size from the parent `ToggleGroup`  |
+
+## Notes for AI
+
+- `value`, `defaultValue` and `onValueChange` always use an array, even for a single choice: `defaultValue={["left"]}`.
+- Allow several with the `multiple` prop. There is no `type="single"` or `type="multiple"`.
+- Pressing the active item clears a single choice. If one must stay on, ignore the empty array in `onValueChange`.

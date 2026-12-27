@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-column-header | https://baseui-cn.com */
 "use client"
 
 import { type HTMLAttributes, memo, type ReactNode, useCallback, useMemo, useState } from "react"
@@ -296,7 +297,7 @@ function DataGridColumnHeaderInner<TData extends RowData, TValue>({
 
   if (hasControls) {
     return (
-      <div ref={headerRef} className="flex h-full min-w-0 items-center justify-between gap-1.5">
+      <div data-bcn="data-grid-column-header" ref={headerRef} className="flex h-full min-w-0 items-center justify-between gap-1.5">
         <div className="flex min-w-0 flex-1 items-center gap-1">
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -347,7 +348,7 @@ function DataGridColumnHeaderInner<TData extends RowData, TValue>({
 
   if (canSort || (props.tableLayout?.columnsResizable && canResize)) {
     return (
-      <div className="flex h-full items-center gap-1">
+      <div data-bcn="data-grid-column-header" className="flex h-full items-center gap-1">
         <Button
           variant="ghost"
           className={headerButtonClassName}
@@ -364,7 +365,7 @@ function DataGridColumnHeaderInner<TData extends RowData, TValue>({
   }
 
   return (
-    <div className="flex h-full w-full items-center justify-between gap-1">
+    <div data-bcn="data-grid-column-header" className="flex h-full w-full items-center justify-between gap-1">
       <div className={headerLabelClassName}>
         {icon && icon}
         {resolvedTitle}

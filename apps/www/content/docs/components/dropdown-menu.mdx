@@ -45,6 +45,10 @@ npm install @base-ui/react lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="dropdown-menu" />
+
 ## Usage
 
 ```tsx
@@ -79,6 +83,18 @@ import {
 </DropdownMenu>
 ```
 
+## When to use
+
+- For a list of actions behind a button, such as "More" on a row.
+- For view options that people check on and off.
+
+## When not to use
+
+- To pick a form value. Use [Select](/docs/components/select).
+- For site navigation. Use [Navigation Menu](/docs/components/navigation-menu).
+- For a form or free content. Use [Popover](/docs/components/popover).
+- For one or two actions. Show the buttons.
+
 ## Examples
 
 ### Basic
@@ -111,6 +127,23 @@ Nested menus with `DropdownMenuSub`.
 
 <ComponentPreview name="dropdown-menu-submenu" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter`, `Space` or `Arrow Down` | On the trigger, opens the menu on the first item. |
+| `Arrow Up` / `Arrow Down` | Moves through the items. Focus wraps at the ends. |
+| `Home` / `End` | Goes to the first or last item. |
+| Any letter | Jumps to the next item that starts with it. |
+| `Arrow Right` / `Arrow Left` | Opens or closes a submenu. |
+| `Enter` or `Space` | Runs the item. Checkbox and radio items keep the menu open. |
+| `Escape` | Closes the menu and returns focus to the trigger. |
+
+## Accessibility
+
+- An icon-only trigger needs an `aria-label`, such as "Actions for Invoice 1042".
+- `DropdownMenuShortcut` only shows the keys. Add the key handler yourself.
+
 ## API
 
 ### DropdownMenuContent
@@ -137,3 +170,11 @@ Items, checkboxes, radio items and submenu triggers share a content slot and a s
 ### DropdownMenuLabel / DropdownMenuSubTrigger / DropdownMenuCheckboxItem / DropdownMenuRadioItem
 
 Each of these accepts an `inset` (`boolean`) prop that adds left padding to align content with icon-bearing menu items.
+
+## Notes for AI
+
+- Handle clicks with `onClick` on `DropdownMenuItem`. There is no `onSelect`.
+- `DropdownMenuLabel` must be inside `DropdownMenuGroup`, or it throws an error.
+- For a link, write `<DropdownMenuItem render={<a href="/settings" />}>Settings</DropdownMenuItem>`.
+- To open a dialog from an item, set its state in `onClick` and render the [Dialog](/docs/components/dialog) outside the menu.
+- Use `variant="destructive"` for deleting.

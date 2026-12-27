@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-filter-menu | https://baseui-cn.com */
 "use client"
 
 import { useCallback, useId, useState } from "react"
@@ -83,7 +84,7 @@ export function DataGridActiveFilters() {
   }
 
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-2 border-b px-3 py-2 sm:px-4">
+    <div data-bcn="data-grid-filter-menu" className="flex min-w-0 flex-wrap items-center gap-2 border-b px-3 py-2 sm:px-4">
       <Button
         type="button"
         variant="outline"
@@ -140,6 +141,7 @@ function OperatorSelect<TOperator extends string>({
 }) {
   return (
     <Select
+      data-bcn="data-grid-filter-menu"
       value={value}
       onValueChange={(nextValue) => nextValue && onChange(nextValue as TOperator)}
     >
@@ -210,6 +212,7 @@ export function DataGridFilterMenu<TData extends RowData, TValue>({
 
   return (
     <Popover
+      data-bcn="data-grid-filter-menu"
       open={open}
       onOpenChange={(nextOpen) => {
         if (nextOpen) {

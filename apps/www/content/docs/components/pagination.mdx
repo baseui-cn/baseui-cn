@@ -43,6 +43,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="pagination" />
+
 ## Usage
 
 ```tsx
@@ -78,6 +82,16 @@ import {
 </Pagination>
 ```
 
+## When to use
+
+- For results split into pages that people may link to or come back to.
+
+## When not to use
+
+- For a feed people scroll. Load more on request instead.
+- Inside [Data Grid](/docs/components/data-grid). Use its `DataGridPagination`.
+- For steps in a form. Use Back and Next buttons.
+
 ## Examples
 
 ### Standard
@@ -98,6 +112,19 @@ A tighter pattern for drawers, dialogs, or dense toolbars where you only need th
 
 <ComponentPreview name="pagination-compact" />
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the page links. |
+| `Enter` | Goes to the page. |
+
+## Accessibility
+
+- It is a `nav` named "pagination". Pass another `aria-label` when a page has two.
+- `isActive` sets `aria-current="page"`.
+- The previous and next links are named "Go to previous page" and "Go to next page".
+
 ## API
 
 ### PaginationLink
@@ -106,3 +133,9 @@ A tighter pattern for drawers, dialogs, or dense toolbars where you only need th
 | ---------- | ------------ | -------- | -------------------------------------------------------------- |
 | `isActive` | `boolean`    | —        | Marks the link as the current page and applies outline styling |
 | `size`     | `ButtonSize` | `"icon"` | Size forwarded to the underlying `Button`                      |
+
+## Notes for AI
+
+- Give each link a real `href`, such as `?page=2`, so pages can be shared and opened in a new tab.
+- Use your router's link with `render={<Link href="?page=2" />}`.
+- On the first page, leave out Previous or set `aria-disabled="true"` on it. Links have no `disabled`.

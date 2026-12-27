@@ -18,6 +18,7 @@ export function DocsNavigation({ onNavigate }: { onNavigate?: () => void }) {
               <li key={item.name}>
                 <Link
                   href={item.href}
+                  prefetch
                   aria-current={pathname === item.href ? "page" : undefined}
                   onClick={onNavigate}
                 >

@@ -2,9 +2,6 @@ import { getDocsMarkdown, listDocsMarkdownSlugs } from "@/lib/docs-markdown"
 
 // Serves each component page as Markdown. Reached through the
 // /docs/components/:slug.md rewrite in next.config.mjs.
-export const dynamic = "force-static"
-export const dynamicParams = false
-
 export async function generateStaticParams() {
   return (await listDocsMarkdownSlugs()).map((slug) => ({ slug }))
 }

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/date-picker | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -172,6 +173,7 @@ const CalendarDay: CustomComponents["Day"] = ({ className, ...props }) => {
     modifiers.selected || modifiers.range_start || modifiers.range_middle || modifiers.range_end
   return (
     <DefaultDay
+      data-bcn="date-picker"
       {...props}
       className={cn(
         className,
@@ -215,7 +217,7 @@ const CalendarDayButton: CustomComponents["DayButton"] = ({ className, ...props 
     state = "hover:bg-muted hover:text-foreground"
   }
 
-  return <DefaultDayButton {...props} className={cn(className, state)} />
+  return <DefaultDayButton data-bcn="date-picker" {...props} className={cn(className, state)} />
 }
 
 type PickerView = "days" | "months" | "years"
@@ -635,12 +637,26 @@ function useControllableOpen(
 
 const Chevron: CustomComponents["Chevron"] = ({ orientation, ...props }) => {
   if (orientation === "left") {
-    return <ChevronLeftIcon className={cn("size-4", props.className)} {...props} />
+    return (
+      <ChevronLeftIcon
+        data-bcn="date-picker"
+        className={cn("size-4", props.className)}
+        {...props}
+      />
+    )
   }
   if (orientation === "right") {
-    return <ChevronRightIcon className={cn("size-4", props.className)} {...props} />
+    return (
+      <ChevronRightIcon
+        data-bcn="date-picker"
+        className={cn("size-4", props.className)}
+        {...props}
+      />
+    )
   }
-  return <ChevronDownIcon className={cn("size-4", props.className)} {...props} />
+  return (
+    <ChevronDownIcon data-bcn="date-picker" className={cn("size-4", props.className)} {...props} />
+  )
 }
 
 type GridNavigationOptions = {
@@ -706,6 +722,7 @@ type CaptionToggleProps = {
 function CaptionToggle({ label, expanded, onClick, ariaLabel }: CaptionToggleProps) {
   return (
     <Button
+      data-bcn="date-picker"
       type="button"
       variant="ghost"
       size="sm"
@@ -748,7 +765,10 @@ function PickerHeader({
   nextDisabled,
 }: PickerHeaderProps) {
   return (
-    <div className="rdp-picker_header mb-(--rdp-header-gap) flex h-(--rdp-nav-h) items-center justify-between gap-2">
+    <div
+      data-bcn="date-picker"
+      className="rdp-picker_header mb-(--rdp-header-gap) flex h-(--rdp-nav-h) items-center justify-between gap-2"
+    >
       <CaptionToggle label={label} expanded={expanded} onClick={onClick} ariaLabel={ariaLabel} />
       {showNav ? (
         <div
@@ -807,6 +827,7 @@ function YearGrid({ years, selectedYear, currentYear, onSelect, onEscape }: Year
 
   return (
     <div
+      data-bcn="date-picker"
       ref={gridRef}
       className="rdp-year_grid relative grid size-full auto-rows-(--rdp-grid-btn-h) grid-cols-3 content-start gap-x-(--rdp-grid-col-gap) gap-y-(--rdp-grid-row-gap) overflow-y-auto overscroll-contain px-1 pt-1 pb-2 [scrollbar-color:var(--muted-foreground)_transparent] [scrollbar-gutter:stable] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-[color-mix(in_oklab,var(--muted-foreground)_70%,transparent)] [&::-webkit-scrollbar-thumb]:bg-clip-padding [&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground [&::-webkit-scrollbar-track]:bg-transparent"
       role="listbox"
@@ -883,6 +904,7 @@ function MonthGrid({
 
   return (
     <div
+      data-bcn="date-picker"
       ref={gridRef}
       className="rdp-month_picker_grid grid size-full auto-rows-(--rdp-grid-btn-h) grid-cols-3 content-center gap-x-(--rdp-grid-col-gap) gap-y-(--rdp-grid-row-gap) p-1"
       role="listbox"
@@ -971,6 +993,7 @@ const CalendarMonth: CustomComponents["Month"] = ({
   if (view === "days") {
     return (
       <div
+        data-bcn="date-picker"
         {...props}
         className={cn(className, context.numberOfMonths > 1 && rangePanelClassName)}
         data-rdp-panel={displayIndex}
@@ -1001,6 +1024,7 @@ const CalendarMonth: CustomComponents["Month"] = ({
 
   return (
     <div
+      data-bcn="date-picker"
       {...props}
       className={cn(
         className,
@@ -1078,14 +1102,14 @@ const CalendarMonthCaption: CustomComponents["MonthCaption"] = ({
 
   if (!context.enableYearMonthPicker) {
     return (
-      <div {...props} className={className}>
+      <div data-bcn="date-picker" {...props} className={className}>
         {children}
       </div>
     )
   }
 
   return (
-    <div {...props} className={className}>
+    <div data-bcn="date-picker" {...props} className={className}>
       <CaptionToggle
         label={format(calendarMonth.date, "MMMM yyyy")}
         expanded={false}
@@ -1387,6 +1411,7 @@ export function DatePicker({
 
   return (
     <CalendarSurface
+      data-bcn="date-picker"
       {...props}
       mode={mode}
       selection={value}
@@ -1412,6 +1437,7 @@ export function DatePickerPresets({
 }: DatePickerPresetsProps) {
   return (
     <div
+      data-bcn="date-picker"
       className={cn(
         "rdp-presets flex flex-[0_0_9.5rem] flex-col gap-0.5 border-e border-border bg-muted p-2 max-[42rem]:w-full max-[42rem]:max-w-[calc(100vw-1rem)] max-[42rem]:flex-none max-[42rem]:flex-row max-[42rem]:overflow-x-auto max-[42rem]:border-e-0 max-[42rem]:border-b",
         className
@@ -1451,7 +1477,10 @@ function DateRangePickerFooter({
   onApply: () => void
 }) {
   return (
-    <div className="rdp-picker_footer flex flex-none items-center justify-between gap-3 border-t border-border bg-popover p-3">
+    <div
+      data-bcn="date-picker"
+      className="rdp-picker_footer flex flex-none items-center justify-between gap-3 border-t border-border bg-popover p-3"
+    >
       <Button
         type="button"
         variant="ghost"
@@ -1503,6 +1532,7 @@ export function DateRangePicker({
 
   return (
     <div
+      data-bcn="date-picker"
       className="rdp-range_picker rdp-range-picker flex w-fit max-w-full items-stretch overflow-hidden rounded-(--radius,0.5rem) bg-popover text-popover-foreground data-[framed=true]:not-in-[.rdp-popover]:border data-[framed=true]:not-in-[.rdp-popover]:border-border data-[framed=true]:not-in-[.rdp-popover]:shadow-sm in-[.rdp-popover]:rounded-[inherit] max-[42rem]:data-[with-presets=true]:flex-col"
       data-framed={showPresets || showFooter || undefined}
       data-with-presets={showPresets || undefined}
@@ -1564,6 +1594,7 @@ function DatePickerTrigger({
 
   return (
     <div
+      data-bcn="date-picker"
       className="rdp-input_control group/rdp-input relative flex w-full min-w-0"
       data-size={size}
       data-disabled={disabled || undefined}
@@ -1630,10 +1661,15 @@ function PickerInputContainer({
   className?: string
   children: React.ReactNode
 }) {
-  if (!label) return <div className={cn("rdp-input w-full max-w-96", className)}>{children}</div>
+  if (!label)
+    return (
+      <div data-bcn="date-picker" className={cn("rdp-input w-full max-w-96", className)}>
+        {children}
+      </div>
+    )
 
   return (
-    <Field className={cn("rdp-input w-full max-w-96", className)}>
+    <Field data-bcn="date-picker" className={cn("rdp-input w-full max-w-96", className)}>
       <FieldLabel htmlFor={controlId}>{label}</FieldLabel>
       {children}
     </Field>
@@ -1671,7 +1707,12 @@ export function DatePickerInput({
     : `Choose ${label || "date"}`
 
   return (
-    <PickerInputContainer label={label} controlId={controlId} className={className}>
+    <PickerInputContainer
+      data-bcn="date-picker"
+      label={label}
+      controlId={controlId}
+      className={className}
+    >
       <Popover open={open} onOpenChange={(nextOpen) => setOpen(nextOpen)}>
         <DatePickerTrigger
           controlId={controlId}
@@ -1781,7 +1822,12 @@ export function DateRangePickerInput({
   }
 
   return (
-    <PickerInputContainer label={label} controlId={controlId} className={className}>
+    <PickerInputContainer
+      data-bcn="date-picker"
+      label={label}
+      controlId={controlId}
+      className={className}
+    >
       <Popover open={open} onOpenChange={(nextOpen) => handleOpenChange(nextOpen)}>
         <DatePickerTrigger
           controlId={controlId}

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/label | https://baseui-cn.com */
 "use client"
 
 import { mergeProps } from "@base-ui/react/merge-props"
@@ -15,6 +16,7 @@ export function Label({
       "inline-flex items-center gap-[calc(6*var(--component-unit,.0625rem))] font-medium text-[length:calc(14*var(--component-unit,.0625rem))] leading-[calc(20*var(--component-unit,.0625rem))] text-foreground",
       className
     ),
+    "data-bcn": "label",
     "data-slot": "label",
   }
 

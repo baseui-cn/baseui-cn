@@ -12,6 +12,10 @@ links:
 
 <InstallTabs slug="reasoning" addCmd="baseui-cn add reasoning" manualDeps="npm install @base-ui/react lucide-react" />
 
+### For agents
+
+<ForAgents name="reasoning" />
+
 ## Usage
 
 ```tsx
@@ -29,6 +33,16 @@ While `isStreaming` is true the trigger reads "Thinking..." and the panel stays 
 
 Use `getLabel` on `ReasoningTrigger` to change or translate the text.
 
+## When to use
+
+- To show what a model was thinking, without pushing the answer down.
+
+## When not to use
+
+- For steps such as searches and commands. Use [Trace](/docs/components/trace).
+- For one tool call with input and output. Use [Tool](/docs/components/tool).
+- When the model returns no reasoning. Leave it out.
+
 ## With the AI SDK
 
 ```tsx
@@ -41,3 +55,22 @@ Use `getLabel` on `ReasoningTrigger` to change or translate the text.
   ) : null
 )}
 ```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the trigger. |
+| `Enter` or `Space` | Opens or closes the panel. |
+
+## Accessibility
+
+- The trigger is a button that reports whether it is expanded.
+- The pulse stops when the reader asks for reduced motion.
+- Once someone opens or closes it, it stops toggling by itself.
+
+## Notes for AI
+
+- Set `isStreaming` only while reasoning is arriving, not for the whole reply. It opens and closes the panel and measures the time.
+- Pass `duration` in seconds for saved chats, because the time can't be measured again.
+- Change or translate the text with `getLabel` on `ReasoningTrigger`.

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-filter-server | https://baseui-cn.com */
 import type { ColumnFiltersState, PaginationState, SortingState } from "@tanstack/react-table"
 import { isColumnFilterState } from "./data-grid-filter-client"
 import type { ColumnFilterState } from "@/types/data-grid-filter"

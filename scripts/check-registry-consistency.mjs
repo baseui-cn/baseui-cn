@@ -31,6 +31,18 @@ for (const [name, meta] of Object.entries(componentMeta)) {
       )
     }
   }
+  // Every shared component a file imports must be installed with it.
+  const shipped = new Set(
+    entry.files.map((file) => path.basename(file.path).replace(/\.tsx?$/, ""))
+  )
+  for (const file of entry.files) {
+    for (const [, ui] of file.content.matchAll(/from "@\/components\/ui\/([\w-]+)"/g)) {
+      assert.ok(
+        shipped.has(ui) || entry.registryDependencies.includes(ui),
+        `${name}: ${file.path} imports ${ui}, which is not a registry dependency`
+      )
+    }
+  }
   for (const file of meta.files) {
     const source = path.join(
       /^(apps|packages|scripts)\//.test(file.sourcePath) ? REPO_ROOT : UI_DIR,

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/frame | https://baseui-cn.com */
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -9,6 +10,7 @@ export function Frame({ className, ...props }: React.ComponentProps<"div">): Rea
 
         className
       )}
+      data-bcn="frame"
       data-slot="frame"
       {...props}
     />
@@ -25,6 +27,7 @@ export function FramePanel({
         "relative box-border rounded-[max(0px,calc(var(--radius)+2px))] border border-border bg-card p-4 text-foreground shadow-[0_1px_2px_rgb(17_24_39/0.04)] dark:shadow-none",
         className
       )}
+      data-bcn="frame"
       data-slot="frame-panel"
       {...props}
     />
@@ -38,6 +41,7 @@ export function FrameHeader({
   return (
     <header
       className={cn("flex flex-col px-5 py-4", className)}
+      data-bcn="frame"
       data-slot="frame-panel-header"
       {...props}
     />
@@ -51,6 +55,7 @@ export function FrameTitle({
   return (
     <div
       className={cn("text-sm/5 font-semibold", className)}
+      data-bcn="frame"
       data-slot="frame-panel-title"
       {...props}
     />
@@ -64,6 +69,7 @@ export function FrameDescription({
   return (
     <div
       className={cn("text-sm/5 text-muted-foreground", className)}
+      data-bcn="frame"
       data-slot="frame-panel-description"
       {...props}
     />
@@ -74,5 +80,12 @@ export function FrameFooter({
   className,
   ...props
 }: React.ComponentProps<"footer">): React.ReactElement {
-  return <footer className={cn("px-5 py-4", className)} data-slot="frame-panel-footer" {...props} />
+  return (
+    <footer
+      className={cn("px-5 py-4", className)}
+      data-bcn="frame"
+      data-slot="frame-panel-footer"
+      {...props}
+    />
+  )
 }

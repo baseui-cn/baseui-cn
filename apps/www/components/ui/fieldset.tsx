@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/fieldset | https://baseui-cn.com */
 "use client"
 
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
@@ -34,6 +35,7 @@ export function Fieldset({
   return (
     <FieldsetPrimitive.Root
       className={cn("m-0 flex w-full min-w-0 flex-col gap-4 border-0 p-0", className)}
+      data-bcn="fieldset"
       data-slot="fieldset"
       {...props}
     />
@@ -49,6 +51,7 @@ export function FieldsetLegend({
   return (
     <FieldsetPrimitive.Legend
       className={cn(fieldsetLegendVariants({ variant, size }), className)}
+      data-bcn="fieldset"
       data-slot="fieldset-legend"
       {...props}
     />

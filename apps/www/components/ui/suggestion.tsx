@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/suggestion | https://baseui-cn.com */
 "use client"
 
 import type * as React from "react"
@@ -11,6 +12,7 @@ export function Suggestions({ className, ...props }: React.ComponentProps<"div">
         "flex w-full gap-2 overflow-x-auto overscroll-x-contain [scrollbar-width:none] data-[wrap]:flex-wrap [&::-webkit-scrollbar]:hidden",
         className
       )}
+      data-bcn="suggestion"
       data-slot="suggestions"
       role="group"
       {...props}
@@ -37,6 +39,7 @@ export function Suggestion({
   return (
     <Button
       className={cn("rounded-full font-normal", className)}
+      data-bcn="suggestion"
       data-slot="suggestion"
       onClick={(event) => {
         onClick?.(event)

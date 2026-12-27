@@ -43,6 +43,10 @@ npm install class-variance-authority
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="empty-state" />
+
 ## Usage
 
 ```tsx
@@ -56,6 +60,16 @@ import { Button } from "@/components/ui/button"
 />
 ```
 
+## When to use
+
+- When a list, search or page has nothing to show.
+- To point to the first action, such as "Create project".
+
+## When not to use
+
+- While data is loading. Use [Skeleton](/docs/components/skeleton).
+- For an error. Use [Alert](/docs/components/alert) with a way to retry.
+
 ## Examples
 
 ### With outline border
@@ -63,6 +77,15 @@ import { Button } from "@/components/ui/button"
 Use `className="border border-dashed"` for a dashed container style.
 
 <ComponentPreview name="empty-state-outline" />
+
+## Keyboard
+
+The block takes no focus. A button in `action` is reached with `Tab`.
+
+## Accessibility
+
+- The icon is decoration. The title and description have to make sense without it.
+- When a search returns nothing, announce it with a `role="status"` around the block.
 
 ## API
 
@@ -78,3 +101,9 @@ The registry block lives in `components/ui/blocks.tsx`. The local composable Emp
 | `action`      | `ReactNode`            | —        | Compose approved Button actions. |
 | `size`        | `"sm" \| "md" \| "lg"` | `"md"`   | Content spacing and type size.   |
 | `className`   | `string`               | —        | Container customization.         |
+
+## Notes for AI
+
+- Say why it is empty and what to do next. "No results" alone doesn't help.
+- Give one main action, and use `size="sm"` inside cards and panels.
+- The props are `icon`, `title`, `description`, `action` and `size`. `title` and `description` are strings.

@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/use-editable-data-grid | https://baseui-cn.com */
 "use client"
 
 import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react"

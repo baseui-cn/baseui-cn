@@ -27,6 +27,8 @@ jobs:
           node-version: "22"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Component files carry the watermark
+        run: pnpm run watermark:check
       - name: Build registry, previews, docs markdown and llms.txt
         run: pnpm run build:all
       - name: Generated files are committed

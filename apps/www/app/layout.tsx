@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "@/styles/globals.css"
-import { Analytics } from "@vercel/analytics/react"
 import { ThemeProvider } from "@/components/theme"
+import { SiteAnalytics } from "@/components/shared/site-analytics"
 import { SiteColorProvider, siteColorBootScript } from "@/components/shared/site-color"
 import { ToastProvider } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -10,7 +10,6 @@ import { siteConfig } from "@/lib/site-config"
 
 const inter = Inter({ subsets: ["latin"] })
 
-export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -82,7 +81,7 @@ export default function RootLayout({
             </ToastProvider>
           </SiteColorProvider>
         </ThemeProvider>
-        {isProduction && <Analytics />}
+        {isProduction && <SiteAnalytics />}
       </body>
     </html>
   )

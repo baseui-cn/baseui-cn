@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/button | https://baseui-cn.com */
 "use client"
 
 import { mergeProps } from "@base-ui/react/merge-props"
@@ -104,6 +105,7 @@ export function Button({
         {loading && (
           <Spinner
             className="loading-spinner pointer-events-none absolute text-muted-foreground"
+            data-bcn="button"
             data-slot="button-loading-indicator"
           />
         )}
@@ -120,6 +122,7 @@ export function Button({
       }
       onClick?.(event)
     },
+    "data-bcn": "button",
     "data-slot": "button",
     "data-size": size ?? "default",
     disabled: isDisabled,

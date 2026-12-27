@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/code-block | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -63,6 +64,7 @@ export function CodeBlock({
         className
       )}
       data-language={language}
+      data-bcn="code-block"
       data-slot="code-block"
       {...props}
     >
@@ -75,7 +77,7 @@ export function CodeBlock({
             </>
           ) : null}
           {language ? (
-            <span className={cn("font-mono", filename && "ms-1 opacity-70")}>{language}</span>
+            <span className={cn("font-mono", filename && "ms-1")}>{language}</span>
           ) : null}
           <span className="ms-auto flex items-center gap-1">
             {actions}
@@ -95,6 +97,7 @@ export function CodeBlock({
       ) : null}
       <pre
         className="overflow-x-auto py-3 font-mono text-[0.8125rem]/5.5"
+        data-bcn="code-block"
         data-slot="code-block-pre"
         tabIndex={0}
       >
@@ -123,7 +126,7 @@ export function CodeBlock({
                   {showLineNumbers ? (
                     <span
                       aria-hidden
-                      className="me-4 inline-block w-6 shrink-0 text-end text-muted-foreground/70 select-none"
+                      className="me-4 inline-block w-6 shrink-0 text-end text-muted-foreground select-none"
                     >
                       {index + 1}
                     </span>

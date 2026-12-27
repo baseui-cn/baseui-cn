@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-column-filter | https://baseui-cn.com */
 "use client"
 
 import { useMemo, useState } from "react"
@@ -39,7 +40,7 @@ function DataGridColumnFilter<TData extends RowData, TValue>({
   }, [options, searchQuery])
 
   return (
-    <Popover>
+    <Popover data-bcn="data-grid-column-filter">
       <PopoverTrigger render={<Button variant="outline" size="sm" />}>
         <CirclePlusIcon className="size-4" />
         {title}

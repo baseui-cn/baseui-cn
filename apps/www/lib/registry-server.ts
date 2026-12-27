@@ -1,6 +1,7 @@
 import { readFile } from "fs/promises"
 import { join } from "path"
 import { existsSync } from "fs"
+import { cacheLife } from "next/cache"
 
 const REGISTRY_DIR = join(process.cwd(), "../../packages/registry/registry")
 
@@ -10,6 +11,9 @@ export async function getRegistryFileContent(name: string): Promise<{
   filePath: string
   exportName?: string
 } | null> {
+  "use cache"
+  cacheLife("max")
+
   const filePath = join(REGISTRY_DIR, `${name}.json`)
   if (!existsSync(filePath)) return null
   try {

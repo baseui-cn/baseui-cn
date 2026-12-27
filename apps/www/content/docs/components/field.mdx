@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="field" />
+
 ## Usage
 
 ```tsx
@@ -64,6 +68,15 @@ import {
   <FieldDescription>We'll never share your email.</FieldDescription>
 </Field>
 ```
+
+## When to use
+
+- Around every form control that has a label, a description or validation.
+
+## When not to use
+
+- For a control with only a label outside a form. [Label](/docs/components/label) is enough.
+- To group several fields under one title. Use [Fieldset](/docs/components/fieldset).
 
 ## System specimen
 
@@ -106,6 +119,18 @@ Use the `render` prop on `FieldControl` to render a `<textarea>` instead of an `
 Build an entire Base UI form out of `Field` parts and keep validation, submission state, and help text consistent.
 
 <ComponentPreview name="field-form-built-with-field" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves to the control. The label, description and error take no focus. |
+| `Enter` | In a text control, submits the form and runs validation. |
+
+## Accessibility
+
+- `Field` links the label, description and error to the control, so all three are announced with it. You don't need ids.
+- Write errors that say how to fix the problem, such as "Enter an email with an @".
 
 ## API
 
@@ -151,3 +176,10 @@ Render prop component for custom validity UI. Passes validity state to its child
   {(state) => <div>{state.validity.valid ? "Valid" : "Invalid"}</div>}
 </FieldValidity>
 ```
+
+## Notes for AI
+
+- Set `name` on `Field`, not only on the control. It is the key in the submitted values.
+- `FieldControl` is an input. For another control, put [Select](/docs/components/select), [Checkbox](/docs/components/checkbox) or [Switch](/docs/components/switch) inside `Field` directly.
+- `<FieldError />` with no children shows the current message. Use `match="valueMissing"` to write your own for one case.
+- Base UI validates. Don't add React Hook Form unless the project already uses it.

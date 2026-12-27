@@ -45,6 +45,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="collapsible" />
+
 ## Usage
 
 ```tsx
@@ -63,6 +67,16 @@ import {
 ```
 
 > **Note:** Use Accordion for multiple collapsible panels with shared state. Collapsible is for a single standalone section.
+
+## When to use
+
+- To show or hide one section, such as advanced settings.
+
+## When not to use
+
+- For several sections in a list. Use [Accordion](/docs/components/accordion).
+- For content that floats over the page. Use [Popover](/docs/components/popover).
+- To hide something most people need. Show it.
 
 ## Examples
 
@@ -83,3 +97,22 @@ Control open state externally.
 Pair it with [`frame`](/docs/components/frame) and [`button`](/docs/components/button) for settings sections, side panels, or inspector-style layouts.
 
 <ComponentPreview name="collapsible-compact-frame" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the trigger. Hidden content is skipped. |
+| `Enter` or `Space` | Opens or closes the panel. |
+
+## Accessibility
+
+- The trigger reports whether it is expanded and points to the panel.
+- Keep the trigger text the same when it opens. The state is announced separately.
+
+## Notes for AI
+
+- Use `open`, `defaultOpen` and `onOpenChange`.
+- `CollapsibleContent` and `CollapsiblePanel` are the same component.
+- Closed content is removed from the page. Set `keepMounted` on the panel to keep form values or let find in page reach it.
+- To animate the height yourself, use `var(--collapsible-panel-height)`.

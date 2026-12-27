@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/data-grid-filter-client | https://baseui-cn.com */
 import type { FilterFn, RowData } from "@tanstack/react-table"
 import type {
   ColumnFilterState,

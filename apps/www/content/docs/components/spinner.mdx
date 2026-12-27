@@ -43,6 +43,10 @@ npm install lucide-react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="spinner" />
+
 ## Usage
 
 ```tsx
@@ -52,6 +56,17 @@ import { Spinner } from "@/components/ui/spinner"
 ```tsx
 <Spinner />
 ```
+
+## When to use
+
+- For a short wait with no known length, in a small space.
+- Inside a control or next to a line of text that says what is happening.
+
+## When not to use
+
+- For loading a whole page or list. [Skeleton](/docs/components/skeleton) shows what is coming.
+- When you know how far along it is. Use [Progress](/docs/components/progress).
+- Inside [Button](/docs/components/button). Use its `loading` prop.
 
 ## Examples
 
@@ -66,3 +81,18 @@ Adjust the spinner size with Tailwind classes.
 Show a spinner inside a button during loading state.
 
 <ComponentPreview name="spinner-with-button" />
+
+## Keyboard
+
+Spinner is not interactive.
+
+## Accessibility
+
+- It has `role="status"` and is announced as "Loading". Pass `aria-label` to say what is loading.
+- When text beside it already says it, add `aria-hidden="true"` to avoid hearing it twice.
+- It stops spinning when the reader asks for reduced motion.
+
+## Notes for AI
+
+- Size it with a class such as `className="size-5"`. There is no `size` prop.
+- It takes the current text color. Set `text-muted-foreground` on it or on its parent.

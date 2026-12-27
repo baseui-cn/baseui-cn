@@ -43,6 +43,10 @@ npm install @base-ui/react
 
 </CodeTabs>
 
+### For agents
+
+<ForAgents name="alert-dialog" />
+
 ## Usage
 
 ```tsx
@@ -77,6 +81,17 @@ import {
 
 > **Note:** AlertDialog cannot be dismissed by clicking the backdrop. Use for destructive or irreversible actions only. Use Dialog for non-critical interactions.
 
+## When to use
+
+- To confirm something that can't be undone, such as deleting a project.
+- When people must choose before they go on.
+
+## When not to use
+
+- For information with only an OK button. Use [Toast](/docs/components/toast) or [Alert](/docs/components/alert).
+- For forms. Use [Dialog](/docs/components/dialog).
+- For actions that can be undone. Do them, and offer Undo in a [Toast](/docs/components/toast).
+
 ## Examples
 
 ### Basic
@@ -90,6 +105,20 @@ A standard confirmation dialog.
 A destructive confirmation with a warning tone.
 
 <ComponentPreview name="alert-dialog-destructive" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Enter` or `Space` | On the trigger, opens the dialog. Focus goes to the first button, usually Cancel. |
+| `Tab` / `Shift+Tab` | Cycles through the buttons. |
+| `Escape` | Closes it without acting and returns focus to the trigger. |
+
+## Accessibility
+
+- It has `role="alertdialog"`, so the title and description are read when it opens. Include both.
+- A click outside does not close it.
+- Name the action on the button, such as "Delete project". "OK" and "Yes" don't say what will happen.
 
 ## API
 
@@ -107,3 +136,10 @@ Renders a `Button`. All `Button` props are accepted.
 | --------- | ------------------------------------------------------------------------------------------ | ----------- | -------------------- |
 | `variant` | `"default" \| "destructive" \| "ghost" \| "link" \| "outline" \| "secondary" \| "warning"` | `"outline"` | Visual style variant |
 | `size`    | `"xs" \| "sm" \| "default" \| "md" \| "lg" \| "xl" \| "icon"`                              | `"default"` | Button size          |
+
+## Notes for AI
+
+- Put `AlertDialogCancel` before `AlertDialogAction`, so the safe choice gets focus first.
+- Set `variant="destructive"` on the action that deletes.
+- For an async action, show `loading` on the button and close when it succeeds.
+- `AlertDialogAction` runs `onClick` but doesn't close the dialog. Close it in the handler by setting `open` to `false`.

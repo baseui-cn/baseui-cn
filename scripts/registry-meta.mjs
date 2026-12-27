@@ -30,7 +30,7 @@ export const SECTION_ORDER = [
 ]
 
 const COMPONENT_BADGE = "New"
-const BASE_UI_VERSION = "1.9.0"
+const BASE_UI_VERSION = "1.10.0"
 
 function slugToLabel(name) {
   return name.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
@@ -149,6 +149,14 @@ export const componentMeta = {
     description: "An animated loading spinner indicator.",
     tags: ["display", "feedback"],
     deps: ["lucide-react"],
+    registryDeps: ["utils"],
+  }),
+  kbd: defineEntry("kbd", {
+    section: "Display",
+    label: "Kbd",
+    description: "Displays a keyboard key or shortcut.",
+    tags: ["display", "primitive"],
+    badge: COMPONENT_BADGE,
     registryDeps: ["utils"],
   }),
   progress: defineEntry("progress", {
@@ -322,6 +330,24 @@ export const componentMeta = {
     deps: ["@base-ui/react", "class-variance-authority"],
     registryDeps: ["utils"],
   }),
+  listbox: defineEntry("listbox", {
+    section: "Form",
+    description: "An always-visible list of options for single or multiple selection.",
+    tags: ["form", "primitive", "interactive"],
+    badge: "Preview",
+    baseUIPrimitive: "Listbox",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils"],
+  }),
+  "password-field": defineEntry("password-field", {
+    section: "Form",
+    description: "A password input with a built-in show and hide toggle.",
+    tags: ["form", "primitive", "interactive"],
+    badge: "Preview",
+    baseUIPrimitive: "PasswordField",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils"],
+  }),
   "date-picker": defineEntry("date-picker", {
     section: "Form",
     description:
@@ -427,6 +453,16 @@ export const componentMeta = {
     deps: ["@base-ui/react", "lucide-react"],
     registryDeps: ["utils"],
   }),
+  "context-menu": defineEntry("context-menu", {
+    section: "Overlays",
+    description:
+      "Displays a menu at the pointer when the user right clicks or long presses an area.",
+    tags: ["overlay", "interactive"],
+    badge: COMPONENT_BADGE,
+    baseUIPrimitive: "ContextMenu",
+    deps: ["@base-ui/react", "lucide-react"],
+    registryDeps: ["utils", "dropdown-menu"],
+  }),
   toast: defineEntry("toast", {
     section: "Overlays",
     description: "A succinct message that is displayed temporarily.",
@@ -526,6 +562,7 @@ export const componentMeta = {
       "dropdown-menu",
       "field",
       "input",
+      "input-group",
       "label",
       "number-field",
       "popover",
@@ -762,15 +799,24 @@ export const componentMeta = {
     deps: ["@base-ui/react", "lucide-react"],
     registryDeps: ["utils", "button"],
   }),
+  markdown: defineEntry("markdown", {
+    section: "AI",
+    description:
+      "Renders Markdown from a model as it streams, with code blocks, tables, task lists and safe links.",
+    tags: ["ai", "chat", "display"],
+    badge: COMPONENT_BADGE,
+    deps: ["@base-ui/react", "lucide-react", "marked", "remend"],
+    registryDeps: ["utils", "code-block"],
+  }),
   tool: defineEntry("tool", {
     section: "AI",
     description:
-      "A collapsible card for an agent tool call with its status, parameters, result or error.",
+      "A collapsible card for an agent tool call with its status, parameters, approval, result or error.",
     tags: ["ai", "chat", "disclosure"],
     badge: COMPONENT_BADGE,
-    baseUIPrimitive: "Collapsible",
+    baseUIPrimitive: "Collapsible, Button",
     deps: ["@base-ui/react", "lucide-react"],
-    registryDeps: ["utils", "spinner"],
+    registryDeps: ["utils", "button", "spinner"],
   }),
 
   // Blocks
@@ -789,7 +835,7 @@ export const componentMeta = {
     type: "block",
     label: "AI Chat",
     description:
-      "A complete chat with streaming replies, reasoning, agent steps, generated code, tool calls, questions and a model picker.",
+      "A complete chat with streaming replies, reasoning, agent steps, generated code, tool approvals, questions and a model picker.",
     tags: ["block", "ai", "chat"],
     badge: COMPONENT_BADGE,
     deps: ["@base-ui/react", "lucide-react", "ai", "@ai-sdk/react"],
@@ -807,6 +853,7 @@ export const componentMeta = {
       "tool",
       "trace",
       "code-block",
+      "markdown",
     ],
   }),
   "app-shell": defineEntry("app-shell", {

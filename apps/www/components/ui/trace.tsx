@@ -1,3 +1,4 @@
+/*! @license MIT | baseui-cn/trace | https://baseui-cn.com */
 "use client"
 
 import * as React from "react"
@@ -12,7 +13,7 @@ import {
 import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
 
-/** `done` is the default. `running` shows a spinner and a pulsing title. */
+/** `done` is the default. `running` shows a spinner, or pulses a custom icon. */
 export type TraceStatus = "done" | "running" | "error" | "pending"
 
 /**
@@ -24,6 +25,7 @@ export function Trace({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
       className={cn("flex w-full min-w-0 flex-col gap-1 text-sm/6", className)}
+      data-bcn="trace"
       data-slot="trace"
       {...props}
     />
@@ -81,8 +83,11 @@ export function TraceStep({
         aria-hidden
         className={cn(
           "flex size-5 shrink-0 items-center justify-center [&_svg]:size-4",
-          status === "error" ? "text-destructive" : "text-muted-foreground"
+          status === "error" ? "text-destructive" : "text-muted-foreground",
+          // Pulse the icon, not the title: fading text drops below 4.5:1 contrast.
+          status === "running" && icon && "animate-pulse motion-reduce:animate-none"
         )}
+        data-bcn="trace"
         data-slot="trace-icon"
       >
         {icon ?? statusIcon[status]}
@@ -91,15 +96,19 @@ export function TraceStep({
         className={cn(
           "min-w-0 truncate",
           status === "error" ? "text-destructive" : "text-muted-foreground",
-          status === "running" && "animate-pulse text-foreground motion-reduce:animate-none",
-          status === "pending" && "opacity-70"
+          status === "running" && "text-foreground"
         )}
+        data-bcn="trace"
         data-slot="trace-title"
       >
         {title}
       </span>
       {description ? (
-        <span className="shrink-0 text-xs/4 text-muted-foreground" data-slot="trace-description">
+        <span
+          className="shrink-0 text-xs/4 text-muted-foreground"
+          data-bcn="trace"
+          data-slot="trace-description"
+        >
           {description}
         </span>
       ) : null}
@@ -111,6 +120,7 @@ export function TraceStep({
     return (
       <li
         className={cn("flex min-h-8 min-w-0 items-center gap-2.5", className)}
+        data-bcn="trace"
         data-slot="trace-step"
         data-status={status}
         {...props}
@@ -121,7 +131,13 @@ export function TraceStep({
   }
 
   return (
-    <li className={cn("min-w-0", className)} data-slot="trace-step" data-status={status} {...props}>
+    <li
+      className={cn("min-w-0", className)}
+      data-bcn="trace"
+      data-slot="trace-step"
+      data-status={status}
+      {...props}
+    >
       <CollapsiblePrimitive.Root
         onOpenChange={(next) => {
           setUserOpen(next)
@@ -131,6 +147,7 @@ export function TraceStep({
       >
         <CollapsiblePrimitive.Trigger
           className="group/trace-trigger flex min-h-8 w-full max-w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-md text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11 [@media(hover:hover)]:hover:[&_[data-slot=trace-title]]:text-foreground"
+          data-bcn="trace"
           data-slot="trace-trigger"
         >
           {line}
@@ -141,6 +158,7 @@ export function TraceStep({
         </CollapsiblePrimitive.Trigger>
         <CollapsiblePrimitive.Panel
           className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-160 ease-[cubic-bezier(0.2,0,0,1)] data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
+          data-bcn="trace"
           data-slot="trace-content"
         >
           <div className="ms-2.5 mt-1 mb-2 flex min-w-0 flex-col gap-2 border-s border-border ps-5 text-sm/6 text-muted-foreground">
@@ -160,6 +178,7 @@ export function TraceOutput({ className, ...props }: React.ComponentProps<"pre">
         "max-h-60 overflow-auto rounded-lg bg-muted px-3 py-2 font-mono text-xs/5 whitespace-pre-wrap text-foreground",
         className
       )}
+      data-bcn="trace"
       data-slot="trace-output"
       tabIndex={0}
       {...props}
@@ -181,6 +200,7 @@ export function TraceSource({ className, children, site, icon, ...props }: Trace
         "group/trace-source inline-flex max-w-full min-w-0 items-center gap-2 rounded-md text-muted-foreground no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [@media(hover:hover)]:hover:text-foreground [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
+      data-bcn="trace"
       data-slot="trace-source"
       rel="noreferrer"
       target="_blank"

@@ -11,6 +11,8 @@ export interface AiCard {
   name: string
   label: string
   description: string
+  /** Preview to show instead of the component's default one. */
+  preview?: string
 }
 
 /** Live previews of the AI components, each linking to its page. */
@@ -18,7 +20,7 @@ export function AiComponentGrid({ items }: { items: AiCard[] }) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => {
-        const Preview = aiPreviewMap[item.name]
+        const Preview = aiPreviewMap[item.preview ?? item.name]
         return (
           <li
             className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-background"
