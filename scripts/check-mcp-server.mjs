@@ -1,5 +1,6 @@
 // Drives the built CLI's MCP server over stdio with the official MCP client.
-// fetch is stubbed: the registry comes from the CLI's bundled copy and docs from a fixture.
+// fetch is stubbed: the registry comes from the CLI's bundled copy, docs from a fixture,
+// and a fake Pro registry at https://pro.test answers only with the fixture token.
 import assert from "node:assert/strict"
 import fs from "node:fs/promises"
 import os from "node:os"
@@ -20,20 +21,44 @@ const tmp = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "baseui-mc
 const stub = path.join(tmp, "stub-fetch.cjs")
 await fs.writeFile(
   stub,
-  `global.fetch = async (url) => {
+  `const PRO_TOKEN = "bcnp_${"a".repeat(43)}"
+const proJson = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+global.fetch = async (url, init = {}) => {
+  const pro = String(url).match(/^https:\\/\\/pro\\.test(\\/.*)$/)
+  if (pro) {
+    if (pro[1] === "/registry/index.json") {
+      return proJson({ components: [{ name: "onboarding-checklist", type: "block", description: "Setup steps with progress.", tags: ["block", "onboarding"] }] })
+    }
+    if (init.headers?.authorization !== "Bearer " + PRO_TOKEN) {
+      return proJson({ error: "missing", message: "Pro token needed." }, 401)
+    }
+    if (pro[1] === "/registry/onboarding-checklist.json") {
+      return proJson({ name: "onboarding-checklist", type: "block", label: "Onboarding Checklist", description: "Setup steps with progress.", version: "0.1.0", pro: true, installedPath: "components/ui/onboarding-checklist.tsx", files: [{ path: "onboarding-checklist.tsx", type: "block", content: "export function OnboardingChecklist() {}\\n" }], dependencies: { required: ["lucide-react"], peer: [] }, registryDependencies: ["utils", "card"] })
+    }
+    return proJson({ error: "not_found" }, 404)
+  }
   const match = String(url).match(/\\/docs\\/components\\/([a-z0-9-]+)\\.md$/)
   if (match) return new Response("# Docs for " + match[1] + "\\n", { status: 200 })
   throw new Error("offline")
 }\n`
 )
 
-async function connect(cwd) {
+const PRO_TOKEN = `bcnp_${"a".repeat(43)}`
+const isolatedEnv = {
+  PATH: process.env.PATH ?? "",
+  HOME: tmp,
+  BASEUI_CN_CONFIG_DIR: path.join(tmp, "config"),
+}
+
+async function connect(cwd, env = isolatedEnv) {
   const client = new Client({ name: "baseui-cn-check", version: "0.0.0" })
   await client.connect(
     new StdioClientTransport({
       command: process.execPath,
       args: ["--require", stub, bin, "mcp"],
       cwd,
+      env,
     })
   )
   return client
@@ -47,8 +72,14 @@ await fs.writeFile(path.join(project, "package.json"), '{"name":"mcp-fixture","p
 await fs.writeFile(path.join(project, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n")
 const client = await connect(project)
 
+const proEnv = { ...isolatedEnv, BASEUI_CN_PRO_REGISTRY_URL: "https://pro.test" }
+const proClient = await connect(project, proEnv)
+const proTokenClient = await connect(project, { ...proEnv, BASEUI_CN_PRO_TOKEN: PRO_TOKEN })
+
 test.after(async () => {
   await client.close()
+  await proClient.close()
+  await proTokenClient.close()
   await fs.rm(tmp, { recursive: true, force: true })
 })
 
@@ -129,6 +160,69 @@ test("add command uses the project's package manager and set-up state", async ()
   )
   assert.doesNotMatch(ready, /init/)
   assert.match(ready, /pnpm dlx baseui-cn@latest add drawer --yes/)
+})
+
+test("Pro items are listed and searchable with an @pro/ prefix", async () => {
+  const list = textOf(
+    await proClient.callTool({ name: "list_components", arguments: { tag: "pro" } })
+  )
+  assert.match(list, /^1 items:\n- @pro\/onboarding-checklist \(block, Pro\)/)
+  const search = textOf(
+    await proClient.callTool({ name: "search_components", arguments: { query: "onboarding" } })
+  )
+  assert.match(search.split("\n")[0], /^- @pro\/onboarding-checklist/)
+  const offline = textOf(await client.callTool({ name: "list_components", arguments: {} }))
+  assert.doesNotMatch(offline, /@pro\//)
+})
+
+test("viewing a Pro item needs a token", async () => {
+  const denied = await proClient.callTool({
+    name: "view_components",
+    arguments: { names: ["@pro/onboarding-checklist"] },
+  })
+  assert.equal(denied.isError, true)
+  assert.match(textOf(denied), /is a baseui-cn Pro item\. Run npx baseui-cn login/)
+
+  const wrongClient = await connect(project, { ...proEnv, BASEUI_CN_PRO_TOKEN: "bcnp_wrong" })
+  const wrong = await wrongClient.callTool({
+    name: "view_components",
+    arguments: { names: ["@pro/onboarding-checklist"] },
+  })
+  await wrongClient.close()
+  assert.equal(wrong.isError, true)
+  assert.match(textOf(wrong), /Pro token needed/)
+
+  const allowed = await proTokenClient.callTool({
+    name: "view_components",
+    arguments: { names: ["@baseui-cn-pro/onboarding-checklist", "button"] },
+  })
+  const text = textOf(allowed)
+  assert.equal(allowed.isError, undefined)
+  assert.match(text, /## Onboarding Checklist \(@pro\/onboarding-checklist\)/)
+  assert.match(text, /export function OnboardingChecklist/)
+  assert.match(text, /Registry dependencies: utils, card/)
+  assert.match(text, /## Button \(button\)/)
+})
+
+test("Pro add command explains login when no token is set", async () => {
+  const noToken = textOf(
+    await proClient.callTool({
+      name: "get_add_command",
+      arguments: { names: ["@pro/onboarding-checklist", "card"] },
+    })
+  )
+  assert.match(noToken, /no Pro token is set up/)
+  assert.match(noToken, /pnpm dlx baseui-cn@latest login/)
+  assert.match(noToken, /add @pro\/onboarding-checklist card --yes/)
+
+  const withToken = textOf(
+    await proTokenClient.callTool({
+      name: "get_add_command",
+      arguments: { names: ["@pro/onboarding-checklist"] },
+    })
+  )
+  assert.doesNotMatch(withToken, /login/)
+  assert.doesNotMatch(withToken, new RegExp(PRO_TOKEN))
 })
 
 test("mcp init writes and merges client configs", async () => {

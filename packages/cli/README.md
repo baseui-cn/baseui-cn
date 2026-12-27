@@ -133,6 +133,39 @@ npx baseui-cn mcp init --client codex    # prints the ~/.codex/config.toml entry
 Tools: `list_components`, `search_components`, `view_components`,
 `get_component_docs` and `get_add_command`. See https://baseui-cn.com/docs/mcp.
 
+### `login` and Pro items
+
+baseui-cn Pro blocks come from a private registry and use an `@pro/` prefix.
+`add`, `update`, `list` and the MCP server handle them like free items once a
+Pro token is available.
+
+```bash
+npx baseui-cn login                      # prompts for the token and checks it
+npx baseui-cn add @pro/onboarding-checklist
+npx baseui-cn logout                     # removes the saved token
+```
+
+`login` saves the token to `~/.config/baseui-cn/credentials.json` (readable only
+by you). In CI, or for an MCP server, set `BASEUI_CN_PRO_TOKEN` instead; it takes
+precedence over the saved token. The token is only sent over HTTPS to the Pro
+registry, in an `Authorization` header.
+
+With the shadcn CLI, add the registry to `components.json` and keep the token in
+the environment:
+
+```json
+{
+  "registries": {
+    "@baseui-cn-pro": {
+      "url": "https://pro.baseui-cn.com/r/{name}.json",
+      "headers": { "Authorization": "Bearer ${BASEUI_CN_PRO_TOKEN}" }
+    }
+  }
+}
+```
+
+Then run `npx shadcn@latest add @baseui-cn-pro/onboarding-checklist`.
+
 ## Installable families
 
 Some installables write a single file, while others install a small family of related files.

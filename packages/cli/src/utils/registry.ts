@@ -1,5 +1,6 @@
 import path from "path"
 import fs from "fs-extra"
+import { ProAccessError, fetchProItem, isProName, normalizeItemName } from "./pro"
 
 const REGISTRY_BASE = "https://baseui-cn.com/registry"
 const BUNDLED_REGISTRY_DIR = path.resolve(__dirname, "../registry")
@@ -24,6 +25,7 @@ export interface RegistryIndex {
 
 export interface ComponentEntry {
   name: string
+  pro?: boolean
   type: string
   description: string
   version: string
@@ -89,16 +91,20 @@ export async function fetchRegistry(): Promise<RegistryIndex> {
 }
 
 export async function fetchComponent(name: string): Promise<ComponentEntry> {
+  if (isProName(name)) name = normalizeItemName(name)
   const existingPromise = componentPromises.get(name)
   if (existingPromise) {
     return existingPromise
   }
 
-  const promise = fetchWithBundledFallback<ComponentEntry>(`${name}.json`).catch(() => {
-    throw new Error(
-      `Component "${name}" not found in registry.\nRun npx baseui-cn list to see all available components.`
-    )
-  })
+  // Pro items come only from the private registry; there is no bundled copy.
+  const promise = isProName(name)
+    ? fetchProItem(name)
+    : fetchWithBundledFallback<ComponentEntry>(`${name}.json`).catch(() => {
+        throw new Error(
+          `Component "${name}" not found in registry.\nRun npx baseui-cn list to see all available components.`
+        )
+      })
 
   componentPromises.set(name, promise)
   return promise
@@ -108,7 +114,7 @@ export async function resolveComponentDependencies(
   components: string[]
 ): Promise<string[]> {
   const resolved = new Set<string>()
-  const queue = [...components]
+  const queue = components.map((name) => (isProName(name) ? normalizeItemName(name) : name))
 
   while (queue.length) {
     const name = queue.shift()!
@@ -123,7 +129,9 @@ export async function resolveComponentDependencies(
           queue.push(dep)
         }
       }
-    } catch {
+    } catch (error) {
+      // A Pro item we can't fetch stops the install here, before any file is written.
+      if (error instanceof ProAccessError) throw error
       // Not a registry component, skip dependency resolution.
     }
   }
