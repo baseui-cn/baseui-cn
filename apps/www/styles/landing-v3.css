@@ -380,6 +380,8 @@
 }
 .lp-section + .lp-section {
   padding-top: 0;
+  /* Clears the sticky header when the section is linked to. */
+  scroll-margin-top: 88px;
 }
 .lp-heading {
   display: flex;
