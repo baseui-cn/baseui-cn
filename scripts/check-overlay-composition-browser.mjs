@@ -71,6 +71,45 @@ try {
     await drawer.waitFor({ state: "detached" })
   })
 
+  await check("Controls and text inside a Drawer respond to the mouse", async () => {
+    await page.getByRole("button", { name: "Open Drawer", exact: true }).first().click()
+    const drawer = page.getByRole("dialog", { name: "Settings" })
+    await drawer.waitFor()
+    for (const role of ["checkbox", "switch"]) {
+      const control = drawer.getByRole(role)
+      const before = await control.getAttribute("aria-checked")
+      await control.click()
+      assert.notEqual(await control.getAttribute("aria-checked"), before, `${role} ignored a click`)
+    }
+    const text = await drawer.getByText("Manage your preferences below.").boundingBox()
+    await page.mouse.move(text.x + 2, text.y + text.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(text.x + 120, text.y + text.height / 2, { steps: 6 })
+    assert.equal(
+      await page.locator('[data-slot="drawer-content"]').getAttribute("data-swiping"),
+      null,
+      "Selecting text dragged the drawer"
+    )
+    await page.mouse.up()
+    assert.match(await page.evaluate(() => getSelection().toString()), /Manage/)
+    await page.keyboard.press("Escape")
+    await drawer.waitFor({ state: "detached" })
+  })
+
+  await check("Dragging the Drawer handle with the mouse closes it", async () => {
+    await page.getByRole("button", { name: "Open bottom sheet", exact: true }).first().click()
+    const drawer = page.getByRole("dialog", { name: "Bottom sheet" })
+    await drawer.waitFor()
+    await page.waitForTimeout(400)
+    const handle = await page.locator('[data-slot="drawer-handle"]').boundingBox()
+    const x = handle.x + handle.width / 2
+    await page.mouse.move(x, handle.y + 2)
+    await page.mouse.down()
+    await page.mouse.move(x, handle.y + 200, { steps: 10 })
+    await page.mouse.up()
+    await drawer.waitFor({ state: "detached" })
+  })
+
   await check("Drawer side and swipe direction match", async () => {
     await page.getByRole("button", { name: "Open left", exact: true }).first().click()
     const popup = page.locator('[data-slot="drawer-content"]')
