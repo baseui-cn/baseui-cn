@@ -117,7 +117,15 @@ function DrawerContent({ className, children, side: sideProp, ...props }: Drawer
               className="mx-auto mt-3 mb-0 h-1 w-10 shrink-0 rounded-full bg-muted"
             />
           )}
-          {children}
+          {/* Lets a mouse click controls and select text instead of dragging the drawer. Touch
+              swipes still work. `contents` keeps children as direct flex items of the popup. */}
+          <DrawerPrimitive.Content
+            data-bcn="drawer"
+            data-slot="drawer-content-inner"
+            className="contents"
+          >
+            {children}
+          </DrawerPrimitive.Content>
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
     </DrawerPortal>
