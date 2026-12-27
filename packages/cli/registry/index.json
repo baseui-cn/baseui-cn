@@ -713,6 +713,64 @@
       ]
     },
     {
+      "name": "chat-shell",
+      "type": "block",
+      "description": "AI assistant layout with searchable chat history grouped by date, pinning, rename and delete dialogs, and an account menu.",
+      "tags": [
+        "block",
+        "layout",
+        "navigation",
+        "ai",
+        "chat"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "editor-shell",
+      "type": "block",
+      "description": "Workspace layout for editors and query tools, with a filterable tree on the left, an inspector on the right and a toolbar.",
+      "tags": [
+        "block",
+        "layout",
+        "navigation"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "inbox-shell",
+      "type": "block",
+      "description": "Three-pane layout for mail, support and messaging, with an icon rail, a filterable list and a detail pane that takes over on phones.",
+      "tags": [
+        "block",
+        "layout",
+        "navigation"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "portal-shell",
+      "type": "block",
+      "description": "Layout for internal and customer portals, with a full-width header, organization switcher, notifications and links filtered by role.",
+      "tags": [
+        "block",
+        "layout",
+        "navigation"
+      ],
+      "badge": "New"
+    },
+    {
+      "name": "settings-shell",
+      "type": "block",
+      "description": "Settings layout with grouped pages, keyword search, a back link and a centered form column.",
+      "tags": [
+        "block",
+        "layout",
+        "navigation",
+        "form"
+      ],
+      "badge": "New"
+    },
+    {
       "name": "login",
       "type": "block",
       "description": "Card-based login form built with Base UI Form, alerts, and toast success states.",

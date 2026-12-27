@@ -1,0 +1,144 @@
+---
+title: Chat Shell
+description: AI assistant layout with searchable chat history grouped by date, pinning, rename and delete dialogs, and an account menu.
+component: true
+---
+
+<ComponentPreview name="chat-shell-demo" />
+
+## Installation
+
+<InstallTabs slug="chat-shell" addCmd="baseui-cn add chat-shell" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/chat-shell.tsx`, which exports `ChatShellBlock`, along with the [Sidebar](/docs/components/sidebar) and the components it uses.
+
+### For agents
+
+<ForAgents name="chat-shell" />
+
+## Usage
+
+```tsx
+"use client"
+
+import { usePathname, useRouter } from "next/navigation"
+import { ChatShellBlock, type ChatShellChat } from "@/components/ui/chat-shell"
+
+export function ChatLayout({
+  chats,
+  children,
+}: {
+  chats: ChatShellChat[]
+  children: React.ReactNode
+}) {
+  const router = useRouter()
+  const pathname = usePathname()
+
+  return (
+    <ChatShellBlock
+      chats={chats}
+      activeChatId={pathname.split("/chat/")[1] ?? null}
+      onSelectChat={(id) => router.push(`/chat/${id}`)}
+      onNewChat={() => router.push("/")}
+      onRenameChat={(id, title) => renameChat(id, title)}
+      onDeleteChat={(id) => deleteChat(id)}
+    >
+      {children}
+    </ChatShellBlock>
+  )
+}
+```
+
+`renameChat` and `deleteChat` are your own functions. Without `chats`, the block runs on sample data that you can pin, rename and delete.
+
+## When to use
+
+- For an AI assistant or any app where people return to past conversations.
+
+## When not to use
+
+- For the conversation itself. Put [AI Chat](/docs/components/ai-chat), or [Message](/docs/components/message) and [Prompt Input](/docs/components/prompt-input), in `children`.
+- For messages from other people. Use [Inbox Shell](/docs/components/inbox-shell).
+
+## Groups
+
+Each chat has a `group`, such as "Today", that you set where you load the chats. The block does not read the clock, so the server and browser always render the same groups. Pinned chats move to a "Pinned" group at the top.
+
+```tsx
+const chats = [
+  { id: "a1", title: "Launch plan", group: "Today", pinned: true },
+  { id: "b2", title: "Pricing page copy", group: "Previous 7 days" },
+]
+```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+B` / `Cmd+B` | Opens or closes the sidebar. Ignored while typing in a field. |
+| `Tab` | Moves through the chats. Each chat's options button follows it. |
+| `Enter` | Opens the chat, or saves the new title in the rename dialog. |
+| `Escape` | Closes an open menu or dialog, or the sidebar drawer on phones. |
+
+## Accessibility
+
+- The open chat has `aria-current="page"`.
+- Each options button is named after its chat. It shows on hover and focus, and always on touch screens.
+- Deleting asks for confirmation in an [Alert Dialog](/docs/components/alert-dialog).
+- The search announces when nothing matches.
+
+## Props
+
+<PropsTable>
+  <PropRow name="chats" type="ChatShellChat[]">
+    Chat history, newest first. Each has `id`, `title`, `group` and an optional `pinned`.
+  </PropRow>
+  <PropRow name="activeChatId" type="string | null">
+    The open chat. `null` means a new chat.
+  </PropRow>
+  <PropRow name="defaultActiveChatId" type="string | null">
+    The open chat on first render when `activeChatId` is not set. The first chat by default.
+  </PropRow>
+  <PropRow name="getChatHref" type="(id: string) => string">
+    Link for a chat. `/chat/id` by default.
+  </PropRow>
+  <PropRow name="onSelectChat" type="(id: string) => void">
+    Called when a chat is chosen.
+  </PropRow>
+  <PropRow name="onNewChat" type="() => void">
+    Called by both New chat buttons.
+  </PropRow>
+  <PropRow name="onRenameChat" type="(id: string, title: string) => void">
+    Called with the new title.
+  </PropRow>
+  <PropRow name="onPinChat" type="(id: string, pinned: boolean) => void">
+    Called when a chat is pinned or unpinned.
+  </PropRow>
+  <PropRow name="onDeleteChat" type="(id: string) => void">
+    Called after the person confirms.
+  </PropRow>
+  <PropRow name="onSettings" type="() => void">
+    Called from the account menu.
+  </PropRow>
+  <PropRow name="onLogOut" type="() => void">
+    Called from the account menu.
+  </PropRow>
+  <PropRow name="user" type="ChatShellUser">
+    `name`, `initials` and an optional `detail` line.
+  </PropRow>
+  <PropRow name="brand" type="ReactNode" defaultValue="'Acme AI'">
+    Product name at the top of the sidebar.
+  </PropRow>
+  <PropRow name="actions" type="ReactNode">
+    Controls at the end of the page header, such as a model picker.
+  </PropRow>
+  <PropRow name="children" type="ReactNode">
+    The conversation and its prompt input.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Pass `chats` and update your own data in the callbacks. With `chats` set, the block does not change the list itself.
+- Set `group` on the server. Do not compute it from `new Date()` while rendering.
+- Put the prompt input in a `sticky bottom-0` element inside `children`. The page area is the scroll container.

@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { MonitorIcon, MoonIcon, SmartphoneIcon, SunIcon } from "lucide-react"
+import { ExternalLinkIcon, MonitorIcon, MoonIcon, SmartphoneIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import type { PreviewTheme } from "@/lib/preview-frame"
+import { previewFrameUrl, type PreviewTheme } from "@/lib/preview-frame"
 import { CodeBlock } from "./code-block"
 import { PreviewFrame } from "./preview-frame"
 
@@ -73,6 +73,15 @@ export function ComponentPreview({ name, preview, code, className }: ComponentPr
               onClick={() => setOwnTheme(otherTheme === siteTheme ? null : otherTheme)}
             >
               {theme === "dark" ? <SunIcon aria-hidden="true" /> : <MoonIcon aria-hidden="true" />}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Open preview in a new tab"
+              title="Open preview in a new tab"
+              render={<a href={previewFrameUrl(name, theme)} target="_blank" rel="noreferrer" />}
+            >
+              <ExternalLinkIcon aria-hidden="true" />
             </Button>
           </div>
         )}

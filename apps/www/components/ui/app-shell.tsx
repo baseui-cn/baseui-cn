@@ -290,12 +290,16 @@ function UserMenu() {
 export interface AppShellBlockProps {
   /** Page content rendered beside the sidebar. */
   children?: React.ReactNode
-  /** Route marked as current on first render. */
+  /** Current route. Pass your router's pathname to keep the sidebar in step with it. */
+  activeHref?: string
+  /** Route marked as current on first render when `activeHref` is not set. */
   defaultActiveHref?: string
-  /** Called when a sidebar link is chosen. Swap the links for your router's Link to navigate. */
+  /** Called when a sidebar link is chosen. Pass your router's navigate function. */
   onNavigate?: (href: string) => void
   /** How the sidebar collapses on desktop. */
   collapsible?: "offcanvas" | "icon"
+  /** Desktop look of the sidebar: flush, a raised card, or flat behind a raised page. */
+  variant?: "sidebar" | "floating" | "inset"
   /** Initial desktop state. */
   defaultOpen?: boolean
   className?: string
@@ -303,23 +307,28 @@ export interface AppShellBlockProps {
 
 function AppShellBlock({
   children,
+  activeHref: activeHrefProp,
   defaultActiveHref = "/dashboard",
   onNavigate,
   collapsible = "icon",
+  variant = "sidebar",
   defaultOpen = true,
   className,
 }: AppShellBlockProps) {
-  const [activeHref, setActiveHref] = React.useState(defaultActiveHref)
+  const [internalHref, setInternalHref] = React.useState(defaultActiveHref)
+  const activeHref = activeHrefProp ?? internalHref
 
   const handleNavigate = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // Cmd, Ctrl and Shift clicks still open a new tab or window.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return
     event.preventDefault()
-    setActiveHref(href)
+    setInternalHref(href)
     onNavigate?.(href)
   }
 
   return (
     <SidebarProvider data-bcn="app-shell" defaultOpen={defaultOpen} className={className}>
-      <Sidebar collapsible={collapsible}>
+      <Sidebar collapsible={collapsible} variant={variant}>
         <SidebarHeader>
           <WorkspaceSwitcher />
         </SidebarHeader>
