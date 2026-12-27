@@ -1,0 +1,198 @@
+---
+title: Import Wizard
+description: "Import a CSV or pasted rows: match columns, fix the cells that are wrong, then save the rest."
+component: true
+---
+
+<ComponentPreview name="import-wizard-demo" />
+
+## Installation
+
+<InstallTabs slug="import-wizard" addCmd="baseui-cn add import-wizard" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/import-wizard.tsx`, which exports `ImportWizard`, and `components/ui/import-wizard-data.ts`, which reads and checks the rows and has no React in it. The components it uses are added too.
+
+### For agents
+
+<ForAgents name="import-wizard" />
+
+## Usage
+
+```tsx
+import { ImportWizard } from "@/components/ui/import-wizard"
+
+const fields = [
+  { key: "email", label: "Email", type: "email" as const, required: true, unique: true },
+  { key: "name", label: "Name", aliases: ["Full name"] },
+]
+
+export function ImportContacts() {
+  return (
+    <ImportWizard
+      fields={fields}
+      itemName={["contact", "contacts"]}
+      onImport={async (rows, { onProgress }) => {
+        for (let start = 0; start < rows.length; start += 500) {
+          await saveContacts(rows.slice(start, start + 500).map((row) => row.values))
+          onProgress(start + 500)
+        }
+      }}
+    />
+  )
+}
+```
+
+The file is read in the browser and never uploaded. `onImport` gets only the rows that passed.
+
+## When to use
+
+- When people bring contacts, products or any other list from a spreadsheet.
+- When some of the rows are likely to need fixing.
+
+## When not to use
+
+- For uploading a file as it is. Use [Input](/docs/components/input) with `type="file"`.
+- For very large files. It reads up to 10,000 rows by default.
+
+## What it reads
+
+CSV, TSV and pasted rows, up to 10 MB and 10,000 rows by default. An Excel workbook gets a message that asks for a CSV.
+
+Column names are matched to your fields, with `aliases` for other names. When dates could be day first or month first, it asks. Dates arrive as `YYYY-MM-DD` strings, so no time zone can shift them.
+
+## Rows the server refuses
+
+Resolve `onImport` with the rows that were not saved. They are listed at the end, and people can download them with the reason:
+
+```tsx
+return { failed: [{ number: 12, message: "This email is already in use." }] }
+```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the current step and its buttons. |
+| `Enter` | In a cell, keeps the correction. |
+| `Escape` | In a cell, puts back the text from before you typed. |
+| Arrow keys | Choose a column or value in an open select. |
+
+## Accessibility
+
+- Focus moves to the heading of each new step.
+- Each wrong cell is connected to a message that says how to fix it.
+- Progress and the result are announced.
+
+## Props
+
+### ImportWizard
+
+<PropsTable>
+  <PropRow name="fields" type="ImportField[]" required>
+    The fields, in order.
+  </PropRow>
+  <PropRow name="onImport" type="( rows: ImportRow[], context: ImportContext ) => void | ImportOutcome | Promise<void | ImportOutcome>" required>
+    Saves the rows that passed. If it rejects, the wizard stays on the review step with the error.
+  </PropRow>
+  <PropRow name="title" type="React.ReactNode" defaultValue="'Import from a file'">
+    Heading text.
+  </PropRow>
+  <PropRow name="itemName" type="[one: string, other: string]" defaultValue="['row', 'rows']">
+    What a row is, for the text around it: `["contact", "contacts"]`.
+  </PropRow>
+  <PropRow name="maxRows" type="number" defaultValue="10_000">
+    The most rows to read.
+  </PropRow>
+  <PropRow name="maxFileSize" type="number" defaultValue="10 * 1024 * 1024">
+    In bytes. Defaults to 10 MB.
+  </PropRow>
+  <PropRow name="doneAction" type="React.ReactNode">
+    Extra button on the last step, such as a link to the imported records.
+  </PropRow>
+</PropsTable>
+
+### ImportRow
+
+<PropsTable>
+  <PropRow name="number" type="number">
+    Row number in the file, as a spreadsheet shows it.
+  </PropRow>
+  <PropRow name="values" type="Record<string, ImportValue>">
+    One entry per field. Empty cells and fields without a column are null.
+  </PropRow>
+</PropsTable>
+
+### ImportContext
+
+<PropsTable>
+  <PropRow name="fileName" type="string">
+    Name of the file.
+  </PropRow>
+  <PropRow name="onProgress" type="(saved: number) => void">
+    Report how many rows are saved so far, to show a progress bar.
+  </PropRow>
+</PropsTable>
+
+### ImportOutcome
+
+<PropsTable>
+  <PropRow name="failed" type="{ number: number; message: string }[]">
+    Rows that were not saved, with the reason.
+  </PropRow>
+</PropsTable>
+
+### ImportOption
+
+<PropsTable>
+  <PropRow name="value" type="string">
+    The value you get in `onImport`.
+  </PropRow>
+  <PropRow name="label" type="string">
+    The text to accept and show.
+  </PropRow>
+  <PropRow name="aliases" type="string[]">
+    Other spellings to accept, such as "US" for "United States".
+  </PropRow>
+</PropsTable>
+
+### ImportField
+
+<PropsTable>
+  <PropRow name="key" type="string">
+    Name of the value in `values`.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the field.
+  </PropRow>
+  <PropRow name="type" type="ImportFieldType">
+    Defaults to "text". Dates arrive as "YYYY-MM-DD" strings, so no time zone can shift them.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Help text shown while matching columns.
+  </PropRow>
+  <PropRow name="required" type="boolean">
+    Rows without a value have to be fixed or skipped.
+  </PropRow>
+  <PropRow name="unique" type="boolean">
+    Flag a value that an earlier row already has. Ignores upper and lower case.
+  </PropRow>
+  <PropRow name="options" type="ImportOption[]">
+    Choices for a "select" field.
+  </PropRow>
+  <PropRow name="aliases" type="string[]">
+    Other column names that mean this field, such as "Mail" for "Email".
+  </PropRow>
+  <PropRow name="example" type="string">
+    Used in the downloadable template.
+  </PropRow>
+  <PropRow name="validate" type="(value: ImportValue, row: Record<string, ImportValue>) => string | undefined">
+    Return a message when the value is wrong. Runs after the built-in checks, never on empty cells.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Check the rows again on the server. The browser's checks can be skipped.
+- If `onImport` rejects, people can press Import again. Make saving safe to repeat, for example with an upsert.
+- Send rows in batches and call `onProgress` with the number saved so far.
+- Use `number` from a row, not its index, when you report a failed one.

@@ -446,6 +446,17 @@ const phaseSeven = [
   "signup",
   "sidebar",
   "app-shell",
+  "activity-log",
+  "ai-insight-card",
+  "billing-settings",
+  "import-wizard",
+  "kpi-dashboard",
+  "list-detail",
+  "pipeline-board",
+  "record-detail",
+  "record-form",
+  "resource-table",
+  "settings-pages",
 ]
 const { componentMeta } = await import("./registry-meta.mjs")
 const phaseSevenSource = (name) =>

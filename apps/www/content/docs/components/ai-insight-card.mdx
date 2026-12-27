@@ -1,0 +1,165 @@
+---
+title: AI Insight Card
+description: A short AI summary with a source behind every claim, and a next step that people approve.
+component: true
+---
+
+<ComponentPreview name="ai-insight-card-demo" />
+
+## Installation
+
+<InstallTabs slug="ai-insight-card" addCmd="baseui-cn add ai-insight-card" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/ai-insight-card.tsx`, which exports `AiInsightCard` and its types, along with the components it uses.
+
+### For agents
+
+<ForAgents name="ai-insight-card" />
+
+## Usage
+
+```tsx
+import { AiInsightCard } from "@/components/ui/ai-insight-card"
+
+export function DealSummary({ deal, insight }) {
+  return (
+    <AiInsightCard
+      insight={insight}
+      onGenerate={() => summarizeDeal(deal.id)}
+      onAction={(action, draft) => createTask(deal.id, action, draft)}
+    />
+  )
+}
+```
+
+The card has no model or SDK in it. You make the summary on your server and pass it in.
+
+## When to use
+
+- For a short brief on a customer, deal, ticket or report.
+- When people need to check where a claim comes from.
+
+## When not to use
+
+- For a conversation. Use [AI Chat](/docs/components/ai-chat).
+- For long generated text. Use [Markdown](/docs/components/markdown).
+
+## Sources
+
+Ask your model to cite with `[1]`, `[2]` and so on, in the order of `sources`. Each number opens the title, the passage and a link. A number without a source is left out, so an invented citation never looks real.
+
+## Stream the summary
+
+Pass the text so far as `insight.summary` with `status="streaming"`, and set `status="ready"` when it is complete.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the sources, the suggestion and the buttons. |
+| `Enter` or `Space` | Opens a source or runs the suggested step. |
+| `Escape` | Closes a source. |
+
+## Accessibility
+
+- Each citation is a button named after its source.
+- Screen readers hear when a summary starts and when it is ready, not each word.
+- A finished or failed step is announced.
+
+## Props
+
+### AiInsightCard
+
+<PropsTable>
+  <PropRow name="title" type="string" defaultValue="'AI summary'">
+    Heading text.
+  </PropRow>
+  <PropRow name="insight" type="AiInsight">
+    Leave out to offer generating the first one.
+  </PropRow>
+  <PropRow name="status" type="'ready' | 'streaming'" defaultValue="'ready'">
+    Use "streaming" while the text is still arriving.
+  </PropRow>
+  <PropRow name="description" type="string" defaultValue="'Get a short brief and a suggested next step, with a source for every claim.'">
+    Said before the first summary.
+  </PropRow>
+  <PropRow name="onGenerate" type="() => void | Promise<unknown>">
+    Makes a new summary; pass the result back as `insight`.
+  </PropRow>
+  <PropRow name="onAction" type="(action: AiInsightAction, draft?: string) => void | Promise<unknown>">
+    Runs only when someone presses the button. `draft` is the text as they left it.
+  </PropRow>
+  <PropRow name="onDismissAction" type="(action: AiInsightAction) => void">
+    Adds a Dismiss button for the suggestion.
+  </PropRow>
+  <PropRow name="onFeedback" type="(feedback: { helpful: boolean }) => void | Promise<unknown>">
+    Adds buttons that ask whether it was helpful.
+  </PropRow>
+</PropsTable>
+
+### AiInsightSource
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="title" type="string">
+    Name of the source.
+  </PropRow>
+  <PropRow name="detail" type="string">
+    What it is and when, such as "Call, Dec 18".
+  </PropRow>
+  <PropRow name="excerpt" type="string">
+    The passage the claim rests on.
+  </PropRow>
+  <PropRow name="href" type="string">
+    Link to the full source.
+  </PropRow>
+</PropsTable>
+
+### AiInsightAction
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="suggestion" type="string">
+    What the AI suggests, as a full sentence.
+  </PropRow>
+  <PropRow name="label" type="string">
+    On the button, such as "Create task".
+  </PropRow>
+  <PropRow name="draft" type="string">
+    Text people can change before it is used, such as an email draft.
+  </PropRow>
+  <PropRow name="doneLabel" type="string">
+    Shown once it is done, such as "Task created".
+  </PropRow>
+</PropsTable>
+
+### AiInsight
+
+<PropsTable>
+  <PropRow name="summary" type="string">
+    Plain text. Blank lines start a paragraph and "- " a list item; [n] cites a source.
+  </PropRow>
+  <PropRow name="sources" type="AiInsightSource[]">
+    The sources, in citation order.
+  </PropRow>
+  <PropRow name="action" type="AiInsightAction">
+    The suggested next step.
+  </PropRow>
+  <PropRow name="updated" type="string">
+    Already formatted, such as "5 minutes ago".
+  </PropRow>
+  <PropRow name="stale" type="string">
+    The record has changed since. Say what, such as "2 new activities".
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- `onAction` runs only when someone presses the button. Never run the step on your own.
+- `draft` is the text as the person left it. Send that, not the model's first version.
+- The summary is plain text. Blank lines start a paragraph and `- ` a list item.
+- Set `stale` when the record has changed since the summary was made.

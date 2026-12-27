@@ -1,0 +1,215 @@
+---
+title: Record Form
+description: Create, edit and delete in a drawer or on a page, with validation, unsaved changes and optimistic saves.
+component: true
+---
+
+<ComponentPreview name="record-form-demo" />
+
+## Installation
+
+<InstallTabs slug="record-form" addCmd="baseui-cn add record-form" manualDeps="npm install @base-ui/react" />
+
+Running the install command adds `components/ui/record-form.tsx`, which exports `RecordForm`, `RecordFormDrawer`, `RecordFormError`, `DeleteRecordDialog` and `useOptimisticRecords`, along with the components they use.
+
+### For agents
+
+<ForAgents name="record-form" />
+
+## Usage
+
+```tsx
+import { RecordFormDrawer, RecordFormError } from "@/components/ui/record-form"
+
+const fields = [
+  { name: "name", label: "Name", required: true },
+  { name: "email", label: "Email", type: "email" as const, required: true },
+]
+
+export function NewContact({ open, onOpenChange }) {
+  return (
+    <RecordFormDrawer
+      open={open}
+      onOpenChange={onOpenChange}
+      title="New contact"
+      fields={fields}
+      onSubmit={async (values) => {
+        const result = await createContact(values)
+        if (result.taken) {
+          throw new RecordFormError("The contact was not saved.", { email: "Already in use." })
+        }
+      }}
+    />
+  )
+}
+```
+
+Use `RecordForm` for the same form on its own page. Throw a `RecordFormError` from `onSubmit` to show errors beside the fields they belong to.
+
+## When to use
+
+- For creating and editing any record with a known list of fields.
+- When the list should stay in view while people edit.
+
+## When not to use
+
+- For settings with a save bar. Use [Settings Pages](/docs/components/settings-pages).
+- For a layout the field list can't describe. Build it with [Form](/docs/components/form) and [Field](/docs/components/field).
+
+## Show a change before it is saved
+
+`useOptimisticRecords` takes your saved records and returns `items` to render. `save` and `remove` change the list at once, and the change is taken back if the request rejects:
+
+```tsx
+const { items, isPending, save, remove } = useOptimisticRecords(contacts)
+
+save(updated, () => updateContact(updated)).catch(() => showError("Not saved."))
+```
+
+Update your own data inside the request, before it resolves. Otherwise the old record shows again for a moment.
+
+## Delete a record
+
+`DeleteRecordDialog` asks first. Set `typeToConfirm` for records that take a lot with them.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the fields and buttons, and stays inside the drawer. |
+| `Enter` | In a one-line field, submits the form. |
+| `Escape` | Closes the drawer. With unsaved changes it asks first. |
+
+## Accessibility
+
+- Errors are connected to their field, and focus moves to the first one after a failed submit.
+- While saving, the form is marked busy and can't be sent twice.
+- Closing the drawer returns focus to the button that opened it.
+
+## Props
+
+### RecordForm
+
+<PropsTable>
+  <PropRow name="fields" type="RecordFormField[]" required>
+    The fields, in order.
+  </PropRow>
+  <PropRow name="values" type="Partial<RecordFormValues>">
+    Starting values. Mount with a new `key` to load another record.
+  </PropRow>
+  <PropRow name="submitLabel" type="string" defaultValue="'Save'">
+    Text of the submit button.
+  </PropRow>
+  <PropRow name="cancelLabel" type="string" defaultValue="'Cancel'">
+    Text of the Cancel button.
+  </PropRow>
+  <PropRow name="onSubmit" type="(values: RecordFormValues) => void | Promise<unknown>" required>
+    Runs once everything is valid. While the promise is pending the form is busy.
+  </PropRow>
+  <PropRow name="onCancel" type="() => void">
+    Adds a Cancel button that calls this.
+  </PropRow>
+  <PropRow name="onDirtyChange" type="(dirty: boolean) => void">
+    Tells you whether there is something to lose, for example to warn before leaving the page.
+  </PropRow>
+  <PropRow name="footerStart" type="React.ReactNode">
+    Extra action at the start of the footer, such as Delete.
+  </PropRow>
+  <PropRow name="className" type="string">
+    Extra classes for the outer element.
+  </PropRow>
+  <PropRow name="bodyClassName" type="string">
+    Extra classes for the fields.
+  </PropRow>
+  <PropRow name="footerClassName" type="string">
+    Extra classes for the footer.
+  </PropRow>
+</PropsTable>
+
+### RecordFormDrawer
+
+<PropsTable>
+  <PropRow name="open" type="boolean" required>
+    Whether it is open.
+  </PropRow>
+  <PropRow name="onOpenChange" type="(open: boolean) => void" required>
+    Closing with unsaved changes asks first. The drawer closes itself after a save.
+  </PropRow>
+  <PropRow name="title" type="string" required>
+    Heading text.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Text under the title.
+  </PropRow>
+</PropsTable>
+
+### DeleteRecordDialog
+
+<PropsTable>
+  <PropRow name="open" type="boolean" required>
+    Whether it is open.
+  </PropRow>
+  <PropRow name="onOpenChange" type="(open: boolean) => void" required>
+    Called when it opens or closes.
+  </PropRow>
+  <PropRow name="name" type="string" required>
+    What is deleted, such as "Lumen Health".
+  </PropRow>
+  <PropRow name="description" type="string" defaultValue="'This can’t be undone.'">
+    What goes with it, such as "Its 4 deals and 12 notes are deleted too."
+  </PropRow>
+  <PropRow name="typeToConfirm" type="boolean" defaultValue="false">
+    Asks people to type the name first. For records that take a lot with them.
+  </PropRow>
+  <PropRow name="onDelete" type="() => void | Promise<unknown>" required>
+    Deletes the record. If the promise rejects, the dialog stays open with the error.
+  </PropRow>
+</PropsTable>
+
+### RecordFormField
+
+<PropsTable>
+  <PropRow name="name" type="string">
+    Key of the value in `values`.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the field.
+  </PropRow>
+  <PropRow name="type" type="'text' | 'email' | 'tel' | 'url' | 'number' | 'textarea' | 'select' | 'date' | 'switch'">
+    The kind of field.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Help text for the field.
+  </PropRow>
+  <PropRow name="placeholder" type="string">
+    Placeholder text.
+  </PropRow>
+  <PropRow name="required" type="boolean">
+    Must be filled in.
+  </PropRow>
+  <PropRow name="options" type="{ value: string; label: string }[]">
+    The choices of a select.
+  </PropRow>
+  <PropRow name="half" type="boolean">
+    Shares a row with the next half-width field when there is room.
+  </PropRow>
+  <PropRow name="section" type="string">
+    Starts a new group with this heading.
+  </PropRow>
+  <PropRow name="autoComplete" type="string">
+    The browser's `autocomplete` value.
+  </PropRow>
+  <PropRow name="maxLength" type="number">
+    Longest text allowed.
+  </PropRow>
+  <PropRow name="validate" type="(value: string | boolean, values: RecordFormValues) => string | undefined">
+    Return a message when the value is wrong. Runs after the built-in checks.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Checks in the browser are only for convenience. Validate again on the server.
+- Values are strings, except switches, which are booleans. Dates are `YYYY-MM-DD`.
+- Give the form a new `key` to load another record.
+- Keep the drawer mounted and change `open`, so it can animate out.

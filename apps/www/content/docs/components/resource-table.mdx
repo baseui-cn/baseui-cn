@@ -1,0 +1,270 @@
+---
+title: Resource Table
+description: "A list page on the Data Grid: search, filters, saved views, bulk actions, column choice and CSV export."
+component: true
+---
+
+<ComponentPreview name="resource-table-demo" />
+
+## Installation
+
+<InstallTabs slug="resource-table" addCmd="baseui-cn add resource-table" manualDeps="npm install @base-ui/react @tanstack/react-table lucide-react" />
+
+Running the install command adds `components/ui/resource-table.tsx`, which exports `ResourceTable` and its types, along with the [Data Grid](/docs/components/data-grid) and the components it uses.
+
+### For agents
+
+<ForAgents name="resource-table" />
+
+## Usage
+
+```tsx
+import { ResourceTable, type ResourceColumn } from "@/components/ui/resource-table"
+
+type Contact = { id: string; name: string; email: string; status: string }
+
+const columns: ResourceColumn<Contact>[] = [
+  { id: "name", header: "Name", value: (contact) => contact.name, hideable: false },
+  { id: "email", header: "Email", value: (contact) => contact.email },
+  { id: "status", header: "Status", value: (contact) => contact.status },
+]
+
+export function Contacts({ contacts }: { contacts: Contact[] }) {
+  return (
+    <ResourceTable
+      title="Contacts"
+      rows={contacts}
+      columns={columns}
+      getRowId={(contact) => contact.id}
+      getRowLabel={(contact) => contact.name}
+    />
+  )
+}
+```
+
+Define `columns`, `filters` and `views` outside the component, or memoize them, so the table does not rebuild on every render.
+
+## When to use
+
+- For the list page of contacts, orders, invoices or any other record.
+- When people select rows and act on several at once.
+
+## When not to use
+
+- For editing cells in place, pinned columns or virtual rows. Use [Data Grid](/docs/components/data-grid) directly.
+- For a short read-only list. Use [Table](/docs/components/table).
+
+## Search on the server
+
+It searches, filters, sorts and pages in the browser by default. For a large table, pass `server` and return the matching page of `rows` from your API:
+
+```tsx
+<ResourceTable
+  {...table}
+  rows={page.rows}
+  server={{ rowCount: page.total, loading, onQueryChange: setQuery }}
+/>
+```
+
+`onQueryChange` runs on mount and on every change. Typing waits 300 ms.
+
+## Saved views
+
+Pass `views` for the built-in ones and set `locked` on them. Add `onViewsChange` to let people save their own. It gets the full list after each change, so you can store it as it is.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the views, search, filters, column headers, rows and paging. |
+| `Enter` or `Space` | Opens a menu, sorts a column or selects a row. |
+| Arrow keys | Move through an open menu. |
+| `Escape` | Closes a menu or dialog. |
+
+## Accessibility
+
+- Each row checkbox is named after its row, from `getRowLabel`.
+- The number of results and of selected rows is announced when it changes.
+- A bulk action that fails shows its error in an `alert` and keeps the selection.
+
+## Props
+
+### ResourceTable
+
+<PropsTable>
+  <PropRow name="title" type="string" required>
+    Heading text.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Text under the title.
+  </PropRow>
+  <PropRow name="rows" type="TRow[]" required>
+    The records to list.
+  </PropRow>
+  <PropRow name="columns" type="ResourceColumn<TRow>[]" required>
+    The columns, in order.
+  </PropRow>
+  <PropRow name="getRowId" type="(row: TRow) => string" required>
+    Unique id of a row.
+  </PropRow>
+  <PropRow name="getRowLabel" type="(row: TRow) => string" required>
+    Names the row for screen readers.
+  </PropRow>
+  <PropRow name="filters" type="ResourceFilter<TRow>[]" defaultValue="[]">
+    The filter menus.
+  </PropRow>
+  <PropRow name="views" type="ResourceView[]" defaultValue="[]">
+    Views shown above the table.
+  </PropRow>
+  <PropRow name="onViewsChange" type="(views: ResourceView[]) => void | Promise<unknown>">
+    Turns on saving. Gets the full list after someone adds, renames, updates or deletes a view.
+  </PropRow>
+  <PropRow name="bulkActions" type="ResourceBulkAction<TRow>[]" defaultValue="[]">
+    Actions for the selected rows.
+  </PropRow>
+  <PropRow name="actions" type="React.ReactNode">
+    Buttons beside the title.
+  </PropRow>
+  <PropRow name="emptyState" type="React.ReactNode">
+    Shown when there are no rows at all.
+  </PropRow>
+  <PropRow name="searchPlaceholder" type="string" defaultValue="'Search'">
+    Placeholder of the search box.
+  </PropRow>
+  <PropRow name="server" type="{ rowCount: number loading?: boolean /** Runs on mount and on every change; typing waits 300 ms. */ onQueryChange: (query: ResourceQuery) => void }">
+    Lets the server search, filter, sort and page. `rows` is then the current page.
+  </PropRow>
+  <PropRow name="onExport" type="false | ((query: ResourceQuery) => void | Promise<unknown>)">
+    Replaces the built-in CSV. Set to false to hide the button.
+  </PropRow>
+  <PropRow name="pageSize" type="number" defaultValue="10">
+    Rows per page at the start.
+  </PropRow>
+  <PropRow name="pageSizes" type="number[]" defaultValue="[10, 25, 50, 100]">
+    Choices for rows per page.
+  </PropRow>
+</PropsTable>
+
+### ResourceColumn
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="header" type="string">
+    Column heading.
+  </PropRow>
+  <PropRow name="value" type="(row: TRow) => string | number | boolean | Date | null | undefined">
+    The plain value, used for sorting, search and export.
+  </PropRow>
+  <PropRow name="cell" type="(row: TRow) => React.ReactNode">
+    What the cell shows. Defaults to the value as text.
+  </PropRow>
+  <PropRow name="align" type="'start' | 'end'">
+    Side the content sits on.
+  </PropRow>
+  <PropRow name="width" type="number">
+    Width in pixels. Defaults to 160.
+  </PropRow>
+  <PropRow name="sortable" type="boolean">
+    Lets people sort by this column.
+  </PropRow>
+  <PropRow name="hideable" type="boolean">
+    Set to false for a column people can't hide, such as the name.
+  </PropRow>
+  <PropRow name="defaultHidden" type="boolean">
+    Starts hidden. A saved view can show it.
+  </PropRow>
+</PropsTable>
+
+### ResourceFilter
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the filter.
+  </PropRow>
+  <PropRow name="options" type="{ value: string; label: string }[]">
+    The values to choose from.
+  </PropRow>
+  <PropRow name="getValue" type="(row: TRow) => string | string[] | null | undefined">
+    The row's option value, or several, such as tags.
+  </PropRow>
+</PropsTable>
+
+### ResourceTableState
+
+<PropsTable>
+  <PropRow name="search" type="string">
+    Text in the search box.
+  </PropRow>
+  <PropRow name="filters" type="Record<string, string[]>">
+    Chosen option values by filter id. Within a filter any may match; every filter must match.
+  </PropRow>
+  <PropRow name="sorting" type="{ id: string; desc: boolean }[]">
+    The sorted columns.
+  </PropRow>
+  <PropRow name="hiddenColumns" type="string[]">
+    Ids of the hidden columns.
+  </PropRow>
+</PropsTable>
+
+### ResourceView
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="name" type="string">
+    Name on the tab.
+  </PropRow>
+  <PropRow name="state" type="Partial<ResourceTableState>">
+    What the view sets.
+  </PropRow>
+  <PropRow name="locked" type="boolean">
+    Built-in views can't be renamed, updated or deleted.
+  </PropRow>
+</PropsTable>
+
+### ResourceBulkAction
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Text of the button.
+  </PropRow>
+  <PropRow name="icon" type="React.ReactNode">
+    Icon before the text.
+  </PropRow>
+  <PropRow name="destructive" type="boolean">
+    Shows it in the destructive color.
+  </PropRow>
+  <PropRow name="confirm" type="(rows: TRow[]) => { title: string; description?: string }">
+    Asks before running. Return the question, such as "Delete 3 contacts?".
+  </PropRow>
+  <PropRow name="onRun" type="(rows: TRow[]) => void | Promise<unknown>">
+    Clears the selection when done. If the promise rejects, the error is shown and the selection stays.
+  </PropRow>
+</PropsTable>
+
+### ResourceQuery
+
+<PropsTable>
+  <PropRow name="pageIndex" type="number">
+    Current page, from 0.
+  </PropRow>
+  <PropRow name="pageSize" type="number">
+    Rows per page.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Give every column a plain `value`. Sorting, search and export use it, and `cell` only changes what is shown.
+- Bulk actions get the selected rows. Check permissions again on the server.
+- With `server`, the built-in CSV has only the current page. Pass `onExport` to export every match.
+- Text that a spreadsheet could read as a formula is made safe in the built-in CSV. Do the same in your own export.

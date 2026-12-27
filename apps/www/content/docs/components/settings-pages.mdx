@@ -1,0 +1,317 @@
+---
+title: Settings Pages
+description: Settings navigation and forms, with members and roles, API keys, notifications and a danger zone.
+component: true
+---
+
+<ComponentPreview name="settings-pages-demo" />
+
+## Installation
+
+<InstallTabs slug="settings-pages" addCmd="baseui-cn add settings-pages" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/settings-pages.tsx`, which exports `SettingsLayout`, `SettingsSection`, `SettingsForm`, `SettingsField`, `MembersSettings`, `ApiKeySettings`, `NotificationSettings` and `DangerZone`, along with the components they use.
+
+### For agents
+
+<ForAgents name="settings-pages" />
+
+## Usage
+
+```tsx
+import { MembersSettings, SettingsLayout } from "@/components/ui/settings-pages"
+
+const groups = [
+  {
+    label: "Workspace",
+    items: [
+      { id: "general", label: "General", href: "/settings/general" },
+      { id: "members", label: "Members", href: "/settings/members" },
+    ],
+  },
+]
+
+export function MembersPage({ members, roles }) {
+  return (
+    <SettingsLayout groups={groups} current="members" onNavigate={openSettingsPage}>
+      <MembersSettings members={members} roles={roles} onInvite={inviteMembers} />
+    </SettingsLayout>
+  )
+}
+```
+
+The parts work on their own too, so you can use `MembersSettings` or `DangerZone` without the layout.
+
+## When to use
+
+- For the settings area of an app with accounts, teams or API keys.
+
+## When not to use
+
+- For editing one record. Use [Record Form](/docs/components/record-form).
+- For plans and invoices. Use [Billing Settings](/docs/components/billing-settings) inside `SettingsLayout`.
+
+## Your own forms
+
+`SettingsForm` keeps the changes, shows a save bar once something is different and goes back to the saved values on Reset:
+
+```tsx
+<SettingsForm values={{ name: workspace.name }} onSave={updateWorkspace}>
+  {({ values, errors, set }) => (
+    <SettingsField label="Workspace name" error={errors.name}>
+      {(control) => (
+        <Input {...control} value={values.name} onChange={(e) => set("name", e.target.value)} />
+      )}
+    </SettingsField>
+  )}
+</SettingsForm>
+```
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the navigation, then the page. |
+| `Enter` or `Space` | Opens a page, a menu or a dialog. |
+| `Space` | Turns a notification on or off. |
+| `Escape` | Closes a menu or dialog. |
+
+## Accessibility
+
+- The open page has `aria-current="page"`. On phones the navigation becomes a labelled select.
+- Field errors are connected to their control.
+- Saves and removed members are announced.
+
+## Props
+
+### SettingsLayout
+
+<PropsTable>
+  <PropRow name="title" type="string" defaultValue="'Settings'">
+    Heading text.
+  </PropRow>
+  <PropRow name="groups" type="{ label: string; items: SettingsNavItem[] }[]" required>
+    The navigation, in groups.
+  </PropRow>
+  <PropRow name="current" type="string" required>
+    Id of the open page.
+  </PropRow>
+  <PropRow name="onNavigate" type="(id: string) => void" required>
+    Runs for a plain click or a choice in the phone menu. Use it with your router.
+  </PropRow>
+</PropsTable>
+
+### SettingsSection
+
+<PropsTable>
+  <PropRow name="title" type="string" required>
+    Heading text.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Text under the heading.
+  </PropRow>
+  <PropRow name="action" type="React.ReactNode">
+    At the end of the heading row, such as an Invite button.
+  </PropRow>
+  <PropRow name="children" type="React.ReactNode" required>
+    Content of the section.
+  </PropRow>
+</PropsTable>
+
+### SettingsForm
+
+<PropsTable>
+  <PropRow name="values" type="TValues" required>
+    The saved values. The form starts from these and goes back to them on Reset.
+  </PropRow>
+  <PropRow name="onSave" type="(values: TValues) => void | Promise<unknown>" required>
+    Saves the values. If the promise rejects, the changes stay and the error is shown.
+  </PropRow>
+  <PropRow name="validate" type="(values: TValues) => Partial<Record<keyof TValues, string>>">
+    Return messages by field name.
+  </PropRow>
+  <PropRow name="children" type="(form: { values: TValues errors: Partial<Record<keyof TValues, string>> set: <K extends keyof TValues>(name: K, value: TValues[K]) => void }) => React.ReactNode" required>
+    Renders the fields from `values`, `errors` and `set`.
+  </PropRow>
+</PropsTable>
+
+### SettingsField
+
+<PropsTable>
+  <PropRow name="label" type="string" required>
+    Name of the field.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Help text for the field.
+  </PropRow>
+  <PropRow name="error" type="string">
+    Message under the control.
+  </PropRow>
+  <PropRow name="children" type="(control: { id: string 'aria-describedby'?: string 'aria-invalid'?: true }) => React.ReactNode" required>
+    Pass the control as a function to connect it to its label and messages.
+  </PropRow>
+</PropsTable>
+
+### MembersSettings
+
+<PropsTable>
+  <PropRow name="members" type="SettingsMember[]" required>
+    The people in the workspace.
+  </PropRow>
+  <PropRow name="roles" type="SettingsRole[]" required>
+    The roles people can have.
+  </PropRow>
+  <PropRow name="onInvite" type="(invite: { emails: string[]; role: string }) => void | Promise<unknown>">
+    Leave these out for people who may only look.
+  </PropRow>
+  <PropRow name="onRoleChange" type="(member: SettingsMember, role: string) => void | Promise<unknown>">
+    Changes a role. Leave it out for people who may only look.
+  </PropRow>
+  <PropRow name="onRemove" type="(member: SettingsMember) => void | Promise<unknown>">
+    Removes a member after a confirmation.
+  </PropRow>
+  <PropRow name="onResendInvite" type="(member: SettingsMember) => void | Promise<unknown>">
+    Adds "Send again" to pending invites.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Such as "3 of 5 seats used."
+  </PropRow>
+</PropsTable>
+
+### ApiKeySettings
+
+<PropsTable>
+  <PropRow name="keys" type="SettingsApiKey[]" required>
+    The keys to list.
+  </PropRow>
+  <PropRow name="scopes" type="{ id: string; label: string }[]">
+    Choices for what a key may do.
+  </PropRow>
+  <PropRow name="onCreate" type="(key: { name: string; scope?: string }) => Promise<string>">
+    Creates the key and returns its secret, which is shown once.
+  </PropRow>
+  <PropRow name="onRevoke" type="(key: SettingsApiKey) => void | Promise<unknown>">
+    Revokes a key after a confirmation. Leave it out for people who may only look.
+  </PropRow>
+  <PropRow name="description" type="string" defaultValue="'Keys let your own code use the API. Treat them like passwords.'">
+    Text under the heading.
+  </PropRow>
+</PropsTable>
+
+### NotificationSettings
+
+<PropsTable>
+  <PropRow name="channels" type="{ id: string; label: string }[]" required>
+    The columns, such as email and push.
+  </PropRow>
+  <PropRow name="topics" type="{ id: string label: string description?: string /** Always on. */ required?: boolean }[]" required>
+    The rows. A `required` topic is always on.
+  </PropRow>
+  <PropRow name="value" type="Record<string, string[]>" required>
+    Channel ids that are on, by topic id.
+  </PropRow>
+  <PropRow name="onChange" type="(value: Record<string, string[]>) => void | Promise<unknown>" required>
+    Saves each change as it is made. A rejected promise puts the checkbox back.
+  </PropRow>
+  <PropRow name="description" type="string" defaultValue="'Choose what you hear about and where. Changes save as you make them.'">
+    Text under the heading.
+  </PropRow>
+</PropsTable>
+
+### DangerZone
+
+<PropsTable>
+  <PropRow name="actions" type="{ id: string title: string description: string /** On the button, such as 'Delete workspace'. */ label: string /** People type this first, such as the workspace name. */ confirmText?: string onConfirm: () => void | Promise<unknown> }[]" required>
+    The rows. With `confirmText`, people type it first.
+  </PropRow>
+</PropsTable>
+
+### SettingsNavItem
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the page.
+  </PropRow>
+  <PropRow name="icon" type="React.ReactNode">
+    Icon before the text.
+  </PropRow>
+  <PropRow name="href" type="string">
+    Makes the item a link. Without it, only `onNavigate` runs.
+  </PropRow>
+</PropsTable>
+
+### SettingsRole
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the role.
+  </PropRow>
+  <PropRow name="description" type="string">
+    What the role may do.
+  </PropRow>
+</PropsTable>
+
+### SettingsMember
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="name" type="string">
+    Name of the person. Leave it out while an invite is pending.
+  </PropRow>
+  <PropRow name="email" type="string">
+    Email address.
+  </PropRow>
+  <PropRow name="image" type="string">
+    Photo URL.
+  </PropRow>
+  <PropRow name="role" type="string">
+    The id of one of `roles`.
+  </PropRow>
+  <PropRow name="pending" type="boolean">
+    Invited, but hasn't joined yet.
+  </PropRow>
+  <PropRow name="you" type="boolean">
+    Marks the reader, who can't change their own role or remove themselves here.
+  </PropRow>
+  <PropRow name="locked" type="boolean">
+    The last owner, for example: shown without controls.
+  </PropRow>
+</PropsTable>
+
+### SettingsApiKey
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="name" type="string">
+    Name people gave the key.
+  </PropRow>
+  <PropRow name="prefix" type="string">
+    The start of the key, such as "sk_live_4f2a". Never send the whole key back.
+  </PropRow>
+  <PropRow name="scope" type="string">
+    Such as "Read and write".
+  </PropRow>
+  <PropRow name="created" type="string">
+    Already formatted, such as "Dec 2, 2026".
+  </PropRow>
+  <PropRow name="lastUsed" type="string">
+    Already formatted. Without it, the key shows as never used.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- `onCreate` returns the new key's secret, which is shown once. Store only a hash, and keep the prefix to show later.
+- Check roles on the server. Leaving out `onInvite` or `onRemove` only hides the controls.
+- Set `locked` on the last owner, so nobody can lock themselves out.
+- Pass `href` for each page, so links open in a new tab.
