@@ -4,7 +4,7 @@
   "label": "Billing Settings",
   "section": "Blocks",
   "description": "Current plan, usage limits, a plan picker with the amount due, payment method and invoices.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

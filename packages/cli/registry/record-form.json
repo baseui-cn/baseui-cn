@@ -4,7 +4,7 @@
   "label": "Record Form",
   "section": "Blocks",
   "description": "Create, edit and delete in a drawer or on a page, with validation, unsaved changes and optimistic saves.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

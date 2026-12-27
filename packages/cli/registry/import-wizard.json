@@ -4,7 +4,7 @@
   "label": "Import Wizard",
   "section": "Blocks",
   "description": "Import a CSV or pasted rows: match columns, fix the cells that are wrong, then save the rest.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

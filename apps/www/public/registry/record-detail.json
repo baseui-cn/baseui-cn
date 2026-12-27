@@ -4,7 +4,7 @@
   "label": "Record Detail",
   "section": "Blocks",
   "description": "The page behind one record: stages, tabs, details edited in place, a timeline with a composer, related records.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

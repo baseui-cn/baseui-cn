@@ -4,7 +4,7 @@
   "label": "Settings Pages",
   "section": "Blocks",
   "description": "Settings navigation and forms, with members and roles, API keys, notifications and a danger zone.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

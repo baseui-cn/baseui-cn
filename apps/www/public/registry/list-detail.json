@@ -4,7 +4,7 @@
   "label": "List and Detail",
   "section": "Blocks",
   "description": "An inbox-style list with a reading pane: search, filters, bulk actions, arrow keys and a phone layout.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

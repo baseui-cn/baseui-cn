@@ -4,7 +4,7 @@
   "label": "Inbox Shell",
   "section": "Blocks",
   "description": "Three-pane layout for mail, support and messaging, with an icon rail, a filterable list and a detail pane that takes over on phones.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

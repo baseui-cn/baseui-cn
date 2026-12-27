@@ -4,7 +4,7 @@
   "label": "Resource Table",
   "section": "Blocks",
   "description": "A list page on the Data Grid: search, filters, saved views, bulk actions, column choice and CSV export.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {

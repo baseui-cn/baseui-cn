@@ -4,7 +4,7 @@
   "label": "Chat Shell",
   "section": "Blocks",
   "description": "AI assistant layout with searchable chat history grouped by date, pinning, rename and delete dialogs, and an account menu.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "baseUIVersion": "1.10.0",
   "files": [
     {
