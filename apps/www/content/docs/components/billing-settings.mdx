@@ -1,0 +1,240 @@
+---
+title: Billing Settings
+description: Current plan, usage limits, a plan picker with the amount due, payment method and invoices.
+component: true
+---
+
+<ComponentPreview name="billing-settings-demo" />
+
+## Installation
+
+<InstallTabs slug="billing-settings" addCmd="baseui-cn add billing-settings" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/billing-settings.tsx`, which exports `BillingSettings` and its types, along with the components it uses.
+
+### For agents
+
+<ForAgents name="billing-settings" />
+
+## Usage
+
+```tsx
+import { BillingSettings } from "@/components/ui/billing-settings"
+
+export function BillingPage({ plans, subscription, invoices }) {
+  return (
+    <BillingSettings
+      plans={plans}
+      subscription={subscription}
+      invoices={invoices}
+      onChangePlan={({ planId, interval }) => changePlan(planId, interval)}
+      onManagePayment={openPortal}
+    />
+  )
+}
+```
+
+It works with any payment provider. It never sees a card number, only the brand, the last four digits and the expiry date.
+
+## When to use
+
+- For the billing page of an app with plans and subscriptions.
+
+## When not to use
+
+- For a public pricing page. Build it with [Card](/docs/components/card).
+- For collecting card details. Use your payment provider's own form or page.
+
+## Connect Stripe
+
+| Prop | What to do |
+| --- | --- |
+| `onChangePlan` | Start Checkout for a new customer. Update the subscription for an existing one. |
+| `previewChange` | Read the amount due from an invoice preview, and return it as `dueToday`. |
+| `onManagePayment` | Open the customer portal. |
+| `onCancel` | Set the subscription to cancel at the end of the period. |
+| `onResume` | Undo that. |
+
+Update `subscription` from your webhook, not from the button. A payment can still fail after the click.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the plans, usage, payment method and invoices. |
+| `Left` / `Right` | Switches between monthly and yearly prices. |
+| `Enter` or `Space` | Chooses a plan and opens the confirmation. |
+| `Escape` | Closes the confirmation. |
+
+## Accessibility
+
+- A failed payment is shown in an `alert`, with a button to update the card.
+- The amount due is announced once it has loaded.
+- Usage bars have the used amount and the limit as text.
+
+## Props
+
+### BillingSettings
+
+<PropsTable>
+  <PropRow name="plans" type="BillingPlan[]" required>
+    Cheapest first.
+  </PropRow>
+  <PropRow name="subscription" type="BillingSubscription" required>
+    The current subscription.
+  </PropRow>
+  <PropRow name="usage" type="BillingUsage[]" defaultValue="[]">
+    Usage against the plan's limits.
+  </PropRow>
+  <PropRow name="paymentMethod" type="{ brand: string; last4: string; expires: string }">
+    The card on file. Never pass the full number.
+  </PropRow>
+  <PropRow name="invoices" type="BillingInvoice[]">
+    The invoices, newest first.
+  </PropRow>
+  <PropRow name="onChangePlan" type="(change: PlanChange) => void | Promise<unknown>" required>
+    Runs after the change is confirmed. If the promise rejects, the dialog stays open with the error.
+  </PropRow>
+  <PropRow name="previewChange" type="(change: PlanChange) => Promise<PlanChangePreview>">
+    Fills in what the change costs today, before it is confirmed.
+  </PropRow>
+  <PropRow name="onManagePayment" type="() => void | Promise<unknown>">
+    Opens the place where people change their card. Adds an "Update card" button.
+  </PropRow>
+  <PropRow name="onCancel" type="() => void | Promise<unknown>">
+    Cancels at the end of the paid period.
+  </PropRow>
+  <PropRow name="onResume" type="() => void | Promise<unknown>">
+    Undoes a cancellation that hasn't taken effect yet.
+  </PropRow>
+  <PropRow name="canManage" type="boolean" defaultValue="true">
+    Turn off for people who may look but not change anything.
+  </PropRow>
+  <PropRow name="currency" type="string" defaultValue="'USD'">
+    ISO 4217 code. Defaults to USD.
+  </PropRow>
+  <PropRow name="locale" type="string" defaultValue="'en-US'">
+    Locale for numbers and dates.
+  </PropRow>
+</PropsTable>
+
+### BillingPlan
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="name" type="string">
+    Name of the plan.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Who the plan is for.
+  </PropRow>
+  <PropRow name="prices" type="Record<BillingInterval, number> | null">
+    What you charge per `interval`, in whole currency units. 0 is free, null means "Contact us".
+  </PropRow>
+  <PropRow name="unit" type="string">
+    Shown after the price, such as "per seat".
+  </PropRow>
+  <PropRow name="features" type="string[]">
+    What the plan includes.
+  </PropRow>
+  <PropRow name="recommended" type="boolean">
+    Marks the plan you suggest.
+  </PropRow>
+  <PropRow name="contactHref" type="string">
+    Where "Contact us" goes, for plans without a price.
+  </PropRow>
+</PropsTable>
+
+### BillingSubscription
+
+<PropsTable>
+  <PropRow name="planId" type="string">
+    Id of one of `plans`.
+  </PropRow>
+  <PropRow name="interval" type="BillingInterval">
+    How often it is billed.
+  </PropRow>
+  <PropRow name="status" type="'active' | 'trialing' | 'past_due' | 'unpaid' | 'canceled'">
+    State of the subscription at your provider.
+  </PropRow>
+  <PropRow name="quantity" type="number">
+    Number of units paid for. Multiplies the price. Defaults to 1.
+  </PropRow>
+  <PropRow name="renewsOn" type="string">
+    Next charge, as `YYYY-MM-DD`.
+  </PropRow>
+  <PropRow name="trialEndsOn" type="string">
+    Last day of the trial, as `YYYY-MM-DD`.
+  </PropRow>
+  <PropRow name="endsOn" type="string">
+    Set when the plan is canceled but still paid for until this day.
+  </PropRow>
+</PropsTable>
+
+### BillingUsage
+
+<PropsTable>
+  <PropRow name="label" type="string">
+    What is counted, such as "Storage".
+  </PropRow>
+  <PropRow name="used" type="number">
+    The amount used.
+  </PropRow>
+  <PropRow name="limit" type="number | null">
+    null means unlimited.
+  </PropRow>
+  <PropRow name="unit" type="string">
+    Such as "GB".
+  </PropRow>
+</PropsTable>
+
+### BillingInvoice
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    The invoice number.
+  </PropRow>
+  <PropRow name="date" type="string">
+    `YYYY-MM-DD`.
+  </PropRow>
+  <PropRow name="amount" type="number">
+    In whole currency units.
+  </PropRow>
+  <PropRow name="status" type="'paid' | 'open' | 'failed' | 'refunded'">
+    State of the payment.
+  </PropRow>
+  <PropRow name="href" type="string">
+    The PDF.
+  </PropRow>
+</PropsTable>
+
+### PlanChange
+
+<PropsTable>
+  <PropRow name="planId" type="string">
+    Id of one of `plans`.
+  </PropRow>
+  <PropRow name="interval" type="BillingInterval">
+    Monthly or yearly.
+  </PropRow>
+</PropsTable>
+
+### PlanChangePreview
+
+<PropsTable>
+  <PropRow name="dueToday" type="number">
+    Charged now. 0 when the change waits for the next bill.
+  </PropRow>
+  <PropRow name="note" type="string">
+    Such as "Includes $42.10 credit for unused time on Team."
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Prices here are only for display. Look up the price again on the server.
+- `prices` and `amount` are in whole currency units. Stripe uses cents, so divide.
+- Check on the server that the person may manage billing. `canManage` only hides the controls.
+- Verify webhook signatures before you change a subscription.

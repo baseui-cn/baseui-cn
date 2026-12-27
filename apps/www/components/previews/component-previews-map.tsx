@@ -45,9 +45,11 @@ import { popoverPreviewMap } from "@/components/previews/popover-previews"
 import { previewCardPreviewMap } from "@/components/previews/preview-card-previews"
 import { progressPreviewMap } from "@/components/previews/progress-previews"
 import { radioGroupPreviewMap } from "@/components/previews/radio-group-previews"
+import { saasBlockPreviewMap } from "@/components/previews/saas-blocks"
 import { scrollAreaPreviewMap } from "@/components/previews/scroll-area-previews"
 import { selectPreviewMap } from "@/components/previews/select-previews"
 import { selectFilterPreviewMap } from "@/components/previews/select-filter-previews"
+import { shellPreviewMap } from "@/components/previews/shell-previews"
 import { sidebarPreviewMap } from "@/components/previews/sidebar-previews"
 import { separatorPreviewMap } from "@/components/previews/separator-previews"
 import { skeletonPreviewMap } from "@/components/previews/skeleton-previews"
@@ -128,7 +130,9 @@ export const previewMap: Record<string, ComponentType> = {
   ...menubarPreviewMap,
   ...navigationMenuPreviewMap,
   ...paginationPreviewMap,
+  ...saasBlockPreviewMap,
   ...scrollAreaPreviewMap,
+  ...shellPreviewMap,
   ...sidebarPreviewMap,
   ...tablePreviewMap,
   ...tabsPreviewMap,

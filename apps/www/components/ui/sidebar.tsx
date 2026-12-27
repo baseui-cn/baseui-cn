@@ -19,6 +19,7 @@ const MOBILE_QUERY = "(max-width: 767px)"
 type SidebarState = "expanded" | "collapsed"
 type SidebarSide = "left" | "right"
 type SidebarCollapsible = "offcanvas" | "icon" | "none"
+type SidebarVariant = "sidebar" | "floating" | "inset"
 
 interface SidebarContextValue {
   state: SidebarState
@@ -150,6 +151,10 @@ function SidebarProvider({
           }
           className={cn(
             "group/sidebar-wrapper flex h-svh w-full overflow-hidden bg-background text-foreground",
+            // With an inset sidebar, the page becomes a card on the sidebar's surface.
+            "md:has-[>[data-variant=inset]]:bg-muted/40",
+            "md:[&:has(>[data-variant=inset])>[data-slot=sidebar-inset]]:m-2 md:[&:has(>[data-variant=inset])>[data-slot=sidebar-inset]]:rounded-xl md:[&:has(>[data-variant=inset])>[data-slot=sidebar-inset]]:border md:[&:has(>[data-variant=inset])>[data-slot=sidebar-inset]]:border-border md:[&:has(>[data-variant=inset])>[data-slot=sidebar-inset]]:shadow-xs",
+            "md:[&:has(>[data-variant=inset][data-side=left]:not([data-collapsible=offcanvas]))>[data-slot=sidebar-inset]]:ml-0 md:[&:has(>[data-variant=inset][data-side=right]:not([data-collapsible=offcanvas]))>[data-slot=sidebar-inset]]:mr-0",
             className
           )}
           {...props}
@@ -168,15 +173,23 @@ type SidebarProps = React.ComponentProps<"div"> & {
    * to an icon rail (`icon`), or stay open (`none`). Phones always use a drawer.
    */
   collapsible?: SidebarCollapsible
+  /**
+   * Desktop look: flush with the edge (`sidebar`), a raised card (`floating`),
+   * or flat behind a raised page (`inset`). Phones always use a drawer.
+   */
+  variant?: SidebarVariant
   /** Accessible name of the mobile drawer. */
   mobileLabel?: string
 }
 
 const sidebarSurface = "bg-muted/40 text-foreground"
+const floatingSurface =
+  "flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-sm"
 
 function Sidebar({
   side = "left",
   collapsible = "offcanvas",
+  variant = "sidebar",
   mobileLabel = "Navigation",
   className,
   children,
@@ -190,15 +203,26 @@ function Sidebar({
         data-bcn="sidebar"
         data-slot="sidebar"
         data-side={side}
+        data-variant={variant}
         className={cn(
           "group/sidebar flex h-full w-(--sidebar-width) shrink-0 flex-col",
-          sidebarSurface,
-          side === "left" ? "border-r border-border" : "order-last border-l border-border",
+          side === "right" && "order-last",
+          variant === "sidebar" && [
+            sidebarSurface,
+            side === "left" ? "border-r border-border" : "border-l border-border",
+          ],
+          variant === "floating" && "p-2",
           className
         )}
         {...props}
       >
-        {children}
+        {variant === "floating" ? (
+          <div data-bcn="sidebar" data-slot="sidebar-inner" className={floatingSurface}>
+            {children}
+          </div>
+        ) : (
+          children
+        )}
       </div>
     )
   }
@@ -246,15 +270,22 @@ function Sidebar({
       data-state={state}
       data-collapsible={collapsed ? collapsible : ""}
       data-side={side}
+      data-variant={variant}
       inert={collapsed && collapsible === "offcanvas" ? true : undefined}
       className={cn(
         "group/sidebar hidden h-full shrink-0 overflow-hidden md:block",
         "w-(--sidebar-width) transition-[width] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none",
         "data-[collapsible=offcanvas]:w-0 data-[collapsible=icon]:w-(--sidebar-width-icon)",
-        side === "left"
-          ? "border-r border-border data-[collapsible=offcanvas]:border-r-0"
-          : "order-last border-l border-border data-[collapsible=offcanvas]:border-l-0",
-        sidebarSurface,
+        side === "right" && "order-last",
+        variant === "sidebar" && [
+          sidebarSurface,
+          side === "left"
+            ? "border-r border-border data-[collapsible=offcanvas]:border-r-0"
+            : "border-l border-border data-[collapsible=offcanvas]:border-l-0",
+        ],
+        // Room for the gap and border around the card, so the icons still fit.
+        variant === "floating" &&
+          "data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+--spacing(4)+2px)]",
         className
       )}
       {...props}
@@ -262,9 +293,13 @@ function Sidebar({
       <div
         data-bcn="sidebar"
         data-slot="sidebar-inner"
-        className="flex h-full w-(--sidebar-width) flex-col group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon)"
+        className={cn(
+          "flex h-full w-(--sidebar-width) flex-col group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon)",
+          variant === "floating" &&
+            "p-2 group-data-[collapsible=icon]/sidebar:w-[calc(var(--sidebar-width-icon)+--spacing(4)+2px)]"
+        )}
       >
-        {children}
+        {variant === "floating" ? <div className={floatingSurface}>{children}</div> : children}
       </div>
     </div>
   )
@@ -370,6 +405,9 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+const sidebarActionClasses =
+  "absolute flex size-6 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-muted-foreground outline-none [&>svg]:size-4 [&>svg]:shrink-0 [@media(hover:hover)]:hover:bg-accent [@media(hover:hover)]:hover:text-accent-foreground data-popup-open:bg-accent data-popup-open:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring forced-colors:focus-visible:outline-[Highlight]"
+
 function SidebarGroupLabel({ className, render, ...props }: useRender.ComponentProps<"div">) {
   return useRender({
     defaultTagName: "div",
@@ -387,6 +425,26 @@ function SidebarGroupLabel({ className, render, ...props }: useRender.ComponentP
       props
     ),
     state: { slot: "sidebar-group-label" },
+  })
+}
+
+/** Button at the end of a group label, such as "New project". Needs an `aria-label`. */
+function SidebarGroupAction({ className, render, ...props }: useRender.ComponentProps<"button">) {
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        className: cn(
+          sidebarActionClasses,
+          "top-3 right-3 group-data-[collapsible=icon]/sidebar:hidden",
+          className
+        ),
+        type: render ? undefined : "button",
+      },
+      props
+    ),
+    state: { slot: "sidebar-group-action" },
   })
 }
 
@@ -461,6 +519,9 @@ function SidebarMenuButton({
           "data-popup-open:bg-muted",
           "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
           "group-has-data-[slot=sidebar-menu-badge]/menu-item:pr-9",
+          "group-has-data-[sidebar-action=always]/menu-item:pr-9 group-has-[[data-sidebar-action=hover]]/menu-item:group-hover/menu-item:pr-9 group-has-[[data-sidebar-action=hover]]/menu-item:group-focus-within/menu-item:pr-9 group-has-[[data-sidebar-action][data-popup-open]]/menu-item:pr-9",
+          // Touch targets for the row and its action are 44px, so they need a taller row.
+          "pointer-coarse:group-has-[[data-sidebar-action]]/menu-item:h-11 pointer-coarse:group-has-[[data-sidebar-action]]/menu-item:pr-11!",
           "group-data-[collapsible=icon]/sidebar:size-8! group-data-[collapsible=icon]/sidebar:p-2!",
           "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
           sidebarMenuButtonSizes[size],
@@ -503,6 +564,42 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">)
       {...props}
     />
   )
+}
+
+type SidebarMenuActionProps = useRender.ComponentProps<"button"> & {
+  /** Hides the action until the row is hovered or focused. Touch screens always show it. */
+  showOnHover?: boolean
+}
+
+/** Second button in a row, such as a "More" menu. Needs an `aria-label`. */
+function SidebarMenuAction({
+  showOnHover = false,
+  className,
+  render,
+  ...props
+}: SidebarMenuActionProps) {
+  // Not `data-slot`, because a menu trigger that renders this button replaces it.
+  const action = { "data-sidebar-action": showOnHover ? "hover" : "always" }
+
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        ...action,
+        className: cn(
+          sidebarActionClasses,
+          "top-1/2 right-1 -translate-y-1/2 pointer-coarse:right-0 group-data-[collapsible=icon]/sidebar:hidden",
+          showOnHover &&
+            "[@media(hover:hover)]:opacity-0 group-hover/menu-item:opacity-100 group-focus-within/menu-item:opacity-100 data-popup-open:opacity-100",
+          className
+        ),
+        type: render ? undefined : "button",
+      },
+      props
+    ),
+    state: { slot: "sidebar-menu-action" },
+  })
 }
 
 function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
@@ -566,18 +663,27 @@ function SidebarMenuSubButton({
   })
 }
 
-export type { SidebarProps, SidebarProviderProps, SidebarMenuButtonProps, SidebarState }
+export type {
+  SidebarProps,
+  SidebarProviderProps,
+  SidebarMenuActionProps,
+  SidebarMenuButtonProps,
+  SidebarState,
+  SidebarVariant,
+}
 
 export {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupAction,
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuAction,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,

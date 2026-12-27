@@ -1,0 +1,121 @@
+---
+title: Editor Shell
+description: Workspace layout for editors and query tools, with a filterable tree on the left, an inspector on the right and a toolbar.
+component: true
+---
+
+<ComponentPreview name="editor-shell-demo" />
+
+## Installation
+
+<InstallTabs slug="editor-shell" addCmd="baseui-cn add editor-shell" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/editor-shell.tsx`, which exports `EditorShellBlock`, along with the [Sidebar](/docs/components/sidebar) and the components it uses.
+
+### For agents
+
+<ForAgents name="editor-shell" />
+
+## Usage
+
+```tsx
+import { EditorShellBlock } from "@/components/ui/editor-shell"
+
+export function QueryEditor({ schema }) {
+  const [column, setColumn] = React.useState<string | null>(null)
+
+  return (
+    <EditorShellBlock
+      tree={schema}
+      treeLabel="Schema"
+      selectedId={column}
+      onSelect={setColumn}
+      title="Weekly revenue"
+      actions={<Button size="sm">Run</Button>}
+      inspector={<ColumnSettings id={column} />}
+    >
+      <SqlEditor />
+    </EditorShellBlock>
+  )
+}
+```
+
+`tree` can hold files, layers or a database schema, nested to any depth. A node with `children` opens and closes, and one without is selected.
+
+## When to use
+
+- For query tools, page builders, code or document editors, and anything with a canvas and settings beside it.
+
+## When not to use
+
+- For page navigation. Use [App Shell](/docs/components/app-shell).
+- When one side panel is enough. Use [Sidebar](/docs/components/sidebar).
+
+## Two panels
+
+Each panel has its own `SidebarProvider`, so they open and close separately, and each becomes its own drawer on phones. Selects and menus inside the inspector open above that drawer.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+B` / `Cmd+B` | Opens or closes the left panel. |
+| `Ctrl+I` / `Cmd+I` | Opens or closes the right panel. |
+| `Tab` | Moves through the tree, toolbar, canvas and inspector. |
+| `Enter` or `Space` | Opens a branch or selects an item. |
+| `Escape` | On phones, closes the open panel. |
+
+Both panel shortcuts are ignored while typing in a field.
+
+## Accessibility
+
+- The tree is a nested list of buttons. Branches report whether they are expanded, and the selected item is pressed.
+- Each panel button is named after its panel and reports whether it is open.
+- The filter opens every branch that leads to a match, and announces when nothing matches.
+
+## Props
+
+<PropsTable>
+  <PropRow name="tree" type="EditorShellNode[]">
+    Nodes with `id`, `name`, and an optional `icon`, `detail` and `children`.
+  </PropRow>
+  <PropRow name="selectedId" type="string | null">
+    The selected node.
+  </PropRow>
+  <PropRow name="defaultSelectedId" type="string | null" defaultValue="null">
+    The selected node on first render when `selectedId` is not set.
+  </PropRow>
+  <PropRow name="onSelect" type="(id: string) => void">
+    Called when a node without children is chosen.
+  </PropRow>
+  <PropRow name="defaultExpandedIds" type="string[]">
+    Branches open on first render. The first branch by default.
+  </PropRow>
+  <PropRow name="treeLabel" type="string" defaultValue="'Explorer'">
+    Name of the left panel.
+  </PropRow>
+  <PropRow name="inspectorLabel" type="string" defaultValue="'Inspector'">
+    Name of the right panel.
+  </PropRow>
+  <PropRow name="inspector" type="ReactNode">
+    Content of the right panel.
+  </PropRow>
+  <PropRow name="defaultInspectorOpen" type="boolean" defaultValue="true">
+    Right panel state on first render.
+  </PropRow>
+  <PropRow name="title" type="ReactNode" defaultValue="'Untitled'">
+    Document name in the toolbar.
+  </PropRow>
+  <PropRow name="actions" type="ReactNode">
+    Toolbar buttons.
+  </PropRow>
+  <PropRow name="children" type="ReactNode">
+    The canvas or editor.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Give every node an `id` that is unique in the whole tree, such as `orders.total`.
+- Inside `inspector`, `useSidebar()` returns the right panel. Inside the tree it returns the left one.
+- If your editor uses `Cmd+I` for italic, change `keyboardShortcut` on the inner `SidebarProvider`.

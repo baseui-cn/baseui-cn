@@ -1,0 +1,192 @@
+---
+title: List and Detail
+description: "An inbox-style list with a reading pane: search, filters, bulk actions, arrow keys and a phone layout."
+component: true
+---
+
+<ComponentPreview name="list-detail-demo" />
+
+## Installation
+
+<InstallTabs slug="list-detail" addCmd="baseui-cn add list-detail" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/list-detail.tsx`, which exports `ListDetail` and `ListDetailItem`, along with the components they use.
+
+### For agents
+
+<ForAgents name="list-detail" />
+
+## Usage
+
+```tsx
+import { ListDetail, ListDetailItem } from "@/components/ui/list-detail"
+
+export function Tickets({ tickets }) {
+  return (
+    <ListDetail
+      items={tickets}
+      listLabel="Tickets"
+      getLabel={(ticket) => ticket.subject}
+      renderItem={(ticket) => (
+        <ListDetailItem title={ticket.customer} description={ticket.subject} meta={ticket.time} />
+      )}
+      renderDetail={(ticket) => <Ticket ticket={ticket} />}
+    />
+  )
+}
+```
+
+It is 44rem tall unless you say otherwise. Pass `className="h-full"` to fill the parent.
+
+## When to use
+
+- For tickets, orders, approvals or anything else people work through one by one.
+- When people act on several items at once.
+
+## When not to use
+
+- For records with many columns to compare. Use [Resource Table](/docs/components/resource-table).
+- For a chat between people. Use [Message](/docs/components/message) inside `renderDetail`.
+
+## Narrow spaces
+
+The layout follows its own width, not the screen's. Below 48rem the pane takes over and a Back button returns to the list, so it also works inside a page with a sidebar.
+
+To put the open item in the URL, control `selectedId` and `onSelectedChange`. The browser's Back button then works too.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Up` / `Down` | In the list, moves to the next item. Beside the pane it also opens it. |
+| `Home` / `End` | Moves to the first or last item. |
+| `Down` | In the search box, moves into the list. |
+| `Escape` | In the search box, clears it. In the pane, returns to the list. |
+| `Left` / `Right` | On the divider, resizes the list. `Home` and `End` go to the smallest and largest width. |
+
+## Accessibility
+
+- The list is one tab stop. The arrow keys move inside it.
+- The divider is a `separator` with its width as the value.
+- The number of results is announced when the search changes.
+- Checkboxes are named after their item, from `getLabel`.
+
+## Props
+
+### ListDetail
+
+<PropsTable>
+  <PropRow name="items" type="T[]" required>
+    In the order to show them. Take an item out to remove it; the next one opens by itself.
+  </PropRow>
+  <PropRow name="getLabel" type="(item: T) => string" required>
+    Short name of an item, for screen readers.
+  </PropRow>
+  <PropRow name="renderItem" type="(item: T) => React.ReactNode" required>
+    Content of a row. Rows are buttons, so leave out links and other controls.
+  </PropRow>
+  <PropRow name="renderDetail" type="(item: T) => React.ReactNode" required>
+    Content of the pane.
+  </PropRow>
+  <PropRow name="renderActions" type="(item: T) => React.ReactNode">
+    Buttons above the open item, such as Archive.
+  </PropRow>
+  <PropRow name="renderFooter" type="(item: T) => React.ReactNode">
+    Stays below the open item while it scrolls, such as a reply box.
+  </PropRow>
+  <PropRow name="selectedId" type="string | null">
+    The open item. `null` shows only the list.
+  </PropRow>
+  <PropRow name="defaultSelectedId" type="string | null" defaultValue="null">
+    The open item on first render.
+  </PropRow>
+  <PropRow name="onSelectedChange" type="(id: string | null) => void">
+    Called when an item is opened or closed.
+  </PropRow>
+  <PropRow name="searchText" type="(item: T) => string">
+    Text the search box looks through. Leave out to hide the search box.
+  </PropRow>
+  <PropRow name="searchPlaceholder" type="string" defaultValue="'Search'">
+    Placeholder of the search box.
+  </PropRow>
+  <PropRow name="filters" type="ListDetailFilter<T>[]">
+    The first one is on at the start. Opened items stay listed until the filter changes.
+  </PropRow>
+  <PropRow name="groupBy" type="(item: T) => string">
+    Heading for a run of items, such as "Today". Items must already be in that order.
+  </PropRow>
+  <PropRow name="bulkActions" type="(items: T[], clear: () => void) => React.ReactNode">
+    Adds checkboxes. Gets the checked items and a function that unchecks them.
+  </PropRow>
+  <PropRow name="loading" type="boolean" defaultValue="false">
+    Shows placeholders while items load.
+  </PropRow>
+  <PropRow name="onLoadMore" type="() => void | Promise<unknown>">
+    Shows a "Load more" button. Return a promise to show progress.
+  </PropRow>
+  <PropRow name="empty" type="React.ReactNode" defaultValue="'Nothing here yet'">
+    Shown when there are no items at all.
+  </PropRow>
+  <PropRow name="placeholder" type="React.ReactNode" defaultValue="'Choose an item to see it here'">
+    Shown in the pane when nothing is open.
+  </PropRow>
+  <PropRow name="listLabel" type="string" defaultValue="'Items'">
+    Names the list for screen readers, such as "Tickets".
+  </PropRow>
+  <PropRow name="defaultListWidth" type="number" defaultValue="352">
+    Width of the list in pixels, from 240 to 520.
+  </PropRow>
+  <PropRow name="onListWidthChange" type="(width: number) => void">
+    Called after the list is resized, so you can remember the width.
+  </PropRow>
+</PropsTable>
+
+### ListDetailItem
+
+<PropsTable>
+  <PropRow name="title" type="React.ReactNode" required>
+    The first line.
+  </PropRow>
+  <PropRow name="meta" type="React.ReactNode">
+    Short text at the end of the first line, such as a time or an amount.
+  </PropRow>
+  <PropRow name="description" type="React.ReactNode">
+    The second line.
+  </PropRow>
+  <PropRow name="preview" type="React.ReactNode">
+    A first look at the content, cut after one line.
+  </PropRow>
+  <PropRow name="badges" type="React.ReactNode">
+    Status or labels below the text.
+  </PropRow>
+  <PropRow name="media" type="React.ReactNode">
+    Before the text, such as an avatar.
+  </PropRow>
+  <PropRow name="unread" type="boolean" defaultValue="false">
+    Shows a dot, and says "Unread" to screen readers.
+  </PropRow>
+</PropsTable>
+
+### ListDetailFilter
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the filter.
+  </PropRow>
+  <PropRow name="match" type="(item: T) => boolean">
+    Whether an item belongs in this filter.
+  </PropRow>
+  <PropRow name="showCount" type="boolean">
+    Show how many items match.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Rows are buttons, so leave links and other controls out of `renderItem`.
+- `renderDetail` and `renderFooter` start fresh for each item. Keep reply drafts in your own state.
+- It renders every loaded row. Page long lists with `onLoadMore`.
+- Take an item out of `items` to archive it. The next one opens by itself.

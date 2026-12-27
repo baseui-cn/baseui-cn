@@ -101,7 +101,7 @@ Works with Next.js, TanStack Start, React Router, Vite and any React 18+ app. St
 `code-block` · `markdown` · `message` · `message-scroller` · `model-selector` · `prompt-input` · `question-prompt` · `reasoning` · `suggestion` · `tool` · `trace`
 
 ### Blocks
-`ai-chat` · `app-shell` · `empty-state` · `login` · `signup`
+`activity-log` · `ai-chat` · `ai-insight-card` · `app-shell` · `billing-settings` · `chat-shell` · `editor-shell` · `empty-state` · `import-wizard` · `inbox-shell` · `kpi-dashboard` · `list-detail` · `login` · `pipeline-board` · `portal-shell` · `record-detail` · `record-form` · `resource-table` · `settings-pages` · `settings-shell` · `signup`
 
 <!-- components:end -->
 
@@ -112,6 +112,10 @@ Data Grid uses TanStack Table v9 and needs Node 20+. See the [v8 to v9 migration
 baseui-cn ships an [llms.txt](https://baseui-cn.com/llms.txt) so Cursor, Claude and other agents know every component, its import path and its dependencies. Every docs page is also available as Markdown.
 
 The CLI also runs an [MCP server](https://baseui-cn.com/docs/mcp), so Claude Code, Cursor, VS Code and Codex can search, read and install components. Set it up with `npx baseui-cn@latest mcp init`.
+
+## Community registries
+
+[baseui-cn.com/registries](https://baseui-cn.com/registries) lists other open source registries built on Base UI. To add yours, see [Listing your registry](CONTRIBUTING.md#listing-your-registry).
 
 ## Contributing
 

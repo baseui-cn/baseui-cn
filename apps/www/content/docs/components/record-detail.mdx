@@ -1,0 +1,312 @@
+---
+title: Record Detail
+description: "The page behind one record: stages, tabs, details edited in place, a timeline with a composer, related records."
+component: true
+---
+
+<ComponentPreview name="record-detail-demo" />
+
+## Installation
+
+<InstallTabs slug="record-detail" addCmd="baseui-cn add record-detail" manualDeps="npm install @base-ui/react lucide-react" />
+
+Running the install command adds `components/ui/record-detail.tsx`, which exports `RecordDetail`, `RecordCard`, `RecordStages`, `RecordFields`, `RecordTimeline` and `RelatedRecords`, along with the components they use.
+
+### For agents
+
+<ForAgents name="record-detail" />
+
+## Usage
+
+```tsx
+import { RecordDetail, RecordFields, RecordTimeline } from "@/components/ui/record-detail"
+
+export function DealPage({ deal, entries, kinds }) {
+  return (
+    <RecordDetail
+      title={deal.name}
+      facts={[{ label: "Value", value: "$24,000" }]}
+      aside={
+        <RecordFields
+          fields={[{ id: "phone", label: "Phone", value: deal.phone, type: "tel", copyable: true }]}
+          onSave={(field, value) => updateDeal(deal.id, { [field]: value })}
+        />
+      }
+      tabs={[
+        {
+          id: "activity",
+          label: "Activity",
+          content: <RecordTimeline entries={entries} kinds={kinds} onAdd={addEntry} />,
+        },
+      ]}
+    />
+  )
+}
+```
+
+Every part also works on its own, so you can use `RecordStages` or `RecordTimeline` in a page of your own.
+
+## When to use
+
+- For the page of one deal, customer, order or project.
+- When people correct single details more often than they edit the whole record.
+
+## When not to use
+
+- For creating a record or editing many fields at once. Use [Record Form](/docs/components/record-form).
+- For reading many records one after another. Use [List and Detail](/docs/components/list-detail).
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves through the actions, stages, tabs, details and timeline. |
+| Left / Right | Moves between tabs. |
+| `Enter` | Opens a detail for editing, and saves it. |
+| `Escape` | Stops editing a detail and keeps the old value. |
+| `Ctrl+Enter` or `Cmd+Enter` | In the composer, adds the entry. |
+
+## Accessibility
+
+- The current stage has `aria-current="step"`.
+- After a detail is saved or canceled, focus returns to it.
+- A failed save is shown in an `alert`, connected to its field, and the text stays.
+
+## Props
+
+### RecordDetail
+
+<PropsTable>
+  <PropRow name="title" type="string" required>
+    Name of the record.
+  </PropRow>
+  <PropRow name="media" type="React.ReactNode">
+    Shown before the title: a logo, an avatar or an icon.
+  </PropRow>
+  <PropRow name="badge" type="React.ReactNode">
+    Beside the title, such as a status badge.
+  </PropRow>
+  <PropRow name="back" type="{ label: string; href: string }">
+    Link back to the list.
+  </PropRow>
+  <PropRow name="facts" type="{ label: string; value: React.ReactNode; icon?: React.ReactNode }[]" defaultValue="[]">
+    Key facts under the title.
+  </PropRow>
+  <PropRow name="actions" type="React.ReactNode">
+    The one or two things people do most.
+  </PropRow>
+  <PropRow name="menu" type="{ label: string; icon?: React.ReactNode; destructive?: boolean; onSelect: () => void }[]" defaultValue="[]">
+    Everything else, behind the menu button.
+  </PropRow>
+  <PropRow name="banner" type="React.ReactNode">
+    Full width, under the header. Suits `RecordStages` or a notice.
+  </PropRow>
+  <PropRow name="tabs" type="{ id: string; label: string; count?: number; content: React.ReactNode }[]" required>
+    The tabs and their content.
+  </PropRow>
+  <PropRow name="tab" type="string">
+    Controls the open tab, for example from the URL.
+  </PropRow>
+  <PropRow name="onTabChange" type="(tab: string) => void">
+    Called when another tab is opened.
+  </PropRow>
+  <PropRow name="aside" type="React.ReactNode">
+    Beside the tabs on wide screens, above them on narrow ones.
+  </PropRow>
+</PropsTable>
+
+### RecordCard
+
+<PropsTable>
+  <PropRow name="title" type="string" required>
+    Heading text.
+  </PropRow>
+  <PropRow name="action" type="React.ReactNode">
+    Control at the end of the heading row.
+  </PropRow>
+  <PropRow name="children" type="React.ReactNode" required>
+    Content.
+  </PropRow>
+  <PropRow name="className" type="string">
+    Extra classes for the outer element.
+  </PropRow>
+</PropsTable>
+
+### RecordStages
+
+<PropsTable>
+  <PropRow name="stages" type="{ id: string; name: string; hint?: string }[]" required>
+    The stages, in order.
+  </PropRow>
+  <PropRow name="current" type="string" required>
+    Id of the stage it is in.
+  </PropRow>
+  <PropRow name="onChange" type="(stageId: string) => void | Promise<unknown>">
+    Leave out to show the stages without letting people change them.
+  </PropRow>
+  <PropRow name="label" type="string" defaultValue="'Stage'">
+    Names the stages for screen readers.
+  </PropRow>
+</PropsTable>
+
+### RecordFields
+
+<PropsTable>
+  <PropRow name="title" type="string" defaultValue="'Details'">
+    Heading text.
+  </PropRow>
+  <PropRow name="fields" type="RecordField[]" required>
+    The fields, in order.
+  </PropRow>
+  <PropRow name="onSave" type="(fieldId: string, value: string) => void | Promise<unknown>">
+    Turns on editing in place. If the promise rejects, the field stays open with the error.
+  </PropRow>
+</PropsTable>
+
+### RecordTimeline
+
+<PropsTable>
+  <PropRow name="entries" type="RecordTimelineEntry[]" required>
+    The entries, in any order. The newest shows first.
+  </PropRow>
+  <PropRow name="kinds" type="RecordTimelineKind[]" required>
+    The kinds of entry, for the filter and the composer.
+  </PropRow>
+  <PropRow name="onAdd" type="(entry: { kind: string; body: string }) => void | Promise<unknown>">
+    Shows the composer. The text stays if the promise rejects.
+  </PropRow>
+  <PropRow name="onLoadMore" type="() => void | Promise<unknown>">
+    Shows "Show earlier". Return a promise to show progress.
+  </PropRow>
+  <PropRow name="locale" type="string" defaultValue="'en-US'">
+    Locale for numbers and dates.
+  </PropRow>
+  <PropRow name="timeZone" type="string">
+    IANA name such as "Europe/Berlin". Defaults to the reader's own time zone.
+  </PropRow>
+</PropsTable>
+
+### RelatedRecords
+
+<PropsTable>
+  <PropRow name="title" type="string" required>
+    Heading text.
+  </PropRow>
+  <PropRow name="records" type="RelatedRecord[]" required>
+    The records to list.
+  </PropRow>
+  <PropRow name="action" type="React.ReactNode">
+    Such as an "Add person" button.
+  </PropRow>
+  <PropRow name="empty" type="string" defaultValue="'None yet.'">
+    Said when there are none, such as "No people yet."
+  </PropRow>
+  <PropRow name="limit" type="number" defaultValue="5">
+    How many show before "Show all". Defaults to 5.
+  </PropRow>
+  <PropRow name="avatars" type="boolean" defaultValue="false">
+    Initials or a photo before each name. For people and companies.
+  </PropRow>
+</PropsTable>
+
+### RecordField
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the field.
+  </PropRow>
+  <PropRow name="value" type="string">
+    The plain value, as text.
+  </PropRow>
+  <PropRow name="display" type="React.ReactNode">
+    What to show instead of the plain value, such as a link or a badge.
+  </PropRow>
+  <PropRow name="type" type="'text' | 'email' | 'tel' | 'number' | 'date' | 'select'">
+    The kind of field.
+  </PropRow>
+  <PropRow name="options" type="{ value: string; label: string }[]">
+    The choices.
+  </PropRow>
+  <PropRow name="copyable" type="boolean">
+    Adds a copy button. For emails, phone numbers and ids.
+  </PropRow>
+  <PropRow name="readOnly" type="boolean">
+    Can't be edited.
+  </PropRow>
+  <PropRow name="required" type="boolean">
+    Must be filled in.
+  </PropRow>
+</PropsTable>
+
+### RecordTimelineEntry
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="kind" type="string">
+    The id of one of `kinds`.
+  </PropRow>
+  <PropRow name="at" type="Date | number | string">
+    When it happened: a Date, a timestamp or an ISO string with a time zone.
+  </PropRow>
+  <PropRow name="actor" type="{ name: string; image?: string }">
+    Who did it.
+  </PropRow>
+  <PropRow name="action" type="string">
+    Written to follow the actor's name: "called Dana Reyes".
+  </PropRow>
+  <PropRow name="body" type="React.ReactNode">
+    The note, the call summary or the start of the email.
+  </PropRow>
+</PropsTable>
+
+### RecordTimelineKind
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="label" type="string">
+    Name of the kind.
+  </PropRow>
+  <PropRow name="icon" type="React.ReactNode">
+    Marks the entry on the timeline.
+  </PropRow>
+  <PropRow name="compose" type="string">
+    Lets people add one from the composer, with this placeholder.
+  </PropRow>
+</PropsTable>
+
+### RelatedRecord
+
+<PropsTable>
+  <PropRow name="id" type="string">
+    Unique id.
+  </PropRow>
+  <PropRow name="name" type="string">
+    Name of the record.
+  </PropRow>
+  <PropRow name="href" type="string">
+    Where the row links to.
+  </PropRow>
+  <PropRow name="description" type="string">
+    Text under the name.
+  </PropRow>
+  <PropRow name="image" type="string">
+    Photo URL.
+  </PropRow>
+  <PropRow name="meta" type="React.ReactNode">
+    At the end of the row, such as a badge or an amount.
+  </PropRow>
+</PropsTable>
+
+## Notes for AI
+
+- Leave out `onSave`, `onChange` or `onAdd` for people who may only look.
+- `onSave` gets one field and its new value as text. Convert and check it on the server.
+- Control `tab` and `onTabChange` to keep the open tab in the URL.
+- Times show in the reader's time zone unless you pass `timeZone`.

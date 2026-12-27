@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/theme"
 import { LogoLight, LogoDark } from "@/components/shared/baseui-cn-logo"
 import { SiteSearch } from "@/components/shared/site-search"
 import { siteConfig } from "@/lib/site-config"
+import { cn } from "@/lib/utils"
 import { trackExternalLink } from "@/lib/events"
 import { PackageIcon } from "lucide-react"
 import { GitHubStarLink } from "@/components/shared/github-star-link"
@@ -34,6 +35,12 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
     },
     { label: "AI Chat", href: "/ai", active: isAi },
     ...(firstBlock ? [{ label: "Blocks", href: "/#blocks", active: isBlock && !isAi }] : []),
+    {
+      label: "Registries",
+      href: "/registries",
+      active: pathname === "/registries",
+      className: "max-xl:hidden!",
+    },
   ]
 
   return (
@@ -58,7 +65,7 @@ export function SiteHeader({ stars }: { stars?: number | null }) {
               key={link.label}
               href={link.href}
               aria-current={link.active ? "page" : undefined}
-              className="site-nav-link"
+              className={cn("site-nav-link", "className" in link && link.className)}
             >
               {link.label}
             </Link>

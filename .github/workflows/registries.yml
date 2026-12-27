@@ -1,0 +1,41 @@
+name: Community registries
+
+on:
+  pull_request:
+    paths:
+      - apps/www/public/registries.json
+      - scripts/check-registries.mjs
+      - .github/workflows/registries.yml
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Fetch and check listings
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      # A pull request is checked out as a merge commit, so HEAD^1 is the base branch.
+      - name: Check the listings this pull request changes
+        if: github.event_name == 'pull_request'
+        run: |
+          git show HEAD^1:apps/www/public/registries.json > "$RUNNER_TEMP/base.json" || echo "[]" > "$RUNNER_TEMP/base.json"
+          node scripts/check-registries.mjs --live --base "$RUNNER_TEMP/base.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Check every listing
+        if: github.event_name != 'pull_request'
+        run: node scripts/check-registries.mjs --live
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
