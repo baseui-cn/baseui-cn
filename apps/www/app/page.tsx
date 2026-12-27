@@ -11,11 +11,11 @@ import { SetupBuilder, CreateProjectTrigger } from "@/components/shared/setup-bu
 import { HomeThemeProvider } from "@/components/shared/home-theme-provider"
 import { HomeThemePreview } from "@/components/shared/home-theme-preview"
 import { latestChangelogEntry } from "@/lib/changelog"
-import { components } from "@/lib/registry"
+import { components, type ComponentMeta } from "@/lib/registry"
 import { displayFont } from "@/lib/fonts"
 import { siteConfig } from "@/lib/site-config"
+import { templates, templateStoreUrl } from "@/lib/templates"
 import { Button } from "@/components/ui/button"
-import { EmptyState } from "@/components/ui/blocks"
 import { HeroThemePicker } from "@/components/shared/home-hero-stage"
 import { HomeDataShowcase } from "@/components/shared/home-data-showcase"
 import { HomeAgentRun } from "@/components/shared/home-agent-run"
@@ -27,11 +27,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import {
+  AppWindowIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
-  BracesIcon,
   CodeIcon,
-  CommandIcon,
   KeyboardIcon,
   LayersIcon,
   LayoutTemplateIcon,
@@ -72,7 +71,91 @@ export const metadata: Metadata = {
 }
 
 const componentCount = components.filter((c) => c.type === "component").length
-const blockCount = components.filter((c) => c.type === "block").length
+const blocks = components.filter((c) => c.type === "block")
+const blockCount = blocks.length
+const blockGroups = [
+  { title: "App layouts", items: blocks.filter((c) => c.name.endsWith("-shell")) },
+  { title: "Pages and sections", items: blocks.filter((c) => !c.name.endsWith("-shell")) },
+]
+
+/** Most useful first. How many show depends on the number of blocks, so the columns stay level. */
+const componentPicks = [
+  {
+    title: "Inputs and choices",
+    names: [
+      "input",
+      "select",
+      "combobox",
+      "date-picker",
+      "time-picker",
+      "color-picker",
+      "checkbox",
+      "switch",
+      "radio-group",
+      "slider",
+      "otp-field",
+      "number-field",
+      "autocomplete",
+      "listbox",
+    ],
+  },
+  {
+    title: "Layers and focus",
+    names: [
+      "dialog",
+      "drawer",
+      "popover",
+      "dropdown-menu",
+      "tooltip",
+      "toast",
+      "command",
+      "context-menu",
+      "alert-dialog",
+      "preview-card",
+    ],
+  },
+  {
+    title: "Structure and data",
+    names: [
+      "tabs",
+      "accordion",
+      "table",
+      "data-grid",
+      "card",
+      "sidebar",
+      "navigation-menu",
+      "breadcrumb",
+      "pagination",
+      "scroll-area",
+      "menubar",
+      "collapsible",
+    ],
+  },
+]
+const componentRows = Math.ceil(blocks.length / 2) - 1
+const componentGroups = componentPicks.map(({ title, names }, index) => ({
+  title,
+  items: names
+    .slice(0, Math.ceil((componentRows - index) / componentPicks.length) * 2)
+    .map((name) => components.find((item) => item.name === name))
+    .filter((item) => item !== undefined),
+}))
+
+function LibraryList({ title, items }: { title: string; items: ComponentMeta[] }) {
+  return (
+    <>
+      <h4>{title}</h4>
+      <ul>
+        {items.map((item) => (
+          <li key={item.name}>
+            <Link href={`/docs/components/${item.name}`}>{item.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
 const aiCardOverrides: Record<string, { preview?: string; description?: string }> = {
   message: {
     preview: "message-tail-bottom",
@@ -154,7 +237,11 @@ export default async function HomePage() {
   return (
     <HomeThemeProvider>
       <SiteHeader stars={stars} />
-      <main id="main-content" tabIndex={-1} className={`home-page lp ${displayFont.variable} flex-1`}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={`home-page lp ${displayFont.variable} flex-1`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
@@ -210,8 +297,8 @@ export default async function HomePage() {
             <AiComponentGrid items={aiCards} />
             <p className="lp-section-note">
               <span>
-                Plus Code Block, Message Scroller, Model Selector and Suggestion. All free and
-                open source.
+                Plus Code Block, Message Scroller, Model Selector and Suggestion. All free and open
+                source.
               </span>
               <Link className="lp-link" href="/ai">
                 See them work in one agent run <ArrowRightIcon size={15} aria-hidden="true" />
@@ -373,66 +460,64 @@ export default async function HomePage() {
                 <h2 id="lp-library-title">
                   {componentCount} components and {blockCount} blocks to start from.
                 </h2>
-                <p>Inputs, overlays and data display, plus blocks composed from them.</p>
+                <p>
+                  Components and blocks are free and open source. For a complete site or app, there
+                  are paid templates too.
+                </p>
               </div>
               <Link href="/docs/components/button" className="lp-link">
                 Browse all components <ArrowRightIcon size={15} aria-hidden="true" />
               </Link>
             </header>
             <div className="lp-library">
-              {[
-                {
-                  title: "Inputs and choices",
-                  icon: CommandIcon,
-                  names: ["input", "select", "combobox", "command", "date-picker", "time-picker"],
-                },
-                {
-                  title: "Layers and focus",
-                  icon: LayersIcon,
-                  names: ["dialog", "drawer", "popover", "dropdown-menu", "tooltip", "toast"],
-                },
-                {
-                  title: "Structure and data",
-                  icon: BracesIcon,
-                  names: ["tabs", "accordion", "table", "data-grid", "card", "scroll-area"],
-                },
-              ].map((group) => (
-                <div key={group.title} className="lp-library-group">
-                  <h3>
-                    <group.icon size={16} aria-hidden="true" /> {group.title}
-                  </h3>
-                  <ul>
-                    {group.names.map((name) => {
-                      const c = components.find((item) => item.name === name)
-                      return c ? (
-                        <li key={name}>
-                          <Link href={`/docs/components/${name}`}>{c.label}</Link>
-                        </li>
-                      ) : null
-                    })}
-                  </ul>
-                </div>
-              ))}
-              <div className="lp-library-group lp-library-blocks">
+              <div className="lp-library-group">
+                <h3>
+                  <LayersIcon size={16} aria-hidden="true" /> Components
+                  <span>Free</span>
+                </h3>
+                {componentGroups.map((group) => (
+                  <LibraryList key={group.title} {...group} />
+                ))}
+              </div>
+              <div className="lp-library-group">
                 <h3>
                   <LayoutTemplateIcon size={16} aria-hidden="true" /> Blocks
+                  <span>Free</span>
                 </h3>
-                <div className="lp-block-preview">
-                  <EmptyState
-                    icon={<LayersIcon size={18} aria-hidden="true" />}
-                    title="Make room for your next idea."
-                    description="A clear next step, even when there's nothing to show."
-                  />
-                </div>
+                {blockGroups.map((group) => (
+                  <LibraryList key={group.title} {...group} />
+                ))}
+              </div>
+              <div className="lp-library-group lp-library-templates">
+                <h3>
+                  <AppWindowIcon size={16} aria-hidden="true" /> Templates
+                  <span>Paid, coming soon</span>
+                </h3>
+                <p>
+                  Complete Next.js sites and apps from White Leaf Templates, a separate store. Not
+                  on sale yet.
+                </p>
                 <ul>
-                  {components
-                    .filter((c) => c.type === "block")
-                    .map((block) => (
-                      <li key={block.name}>
-                        <Link href={`/docs/components/${block.name}`}>{block.label}</Link>
-                      </li>
-                    ))}
+                  {templates.map((template) => (
+                    <li key={template.slug}>
+                      <a
+                        href={`${templateStoreUrl}/${template.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {template.name} <span>{template.kind}</span>
+                      </a>
+                    </li>
+                  ))}
                 </ul>
+                <a
+                  className="lp-link"
+                  href={templateStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit White Leaf Templates <ArrowUpRightIcon size={15} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
