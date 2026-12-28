@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { displayFont } from "@/lib/fonts"
 import { getGitHubStars } from "@/lib/github"
-import { proBlocks, proStoreUrl, type ProBlock } from "@/lib/pro"
+import { proBlocks, proLicenses, proStoreUrl, type ProBlock } from "@/lib/pro"
 import { siteConfig } from "@/lib/site-config"
 
 const title = "Pro Blocks - 3D React Blocks on Base UI"
@@ -48,9 +48,12 @@ const buyingFacts: [string, string][] = [
     "Sold by White Leaf",
     "You pay on the White Leaf store, so the site changes when you go to buy.",
   ],
-  ["One product", "One purchase covers all the Pro blocks."],
+  [
+    "Updates",
+    "12 months of updates and new Pro blocks. After that, you keep the code you installed.",
+  ],
   ["Delivery", "An access token for the baseui-cn CLI, which copies the source into your project."],
-  ["Price and license", "Both will be on the store's product page before anything goes on sale."],
+  ["License", "The full terms will be on the store's product page before anything goes on sale."],
   ["The free library", "Stays free and open source under the MIT license."],
 ]
 
@@ -119,6 +122,12 @@ export default async function ProPage() {
                 Some things are hard to buy from a photo. These paid blocks let customers design the
                 box or look around the building first, right on your page.
               </p>
+              <p className="mt-4 text-sm text-muted-foreground">
+                All Pro blocks from ${proLicenses[0].price}, paid once.{" "}
+                <a href="#buy" className="text-foreground underline underline-offset-4">
+                  See prices
+                </a>
+              </p>
             </header>
           </div>
         </section>
@@ -155,6 +164,24 @@ export default async function ProPage() {
               <h2 id="pro-buy-title">
                 {proStoreUrl ? "How buying works." : "How buying will work."}
               </h2>
+              <p className="mt-4 text-muted-foreground">
+                One payment covers all the Pro blocks. Prices are in US dollars, plus tax where it
+                applies.
+              </p>
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                {proLicenses.map((license) => (
+                  <li key={license.name} className="rounded-lg border border-border p-5">
+                    <h3 className="text-sm font-semibold">{license.name}</h3>
+                    <p className="mt-2 flex items-baseline gap-2">
+                      <span className="text-3xl font-semibold tracking-tight">
+                        ${license.price}
+                      </span>
+                      <span className="text-sm text-muted-foreground">one-time</span>
+                    </p>
+                    <p className="mt-3 text-sm text-muted-foreground">{license.covers}</p>
+                  </li>
+                ))}
+              </ul>
               <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
                 {buyingFacts.map(([fact, detail]) => (
                   <div key={fact} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">

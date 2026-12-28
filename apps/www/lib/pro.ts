@@ -6,6 +6,26 @@
 /** The Pro product page on the White Leaf store. The page has no Buy button until this is set. */
 export const proStoreUrl: string | null = null
 
+export interface ProLicense {
+  name: string
+  /** One-time price in US dollars, before tax. Keep it equal to the store's price. */
+  price: number
+  covers: string
+}
+
+export const proLicenses: ProLicense[] = [
+  {
+    name: "Individual",
+    price: 99,
+    covers: "Your own sites and apps, including products your users pay for.",
+  },
+  {
+    name: "Builder",
+    price: 199,
+    covers: "Everything in Individual, plus sites and apps you deliver to customers.",
+  },
+]
+
 /** Where the built demos are hosted. Set the variable to try demos from your own machine. */
 export const proDemosUrl =
   process.env.NEXT_PUBLIC_PRO_DEMOS_URL ?? "https://baseui-cn-pro-demos.vercel.app"
