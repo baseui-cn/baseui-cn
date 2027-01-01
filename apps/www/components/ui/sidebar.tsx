@@ -185,6 +185,8 @@ type SidebarProps = React.ComponentProps<"div"> & {
 const sidebarSurface = "bg-muted/40 text-foreground"
 const floatingSurface =
   "flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-sm"
+// No gap on the page side, so lines in the page run all the way to the card.
+const floatingGap = { left: "py-2 pl-2", right: "py-2 pr-2" } as const
 
 function Sidebar({
   side = "left",
@@ -211,7 +213,7 @@ function Sidebar({
             sidebarSurface,
             side === "left" ? "border-r border-border" : "border-l border-border",
           ],
-          variant === "floating" && "p-2",
+          variant === "floating" && floatingGap[side],
           className
         )}
         {...props}
@@ -283,9 +285,9 @@ function Sidebar({
             ? "border-r border-border data-[collapsible=offcanvas]:border-r-0"
             : "border-l border-border data-[collapsible=offcanvas]:border-l-0",
         ],
-        // Room for the gap and border around the card, so the icons still fit.
+        // Room for the outer gap and border of the card, so the icons still fit.
         variant === "floating" &&
-          "data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+--spacing(4)+2px)]",
+          "data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+--spacing(2)+2px)]",
         className
       )}
       {...props}
@@ -295,8 +297,10 @@ function Sidebar({
         data-slot="sidebar-inner"
         className={cn(
           "flex h-full w-(--sidebar-width) flex-col group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon)",
-          variant === "floating" &&
-            "p-2 group-data-[collapsible=icon]/sidebar:w-[calc(var(--sidebar-width-icon)+--spacing(4)+2px)]"
+          variant === "floating" && [
+            floatingGap[side],
+            "group-data-[collapsible=icon]/sidebar:w-[calc(var(--sidebar-width-icon)+--spacing(2)+2px)]",
+          ]
         )}
       >
         {variant === "floating" ? <div className={floatingSurface}>{children}</div> : children}
